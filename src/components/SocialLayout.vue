@@ -1,9 +1,10 @@
 <script setup>
-import { computed } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { signOut } from "firebase/auth";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
+import { subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();
 const router = useRouter();
@@ -11,6 +12,8 @@ const userStore = useUserStore();
 const profile = computed(() => userStore.getProfile());
 const displayName = computed(() => profile.value.pseudo || "Utilisateur");
 const avatar = computed(() => profile.value.photo || DEFAULT_PROFILE_PHOTO);
+const messageNotificationCount = ref(0);
+let stopMessageNotifications;
 const links = [
   { to: "/home", label: "Accueil", icon: "home" },
   { to: "/recherche", label: "Recherche", icon: "search" },
@@ -20,6 +23,15 @@ const links = [
 ];
 
 const isActive = path => route.path === path || (path === "/profil" && route.path === "/modifier-profil");
+
+onMounted(() => {
+  if (!userStore.user?.uid) return;
+  stopMessageNotifications = subscribeMessageNotifications(userStore.user.uid, state => {
+    messageNotificationCount.value = state.total;
+  }, error => console.error("Message notifications error", error));
+});
+
+onUnmounted(() => stopMessageNotifications?.());
 
 const logout = async () => {
   await signOut(auth).catch(() => {});
@@ -52,6 +64,7 @@ const logout = async () => {
           <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
           <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
           <span>{{ link.label }}</span>
+          <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
         </RouterLink>
       </nav>
 
@@ -104,6 +117,7 @@ const logout = async () => {
         <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
         <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
         <span>{{ link.label }}</span>
+        <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
       </RouterLink>
     </nav>
   </div>
@@ -153,6 +167,7 @@ const logout = async () => {
 .logout-button { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 0; border-radius: 5px; color: #68766f; background: transparent; cursor: pointer; }
 .logout-button:hover { color: #9f4437; background: #fff1ed; }
 .logout-button svg { width: 18px; height: 18px; fill: currentColor; }
+.notification-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; padding: 0 5px; border-radius: 9px; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 
 .social-workspace { min-height: 100svh; margin-left: 248px; padding: 36px 34px 60px; }
 .workspace-inner { width: min(100%, 1120px); margin: 0 auto; }
@@ -164,10 +179,12 @@ const logout = async () => {
   .mobile-header .sidebar-brand { font-size: 18px; }
   .mobile-header .brand-symbol { width: 30px; height: 30px; font-size: 21px; }
   .mobile-account { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
-  .social-workspace { min-height: 100svh; margin: 0; padding: 78px 14px 92px; }
+  .social-workspace { width: 100%; min-height: 100svh; margin: 0 !important; padding: 78px 14px 92px; }
   .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: 66px; padding: 6px 4px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
   .mobile-nav-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #738078; font-size: 10px; font-weight: 600; text-decoration: none; }
   .mobile-nav-link--active { color: var(--ink); }
   .mobile-nav-link--active svg { color: #5b7d44; }
+  .mobile-nav-link { position: relative; }
+  .mobile-nav-link .notification-badge { position: absolute; top: 3px; right: calc(50% - 25px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
 }
 </style>

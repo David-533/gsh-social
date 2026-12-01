@@ -14,5 +14,5 @@ const route = useRoute();
 
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+html, body, #app { width: 100%; min-width: 320px; margin: 0 !important; padding: 0; }
 </style>

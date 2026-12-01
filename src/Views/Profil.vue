@@ -3,7 +3,9 @@
     <header class="profile-cover">
       <div class="cover-art"><span>TON ESPACE</span></div>
       <section class="profile-summary">
-        <img class="profile-avatar" :src="profile.photo || defaultPhoto" :alt="`Photo de ${profile.pseudo}`" />
+        <div class="profile-avatar-frame">
+          <img class="profile-avatar" :src="profile.photo || defaultPhoto" :alt="`Photo de ${profile.pseudo}`" />
+        </div>
         <div class="profile-identity">
           <p class="page-eyebrow">{{ isOwnProfile ? "MON PROFIL" : "PROFIL COMMUNAUTAIRE" }}</p>
           <h1>{{ profile.pseudo }}</h1>
@@ -48,23 +50,6 @@
             {{ item.viewCount || 0 }}
           </span>
         </button>
-      </div>
-    </section>
-
-    <section v-if="isOwnProfile && otherMembers.length" class="community-section">
-      <header class="profile-section-heading">
-        <div><p class="page-eyebrow">FAIRE GRANDIR TON CERCLE</p><h2>Membres <span>{{ otherMembers.length }}</span></h2></div>
-      </header>
-      <div class="community-list">
-        <article v-for="member in otherMembers" :key="member.id" class="community-member">
-          <RouterLink class="community-member-profile" :to="`/profil/${encodeURIComponent(member.id)}`">
-            <img :src="member.photo || defaultPhoto" :alt="`Photo de ${member.pseudo}`" />
-            <div><strong>{{ member.pseudo }}</strong><span>{{ member.bio || "Membre de la communauté" }}</span></div>
-          </RouterLink>
-          <button type="button" :class="{ following: isFollowing(member.id) }" @click="toggleFollow(member.id)">
-            {{ isFollowing(member.id) ? "Abonné" : "Suivre" }}
-          </button>
-        </article>
       </div>
     </section>
 
@@ -115,7 +100,6 @@ import {
   deletePost,
   subscribeFollowCounts,
   subscribeFollowState,
-  subscribeMembers,
   subscribePostComments,
   subscribePostLikes,
   subscribePostViews,
@@ -139,7 +123,6 @@ const mediaError = ref("");
 const newMediaComment = ref("");
 const followCounts = ref({ followers: 0, following: 0 });
 const following = ref(false);
-const otherMembers = ref([]);
 const mediaLoading = ref(true);
 const isUploading = ref(false);
 const displayedAccountId = computed(() => String(route.params.memberId || currentUid));
@@ -149,7 +132,6 @@ let profileUnsubscribe;
 let postsUnsubscribe;
 let countsUnsubscribe;
 let followUnsubscribe;
-let membersUnsubscribe;
 let selectedLikesUnsubscribe;
 let selectedCommentsUnsubscribe;
 const viewSubscriptions = new Map();
@@ -273,16 +255,11 @@ watch(displayedAccountId, (uid, previousUid, onCleanup) => {
   });
 }, { immediate: true });
 
-membersUnsubscribe = subscribeMembers(members => {
-  otherMembers.value = members.filter(member => member.id !== currentUid);
-}, handleCloudError);
-
 onUnmounted(() => {
   profileUnsubscribe?.();
   postsUnsubscribe?.();
   countsUnsubscribe?.();
   followUnsubscribe?.();
-  membersUnsubscribe?.();
   selectedLikesUnsubscribe?.();
   selectedCommentsUnsubscribe?.();
   stopViewSubscriptions();
@@ -371,31 +348,33 @@ const removeMedia = async item => {
 </script>
 
 <style scoped>
+.profile-page { --profile-text: #111; }
 .profile-cover { overflow: hidden; border: 1px solid #e3e9e1; border-radius: 7px; background: #fff; }
 .cover-art { display: flex; height: 118px; align-items: flex-start; justify-content: flex-end; padding: 18px; color: rgba(255,255,255,.82); background-color: #315d49; background-image: linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,.06) 50%, transparent 50.5%), linear-gradient(45deg, transparent 49.5%, rgba(255,255,255,.05) 50%, transparent 50.5%); background-size: 30px 30px; }
 .cover-art span { font-size: 9px; font-weight: 700; }
 .profile-summary { display: flex; align-items: center; gap: 20px; padding: 0 24px 23px; }
-.profile-avatar { width: 92px; height: 92px; flex: 0 0 92px; margin-top: -35px; border: 4px solid #fff; border-radius: 50%; background: #e8eee8; object-fit: cover; }
+.profile-avatar-frame { width: 92px; height: 92px; flex: 0 0 92px; overflow: hidden; margin-top: -35px; border: 0; border-radius: 50%; background: transparent; }
+.profile-avatar { display: block; width: 100%; height: 100%; border: 0; border-radius: 50%; object-fit: cover; transform: scale(1.16); }
 .profile-identity { min-width: 0; flex: 1; padding-top: 12px; }
-.profile-identity .page-eyebrow, .profile-section-heading .page-eyebrow { margin: 0 0 5px; color: #69836f; font-size: 9px; font-weight: 700; }
-.profile-identity h1 { margin: 0; color: #19382f; font: 600 23px/1.2 'Space Grotesk', sans-serif; overflow-wrap: anywhere; }
-.profile-bio { margin: 12px 0 0; color: #526158; font-size: 12px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
-.profile-social-stats { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; color: #78857d; font-size: 10px; }
-.profile-social-stats strong { margin-right: 3px; color: #2f4538; font-size: 12px; }
+.profile-identity .page-eyebrow, .profile-section-heading .page-eyebrow { margin: 0 0 5px; color: var(--profile-text); font-size: 9px; font-weight: 700; }
+.profile-identity h1 { margin: 0; color: var(--profile-text); font: 600 23px/1.2 'Space Grotesk', sans-serif; overflow-wrap: anywhere; }
+.profile-bio { margin: 12px 0 0; color: var(--profile-text); font-size: 12px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.profile-social-stats { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; color: var(--profile-text); font-size: 10px; }
+.profile-social-stats strong { margin-right: 3px; color: var(--profile-text); font-size: 12px; }
 .edit-profile-action, .profile-empty-action { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid #dfe6dc; border-radius: 5px; color: #405c47; background: #fff; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .edit-profile-action:hover, .profile-empty-action:hover { background: #f3f6f1; }
 .profile-publications { margin-top: 27px; }
 .profile-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
-.profile-section-heading h2 { display: flex; align-items: center; gap: 8px; margin: 0; color: #263c31; font: 600 18px 'Space Grotesk', sans-serif; }
-.profile-section-heading h2 span { color: #869289; font: 500 11px 'DM Sans', sans-serif; }
+.profile-section-heading h2 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--profile-text); font: 600 18px 'Space Grotesk', sans-serif; }
+.profile-section-heading h2 span { color: var(--profile-text); font: 500 11px 'DM Sans', sans-serif; }
 .add-media-action { min-height: 36px; padding: 0 12px; border: 0; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 11px; font-weight: 700; cursor: pointer; }
 .add-media-action:hover { background: #bce55e; }
 .add-media-action.following { border: 1px solid #dfe6dc; color: #526158; background: #fff; }
 .media-input { display: none; }
 .media-error { margin: 0 0 12px; color: #a9463b; font-size: 11px; }
 .profile-empty { display: grid; min-height: 230px; justify-items: center; align-content: center; padding: 24px; border: 1px dashed #cbd6ca; border-radius: 7px; background: rgba(255,255,255,.55); text-align: center; }
-.profile-empty h3 { margin: 12px 0 5px; color: #294033; font: 600 16px 'Space Grotesk', sans-serif; }
-.profile-empty p { max-width: 320px; margin: 0 0 14px; color: #78857d; font-size: 11px; line-height: 1.6; }
+.profile-empty h3 { margin: 12px 0 5px; color: var(--profile-text); font: 600 16px 'Space Grotesk', sans-serif; }
+.profile-empty p { max-width: 320px; margin: 0 0 14px; color: var(--profile-text); font-size: 11px; line-height: 1.6; }
 .profile-media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .media-tile { position: relative; display: block; min-width: 0; overflow: hidden; aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; background: #e7ece6; cursor: pointer; }
 .media-tile img, .media-tile video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -431,21 +410,9 @@ const removeMedia = async item => {
 .media-comment-form button:disabled { opacity: .5; cursor: not-allowed; }
 .delete-media { margin-top: 10px; padding: 0; border: 0; color: #a44c43; background: none; font-size: 9px; cursor: pointer; }
 .media-viewer-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; color: #fff; background: rgba(17,29,23,.65); font-size: 22px; cursor: pointer; }
-.community-section { margin-top: 28px; }
-.community-list { display: grid; max-width: 680px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.community-member { display: flex; min-width: 0; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; border: 1px solid #e4e9e3; border-radius: 5px; background: #fff; }
-.community-member-profile img { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; object-fit: cover; }
-.community-member-profile { display: flex; min-width: 0; flex: 1; align-items: center; gap: 9px; color: inherit; text-decoration: none; }
-.community-member-profile:hover strong { text-decoration: underline; }
-.community-member-profile > div { display: grid; min-width: 0; flex: 1; gap: 4px; }
-.community-member strong { overflow: hidden; color: #2f4538; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.community-member span { overflow: hidden; color: #849087; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
-.community-member button { width: 100%; min-height: 34px; padding: 0 8px; border: 0; border-radius: 4px; color: #19382f; background: #c9ef74; font-size: 10px; font-weight: 700; cursor: pointer; }
-.community-member button.following { border: 1px solid #dfe6dc; color: #526158; background: #fff; }
-
 @media (max-width: 700px) {
   .profile-summary { align-items: flex-start; flex-wrap: wrap; gap: 12px; padding: 0 14px 17px; }
-  .profile-avatar { width: 74px; height: 74px; flex-basis: 74px; margin-top: -28px; }
+  .profile-avatar-frame { width: 74px; height: 74px; flex-basis: 74px; margin-top: -28px; }
   .profile-identity { flex: 1 1 calc(100% - 90px); padding-top: 6px; }
   .profile-identity h1 { font-size: 20px; }
   .profile-bio { margin-top: 8px; }
@@ -462,7 +429,6 @@ const removeMedia = async item => {
   .viewer-media > img, .viewer-media > video { max-height: 55svh; }
   .viewer-details { min-height: 0; }
   .viewer-comments { padding: 10px 12px; }
-  .community-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (min-width: 701px) and (max-width: 1100px) {

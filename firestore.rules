@@ -79,7 +79,7 @@ service cloud.firestore {
     match /conversations/{conversationId} {
       allow read: if signedIn() && request.auth.uid in resource.data.participants;
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['senderId', 'recipientId', 'participants', 'status', 'initialText', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['senderId', 'recipientId', 'participants', 'status', 'initialText', 'lastMessage', 'lastMessageAt', 'createdAt', 'updatedAt'])
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.recipientId is string
         && request.resource.data.recipientId != request.auth.uid
@@ -90,18 +90,30 @@ service cloud.firestore {
         && request.resource.data.initialText is string
         && request.resource.data.initialText.size() > 0
         && request.resource.data.initialText.size() <= 2000
+        && request.resource.data.lastMessage is string
+        && request.resource.data.lastMessage.size() > 0
+        && request.resource.data.lastMessage.size() <= 2000
+        && request.resource.data.lastMessageAt == request.time
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time
         && (request.resource.data.status == 'pending'
           || (request.resource.data.status == 'accepted'
             && mutuallyFollowing(request.auth.uid, request.resource.data.recipientId)));
       allow update: if signedIn()
-        && request.auth.uid == resource.data.recipientId
-        && resource.data.status == 'pending'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
-        && request.resource.data.status in ['accepted', 'declined']
-        && request.resource.data.updatedAt == request.time
-        && notBlocked(resource.data.senderId, resource.data.recipientId);
+        && notBlocked(resource.data.senderId, resource.data.recipientId)
+        && ((request.auth.uid == resource.data.recipientId
+          && resource.data.status == 'pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.status in ['accepted', 'declined']
+          && request.resource.data.updatedAt == request.time)
+        || (request.auth.uid in resource.data.participants
+          && resource.data.status == 'accepted'
+          && request.resource.data.status == 'accepted'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastMessageAt'])
+          && request.resource.data.lastMessage is string
+          && request.resource.data.lastMessage.size() > 0
+          && request.resource.data.lastMessage.size() <= 2000
+          && request.resource.data.lastMessageAt == request.time));
       allow delete: if false;
 
       match /messages/{messageId} {
@@ -119,6 +131,16 @@ service cloud.firestore {
           && notBlocked(get(/databases/$(database)/documents/conversations/$(conversationId)).data.senderId,
                         get(/databases/$(database)/documents/conversations/$(conversationId)).data.recipientId);
         allow update, delete: if false;
+      }
+
+      match /reads/{uid} {
+        allow read: if owns(uid)
+          && uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants;
+        allow create, update: if owns(uid)
+          && uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants
+          && request.resource.data.keys().hasOnly(['lastReadAt'])
+          && request.resource.data.lastReadAt == request.time;
+        allow delete: if false;
       }
     }
 

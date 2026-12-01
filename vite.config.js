@@ -11,6 +11,11 @@ export default defineConfig({
     vueDevTools(),
   ],
   base: '/gsh-social/',
+  server: {
+    proxy: {
+      '/api/news.xml': 'http://localhost:3001',
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

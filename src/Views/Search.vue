@@ -51,7 +51,6 @@
           <RouterLink class="suggestion-profile" :to="`/profil/${encodeURIComponent(member.id)}`">
             <img :src="member.photo || defaultPhoto" :alt="`Photo de ${member.pseudo}`" />
             <strong>{{ member.pseudo }}</strong>
-            <span>{{ member.bio || "Membre de la communauté" }}</span>
           </RouterLink>
           <RouterLink class="visit-profile" :to="`/profil/${encodeURIComponent(member.id)}`">Voir le profil</RouterLink>
         </article>
@@ -170,7 +169,6 @@ function clearSearch() {
 .suggestion-profile { display: grid; width: 100%; min-width: 0; justify-items: center; gap: 9px; color: inherit; text-decoration: none; }
 .suggestion-profile img { width: 68px; height: 68px; border: 1px solid #e5eae3; border-radius: 50%; object-fit: cover; }
 .suggestion-profile strong { max-width: 100%; overflow: hidden; color: #263c31; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.suggestion-profile span { display: -webkit-box; min-height: 28px; overflow: hidden; color: #7b8880; font-size: 10px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .suggestion-member .visit-profile { width: 100%; box-sizing: border-box; }
 .suggestion-skeleton { height: 155px; border-radius: 6px; background: linear-gradient(90deg, #edf1eb 25%, #f7f8f6 50%, #edf1eb 75%); background-size: 200% 100%; animation: skeleton-shimmer 1.2s ease-in-out infinite; }
 .suggestion-error { color: #a64e43; font-size: 12px; }

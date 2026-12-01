@@ -1,8 +1,9 @@
 const { readFileSync } = require("node:fs");
 const { createRequire } = require("node:module");
+const assert = require("node:assert/strict");
 const { initializeTestEnvironment, assertFails, assertSucceeds } = require("@firebase/rules-unit-testing");
 const requireFromTestTools = createRequire(require.resolve("@firebase/rules-unit-testing"));
-const { collection, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where } = requireFromTestTools("firebase/firestore");
+const { collection, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } = requireFromTestTools("firebase/firestore");
 
 const projectId = "demo-gsh-messaging";
 
@@ -29,7 +30,8 @@ async function main() {
     const anonymous = environment.unauthenticatedContext().firestore();
     const request = (senderId, recipientId, status = "pending") => ({
       senderId, recipientId, participants: [senderId, recipientId], status,
-      initialText: "Bonjour", createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+      initialText: "Bonjour", lastMessage: "Bonjour", lastMessageAt: serverTimestamp(),
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
     });
     const message = senderId => ({ senderId, text: "Bonjour", createdAt: serverTimestamp() });
 
@@ -39,6 +41,10 @@ async function main() {
     await assertFails(getDoc(doc(eve, "conversations", "alice_bob")));
     await assertFails(getDoc(doc(anonymous, "conversations", "alice_bob")));
     await assertFails(getDocs(query(collection(eve, "conversations"), where("participants", "array-contains", "bob"))));
+    await assertSucceeds(setDoc(doc(bob, "conversations", "alice_bob", "reads", "bob"), { lastReadAt: serverTimestamp() }));
+    await assertSucceeds(getDoc(doc(bob, "conversations", "alice_bob", "reads", "bob")));
+    await assertFails(getDoc(doc(alice, "conversations", "alice_bob", "reads", "bob")));
+    await assertFails(setDoc(doc(eve, "conversations", "alice_bob", "reads", "eve"), { lastReadAt: serverTimestamp() }));
     await assertFails(setDoc(doc(alice, "conversations", "alternate-id"), request("alice", "bob")));
     await assertFails(setDoc(doc(alice, "conversations", "alice_charlie"), { ...request("alice", "charlie"), senderId: "bob" }));
     await assertFails(setDoc(doc(alice, "conversations", "alice_bob", "messages", "before"), message("alice")));
@@ -47,10 +53,17 @@ async function main() {
     await assertFails(setDoc(doc(alice, "conversations", "alice_bob"), request("alice", "bob")));
     await assertSucceeds(updateDoc(doc(bob, "conversations", "alice_bob"), { status: "accepted", updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(doc(bob, "conversations", "alice_bob"), { initialText: "Modifié", updatedAt: serverTimestamp() }));
-    await assertSucceeds(setDoc(doc(alice, "conversations", "alice_bob", "messages", "one"), message("alice")));
+    const outgoingBatch = writeBatch(alice);
+    outgoingBatch.set(doc(alice, "conversations", "alice_bob", "messages", "one"), message("alice"));
+    outgoingBatch.set(doc(alice, "conversations", "alice_bob", "reads", "alice"), { lastReadAt: serverTimestamp() }, { merge: true });
+    outgoingBatch.update(doc(alice, "conversations", "alice_bob"), { lastMessage: "Réponse récente", lastMessageAt: serverTimestamp() });
+    await assertSucceeds(outgoingBatch.commit());
+    assert.equal((await getDoc(doc(bob, "conversations", "alice_bob"))).data().lastMessage, "Réponse récente");
+    await assertSucceeds(getDoc(doc(alice, "conversations", "alice_bob", "reads", "alice")));
     await assertSucceeds(setDoc(doc(bob, "conversations", "alice_bob", "messages", "two"), message("bob")));
     await assertFails(getDoc(doc(eve, "conversations", "alice_bob", "messages", "one")));
     await assertFails(setDoc(doc(eve, "conversations", "alice_bob", "messages", "forged"), message("eve")));
+    await assertFails(setDoc(doc(eve, "conversations", "alice_bob", "reads", "alice"), { lastReadAt: serverTimestamp() }, { merge: true }));
     await assertSucceeds(setDoc(doc(bob, "users", "bob", "blocked", "alice"), { uid: "alice", createdAt: serverTimestamp() }));
     await assertFails(setDoc(doc(bob, "conversations", "bob_alice"), request("bob", "alice")));
     await assertFails(getDocs(collection(alice, "users", "bob", "blocked")));

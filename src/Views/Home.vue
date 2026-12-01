@@ -4,35 +4,37 @@
       <div>
         <p class="page-eyebrow">TON CERCLE, EN DIRECT</p>
         <h1>Fil d’actualité</h1>
-        <p class="page-description">Les nouvelles et les moments partagés par ta communauté.</p>
-      </div>
-      <div class="feed-header-actions">
-        <button class="primary-action" type="button" @click="openPostModal">＋ <span>Créer une publication</span></button>
       </div>
     </header>
 
-    <section class="feed-column" aria-label="Fil d’actualité">
-      <button class="quick-composer" type="button" @click="openPostModal">
-        <img :src="userPhoto" :alt="`Photo de ${userPseudo}`" />
-        <span>Quoi de neuf, {{ userPseudo }} ?</span>
-        <span class="composer-photo" aria-label="Ajouter une photo">▧</span>
-      </button>
+    <div class="feed-tabs" role="group" aria-label="Choisir un fil">
+      <button type="button" :aria-pressed="activeFeed === 'news'" @click="activeFeed = 'news'">Actualité</button>
+      <button type="button" :aria-pressed="activeFeed === 'entertainment'" @click="activeFeed = 'entertainment'">Divertissement</button>
+    </div>
 
-      <div class="feed-section-heading">
-        <h2>Publications</h2>
-        <span>{{ posts.length }}</span>
-      </div>
-
+    <div class="feed-columns">
+    <section class="feed-column" :class="{ 'feed-column--inactive': activeFeed !== 'news' }" aria-labelledby="actualite-heading">
+      <div class="feed-column-heading"><h2 id="actualite-heading">Actualité</h2><span>Ton cercle</span></div>
+      <section class="news-section" aria-labelledby="news-heading">
+        <div class="news-heading"><h2 id="news-heading">À la une</h2><span>France 24</span></div>
+        <p v-if="newsLoading" class="news-status" role="status">Chargement des actualités…</p>
+        <div v-else-if="newsError" class="news-status" role="status">
+          <p>Les actualités sont momentanément indisponibles.</p>
+          <button type="button" class="news-retry" @click="loadNews">Réessayer</button>
+        </div>
+        <p v-else-if="!newsItems.length" class="news-status">Aucune actualité disponible pour le moment.</p>
+        <div v-else class="news-list">
+          <a v-for="item in newsItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
+            <span class="news-meta">{{ item.meta }}</span>
+            <strong>{{ item.title }}</strong>
+            <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
+          </a>
+        </div>
+      </section>
       <div v-if="isLoading" class="empty-feed"><p>Chargement du fil…</p></div>
       <p v-else-if="feedError" class="feed-error" role="alert">{{ feedError }}</p>
-      <div v-else-if="!posts.length" class="empty-feed">
-        <span class="empty-mark" aria-hidden="true">✳</span>
-        <h2>Ton fil est calme</h2>
-        <p>Les publications des personnes que tu suis apparaîtront ici.</p>
-        <RouterLink class="text-action" to="/recherche">Trouver des membres à suivre</RouterLink>
-      </div>
 
-      <article v-for="(post, postIndex) in posts" :key="post.id || postIndex" :ref="element => observePost(post, element)" class="post-card">
+      <article v-for="(post, postIndex) in posts" :key="post.id || postIndex" :ref="element => observePost(post, element)" class="post-card" :class="{ 'post-card--media': post.mediaUrl }">
         <header class="post-header">
           <img :src="post.userPhoto || defaultPhoto" :alt="`Photo de ${post.user || userPseudo}`" class="post-pic" />
           <div class="post-author">
@@ -42,11 +44,11 @@
           <span class="post-community-label">Communauté</span>
         </header>
 
-        <p v-if="post.text" class="post-text">{{ post.text }}</p>
         <div v-if="post.mediaUrl" class="post-image-wrapper">
-          <video v-if="post.mediaType === 'video'" :src="post.mediaUrl" class="post-image" controls preload="metadata"></video>
+          <video v-if="post.mediaType === 'video'" :src="post.mediaUrl" class="post-image" controls playsinline preload="metadata"></video>
           <img v-else :src="post.mediaUrl" :alt="`Publication de ${post.authorName}`" class="post-image" />
         </div>
+        <p v-if="post.text" class="post-text">{{ post.text }}</p>
 
         <div class="post-actions">
           <button class="like-btn" :class="{ liked: post.liked }" type="button" :aria-pressed="post.liked" @click="toggleLike(post)">
@@ -69,6 +71,27 @@
         </div>
       </article>
     </section>
+    <section class="feed-column entertainment-column" :class="{ 'feed-column--inactive': activeFeed !== 'entertainment' }" aria-labelledby="entertainment-heading">
+      <div class="feed-column-heading"><h2 id="entertainment-heading">Divertissement</h2><span>Pour toi</span></div>
+      <p v-if="entertainmentLoading" class="news-status" role="status">Chargement des sujets culture et sport…</p>
+      <div v-else-if="entertainmentError" class="news-status" role="status">
+        <p>Les sujets culture et sport sont momentanément indisponibles.</p>
+        <button type="button" class="news-retry" @click="loadEntertainment">Réessayer</button>
+      </div>
+      <p v-else-if="!entertainmentItems.length" class="entertainment-empty">Aucun sujet disponible pour le moment.</p>
+      <div v-else class="news-list">
+        <a v-for="item in entertainmentItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
+          <span class="news-meta">{{ item.topic }} · {{ item.meta }}</span>
+          <strong>{{ item.title }}</strong>
+          <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
+        </a>
+      </div>
+      <div v-if="entertainmentPartial && !entertainmentLoading" class="news-status" role="status">
+        <p>Une rubrique est momentanément indisponible.</p>
+        <button type="button" class="news-retry" @click="loadEntertainment">Réessayer</button>
+      </div>
+    </section>
+    </div>
 
     <div v-if="isModalOpen" class="modal-overlay" @click.self="closePostModal">
       <form class="modal" @submit.prevent="submitPost">
@@ -112,6 +135,16 @@ const profile = userStore.getProfile();
 const userPseudo = ref(profile.pseudo || "Utilisateur");
 const userPhoto = ref(profile.photo || defaultPhoto);
 const posts = ref([]);
+const activeFeed = ref('news');
+const newsItems = ref([]);
+const newsLoading = ref(true);
+const newsError = ref(false);
+let newsController = null;
+const entertainmentItems = ref([]);
+const entertainmentLoading = ref(true);
+const entertainmentError = ref(false);
+const entertainmentPartial = ref(false);
+let entertainmentController = null;
 const isLoading = ref(true);
 const feedError = ref("");
 const isModalOpen = ref(false);
@@ -141,6 +174,8 @@ const stopPostSubscriptions = postId => {
 };
 
 onMounted(() => {
+  loadNews();
+  loadEntertainment();
   if ("IntersectionObserver" in window) {
     postViewObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -188,6 +223,8 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  newsController?.abort();
+  entertainmentController?.abort();
   postViewObserver?.disconnect();
   stopFeed?.();
   postSubscriptions.forEach(unsubscribers => unsubscribers.forEach(unsubscribe => unsubscribe()));
@@ -200,6 +237,76 @@ function handleFeedError(error) {
   feedError.value = error.code === "permission-denied"
     ? "Active Firestore et déploie firestore.rules pour voir le fil."
     : "Le fil n’a pas pu être chargé. Vérifie la configuration Firestore.";
+}
+
+async function loadNews() {
+  newsController?.abort();
+  const controller = new AbortController();
+  newsController = controller;
+  newsLoading.value = true;
+  newsError.value = false;
+  try {
+    const items = await fetchNewsItems('general', controller.signal);
+    if (!controller.signal.aborted) newsItems.value = items.slice(0, 8);
+  } catch (error) {
+    if (!controller.signal.aborted) newsError.value = true;
+  } finally {
+    if (!controller.signal.aborted) newsLoading.value = false;
+  }
+}
+
+async function fetchNewsItems(topic, signal) {
+  const response = await fetch(`/api/news.xml?topic=${encodeURIComponent(topic)}`, { signal });
+  if (!response.ok) throw new Error('News feed unavailable');
+  const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+  if (xml.querySelector('parsererror')) throw new Error('Invalid news feed');
+  const seen = new Set();
+  return [...xml.querySelectorAll('item')].flatMap(item => {
+    const title = item.querySelector('title')?.textContent?.trim();
+    const published = item.querySelector('pubDate')?.textContent?.trim();
+    try {
+      const url = new URL(item.querySelector('link')?.textContent?.trim());
+      if (url.protocol !== 'https:' || !['france24.com', 'www.france24.com'].includes(url.hostname) || !title || seen.has(url.href)) return [];
+      seen.add(url.href);
+      const date = new Date(published);
+      const meta = Number.isNaN(date.getTime()) ? 'France 24' : `France 24 · ${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(date)}`;
+      const isVideo = decodeURIComponent(url.pathname).split('/').includes('vidéo');
+      return [{ title, url: url.href, meta, isVideo }];
+    } catch {
+      return [];
+    }
+  });
+}
+
+async function loadEntertainment() {
+  entertainmentController?.abort();
+  const controller = new AbortController();
+  entertainmentController = controller;
+  entertainmentLoading.value = true;
+  entertainmentError.value = false;
+  entertainmentPartial.value = false;
+  try {
+    const results = await Promise.allSettled(['culture', 'sports'].map(topic => fetchNewsItems(topic, controller.signal)));
+    if (controller.signal.aborted) return;
+    const succeeded = results.filter(result => result.status === 'fulfilled');
+    if (!succeeded.length) {
+      entertainmentError.value = true;
+      return;
+    }
+    const groups = results.map((result, index) => result.status === 'fulfilled'
+      ? result.value.slice(0, 4).map(item => ({ ...item, topic: index === 0 ? 'Culture' : 'Sport' }))
+      : []);
+    const seen = new Set();
+    entertainmentItems.value = Array.from({ length: 4 }, (_, index) => groups.map(group => group[index]).filter(Boolean))
+      .flat().filter(item => {
+        if (seen.has(item.url)) return false;
+        seen.add(item.url);
+        return true;
+      });
+    entertainmentPartial.value = succeeded.length < results.length;
+  } finally {
+    if (!controller.signal.aborted) entertainmentLoading.value = false;
+  }
 }
 
 const openPostModal = () => { isModalOpen.value = true; errorMessage.value = ""; };
@@ -580,7 +687,36 @@ textarea {
 .page-description { margin: 8px 0 0; color: #77847d; font-size: 13px; }
 .primary-action { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 12px; font-weight: 700; cursor: pointer; }
 .primary-action:hover { background: #bce55e; }
-.feed-column { display: grid; width: min(100%, 660px); gap: 14px; margin: 0 auto; }
+.feed-tabs { display: none; }
+.feed-columns { display: grid; width: min(100%, 1120px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; align-items: start; margin: 0 auto; }
+.feed-column { display: grid; min-width: 0; gap: 14px; align-content: start; }
+.feed-column-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #dfe7df; }
+.feed-column-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
+.feed-column-heading span { color: #718078; font-size: 11px; }
+.entertainment-empty { margin: 0; color: #718078; font-size: 12px; line-height: 1.5; }
+:global(html[data-theme="dark"]) .feed-column-heading { border-color: #34423a; }
+:global(html[data-theme="dark"]) .feed-column-heading h2 { color: #e7eee8; }
+:global(html[data-theme="dark"]) .feed-column-heading span, :global(html[data-theme="dark"]) .entertainment-empty { color: #a4b0a7; }
+.news-section { min-width: 0; }
+.news-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #dfe7df; }
+.news-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
+.news-heading span, .news-meta { color: #718078; font-size: 11px; }
+.news-list { display: grid; }
+.news-item { display: grid; gap: 5px; padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; text-decoration: none; }
+.news-item strong { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.news-video-label { color: #527d5a; font-size: 11px; font-weight: 600; }
+.news-item:hover strong { text-decoration: underline; }
+.news-item:focus-visible { outline: 2px solid #527d5a; outline-offset: 3px; }
+.news-status { margin: 14px 0; color: #718078; font-size: 12px; line-height: 1.5; }
+.news-status p { margin: 0 0 8px; }
+.news-retry { padding: 7px 10px; border: 1px solid #dfe6dc; border-radius: 4px; color: #405c47; background: #fff; font: inherit; cursor: pointer; }
+:global(html[data-theme="dark"]) .news-heading { border-color: #34423a; }
+:global(html[data-theme="dark"]) .news-heading h2, :global(html[data-theme="dark"]) .news-item { color: #e7eee8; }
+:global(html[data-theme="dark"]) .news-item { border-color: #34423a; }
+:global(html[data-theme="dark"]) .news-heading span, :global(html[data-theme="dark"]) .news-meta, :global(html[data-theme="dark"]) .news-status { color: #a4b0a7; }
+:global(html[data-theme="dark"]) .news-video-label { color: #b7d8b8; }
+:global(html[data-theme="dark"]) .news-retry { border-color: #34423a; color: #e7eee8; background: #222d27; }
+.feed-column > .post-card, .feed-column > .empty-feed, .feed-column > .feed-error { width: min(100%, 660px); margin-inline: auto; }
 .quick-composer { display: flex; min-height: 68px; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #e4e9e3; border-radius: 7px; color: #78857e; background: #fff; text-align: left; cursor: pointer; }
 .quick-composer img, .composer-identity img { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; object-fit: cover; }
 .quick-composer > span:nth-child(2) { flex: 1; font-size: 13px; }
@@ -588,12 +724,14 @@ textarea {
 .feed-section-heading { display: flex; align-items: center; gap: 9px; margin: 7px 2px 0; }
 .feed-section-heading h2 { margin: 0; color: #34443c; font-size: 14px; }
 .feed-section-heading span { display: grid; min-width: 22px; height: 22px; place-items: center; border-radius: 50%; color: #617267; background: #e8eee7; font-size: 10px; }
-.empty-feed { display: grid; justify-items: center; padding: 42px 22px; border: 1px dashed #cbd6ca; border-radius: 7px; background: rgba(255,255,255,.55); text-align: center; }
+.empty-feed { display: grid; justify-items: center; padding: 42px 22px; border: 0; border-radius: 0; background: transparent; text-align: center; }
 .empty-mark { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; color: #45694d; background: #e8f2d9; font-size: 23px; }
 .empty-feed h2 { margin: 15px 0 6px; color: #233b30; font: 600 17px 'Space Grotesk', sans-serif; }
 .empty-feed p { max-width: 330px; margin: 0; color: #77847d; font-size: 12px; line-height: 1.6; }
 .text-action { margin-top: 15px; padding: 8px 0; border: 0; color: #416247; background: none; font-size: 12px; font-weight: 700; cursor: pointer; }
 .post-card { width: 100%; padding: 17px; border: 1px solid #e4e9e3; border-radius: 7px; background: #fff; box-shadow: none; }
+.post-card--media { overflow: hidden; padding: 0; }
+.post-card--media .post-header { padding: 14px 16px; }
 .post-header { gap: 11px; }
 .post-pic { width: 42px; height: 42px; flex: 0 0 42px; }
 .post-author { display: grid; min-width: 0; flex: 1; gap: 4px; }
@@ -601,14 +739,18 @@ textarea {
 .post-author time { color: #849087; font-size: 10px; }
 .post-community-label { padding: 5px 8px; border-radius: 4px; color: #617267; background: #f1f5ef; font-size: 9px; }
 .post-text { margin: 15px 0 12px; color: #34423a; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
-.post-image-wrapper { max-height: 600px; margin-top: 10px; border-radius: 5px; background: #f0f3ef; }
-.post-image { display: block; width: 100%; height: auto; max-height: 600px; object-fit: contain; }
+.post-image-wrapper { display: grid; max-height: 78svh; place-items: center; overflow: hidden; margin-top: 10px; border-radius: 5px; background: #f0f3ef; }
+.post-card--media .post-image-wrapper { max-height: 78svh; margin: 0; border-radius: 0; background: #111713; }
+.post-image { display: block; width: 100%; height: auto; max-height: min(78svh, 720px); object-fit: contain; }
+.post-card--media .post-text { margin: 0; padding: 14px 16px 0; }
 .post-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 11px 0 4px; border-top: 1px solid #edf0ec; }
+.post-card--media .post-actions { margin: 0 16px; }
 .like-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; color: #64736a; font-size: 11px; }
 .like-btn span:first-child { font-size: 19px; line-height: 1; }
 .like-btn.liked { color: #bd5b54; }
 .comment-count { color: #849087; font-size: 10px; }
 .comments-section { display: grid; gap: 10px; }
+.post-card--media .comments-section { padding: 0 16px 14px; }
 .comment { align-items: flex-start; margin: 0; }
 .comment-pic { flex: 0 0 30px; }
 .comment p { margin: 0; color: #536159; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
@@ -657,9 +799,28 @@ textarea {
   .quick-composer img { width: 36px; height: 36px; flex-basis: 36px; }
   .feed-column { gap: 11px; }
   .post-card { padding: 13px; }
+  .post-card--media { padding: 0; }
+  .post-card--media .post-header { padding: 12px; }
+  .post-card--media .post-text { padding: 12px 12px 0; }
+  .post-card--media .post-actions { margin-inline: 12px; }
+  .post-card--media .comments-section { padding: 0 12px 12px; }
+  .post-image-wrapper, .post-card--media .post-image-wrapper { max-height: 72svh; }
+  .post-image { max-height: 72svh; }
   .post-community-label { display: none; }
   .add-comment { flex-wrap: wrap; }
   .add-comment input { flex: 1 1 180px; }
+}
+
+@media (max-width: 760px) {
+  .feed-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 18px; border: 1px solid #dfe6dc; border-radius: 5px; background: #eaf0e9; }
+  .feed-tabs button { min-width: 0; min-height: 38px; flex: 1; border: 0; border-radius: 3px; color: #617267; background: transparent; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
+  .feed-tabs button[aria-pressed="true"] { color: #19382f; background: #fff; box-shadow: 0 1px 3px rgba(20,40,28,.12); }
+  .feed-columns { display: block; }
+  .feed-column--inactive { display: none; }
+  .feed-column-heading h2 { font-size: 15px; }
+  :global(html[data-theme="dark"]) .feed-tabs { border-color: #34423a; background: #141b17; }
+  :global(html[data-theme="dark"]) .feed-tabs button { color: #a4b0a7; }
+  :global(html[data-theme="dark"]) .feed-tabs button[aria-pressed="true"] { color: #e7eee8; background: #34423a; box-shadow: none; }
 }
 
 @media (min-width: 701px) and (max-width: 900px) {

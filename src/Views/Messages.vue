@@ -16,7 +16,8 @@
         <p v-else-if="!visibleConversations.length">Aucune conversation ici.</p>
         <button v-for="conversation in visibleConversations" :key="conversation.id" class="conversation-item" type="button" @click="openConversation(conversation)">
           <img :src="members[otherId(conversation)]?.photo || defaultPhoto" alt="" />
-          <span><strong>{{ members[otherId(conversation)]?.pseudo || 'Membre' }}</strong><small>{{ conversation.initialText }}</small></span>
+          <span class="conversation-copy"><strong>{{ members[otherId(conversation)]?.pseudo || 'Membre' }}</strong><small>{{ conversationPreview(conversation) }}</small></span>
+          <span v-if="conversationUnreadCount(conversation)" class="conversation-unread" :aria-label="`${conversationUnreadCount(conversation)} messages non lus`">{{ conversationUnreadCount(conversation) > 99 ? "99+" : conversationUnreadCount(conversation) }}</span>
         </button>
       </aside>
       <div v-if="!selectedMember" class="messages-empty">
@@ -62,8 +63,8 @@
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
-import { canRespondToRequest, canSendInConversation, conversationSection } from "../utils/messagePolicy";
-import { getMessageMember, respondToMessageRequest, sendConversationMessage, sendMessageRequest, setUserBlocked, subscribeBlockedUsers, subscribeConversationMessages, subscribeConversations } from "../services/messageService";
+import { canRespondToRequest, canSendInConversation, conversationPreview, conversationSection } from "../utils/messagePolicy";
+import { getMessageMember, markConversationRead, respondToMessageRequest, sendConversationMessage, sendMessageRequest, setActiveMessageConversation, setUserBlocked, subscribeBlockedUsers, subscribeConversationMessages, subscribeConversations, subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();
 const router = useRouter();
@@ -72,6 +73,7 @@ const defaultPhoto = DEFAULT_PROFILE_PHOTO;
 const tabs = [{ id: "conversations", label: "Conversations" }, { id: "requests", label: "Demandes" }, { id: "sent", label: "Envoyées" }];
 const activeTab = ref("conversations");
 const conversations = ref([]);
+const unreadByConversation = ref({});
 const members = ref({});
 const blockedIds = ref([]);
 const selectedMember = ref(null);
@@ -85,12 +87,15 @@ const busy = ref(false);
 let stopConversations;
 let stopBlocked;
 let stopMessages;
+let stopNotifications;
 let memberRequest = 0;
+let lastMarkedMessageId = "";
 
 const selectedConversation = computed(() => conversations.value.find(item => item.id === selectedId.value) || null);
 const visibleConversations = computed(() => conversations.value.filter(item => conversationSection(item, currentUid) === activeTab.value));
 const otherId = conversation => conversation.senderId === currentUid ? conversation.recipientId : conversation.senderId;
 const tabCount = tab => conversations.value.filter(item => conversationSection(item, currentUid) === tab).length;
+const conversationUnreadCount = conversation => selectedId.value === conversation.id ? 0 : (unreadByConversation.value[conversation.id] || 0);
 
 async function loadMember(uid) {
   if (!members.value[uid]) {
@@ -116,8 +121,9 @@ onMounted(() => {
       const existing = items.find(item => otherId(item) === selectedMember.value.id);
       if (existing) selectedId.value = existing.id;
     }
-  }, error => { loading.value = false; showError(error); });
+  }, error => { loading.value = false; showError(error); }, { includeLegacyPreviews: true });
   stopBlocked = subscribeBlockedUsers(currentUid, ids => { blockedIds.value = ids; }, showError);
+  stopNotifications = subscribeMessageNotifications(currentUid, state => { unreadByConversation.value = state.unreadByConversation; }, showError);
 });
 
 watch(() => route.query.to, async value => {
@@ -138,7 +144,22 @@ watch(() => route.query.to, async value => {
 watch(selectedId, value => {
   stopMessages?.();
   conversationMessages.value = [];
-  if (value) stopMessages = subscribeConversationMessages(value, messages => { conversationMessages.value = messages; }, showError);
+  lastMarkedMessageId = "";
+  setActiveMessageConversation(selectedConversation.value?.status === "accepted" ? value : "");
+  if (value && selectedConversation.value?.status === "accepted") {
+    lastMarkedMessageId = "pending-read";
+    markConversationRead(value, currentUid).catch(showError);
+  }
+  if (value) stopMessages = subscribeConversationMessages(value, messages => {
+    conversationMessages.value = messages;
+    const latestMessage = messages.at(-1);
+    if (selectedConversation.value?.status === "accepted"
+      && latestMessage?.senderId !== currentUid
+      && latestMessage?.id !== lastMarkedMessageId) {
+      lastMarkedMessageId = latestMessage?.id || "";
+      markConversationRead(value, currentUid).catch(showError);
+    }
+  }, showError);
 });
 
 function openConversation(conversation) {
@@ -149,6 +170,7 @@ function openConversation(conversation) {
 
 function closeConversation() {
   memberRequest += 1;
+  setActiveMessageConversation("");
   selectedMember.value = null;
   selectedId.value = "";
   errorMessage.value = "";
@@ -192,7 +214,7 @@ async function toggleBlock() {
   finally { busy.value = false; }
 }
 
-onUnmounted(() => { memberRequest += 1; stopConversations?.(); stopBlocked?.(); stopMessages?.(); });
+onUnmounted(() => { memberRequest += 1; setActiveMessageConversation(""); stopConversations?.(); stopBlocked?.(); stopMessages?.(); stopNotifications?.(); });
 </script>
 
 <style scoped>
@@ -213,8 +235,10 @@ onUnmounted(() => { memberRequest += 1; stopConversations?.(); stopBlocked?.(); 
 .conversation-item img, .chat-header img { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; object-fit: cover; }
 .conversation-item span { display: grid; min-width: 0; gap: 4px; }
 .conversation-item strong, .conversation-item small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-item .conversation-copy { flex: 1; }
 .conversation-item strong { font-size: 12px; }
 .conversation-item small { color: #7d8b81; font-size: 10px; }
+.conversation-unread { display: inline-grid !important; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; padding: 0; border-radius: 50%; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 .chat-panel { display: flex; min-width: 0; min-height: 480px; flex-direction: column; }
 .chat-header { display: flex; align-items: center; gap: 10px; padding: 14px; border-bottom: 1px solid #e6ebe5; }
 .chat-header a { min-width: 0; flex: 1; overflow: hidden; color: #263c31; font-size: 13px; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }

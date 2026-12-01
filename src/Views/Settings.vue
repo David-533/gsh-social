@@ -5,6 +5,7 @@ import { useRouter } from "vue-router";
 import { auth } from "../firebase";
 import { subscribeUserProfile, updateProfileVisibility } from "../services/socialService";
 import { useUserStore } from "../stores/userStore";
+import { setTheme, theme } from "../utils/theme";
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -83,6 +84,23 @@ async function logout() {
       </div>
     </section>
 
+    <section class="settings-section" aria-labelledby="appearance-heading">
+      <div class="section-heading"><h2 id="appearance-heading">Apparence</h2></div>
+      <div class="setting-row appearance-row">
+        <div class="setting-copy"><strong>Thème</strong><p>Choisis l’apparence de l’application sur cet appareil.</p></div>
+        <div class="theme-options" role="group" aria-label="Thème de l’application">
+          <button type="button" :aria-pressed="theme === 'light'" :class="{ selected: theme === 'light' }" @click="setTheme('light')">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            Clair
+          </button>
+          <button type="button" :aria-pressed="theme === 'dark'" :class="{ selected: theme === 'dark' }" @click="setTheme('dark')">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+            Sombre
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="settings-section" aria-labelledby="account-heading">
       <div class="section-heading"><h2 id="account-heading">Compte</h2></div>
       <div class="setting-row">
@@ -125,9 +143,16 @@ async function logout() {
 .notice { margin: 0; padding: 12px; border-radius: 4px; font-size: 12px; line-height: 1.5; }
 .notice-error { color: #9c4037; background: #fff1ed; }
 .notice-success { color: #315d49; background: #edf4e5; }
+.theme-options { display: flex; flex: 0 0 auto; gap: 5px; padding: 3px; border: 1px solid #dfe6dc; border-radius: 5px; background: #f3f6f1; }
+.theme-options button { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 0; border-radius: 3px; color: #617267; background: transparent; font: 600 10px 'DM Sans', sans-serif; cursor: pointer; }
+.theme-options button.selected { color: #19382f; background: #fff; box-shadow: 0 1px 3px rgba(20,40,28,.12); }
+.theme-options svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 @media (max-width: 760px) {
   .settings-header h1 { font-size: 25px; }
   .settings-section { margin-top: 24px; }
   .setting-row { gap: 12px; padding: 16px 0; }
+  .appearance-row { align-items: flex-start; flex-direction: column; }
+  .theme-options { width: 100%; }
+  .theme-options button { flex: 1; }
 }
 </style>
