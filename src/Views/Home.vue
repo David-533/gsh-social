@@ -24,70 +24,59 @@
         </div>
         <p v-else-if="!newsItems.length" class="news-status">Aucune actualité disponible pour le moment.</p>
         <div v-else class="news-list">
-          <a v-for="item in newsItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
-            <span class="news-meta">{{ item.meta }}</span>
-            <strong>{{ item.title }}</strong>
-            <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
-          </a>
+          <article v-for="item in newsItems" :key="item.url" class="news-item">
+            <a v-if="item.image" class="news-figure" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img class="news-image" :src="item.image.src" :alt="item.image.alt" :srcset="item.image.srcset || undefined" sizes="(max-width: 700px) calc(100vw - 24px), 560px" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </a>
+            <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
+              <span class="news-meta">{{ item.meta }}</span>
+              <strong>{{ item.title }}</strong>
+              <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
+            </a>
+            <p v-if="item.image" class="news-credit">
+              Illustration : <a :href="item.image.pageUrl" target="_blank" rel="noopener noreferrer">{{ item.image.author }}</a>
+              · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
+              · Wikimedia Commons
+            </p>
+          </article>
         </div>
       </section>
       <div v-if="isLoading" class="empty-feed"><p>Chargement du fil…</p></div>
       <p v-else-if="feedError" class="feed-error" role="alert">{{ feedError }}</p>
 
-      <article v-for="(post, postIndex) in posts" :key="post.id || postIndex" :ref="element => observePost(post, element)" class="post-card" :class="{ 'post-card--media': post.mediaUrl }">
-        <header class="post-header">
-          <img :src="post.userPhoto || defaultPhoto" :alt="`Photo de ${post.user || userPseudo}`" class="post-pic" />
-          <div class="post-author">
-            <RouterLink :to="`/profil/${encodeURIComponent(post.authorId)}`">{{ post.authorName }}</RouterLink>
-            <time :datetime="post.createdAt || undefined">{{ formatPostDate(post.createdAt) }}</time>
-          </div>
-          <span class="post-community-label">Communauté</span>
-        </header>
-
-        <div v-if="post.mediaUrl" class="post-image-wrapper">
-          <video v-if="post.mediaType === 'video'" :src="post.mediaUrl" class="post-image" controls playsinline preload="metadata"></video>
-          <img v-else :src="post.mediaUrl" :alt="`Publication de ${post.authorName}`" class="post-image" />
-        </div>
-        <p v-if="post.text" class="post-text">{{ post.text }}</p>
-
-        <div class="post-actions">
-          <button class="like-btn" :class="{ liked: post.liked }" type="button" :aria-pressed="post.liked" @click="toggleLike(post)">
-            <span aria-hidden="true">{{ post.liked ? "♥" : "♡" }}</span>
-            <span>{{ post.likeCount || 0 }} J’aime</span>
-          </button>
-          <span class="comment-count">{{ post.comments?.length || 0 }} commentaire{{ post.comments?.length === 1 ? '' : 's' }}</span>
-        </div>
-
-        <div class="comments-section">
-          <div v-for="(comment, index) in post.comments || []" :key="comment.id || index" class="comment">
-            <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" class="comment-pic" />
-            <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
-          </div>
-          <form class="add-comment" @submit.prevent="addComment(post)">
-            <img :src="userPhoto" :alt="`Photo de ${userPseudo}`" class="comment-pic" />
-            <input v-model="post.newComment" :aria-label="`Commenter la publication de ${post.user || userPseudo}`" type="text" placeholder="Écrire un commentaire…" />
-            <button class="comment-btn" type="submit" :disabled="!post.newComment?.trim()">Envoyer</button>
-          </form>
-        </div>
-      </article>
+      <PostCard v-for="(post, postIndex) in newsPosts" :key="post.id || postIndex" :ref="component => observePost(post, component?.$el)" :post="post" :user-photo="userPhoto" :user-pseudo="userPseudo" :default-photo="defaultPhoto" @like="toggleLike" @comment="addComment" />
     </section>
     <section class="feed-column entertainment-column" :class="{ 'feed-column--inactive': activeFeed !== 'entertainment' }" aria-labelledby="entertainment-heading">
       <div class="feed-column-heading"><h2 id="entertainment-heading">Divertissement</h2><span>Pour toi</span></div>
-      <p v-if="entertainmentLoading" class="news-status" role="status">Chargement des sujets culture et sport…</p>
+      <div class="topic-chips" role="group" aria-label="Choisir une rubrique">
+        <button v-for="topic in topicFilters" :key="topic.id" type="button" class="topic-chip" :aria-pressed="entertainmentTopic === topic.id" @click="entertainmentTopic = topic.id">{{ topic.label }}</button>
+      </div>
+      <PostCard v-for="item in visibleEntertainmentPosts" :key="item.post.id" :ref="component => observePost(item.post, component?.$el)" :post="item.post" :label="`Communauté · ${topicLabel(item.topicId)}`" :user-photo="userPhoto" :user-pseudo="userPseudo" :default-photo="defaultPhoto" @like="toggleLike" @comment="addComment" />
+      <p v-if="entertainmentLoading" class="news-status" role="status">Chargement des rubriques…</p>
       <div v-else-if="entertainmentError" class="news-status" role="status">
-        <p>Les sujets culture et sport sont momentanément indisponibles.</p>
+        <p>Les rubriques sont momentanément indisponibles.</p>
         <button type="button" class="news-retry" @click="loadEntertainment">Réessayer</button>
       </div>
-      <p v-else-if="!entertainmentItems.length" class="entertainment-empty">Aucun sujet disponible pour le moment.</p>
+      <p v-else-if="!visibleEntertainmentItems.length" class="entertainment-empty">Aucun sujet disponible pour le moment dans cette rubrique.</p>
       <div v-else class="news-list">
-        <a v-for="item in entertainmentItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
-          <span class="news-meta">{{ item.topic }} · {{ item.meta }}</span>
-          <strong>{{ item.title }}</strong>
-          <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
-        </a>
+        <article v-for="item in visibleEntertainmentItems" :key="item.url" class="news-item">
+          <a v-if="item.image" class="news-figure" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img class="news-image" :src="item.image.src" :alt="item.image.alt" :srcset="item.image.srcset || undefined" sizes="(max-width: 700px) calc(100vw - 24px), 560px" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </a>
+          <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
+            <span class="news-meta">{{ item.meta }}</span>
+            <strong>{{ item.title }}</strong>
+            <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
+          </a>
+          <p v-if="item.image" class="news-credit">
+            Illustration : <a :href="item.image.pageUrl" target="_blank" rel="noopener noreferrer">{{ item.image.author }}</a>
+            · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
+            · Wikimedia Commons
+          </p>
+        </article>
       </div>
-      <div v-if="entertainmentPartial && !entertainmentLoading" class="news-status" role="status">
-        <p>Une rubrique est momentanément indisponible.</p>
+      <div v-if="entertainmentFailed.length && !entertainmentLoading && !entertainmentError" class="news-status" role="status">
+        <p>Indisponible pour le moment : {{ entertainmentFailed.join(", ") }}.</p>
         <button type="button" class="news-retry" @click="loadEntertainment">Réessayer</button>
       </div>
     </section>
@@ -114,9 +103,11 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
+import PostCard from "../components/PostCard.vue";
+import { classifyPostTopic } from "../utils/postTopic";
 import {
   addPostComment,
   createPost,
@@ -143,7 +134,39 @@ let newsController = null;
 const entertainmentItems = ref([]);
 const entertainmentLoading = ref(true);
 const entertainmentError = ref(false);
-const entertainmentPartial = ref(false);
+const entertainmentFailed = ref([]);
+const ENTERTAINMENT_TOPICS = [
+  { id: 'culture', label: 'Culture' },
+  { id: 'sports', label: 'Sport' },
+  { id: 'tech', label: 'Tech' },
+  { id: 'jeux', label: 'Jeux vidéo' },
+  { id: 'cuisine', label: 'Cuisine' },
+  { id: 'sciences', label: 'Sciences' },
+];
+const topicFilters = [{ id: 'all', label: 'Tout' }, ...ENTERTAINMENT_TOPICS];
+const entertainmentTopic = ref('all');
+const SOURCE_NAMES = {
+  'france24.com': 'France 24',
+  '01net.com': '01net',
+  'lesnumeriques.com': 'Les Numériques',
+  'jeuxvideo.com': 'Jeuxvideo.com',
+  'ign.com': 'IGN France',
+  'lefigaro.fr': 'Le Figaro',
+  'lemonde.fr': 'Le Monde',
+};
+const topicLabel = topicId => ENTERTAINMENT_TOPICS.find(topic => topic.id === topicId)?.label || '';
+// Publications de la communauté classées automatiquement d'après leur texte :
+// sujets de divertissement → colonne Divertissement, le reste → colonne Actualité.
+const classifiedPosts = computed(() => posts.value.map(post => ({ post, topicId: classifyPostTopic(post.text) })));
+const newsPosts = computed(() => classifiedPosts.value.filter(item => item.topicId === 'news').map(item => item.post));
+const visibleEntertainmentPosts = computed(() => classifiedPosts.value.filter(item => item.topicId !== 'news'
+  && (entertainmentTopic.value === 'all' || item.topicId === entertainmentTopic.value)));
+// « Tout » alterne les rubriques (2 sujets chacune) ; une rubrique choisie affiche ses 6 derniers sujets.
+const visibleEntertainmentItems = computed(() => {
+  if (entertainmentTopic.value !== 'all') return entertainmentItems.value.filter(item => item.topicId === entertainmentTopic.value).slice(0, 6);
+  const groups = ENTERTAINMENT_TOPICS.map(topic => entertainmentItems.value.filter(item => item.topicId === topic.id));
+  return Array.from({ length: 2 }, (_, index) => groups.map(group => group[index]).filter(Boolean)).flat();
+});
 let entertainmentController = null;
 const isLoading = ref(true);
 const feedError = ref("");
@@ -247,7 +270,10 @@ async function loadNews() {
   newsError.value = false;
   try {
     const items = await fetchNewsItems('general', controller.signal);
-    if (!controller.signal.aborted) newsItems.value = items.slice(0, 8);
+    if (!controller.signal.aborted) {
+      newsItems.value = items.slice(0, 8);
+      attachCommonsImages(newsItems.value, controller.signal);
+    }
   } catch (error) {
     if (!controller.signal.aborted) newsError.value = true;
   } finally {
@@ -255,25 +281,52 @@ async function loadNews() {
   }
 }
 
+function sourceName(hostname, fallback) {
+  const host = hostname.replace(/^www\./, '');
+  const domain = Object.keys(SOURCE_NAMES).find(name => host === name || host.endsWith(`.${name}`));
+  return domain ? SOURCE_NAMES[domain] : (fallback || host);
+}
+
+// Lit un flux RSS ou Atom renvoyé par le serveur (sources fixées côté serveur dans newsFeed.js).
 async function fetchNewsItems(topic, signal) {
   const response = await fetch(`/api/news.xml?topic=${encodeURIComponent(topic)}`, { signal });
   if (!response.ok) throw new Error('News feed unavailable');
   const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
   if (xml.querySelector('parsererror')) throw new Error('Invalid news feed');
+  const channelTitle = xml.querySelector('channel > title, feed > title')?.textContent?.trim();
   const seen = new Set();
-  return [...xml.querySelectorAll('item')].flatMap(item => {
-    const title = item.querySelector('title')?.textContent?.trim();
-    const published = item.querySelector('pubDate')?.textContent?.trim();
+  return [...xml.querySelectorAll('item, entry')].flatMap(item => {
+    const title = item.querySelector('title')?.textContent?.replace(/\s+/g, ' ').trim();
+    const published = item.querySelector('pubDate, published, updated')?.textContent?.trim();
+    const linkElement = item.querySelector('link[rel="alternate"]') || item.querySelector('link');
     try {
-      const url = new URL(item.querySelector('link')?.textContent?.trim());
-      if (url.protocol !== 'https:' || !['france24.com', 'www.france24.com'].includes(url.hostname) || !title || seen.has(url.href)) return [];
+      const url = new URL(linkElement?.getAttribute('href') || linkElement?.textContent?.trim());
+      if (!['https:', 'http:'].includes(url.protocol) || !title || seen.has(url.href)) return [];
       seen.add(url.href);
+      const source = sourceName(url.hostname, channelTitle);
       const date = new Date(published);
-      const meta = Number.isNaN(date.getTime()) ? 'France 24' : `France 24 · ${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(date)}`;
-      const isVideo = decodeURIComponent(url.pathname).split('/').includes('vidéo');
+      const meta = Number.isNaN(date.getTime()) ? source : `${source} · ${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(date)}`;
+      const isVideo = source === 'France 24' && decodeURIComponent(url.pathname).split('/').includes('vidéo');
       return [{ title, url: url.href, meta, isVideo }];
     } catch {
       return [];
+    }
+  });
+}
+
+// Ajoute une illustration Wikimedia Commons (licence libre, en rapport avec l'article) quand il y en a une.
+// Sans image fiable, l'article reste affiché sans illustration.
+function attachCommonsImages(items, signal) {
+  items.forEach(async item => {
+    if (item.imageChecked) return;
+    item.imageChecked = true;
+    try {
+      const response = await fetch(`/api/commons-image?title=${encodeURIComponent(item.title)}`, { signal });
+      if (!response.ok) return;
+      const { image } = await response.json();
+      if (!signal.aborted && image?.src?.startsWith('https://upload.wikimedia.org/')) item.image = image;
+    } catch {
+      // Illustration facultative : on ignore les erreurs.
     }
   });
 }
@@ -284,30 +337,32 @@ async function loadEntertainment() {
   entertainmentController = controller;
   entertainmentLoading.value = true;
   entertainmentError.value = false;
-  entertainmentPartial.value = false;
+  entertainmentFailed.value = [];
   try {
-    const results = await Promise.allSettled(['culture', 'sports'].map(topic => fetchNewsItems(topic, controller.signal)));
+    const results = await Promise.allSettled(ENTERTAINMENT_TOPICS.map(topic => fetchNewsItems(topic.id, controller.signal)));
     if (controller.signal.aborted) return;
-    const succeeded = results.filter(result => result.status === 'fulfilled');
-    if (!succeeded.length) {
+    if (!results.some(result => result.status === 'fulfilled')) {
       entertainmentError.value = true;
       return;
     }
-    const groups = results.map((result, index) => result.status === 'fulfilled'
-      ? result.value.slice(0, 4).map(item => ({ ...item, topic: index === 0 ? 'Culture' : 'Sport' }))
-      : []);
     const seen = new Set();
-    entertainmentItems.value = Array.from({ length: 4 }, (_, index) => groups.map(group => group[index]).filter(Boolean))
-      .flat().filter(item => {
-        if (seen.has(item.url)) return false;
-        seen.add(item.url);
-        return true;
-      });
-    entertainmentPartial.value = succeeded.length < results.length;
+    entertainmentItems.value = results.flatMap((result, index) => result.status === 'fulfilled'
+      ? result.value.slice(0, 6).map(item => ({ ...item, topicId: ENTERTAINMENT_TOPICS[index].id, meta: `${ENTERTAINMENT_TOPICS[index].label} · ${item.meta}` }))
+      : []).filter(item => {
+      if (seen.has(item.url)) return false;
+      seen.add(item.url);
+      return true;
+    });
+    entertainmentFailed.value = ENTERTAINMENT_TOPICS.filter((_, index) => results[index].status === 'rejected').map(topic => topic.label);
   } finally {
     if (!controller.signal.aborted) entertainmentLoading.value = false;
   }
 }
+
+// Illustrations chargées seulement pour les sujets affichés.
+watch(visibleEntertainmentItems, items => {
+  if (entertainmentController && !entertainmentController.signal.aborted) attachCommonsImages(items, entertainmentController.signal);
+});
 
 const openPostModal = () => { isModalOpen.value = true; errorMessage.value = ""; };
 
@@ -383,12 +438,6 @@ const addComment = async post => {
   }
 };
 
-const formatPostDate = value => {
-  const date = value?.toDate ? value.toDate() : new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "À l’instant"
-    : new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" }).format(date);
-};
 </script>
 
 
@@ -467,113 +516,6 @@ const formatPostDate = value => {
   gap: 20px;
 }
 
-.post-card {
-  background: #fff;
-  padding: 15px;
-  border-radius: 10px;
-  width: 100%;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-}
-
-.post-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.post-pic {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.post-user {
-  font-weight: bold;
-}
-
-.post-text {
-  margin-top: 10px;
-  font-size: 1.1rem;
-}
-
-.post-image-wrapper {
-  width: 100%;
-  max-height: 400px;
-  overflow: hidden;
-  border-radius: 10px;
-  margin-top: 10px;
-}
-
-.post-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.post-actions {
-  margin-top: 10px;
-}
-
-.like-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-.liked {
-  color: #e0245e;
-}
-
-.comments-section {
-  margin-top: 10px;
-}
-
-.comment {
-  font-size: 0.9rem;
-  margin-bottom: 5px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.comment-pic {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.add-comment {
-  display: flex;
-  gap: 5px;
-  margin-top: 5px;
-}
-
-.add-comment input {
-  flex: 1;
-  padding: 8px 10px;
-  font-size: 1rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-}
-
-.comment-btn {
-  background: linear-gradient(135deg, #ff6ec7, #ff8e53);
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 5px 12px;
-  font-weight: bold;
-  transition: all 0.3s ease;
-}
-
-.comment-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-}
 
 .modal-overlay {
   position: fixed;
@@ -702,11 +644,25 @@ textarea {
 .news-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
 .news-heading span, .news-meta { color: #718078; font-size: 11px; }
 .news-list { display: grid; }
-.news-item { display: grid; gap: 5px; padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; text-decoration: none; }
+.news-item { padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; }
+.news-link { display: grid; gap: 5px; color: inherit; text-decoration: none; }
+/* Image entière : jamais recadrée (pas de object-fit: cover) ni agrandie au-delà de sa taille réelle.
+   Les photos en hauteur sont limitées en hauteur et centrées sur un fond neutre. */
+.news-figure { display: flex; justify-content: center; margin-bottom: 8px; overflow: hidden; border-radius: 6px; background: #f0f3ef; }
+.news-image { display: block; width: auto; max-width: 100%; height: auto; max-height: 460px; }
+@media (max-width: 700px) {
+  .news-image { max-height: 360px; }
+}
+.news-credit { margin: 6px 0 0; color: #718078; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.news-credit a { color: inherit; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 4px; }
+.topic-chip { padding: 5px 10px; border: 1px solid #dfe6dc; border-radius: 14px; color: #405c47; background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.topic-chip[aria-pressed="true"] { border-color: #527d5a; color: #fff; background: #527d5a; }
+.topic-chip:focus-visible { outline: 2px solid #527d5a; outline-offset: 2px; }
 .news-item strong { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .news-video-label { color: #527d5a; font-size: 11px; font-weight: 600; }
-.news-item:hover strong { text-decoration: underline; }
-.news-item:focus-visible { outline: 2px solid #527d5a; outline-offset: 3px; }
+.news-link:hover strong { text-decoration: underline; }
+.news-link:focus-visible { outline: 2px solid #527d5a; outline-offset: 3px; }
 .news-status { margin: 14px 0; color: #718078; font-size: 12px; line-height: 1.5; }
 .news-status p { margin: 0 0 8px; }
 .news-retry { padding: 7px 10px; border: 1px solid #dfe6dc; border-radius: 4px; color: #405c47; background: #fff; font: inherit; cursor: pointer; }
@@ -715,6 +671,10 @@ textarea {
 :global(html[data-theme="dark"]) .news-item { border-color: #34423a; }
 :global(html[data-theme="dark"]) .news-heading span, :global(html[data-theme="dark"]) .news-meta, :global(html[data-theme="dark"]) .news-status { color: #a4b0a7; }
 :global(html[data-theme="dark"]) .news-video-label { color: #b7d8b8; }
+:global(html[data-theme="dark"]) .news-credit { color: #a4b0a7; }
+:global(html[data-theme="dark"]) .topic-chip { border-color: #34423a; color: #e7eee8; background: #222d27; }
+:global(html[data-theme="dark"]) .topic-chip[aria-pressed="true"] { border-color: #b7d8b8; color: #17201b; background: #b7d8b8; }
+:global(html[data-theme="dark"]) .news-figure { background: #222d27; }
 :global(html[data-theme="dark"]) .news-retry { border-color: #34423a; color: #e7eee8; background: #222d27; }
 .feed-column > .post-card, .feed-column > .empty-feed, .feed-column > .feed-error { width: min(100%, 660px); margin-inline: auto; }
 .quick-composer { display: flex; min-height: 68px; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #e4e9e3; border-radius: 7px; color: #78857e; background: #fff; text-align: left; cursor: pointer; }
@@ -729,35 +689,6 @@ textarea {
 .empty-feed h2 { margin: 15px 0 6px; color: #233b30; font: 600 17px 'Space Grotesk', sans-serif; }
 .empty-feed p { max-width: 330px; margin: 0; color: #77847d; font-size: 12px; line-height: 1.6; }
 .text-action { margin-top: 15px; padding: 8px 0; border: 0; color: #416247; background: none; font-size: 12px; font-weight: 700; cursor: pointer; }
-.post-card { width: 100%; padding: 17px; border: 1px solid #e4e9e3; border-radius: 7px; background: #fff; box-shadow: none; }
-.post-card--media { overflow: hidden; padding: 0; }
-.post-card--media .post-header { padding: 14px 16px; }
-.post-header { gap: 11px; }
-.post-pic { width: 42px; height: 42px; flex: 0 0 42px; }
-.post-author { display: grid; min-width: 0; flex: 1; gap: 4px; }
-.post-author strong { overflow: hidden; color: #243a30; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.post-author time { color: #849087; font-size: 10px; }
-.post-community-label { padding: 5px 8px; border-radius: 4px; color: #617267; background: #f1f5ef; font-size: 9px; }
-.post-text { margin: 15px 0 12px; color: #34423a; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
-.post-image-wrapper { display: grid; max-height: 78svh; place-items: center; overflow: hidden; margin-top: 10px; border-radius: 5px; background: #f0f3ef; }
-.post-card--media .post-image-wrapper { max-height: 78svh; margin: 0; border-radius: 0; background: #111713; }
-.post-image { display: block; width: 100%; height: auto; max-height: min(78svh, 720px); object-fit: contain; }
-.post-card--media .post-text { margin: 0; padding: 14px 16px 0; }
-.post-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 11px 0 4px; border-top: 1px solid #edf0ec; }
-.post-card--media .post-actions { margin: 0 16px; }
-.like-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; color: #64736a; font-size: 11px; }
-.like-btn span:first-child { font-size: 19px; line-height: 1; }
-.like-btn.liked { color: #bd5b54; }
-.comment-count { color: #849087; font-size: 10px; }
-.comments-section { display: grid; gap: 10px; }
-.post-card--media .comments-section { padding: 0 16px 14px; }
-.comment { align-items: flex-start; margin: 0; }
-.comment-pic { flex: 0 0 30px; }
-.comment p { margin: 0; color: #536159; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
-.comment p strong { margin-right: 4px; color: #2f4538; }
-.add-comment { align-items: center; gap: 9px; margin-top: 3px; }
-.add-comment input { min-width: 0; height: 38px; border-color: #e4e9e3; background: #fafbf9; font-size: 11px; }
-.comment-btn { flex: 0 0 auto; padding: 8px 11px; background: #edf4e5; color: #466348; font-size: 10px; }
 .modal-overlay { z-index: 100; padding: 16px; }
 .modal { width: min(100%, 540px); max-height: min(90svh, 720px); padding: 21px; border: 1px solid #e1e8df; border-radius: 8px; box-shadow: 0 22px 70px rgba(24,45,34,.2); }
 .modal-header { display: flex; align-items: center; justify-content: space-between; }
@@ -798,17 +729,6 @@ textarea {
   .quick-composer { min-height: 60px; padding: 10px; }
   .quick-composer img { width: 36px; height: 36px; flex-basis: 36px; }
   .feed-column { gap: 11px; }
-  .post-card { padding: 13px; }
-  .post-card--media { padding: 0; }
-  .post-card--media .post-header { padding: 12px; }
-  .post-card--media .post-text { padding: 12px 12px 0; }
-  .post-card--media .post-actions { margin-inline: 12px; }
-  .post-card--media .comments-section { padding: 0 12px 12px; }
-  .post-image-wrapper, .post-card--media .post-image-wrapper { max-height: 72svh; }
-  .post-image { max-height: 72svh; }
-  .post-community-label { display: none; }
-  .add-comment { flex-wrap: wrap; }
-  .add-comment input { flex: 1 1 180px; }
 }
 
 @media (max-width: 760px) {
