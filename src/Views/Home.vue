@@ -24,9 +24,8 @@
         </div>
         <p v-else-if="!newsItems.length" class="news-status">Aucune actualité disponible pour le moment.</p>
         <div v-else class="news-list">
-          <article v-for="item in newsItems" :key="item.url" class="news-item">
+          <article v-for="item in newsItems" :key="item.url" class="news-item" :class="{ 'news-item--with-image': item.image }">
             <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
-              <img v-if="item.image" class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
               <span class="news-meta">{{ item.meta }}</span>
               <strong>{{ item.title }}</strong>
               <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
@@ -36,6 +35,9 @@
               · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
               · Wikimedia Commons
             </p>
+            <a v-if="item.image" class="news-thumb" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </a>
           </article>
         </div>
       </section>
@@ -57,9 +59,8 @@
       </div>
       <p v-else-if="!visibleEntertainmentItems.length" class="entertainment-empty">Aucun sujet disponible pour le moment dans cette rubrique.</p>
       <div v-else class="news-list">
-        <article v-for="item in visibleEntertainmentItems" :key="item.url" class="news-item">
+        <article v-for="item in visibleEntertainmentItems" :key="item.url" class="news-item" :class="{ 'news-item--with-image': item.image }">
           <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
-            <img v-if="item.image" class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             <span class="news-meta">{{ item.meta }}</span>
             <strong>{{ item.title }}</strong>
             <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
@@ -69,6 +70,9 @@
             · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
             · Wikimedia Commons
           </p>
+          <a v-if="item.image" class="news-thumb" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </a>
         </article>
       </div>
       <div v-if="entertainmentFailed.length && !entertainmentLoading && !entertainmentError" class="news-status" role="status">
@@ -642,7 +646,15 @@ textarea {
 .news-list { display: grid; }
 .news-item { padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; }
 .news-link { display: grid; gap: 5px; color: inherit; text-decoration: none; }
-.news-image { display: block; width: 100%; height: auto; max-height: 220px; margin-bottom: 6px; border-radius: 5px; object-fit: cover; background: #f0f3ef; }
+/* Vignette à droite du titre et du crédit : petite, recadrée vers le haut pour garder les visages. */
+.news-item--with-image { display: grid; grid-template-columns: minmax(0, 1fr) 112px; column-gap: 14px; align-items: start; }
+.news-item--with-image > .news-link, .news-item--with-image > .news-credit { grid-column: 1; }
+.news-thumb { grid-column: 2; grid-row: 1 / span 2; display: block; }
+.news-image { display: block; width: 112px; height: 84px; border-radius: 6px; object-fit: cover; object-position: center 30%; background: #f0f3ef; }
+@media (max-width: 700px) {
+  .news-item--with-image { grid-template-columns: minmax(0, 1fr) 88px; column-gap: 12px; }
+  .news-image { width: 88px; height: 66px; }
+}
 .news-credit { margin: 6px 0 0; color: #718078; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .news-credit a { color: inherit; }
 .topic-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 4px; }

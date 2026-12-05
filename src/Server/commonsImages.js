@@ -203,7 +203,7 @@ async function searchCommons(terms) {
     gsrlimit: "12",
     prop: "imageinfo",
     iiprop: "url|mime|size|extmetadata",
-    iiurlwidth: "640",
+    iiurlwidth: "320",
     iiextmetadatafilter: "LicenseShortName|License|LicenseUrl|NonFree|Restrictions|Artist|Credit|ImageDescription|ObjectName|Categories",
     iiextmetadatalanguage: "fr",
   });
