@@ -10,7 +10,8 @@
     "dev": "concurrently \"node src/Server/server.js\" \"vite\"",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "check-feeds": "node scripts/check-news-feeds.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

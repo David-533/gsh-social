@@ -42,3 +42,32 @@ test("news topics use separate cached sources and reject unknown topics", async 
     globalThis.fetch = originalFetch;
   }
 });
+test("a topic falls back to its next source when the first one fails or is not a feed", async () => {
+  const originalFetch = globalThis.fetch;
+  const urls = [];
+  try {
+    globalThis.fetch = async url => {
+      urls.push(url);
+      if (url.includes("01net")) return new Response("<html>Maintenance</html>");
+      return new Response(`<rss><channel><title>${url}</title><item><title>Article</title></item></channel></rss>`);
+    };
+    const { loadNewsFeed, NEWS_TOPICS } = await import("../src/Server/newsFeed.js");
+    const tech = await loadNewsFeed("tech");
+    assert.match(tech, /lesnumeriques/);
+    assert.deepEqual(urls, NEWS_TOPICS.tech.urls);
+    for (const topic of ["jeux", "cuisine", "sciences"]) assert.ok(NEWS_TOPICS[topic].urls.length);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("atom feeds are accepted", async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => new Response('<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Test</title></entry></feed>');
+    const { loadNewsFeed } = await import("../src/Server/newsFeed.js");
+    assert.match(await loadNewsFeed("jeux"), /<entry>/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

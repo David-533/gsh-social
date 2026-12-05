@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import { loadNewsFeed } from "./newsFeed.js";
+import { isNewsTopic, loadNewsFeed } from "./newsFeed.js";
 import { findCommonsImage } from "./commonsImages.js";
 
 // Crée l'application Express
@@ -56,7 +56,7 @@ app.get("/api/user", (req, res) => {
 
 app.get("/api/news.xml", async (req, res) => {
   const topic = req.query.topic ?? "general";
-  if (typeof topic !== "string" || !["general", "culture", "sports"].includes(topic)) {
+  if (!isNewsTopic(topic)) {
     return res.status(400).type("text/plain").send("Rubrique inconnue");
   }
   try {
