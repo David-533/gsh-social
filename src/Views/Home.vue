@@ -9,7 +9,7 @@
 
     <div class="feed-tabs" role="group" aria-label="Choisir un fil">
       <button type="button" :aria-pressed="activeFeed === 'news'" @click="activeFeed = 'news'">Actualité</button>
-      <button type="button" :aria-pressed="activeFeed === 'entertainment'" @click="activeFeed = 'entertainment'">Rubriques</button>
+      <button type="button" :aria-pressed="activeFeed === 'entertainment'" @click="activeFeed = 'entertainment'">Divertissement</button>
     </div>
 
     <div class="feed-columns">
@@ -80,7 +80,7 @@
       </article>
     </section>
     <section class="feed-column entertainment-column" :class="{ 'feed-column--inactive': activeFeed !== 'entertainment' }" aria-labelledby="entertainment-heading">
-      <div class="feed-column-heading"><h2 id="entertainment-heading">Rubriques</h2><span>Pour toi</span></div>
+      <div class="feed-column-heading"><h2 id="entertainment-heading">Divertissement</h2><span>Pour toi</span></div>
       <div class="topic-chips" role="group" aria-label="Choisir une rubrique">
         <button v-for="topic in topicFilters" :key="topic.id" type="button" class="topic-chip" :aria-pressed="entertainmentTopic === topic.id" @click="entertainmentTopic = topic.id">{{ topic.label }}</button>
       </div>
