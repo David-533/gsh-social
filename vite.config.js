@@ -14,6 +14,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api/news.xml': 'http://localhost:3001',
+      '/api/commons-image': 'http://localhost:3001',
     },
   },
   resolve: {

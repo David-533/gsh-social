@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { loadNewsFeed } from "./newsFeed.js";
+import { findCommonsImage } from "./commonsImages.js";
 
 // Crée l'application Express
 const app = express();
@@ -64,6 +65,25 @@ app.get("/api/news.xml", async (req, res) => {
   } catch (error) {
     console.error("News feed unavailable:", error.message);
     res.status(503).type("text/plain").send("Actualités indisponibles");
+  }
+});
+
+/**
+ * Endpoint GET /api/commons-image?title=...
+ * Illustration Wikimedia Commons libre de droits et en rapport avec le titre de l'article.
+ * Renvoie { image: null } quand aucune image fiable n'est trouvée.
+ */
+app.get("/api/commons-image", async (req, res) => {
+  const { title } = req.query;
+  if (typeof title !== "string" || !title.trim() || title.length > 300) {
+    return res.status(400).json({ error: "Titre invalide" });
+  }
+  try {
+    const image = await findCommonsImage(title);
+    res.set({ "Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff" }).json({ image });
+  } catch (error) {
+    console.error("Commons image unavailable:", error.message);
+    res.status(503).json({ image: null });
   }
 });
 

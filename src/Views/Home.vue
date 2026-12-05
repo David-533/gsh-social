@@ -24,11 +24,19 @@
         </div>
         <p v-else-if="!newsItems.length" class="news-status">Aucune actualité disponible pour le moment.</p>
         <div v-else class="news-list">
-          <a v-for="item in newsItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
-            <span class="news-meta">{{ item.meta }}</span>
-            <strong>{{ item.title }}</strong>
-            <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
-          </a>
+          <article v-for="item in newsItems" :key="item.url" class="news-item">
+            <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
+              <img v-if="item.image" class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              <span class="news-meta">{{ item.meta }}</span>
+              <strong>{{ item.title }}</strong>
+              <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
+            </a>
+            <p v-if="item.image" class="news-credit">
+              Illustration : <a :href="item.image.pageUrl" target="_blank" rel="noopener noreferrer">{{ item.image.author }}</a>
+              · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
+              · Wikimedia Commons
+            </p>
+          </article>
         </div>
       </section>
       <div v-if="isLoading" class="empty-feed"><p>Chargement du fil…</p></div>
@@ -80,11 +88,19 @@
       </div>
       <p v-else-if="!entertainmentItems.length" class="entertainment-empty">Aucun sujet disponible pour le moment.</p>
       <div v-else class="news-list">
-        <a v-for="item in entertainmentItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
-          <span class="news-meta">{{ item.topic }} · {{ item.meta }}</span>
-          <strong>{{ item.title }}</strong>
-          <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
-        </a>
+        <article v-for="item in entertainmentItems" :key="item.url" class="news-item">
+          <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
+            <img v-if="item.image" class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <span class="news-meta">{{ item.topic }} · {{ item.meta }}</span>
+            <strong>{{ item.title }}</strong>
+            <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
+          </a>
+          <p v-if="item.image" class="news-credit">
+            Illustration : <a :href="item.image.pageUrl" target="_blank" rel="noopener noreferrer">{{ item.image.author }}</a>
+            · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
+            · Wikimedia Commons
+          </p>
+        </article>
       </div>
       <div v-if="entertainmentPartial && !entertainmentLoading" class="news-status" role="status">
         <p>Une rubrique est momentanément indisponible.</p>
@@ -247,7 +263,10 @@ async function loadNews() {
   newsError.value = false;
   try {
     const items = await fetchNewsItems('general', controller.signal);
-    if (!controller.signal.aborted) newsItems.value = items.slice(0, 8);
+    if (!controller.signal.aborted) {
+      newsItems.value = items.slice(0, 8);
+      attachCommonsImages(newsItems.value, controller.signal);
+    }
   } catch (error) {
     if (!controller.signal.aborted) newsError.value = true;
   } finally {
@@ -278,6 +297,21 @@ async function fetchNewsItems(topic, signal) {
   });
 }
 
+// Ajoute une illustration Wikimedia Commons (licence libre, en rapport avec l'article) quand il y en a une.
+// Sans image fiable, l'article reste affiché sans illustration.
+function attachCommonsImages(items, signal) {
+  items.forEach(async item => {
+    try {
+      const response = await fetch(`/api/commons-image?title=${encodeURIComponent(item.title)}`, { signal });
+      if (!response.ok) return;
+      const { image } = await response.json();
+      if (!signal.aborted && image?.src?.startsWith('https://upload.wikimedia.org/')) item.image = image;
+    } catch {
+      // Illustration facultative : on ignore les erreurs.
+    }
+  });
+}
+
 async function loadEntertainment() {
   entertainmentController?.abort();
   const controller = new AbortController();
@@ -304,6 +338,7 @@ async function loadEntertainment() {
         return true;
       });
     entertainmentPartial.value = succeeded.length < results.length;
+    attachCommonsImages(entertainmentItems.value, controller.signal);
   } finally {
     if (!controller.signal.aborted) entertainmentLoading.value = false;
   }
@@ -702,11 +737,15 @@ textarea {
 .news-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
 .news-heading span, .news-meta { color: #718078; font-size: 11px; }
 .news-list { display: grid; }
-.news-item { display: grid; gap: 5px; padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; text-decoration: none; }
+.news-item { padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; }
+.news-link { display: grid; gap: 5px; color: inherit; text-decoration: none; }
+.news-image { display: block; width: 100%; height: auto; max-height: 220px; margin-bottom: 6px; border-radius: 5px; object-fit: cover; background: #f0f3ef; }
+.news-credit { margin: 6px 0 0; color: #718078; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.news-credit a { color: inherit; }
 .news-item strong { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .news-video-label { color: #527d5a; font-size: 11px; font-weight: 600; }
-.news-item:hover strong { text-decoration: underline; }
-.news-item:focus-visible { outline: 2px solid #527d5a; outline-offset: 3px; }
+.news-link:hover strong { text-decoration: underline; }
+.news-link:focus-visible { outline: 2px solid #527d5a; outline-offset: 3px; }
 .news-status { margin: 14px 0; color: #718078; font-size: 12px; line-height: 1.5; }
 .news-status p { margin: 0 0 8px; }
 .news-retry { padding: 7px 10px; border: 1px solid #dfe6dc; border-radius: 4px; color: #405c47; background: #fff; font: inherit; cursor: pointer; }
@@ -715,6 +754,8 @@ textarea {
 :global(html[data-theme="dark"]) .news-item { border-color: #34423a; }
 :global(html[data-theme="dark"]) .news-heading span, :global(html[data-theme="dark"]) .news-meta, :global(html[data-theme="dark"]) .news-status { color: #a4b0a7; }
 :global(html[data-theme="dark"]) .news-video-label { color: #b7d8b8; }
+:global(html[data-theme="dark"]) .news-credit { color: #a4b0a7; }
+:global(html[data-theme="dark"]) .news-image { background: #222d27; }
 :global(html[data-theme="dark"]) .news-retry { border-color: #34423a; color: #e7eee8; background: #222d27; }
 .feed-column > .post-card, .feed-column > .empty-feed, .feed-column > .feed-error { width: min(100%, 660px); margin-inline: auto; }
 .quick-composer { display: flex; min-height: 68px; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #e4e9e3; border-radius: 7px; color: #78857e; background: #fff; text-align: left; cursor: pointer; }
