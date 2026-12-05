@@ -24,7 +24,10 @@
         </div>
         <p v-else-if="!newsItems.length" class="news-status">Aucune actualité disponible pour le moment.</p>
         <div v-else class="news-list">
-          <article v-for="item in newsItems" :key="item.url" class="news-item" :class="{ 'news-item--with-image': item.image }">
+          <article v-for="item in newsItems" :key="item.url" class="news-item">
+            <a v-if="item.image" class="news-figure" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img class="news-image" :src="item.image.src" :alt="item.image.alt" :srcset="item.image.srcset || undefined" sizes="(max-width: 700px) calc(100vw - 24px), 560px" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </a>
             <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
               <span class="news-meta">{{ item.meta }}</span>
               <strong>{{ item.title }}</strong>
@@ -35,9 +38,6 @@
               · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
               · Wikimedia Commons
             </p>
-            <a v-if="item.image" class="news-thumb" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-            </a>
           </article>
         </div>
       </section>
@@ -59,7 +59,10 @@
       </div>
       <p v-else-if="!visibleEntertainmentItems.length" class="entertainment-empty">Aucun sujet disponible pour le moment dans cette rubrique.</p>
       <div v-else class="news-list">
-        <article v-for="item in visibleEntertainmentItems" :key="item.url" class="news-item" :class="{ 'news-item--with-image': item.image }">
+        <article v-for="item in visibleEntertainmentItems" :key="item.url" class="news-item">
+          <a v-if="item.image" class="news-figure" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img class="news-image" :src="item.image.src" :alt="item.image.alt" :srcset="item.image.srcset || undefined" sizes="(max-width: 700px) calc(100vw - 24px), 560px" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </a>
           <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
             <span class="news-meta">{{ item.meta }}</span>
             <strong>{{ item.title }}</strong>
@@ -70,9 +73,6 @@
             · <a v-if="item.image.licenseUrl" :href="item.image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ item.image.license }}</a><span v-else>{{ item.image.license }}</span>
             · Wikimedia Commons
           </p>
-          <a v-if="item.image" class="news-thumb" :href="item.url" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img class="news-image" :src="item.image.src" :alt="item.image.alt" :width="item.image.width" :height="item.image.height" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-          </a>
         </article>
       </div>
       <div v-if="entertainmentFailed.length && !entertainmentLoading && !entertainmentError" class="news-status" role="status">
@@ -646,14 +646,12 @@ textarea {
 .news-list { display: grid; }
 .news-item { padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; }
 .news-link { display: grid; gap: 5px; color: inherit; text-decoration: none; }
-/* Vignette à droite du titre et du crédit : petite, recadrée vers le haut pour garder les visages. */
-.news-item--with-image { display: grid; grid-template-columns: minmax(0, 1fr) 112px; column-gap: 14px; align-items: start; }
-.news-item--with-image > .news-link, .news-item--with-image > .news-credit { grid-column: 1; }
-.news-thumb { grid-column: 2; grid-row: 1 / span 2; display: block; }
-.news-image { display: block; width: 112px; height: 84px; border-radius: 6px; object-fit: cover; object-position: center 30%; background: #f0f3ef; }
+/* Image entière : jamais recadrée (pas de object-fit: cover) ni agrandie au-delà de sa taille réelle.
+   Les photos en hauteur sont limitées en hauteur et centrées sur un fond neutre. */
+.news-figure { display: flex; justify-content: center; margin-bottom: 8px; overflow: hidden; border-radius: 6px; background: #f0f3ef; }
+.news-image { display: block; width: auto; max-width: 100%; height: auto; max-height: 460px; }
 @media (max-width: 700px) {
-  .news-item--with-image { grid-template-columns: minmax(0, 1fr) 88px; column-gap: 12px; }
-  .news-image { width: 88px; height: 66px; }
+  .news-image { max-height: 360px; }
 }
 .news-credit { margin: 6px 0 0; color: #718078; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .news-credit a { color: inherit; }
@@ -676,7 +674,7 @@ textarea {
 :global(html[data-theme="dark"]) .news-credit { color: #a4b0a7; }
 :global(html[data-theme="dark"]) .topic-chip { border-color: #34423a; color: #e7eee8; background: #222d27; }
 :global(html[data-theme="dark"]) .topic-chip[aria-pressed="true"] { border-color: #b7d8b8; color: #17201b; background: #b7d8b8; }
-:global(html[data-theme="dark"]) .news-image { background: #222d27; }
+:global(html[data-theme="dark"]) .news-figure { background: #222d27; }
 :global(html[data-theme="dark"]) .news-retry { border-color: #34423a; color: #e7eee8; background: #222d27; }
 .feed-column > .post-card, .feed-column > .empty-feed, .feed-column > .feed-error { width: min(100%, 660px); margin-inline: auto; }
 .quick-composer { display: flex; min-height: 68px; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #e4e9e3; border-radius: 7px; color: #78857e; background: #fff; text-align: left; cursor: pointer; }

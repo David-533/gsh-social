@@ -16,9 +16,11 @@ function commonsPage(title, metadata, mime = "image/jpeg") {
     imageinfo: [{
       mime,
       url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/${file}`,
-      thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/${file}/640px-${file}`,
-      thumbwidth: 640,
-      thumbheight: 427,
+      thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/${file}/960px-${file}`,
+      thumbwidth: 960,
+      thumbheight: 640,
+      width: 3000,
+      height: 2000,
       descriptionurl: `https://commons.wikimedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
       extmetadata: meta(metadata),
     }],
@@ -80,6 +82,8 @@ test("returns a relevant free image with its credit", async () => {
     assert.match(image.pageUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\//);
     assert.equal(image.author, "Jean Exemple");
     assert.equal(image.license, "CC BY-SA 4.0");
+    assert.equal(image.width, 3000);
+    assert.match(image.srcset, /\/500px-.* 500w, .*\/960px-.* 960w, .*\/1280px-.* 1280w$/);
     assert.equal(urls.length, 1);
     assert.match(urls[0], /gsrsearch=alcaraz\+sinner\+roland/);
     await findCommonsImage("Tennis : Alcaraz bat Sinner en finale à Roland-Garros");

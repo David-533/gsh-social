@@ -133,6 +133,20 @@ export function relevanceScore(keywords, page) {
   return strongMatches * 3 + allMatches + titleMatches;
 }
 
+// Tailles de miniatures standard de Wikimedia : on propose plusieurs résolutions au navigateur
+// (srcset) pour que l'image reste nette sur mobile et sur écran haute densité, sans jamais
+// dépasser la taille réelle du fichier (pas d'agrandissement donc pas de flou).
+const THUMB_WIDTHS = [500, 960, 1280];
+
+function buildSrcset(info) {
+  const match = String(info.thumburl ?? "").match(/\/(\d+)px-[^/]+$/);
+  if (!match || !info.width) return null;
+  const candidates = THUMB_WIDTHS.filter(width => width < info.width)
+    .map(width => `${info.thumburl.replace(/\/\d+px-([^/]+)$/, `/${width}px-$1`)} ${width}w`);
+  if (info.width <= 1920 && info.url) candidates.push(`${info.url} ${info.width}w`);
+  return candidates.length ? candidates.join(", ") : null;
+}
+
 function toImage(page) {
   const info = page.imageinfo?.[0];
   const metadata = info?.extmetadata ?? {};
@@ -151,8 +165,10 @@ function toImage(page) {
     const description = stripHtml(metadata.ObjectName?.value) || stripHtml(metadata.ImageDescription?.value) || fileName;
     return {
       src: src.href,
-      width: info.thumbwidth || info.width || null,
-      height: info.thumbheight || info.height || null,
+      srcset: buildSrcset(info),
+      // Dimensions réelles du fichier : le navigateur réserve la bonne place et ne l'agrandit jamais au-delà.
+      width: info.width || info.thumbwidth || null,
+      height: info.height || info.thumbheight || null,
       pageUrl: pageUrl.href,
       alt: truncate(description, 140),
       author: truncate(stripHtml(metadata.Artist?.value) || stripHtml(metadata.Credit?.value) || "Auteur inconnu", 80),
@@ -203,7 +219,7 @@ async function searchCommons(terms) {
     gsrlimit: "12",
     prop: "imageinfo",
     iiprop: "url|mime|size|extmetadata",
-    iiurlwidth: "320",
+    iiurlwidth: "960",
     iiextmetadatafilter: "LicenseShortName|License|LicenseUrl|NonFree|Restrictions|Artist|Credit|ImageDescription|ObjectName|Categories",
     iiextmetadatalanguage: "fr",
   });
