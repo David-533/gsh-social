@@ -42,7 +42,6 @@
             <RouterLink :to="`/profil/${encodeURIComponent(post.authorId)}`">{{ post.authorName }}</RouterLink>
             <time :datetime="toIso(post.createdAt)">{{ formatPostDate(post.createdAt) }}</time>
           </div>
-          <span v-if="isMine(post)" class="post-mine-label">Toi</span>
           <div class="post-menu">
             <button class="menu-btn" type="button" aria-label="Options de la publication" aria-haspopup="menu" :aria-expanded="openMenuId === post.id" @click.stop="toggleMenu(post.id)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
@@ -382,7 +381,7 @@ const formatPostDate = value => {
 .loading-more { margin: 0; padding: 10px 0 24px; color: #849087; font-size: 11px; text-align: center; }
 
 .post-card { width: 100%; padding: 17px; border: 1px solid #e4e9e3; border-radius: 7px; background: #fff; box-sizing: border-box; }
-.post-card--mine { border-color: #9bc2a6; box-shadow: 0 0 0 3px #e4efe6; }
+.post-card--mine { border-color: #b7d3bf; }
 .post-card--media { overflow: hidden; padding: 0; }
 .post-header { display: flex; align-items: center; gap: 11px; }
 .post-card--media .post-header { padding: 14px 16px; }
@@ -390,7 +389,6 @@ const formatPostDate = value => {
 .post-author { display: grid; min-width: 0; flex: 1; gap: 4px; }
 .post-author a { overflow: hidden; color: #243a30; font-size: 12px; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .post-author time { color: #849087; font-size: 10px; }
-.post-mine-label { padding: 4px 9px; border-radius: 99px; color: #fff; background: #2f6b4a; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .post-text { margin: 15px 0 12px; color: #34423a; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .post-card--media .post-text { margin: 0; padding: 14px 16px 0; }
 .post-image-wrapper { display: grid; max-height: 78svh; place-items: center; overflow: hidden; margin-top: 10px; border-radius: 5px; background: #f0f3ef; }
