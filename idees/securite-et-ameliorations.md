@@ -54,11 +54,13 @@
 
 ## Performance et coût
 - Le fil ouvre jusqu'à 200 écouteurs Firestore pour 100 publications.
-- Les photos des publications sont des images en base64 (2048 px, jusqu'à 600 Ko) : chaque page de
-  Communauté télécharge donc plusieurs Mo. Pour de la netteté et du poids léger, l'étape suivante est
-  de les envoyer sur Cloudinary (il faudrait ajouter les formats image au préréglage `sio-social-videos`).
-- Les images en base64 alourdissent les documents Firestore (voir aussi
-  [groupes-et-photos-messages.md](groupes-et-photos-messages.md)).
+- Les photos des publications partent sur Cloudinary (2000 px, WebP/JPEG automatique, qualité maximale).
+  Si Cloudinary est indisponible, repli sur Firestore (2048 px, plafond 600 Ko). Le préréglage
+  `sio-social-videos` accepte mp4, mov, webm et jpg. Les fichiers restent sur Cloudinary après la
+  suppression d'une publication (envoi non signé) : c'est écrit dans la page de confidentialité.
+- Seules les photos des messages (privées) et les photos de profil restent en base64 dans Firestore
+  (voir [groupes-et-photos-messages.md](groupes-et-photos-messages.md)).
+- Surveille le quota gratuit Cloudinary : les photos y comptent désormais comme les vidéos.
 - Le déploiement toutes les 30 minutes consomme des minutes GitHub Actions : à surveiller si le
   dépôt est privé.
 
