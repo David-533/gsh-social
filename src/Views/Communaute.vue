@@ -436,7 +436,7 @@ const formatPostDate = value => {
 .post-image { display: block; width: auto; max-width: 100%; height: auto; max-height: min(78svh, 720px); object-fit: contain; }
 video.post-image { width: 100%; }
 .post-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 11px 0 4px; border-top: 1px solid #edf0ec; }
-.post-card--media .post-actions { margin: 0 16px; }
+.post-card--media .post-actions { margin: 0 16px; padding-top: 8px; border-top: 0; }
 .like-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; border: 0; color: #64736a; background: none; font-size: 11px; cursor: pointer; }
 .like-btn span:first-child { font-size: 19px; line-height: 1; }
 .like-btn.liked { color: #bd5b54; }

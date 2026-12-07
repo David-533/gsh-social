@@ -105,6 +105,7 @@ html[data-theme="dark"] .search-member:hover { background: var(--dark-surface-ra
 html[data-theme="dark"] .chat-header a,
 html[data-theme="dark"] .conversation-item strong,
 html[data-theme="dark"] .post-author strong,
+html[data-theme="dark"] .post-author a,
 html[data-theme="dark"] .post-community-label,
 html[data-theme="dark"] .post-text,
 html[data-theme="dark"] .comment p,
