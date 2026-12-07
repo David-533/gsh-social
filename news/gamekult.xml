@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 14:51:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 14:46:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,16 +19,6 @@
         </image>
 
                                                     <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/pokopia-3050873334.html]]></guid>
-                                            <title><![CDATA[Communiqué de presse - Pokopia]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/pokopia-3050873334.html</link>
-                    <pubDate>Mon, 07 Dec 2026 14:51:00 +0100</pubDate>
-                    <description><![CDATA[Starmilly, la crème de la crème de la modeDécouvrez Starmilly, un Charmilly couronné de bonbons et passionné de mode. Ce Pokémon est d’un naturel optimiste et insouciant. Dans la partie 2 du pass d’extension, Starmilly partage ses conseils de mode avec tout le monde et informe Métamorph des dernières tendances.Exprimez votre sens du style en prenant des photos stylées et en vous servant de nouveaux...]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873334/pokopia-2270f91f__930_300__0-636-3840-1876.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873334/pokopia-2270f91f__800_800__944-0-3105-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/breathless-sous-l-eau-personne-ne-vous-entendra-crier-3050873352.html]]></guid>
                                             <title><![CDATA[Breathless : sous l'eau, personne ne vous entendra crier]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -613,6 +603,18 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867241/prince-of-persia-l-ame-du-guerrier-ou-quand-le-prince-de-perse-a-perdu-son-ame-d-enfant-2a7ffc96__930_300__49-0-1231-380.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867241/prince-of-persia-l-ame-du-guerrier-ou-quand-le-prince-de-perse-a-perdu-son-ame-d-enfant-2a7ffc96__800_800__456-0-834-379.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/apres-des-annees-d-abandon-blizzard-assure-que-le-moba-heroes-of-the-storm-demarre-sa-seconde-vie-3050873307.html]]></guid>
+                                            <title><![CDATA[Après des années d'abandon, Blizzard assure que le MOBA Heroes of the Storm démarre sa seconde vie]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/apres-des-annees-d-abandon-blizzard-assure-que-le-moba-heroes-of-the-storm-demarre-sa-seconde-vie-3050873307.html</link>
+                    <pubDate>Thu, 03 Dec 2026 11:42:00 +0100</pubDate>
+                    <description><![CDATA[Chez Gamekult, nous avons souvent le malheur d'annoncer la fermeture des serveurs de tel ou tel jeu en ligne. Alors pouvoir célébrer la résurrection effective d'un jeu est un véritable plaisir (d'autant que le jeu en question a bien été poncé par certains membres de la rédaction). Ainsi, selon une nouvelle interview, Blizzard a bien l'intention de relancer Heroes of the Storm après des années sans contenu et l'arrivée de la vile Xal'atath (World of Warcraft) à l'occasion de la BlizzCon 2026.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873307/apres-des-annees-d-abandon-blizzard-assure-que-le-moba-heroes-of-the-storm-demarre-sa-seconde-vie-218a038d__930_300__0-144-1920-764.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873307/apres-des-annees-d-abandon-blizzard-assure-que-le-moba-heroes-of-the-storm-demarre-sa-seconde-vie-218a038d__800_800__216-0-1296-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
