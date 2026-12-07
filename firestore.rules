@@ -146,7 +146,7 @@ service cloud.firestore {
           && request.resource.data.text.size() <= 2000
           && (request.resource.data.keys().hasAny(['image'])
             ? (request.resource.data.image is string
-              && request.resource.data.image.size() <= 300000
+              && request.resource.data.image.size() <= 450000
               && request.resource.data.image.matches('data:image/jpeg;base64,.*'))
             : request.resource.data.text.size() > 0)
           && request.resource.data.createdAt == request.time
@@ -225,7 +225,7 @@ service cloud.firestore {
         && request.resource.data.authorPhoto.size() <= 300000
         && request.resource.data.text.size() <= 5000
         && request.resource.data.mediaUrl is string
-        && request.resource.data.mediaUrl.size() <= 700000
+        && request.resource.data.mediaUrl.size() <= 850000
         && request.resource.data.mediaType in ['', 'image', 'video']
         && request.resource.data.mediaPath is string
         && request.resource.data.createdAt == request.time

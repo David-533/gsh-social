@@ -114,12 +114,12 @@ export const subscribeMessageNotifications = (uid, callback, onError) => {
       if (conversation.status !== "accepted" || watchers.has(conversation.id)) return;
       const watcher = { messages: [], lastReadAt: null, messagesReady: false, readReady: false, stopMessages: null, stopRead: null };
       watchers.set(conversation.id, watcher);
-      // 30 messages suffisent pour compter les non lus sans télécharger tout l'historique (photos comprises).
+      // 20 messages suffisent pour compter les non lus sans télécharger tout l'historique (photos comprises).
       watcher.stopMessages = subscribeConversationMessages(conversation.id, messages => {
         watcher.messages = messages;
         watcher.messagesReady = true;
         publish();
-      }, onError, 30);
+      }, onError, 20);
       watcher.stopRead = onSnapshot(doc(db, "conversations", conversation.id, "reads", uid), snapshot => {
         watcher.lastReadAt = snapshot.data()?.lastReadAt || null;
         watcher.readReady = true;
@@ -177,12 +177,12 @@ export const respondToMessageRequest = async (conversationId, uid, status) => {
 };
 
 // Une photo est réduite puis stockée dans le message (privé : seuls les deux participants le lisent).
-// Les règles Firestore limitent l'image à 300 000 caractères ; on vise bien en dessous.
+// Les règles Firestore limitent l'image à 450 000 caractères ; on vise juste en dessous.
 export const sendConversationMessage = async (conversationId, uid, text, imageFile = null) => {
   const message = text.trim();
   if ((!message && !imageFile) || message.length > 2000) throw new Error("invalid-message");
   if (imageFile && !imageFile.type?.startsWith("image/")) throw new Error("invalid-image");
-  const image = imageFile ? await compressImage(imageFile, 1024, 150000, 0.8) : "";
+  const image = imageFile ? await compressImage(imageFile, 1600, 420000, 0.86) : "";
   const batch = writeBatch(db);
   const messageRef = doc(collection(db, "conversations", conversationId, "messages"));
   batch.set(messageRef, {

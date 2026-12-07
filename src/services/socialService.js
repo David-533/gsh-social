@@ -164,7 +164,8 @@ export const createPost = async ({ user, text, file, surface = "feed" }) => {
       mediaUrl = await uploadVideo(file);
       mediaType = "video";
     } else {
-      mediaUrl = await compressImage(file, 1920, 690000, 0.92);
+      // Plafond des règles Firestore : 850 000 caractères (un document fait 1 Mo au maximum).
+      mediaUrl = await compressImage(file, 2048, 820000, 0.92);
       mediaType = "image";
     }
   }
