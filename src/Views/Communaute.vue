@@ -55,7 +55,7 @@
 
         <div v-if="post.mediaUrl" class="post-image-wrapper">
           <video v-if="post.mediaType === 'video'" :src="post.mediaUrl" class="post-image" controls playsinline preload="metadata"></video>
-          <img v-else :src="post.mediaUrl" :alt="`Publication de ${post.authorName}`" class="post-image" />
+          <img v-else :src="post.mediaUrl" :alt="`Publication de ${post.authorName}`" class="post-image post-image--open" @click="openPost(post)" />
         </div>
         <p v-if="post.text" class="post-text">{{ post.text }}</p>
 
@@ -64,23 +64,10 @@
             <span aria-hidden="true">{{ post.liked ? "♥" : "♡" }}</span>
             <span>{{ post.likeCount || 0 }} J’aime</span>
           </button>
-          <button class="comment-count" type="button" :disabled="!post.comments?.length" :aria-expanded="expandedPosts.has(post.id)" @click="toggleComments(post.id)">
-            {{ post.comments?.length || 0 }} commentaire{{ post.comments?.length === 1 ? '' : 's' }}<span v-if="post.comments?.length" aria-hidden="true"> {{ expandedPosts.has(post.id) ? "▴" : "▾" }}</span>
+          <button class="comment-count" type="button" @click="openPost(post)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+            {{ post.comments?.length ? `${post.comments.length} commentaire${post.comments.length === 1 ? '' : 's'}` : 'Commenter' }}
           </button>
-        </div>
-
-        <div class="comments-section">
-          <div v-if="expandedPosts.has(post.id) && post.comments?.length" class="comments-list">
-            <div v-for="(comment, index) in post.comments" :key="comment.id || index" class="comment">
-              <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" class="comment-pic" />
-              <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
-            </div>
-          </div>
-          <form class="add-comment" @submit.prevent="addComment(post)">
-            <img :src="userPhoto" :alt="`Photo de ${userPseudo}`" class="comment-pic" />
-            <input v-model="post.newComment" :aria-label="`Commenter la publication de ${post.authorName}`" type="text" placeholder="Écrire un commentaire…" />
-            <button class="comment-btn" type="submit" :disabled="!post.newComment?.trim()">Envoyer</button>
-          </form>
         </div>
       </article>
 
@@ -88,12 +75,46 @@
       <p v-if="loadingMore" class="loading-more">Chargement…</p>
     </section>
 
+    <div v-if="openedPost" class="post-viewer" role="dialog" aria-modal="true" aria-label="Publication et commentaires" @click.self="closePost">
+      <div class="viewer-panel" :class="{ 'viewer-panel--media': openedPost.mediaUrl }">
+        <button class="viewer-close" type="button" aria-label="Fermer" @click="closePost">×</button>
+        <div v-if="openedPost.mediaUrl" class="viewer-media">
+          <video v-if="openedPost.mediaType === 'video'" :src="openedPost.mediaUrl" controls playsinline></video>
+          <img v-else :src="openedPost.mediaUrl" :alt="`Publication de ${openedPost.authorName}`" />
+        </div>
+        <aside class="viewer-details">
+          <header class="viewer-author">
+            <img :src="openedPost.authorPhoto || defaultPhoto" :alt="`Photo de ${openedPost.authorName}`" />
+            <div><strong>{{ openedPost.authorName }}</strong><time>{{ formatPostDate(openedPost.createdAt) }}</time></div>
+          </header>
+          <p v-if="openedPost.text" class="viewer-text">{{ openedPost.text }}</p>
+          <div class="viewer-comments">
+            <p v-if="!openedPost.comments?.length" class="no-comments">Pas encore de commentaire. Lance la conversation.</p>
+            <article v-for="(comment, index) in openedPost.comments || []" :key="comment.id || index" class="viewer-comment">
+              <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" />
+              <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
+            </article>
+          </div>
+          <div class="viewer-actions">
+            <button class="like-btn" :class="{ liked: openedPost.liked }" type="button" :aria-pressed="openedPost.liked" @click="toggleLike(openedPost)">
+              <span aria-hidden="true">{{ openedPost.liked ? "♥" : "♡" }}</span>
+              <span>{{ openedPost.likeCount || 0 }} J’aime</span>
+            </button>
+            <form class="viewer-form" @submit.prevent="addComment(openedPost)">
+              <input v-model="openedPost.newComment" type="text" maxlength="300" aria-label="Écrire un commentaire" placeholder="Ajouter un commentaire…" />
+              <button type="submit" :disabled="!openedPost.newComment?.trim()">Envoyer</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+
     <ReportDialog :target="reportTarget" @close="reportTarget = null" />
   </main>
 </template>
 
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import ReportDialog from "../components/ReportDialog.vue";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import {
@@ -129,15 +150,12 @@ const sentinel = ref(null);
 const reportTarget = ref(null);
 const openMenuId = ref("");
 
-// Commentaires fermés par défaut : un clic sur « N commentaires » ouvre la liste, qui défile dans la carte
-// (la carte ne s'allonge pas à chaque commentaire).
-const expandedPosts = ref(new Set());
-const setCommentsOpen = (postId, open) => {
-  const next = new Set(expandedPosts.value);
-  if (open) next.add(postId); else next.delete(postId);
-  expandedPosts.value = next;
-};
-const toggleComments = postId => setCommentsOpen(postId, !expandedPosts.value.has(postId));
+// Les commentaires s'ouvrent dans un panneau (comme sur le profil) : la carte ne s'allonge jamais.
+const openedPostId = ref("");
+const openedPost = computed(() => posts.value.find(post => post.id === openedPostId.value) || null);
+const openPost = post => { closeMenu(); openedPostId.value = post.id; };
+const closePost = () => { openedPostId.value = ""; };
+watch(openedPost, post => { document.body.style.overflow = post ? "hidden" : ""; });
 
 const postText = ref("");
 const selectedFile = ref(null);
@@ -157,7 +175,7 @@ let noticeTimer = null;
 const isMine = post => post.authorId === myUid;
 const toggleMenu = postId => { openMenuId.value = openMenuId.value === postId ? "" : postId; };
 const closeMenu = () => { openMenuId.value = ""; };
-const onEscape = event => { if (event.key === "Escape") closeMenu(); };
+const onEscape = event => { if (event.key === "Escape") { closeMenu(); closePost(); } };
 const openReport = post => {
   closeMenu();
   reportTarget.value = { type: "post", id: post.id, ownerId: post.authorId, label: `la publication de ${post.authorName || "ce membre"}` };
@@ -258,6 +276,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  document.body.style.overflow = "";
   document.removeEventListener("click", closeMenu);
   document.removeEventListener("keydown", onEscape);
   scrollObserver?.disconnect();
@@ -347,7 +366,6 @@ const addComment = async post => {
   updatePost(post.id, { newComment: "" });
   try {
     await addPostComment(post.id, { ...userStore.user, ...userStore.getProfile() }, text);
-    setCommentsOpen(post.id, true);
   } catch (error) {
     console.error("Comment Firebase error", error);
     updatePost(post.id, { newComment: text });
@@ -425,21 +443,36 @@ video.post-image { width: 100%; }
 .menu-item:hover { background: #f0f3ef; }
 .menu-item--danger { color: #a64e43; }
 .menu-item--danger:hover { background: #fdf0ed; }
-.comment-count { padding: 5px 0; border: 0; color: #849087; background: none; font-size: 10px; cursor: pointer; }
-.comment-count:hover:not(:disabled) { color: #2f6b4a; text-decoration: underline; }
-.comment-count:disabled { cursor: default; }
-.comments-section { display: grid; gap: 8px; margin-top: 10px; }
-/* La liste défile dans la carte au lieu de l'allonger. */
-.comments-list { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; padding-right: 4px; }
-.post-card--media .comments-section { padding: 0 16px 14px; }
-.comment { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
-.comment-pic { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; object-fit: cover; }
-.comment p { min-width: 0; margin: 0; padding: 7px 11px; border-radius: 10px; color: #536159; background: #f3f6f1; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
-.comment p strong { margin-right: 4px; color: #2f4538; }
-.add-comment { display: flex; align-items: center; gap: 9px; margin-top: 3px; }
-.add-comment input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #e4e9e3; border-radius: 6px; background: #fafbf9; font-size: 11px; }
-.comment-btn { flex: 0 0 auto; padding: 8px 11px; border: 0; border-radius: 6px; color: #466348; background: #edf4e5; font-size: 10px; font-weight: 700; cursor: pointer; }
-.comment-btn:disabled { opacity: .55; cursor: default; }
+.comment-count { display: inline-flex; align-items: center; gap: 6px; padding: 5px 0; border: 0; color: #64736a; background: none; font-size: 11px; cursor: pointer; }
+.comment-count svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.comment-count:hover { color: #2f6b4a; }
+.post-image--open { cursor: pointer; }
+
+.post-viewer { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 20px; background: rgba(10,18,13,.78); }
+.viewer-panel { position: relative; display: grid; width: min(100%, 520px); max-height: 92svh; overflow: hidden; border-radius: 10px; background: #fff; }
+.viewer-panel--media { width: min(100%, 1080px); grid-template-columns: minmax(0, 1fr) 360px; }
+.viewer-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(20,35,27,.7); font-size: 20px; cursor: pointer; }
+.viewer-media { display: grid; min-width: 0; min-height: 0; place-items: center; background: #101411; }
+.viewer-media img, .viewer-media video { display: block; width: auto; max-width: 100%; height: auto; max-height: 92svh; object-fit: contain; }
+.viewer-media video { width: 100%; }
+.viewer-details { display: flex; min-width: 0; min-height: 0; max-height: 92svh; flex-direction: column; }
+.viewer-author { display: flex; align-items: center; gap: 10px; padding: 16px 52px 12px 16px; }
+.viewer-author img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.viewer-author div { display: grid; gap: 2px; }
+.viewer-author strong { font-size: 13px; }
+.viewer-author time { color: #849087; font-size: 10px; }
+.viewer-text { margin: 0; padding: 0 16px 12px; color: #34423a; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.viewer-comments { display: grid; flex: 1; min-height: 120px; align-content: start; gap: 8px; overflow-y: auto; padding: 12px 16px; border-top: 1px solid #edf0ec; }
+.no-comments { margin: 0; color: #849087; font-size: 12px; }
+.viewer-comment { display: flex; align-items: flex-start; gap: 8px; }
+.viewer-comment img { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; object-fit: cover; }
+.viewer-comment p { min-width: 0; margin: 0; padding: 7px 11px; border-radius: 10px; color: #536159; background: #f3f6f1; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.viewer-comment p strong { margin-right: 4px; color: #2f4538; }
+.viewer-actions { display: grid; gap: 10px; padding: 10px 16px 14px; border-top: 1px solid #edf0ec; }
+.viewer-form { display: flex; gap: 8px; }
+.viewer-form input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #e4e9e3; border-radius: 6px; background: #fafbf9; font-size: 12px; }
+.viewer-form button { flex: 0 0 auto; padding: 8px 12px; border: 0; border-radius: 6px; color: #19382f; background: #c9ef74; font-size: 11px; font-weight: 700; cursor: pointer; }
+.viewer-form button:disabled { opacity: .55; cursor: default; }
 
 @media (max-width: 700px) {
   .page-heading h1 { font-size: 25px; }
@@ -450,9 +483,11 @@ video.post-image { width: 100%; }
   .post-card--media .post-header { padding: 12px; }
   .post-card--media .post-text { padding: 12px 12px 0; }
   .post-card--media .post-actions { margin-inline: 12px; }
-  .post-card--media .comments-section { padding: 0 12px 12px; }
   .post-image-wrapper, .post-card--media .post-image-wrapper, .post-image { max-height: 72svh; }
-  .add-comment { flex-wrap: wrap; }
-  .add-comment input { flex: 1 1 180px; }
+  .post-viewer { padding: 0; }
+  .viewer-panel, .viewer-panel--media { width: 100%; height: 100svh; max-height: 100svh; border-radius: 0; grid-template-columns: minmax(0, 1fr); overflow-y: auto; align-content: start; }
+  .viewer-media img, .viewer-media video { max-height: 50svh; }
+  .viewer-details { max-height: none; }
+  .viewer-comments { overflow: visible; }
 }
 </style>
