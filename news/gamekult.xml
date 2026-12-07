@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 16:05:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 17:32:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/devolver-devoile-basalt-the-cursed-vein-un-match-3-hante-dans-une-mine-en-delire-3050873353.html]]></guid>
+                                            <title><![CDATA[Devolver dévoile Basalt : The Cursed Vein, un « match-3 hanté » dans une mine en délire]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/devolver-devoile-basalt-the-cursed-vein-un-match-3-hante-dans-une-mine-en-delire-3050873353.html</link>
+                    <pubDate>Mon, 07 Dec 2026 17:32:00 +0100</pubDate>
+                    <description><![CDATA[Explorer une mine aux roches colorées au fil de puzzles match-3, ça n'est pas innovant en soi. Toutefois, le studio Rubarb revisite la formule avec de grosses louches d'horreur, de roguelite et de folie Devolver-compatible. Voici Basalt : The Cursed Vein.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873353/devolver-devoile-basalt-the-cursed-vein-jeu-de-match-3-dans-une-mine-hantee-39908fc2__930_300__0-287-3840-1527.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873353/devolver-devoile-basalt-the-cursed-vein-jeu-de-match-3-dans-une-mine-hantee-39908fc2__800_800__2475-470-3781-1775.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/fortnite-bat-son-record-de-frequentation-grace-a-drake-et-ouvre-une-nouvelle-ere-avec-fortnite-infinite-3050873351.html]]></guid>
                                             <title><![CDATA[Fortnite bat son record de fréquentation grâce à Drake et ouvre une nouvelle ère avec Fortnite Infinité]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -599,18 +610,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873309/cronos-lazarus-cda3f2ae__930_300__0-126-1920-746.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873309/cronos-lazarus-cda3f2ae__800_800__162-0-1242-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/blizzard-deterre-ses-classiques-et-cree-une-equipe-dediee-a-son-catalogue-historique-3050873312.html]]></guid>
-                                            <title><![CDATA[Blizzard déterre ses classiques et crée une équipe dédiée à son catalogue historique]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/blizzard-deterre-ses-classiques-et-cree-une-equipe-dediee-a-son-catalogue-historique-3050873312.html</link>
-                    <pubDate>Thu, 03 Dec 2026 14:14:00 +0100</pubDate>
-                    <description><![CDATA[Blizzard a officialisé un remaniement de poids dans sa hiérarchie : Holly Longdale cède son fauteuil de productrice exécutive de World of Warcraft pour prendre la tête du développement des franchises et des initiatives stratégiques du studio. Derrière ce mouvement se cache une double feuille de route : monter une cellule entièrement vouée aux jeux cultes du catalogue Blizzard, tout en déclinant ses licences phares en projets transmédias.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873312/blizzard-deterre-ses-classiques-et-cree-une-equipe-dediee-a-son-catalogue-historique-3576f53e__930_300__0-301-1701-849.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873312/blizzard-deterre-ses-classiques-et-cree-une-equipe-dediee-a-son-catalogue-historique-3576f53e__800_800__413-0-1369-957.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

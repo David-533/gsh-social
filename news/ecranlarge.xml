@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Mon, 07 Dec 2026 16:16:36 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 17:00:15 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,27 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>NAZA : critique qui met des mots (et des images) sur le génocide à Gaza</title>
+		<link>https://www.ecranlarge.com/films/critique/naza-critique-documentaire-gaza</link>
+					<comments>https://www.ecranlarge.com/films/critique/naza-critique-documentaire-gaza#comments</comments>
+		
+		<dc:creator><![CDATA[Antoine Desrues]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 17:00:00 +0000</pubDate>
+				<category><![CDATA[Documentaire]]></category>
+		<category><![CDATA[Politique]]></category>
+		<category><![CDATA[Société]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/critique/naza-critique-documentaire-gaza</guid>
+
+					<description><![CDATA[Douce nuit&#8230; La nuit urbaine a quelque chose d&#8217;hypnotique. Les lumières de la ville se mêlent au ciel, créent des poches de jour qui défilent pendant des virées en voiture, qu&#8217;on serait tentées d&#8217;accompagner de pop ou de synthwave. Au cinéma, Michael Mann a su sublimer ce sentiment, cet isolement rassurant, cette concentration immédiate sur [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/critique/naza-critique-documentaire-gaza/feed</wfw:commentRss>
+			<slash:comments>9</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/09/naza-critique-qui-met-des-mots-et-des-images-sur-le-genocide-a-gaza.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/09/naza-critique-qui-met-des-mots-et-des-images-sur-le-genocide-a-gaza.jpg" length="852545" type="image/jpeg" /><category><![CDATA[Critiques]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
 		<title>Après Blink Twice, Zoë Kravitz va réaliser un film apocalyptique (et un peu marrant)</title>
 		<link>https://www.ecranlarge.com/films/news/blink-twice-zoe-kravitz-realiser-film-apocalyptique</link>
 					<comments>https://www.ecranlarge.com/films/news/blink-twice-zoe-kravitz-realiser-film-apocalyptique#respond</comments>
@@ -89,7 +110,7 @@
 		<item>
 		<title>Gros bide pour Pedro Pascal : Behemoth! a-t-il été sacrifié par Disney ?</title>
 		<link>https://www.ecranlarge.com/films/news/gros-bide-pedro-pascal-behemoth-sacrifie-disney</link>
-					<comments>https://www.ecranlarge.com/films/news/gros-bide-pedro-pascal-behemoth-sacrifie-disney#respond</comments>
+					<comments>https://www.ecranlarge.com/films/news/gros-bide-pedro-pascal-behemoth-sacrifie-disney#comments</comments>
 		
 		<dc:creator><![CDATA[Geoffrey Crété]]></dc:creator>
 		<pubDate>Mon, 07 Dec 2026 13:00:00 +0000</pubDate>
@@ -104,7 +125,7 @@
 					<description><![CDATA[L'ambitieux film Behemoth! avec Pedro Pascal a très, très mal démarré au box-office. La faute à Disney ? Ça n'aura échappé à personne : depuis quelques années, Pedro Pascal est omniprésent. Le héros sans visage de The Mandalorian a eu The Last of Us en 2023, Gladiator 2 en 2024, puis Materialists, Eddington, Les 4 [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/gros-bide-pedro-pascal-behemoth-sacrifie-disney/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
+			<slash:comments>1</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/gros-bide-pour-pedro-pascal-behemoth-a-t-il-ete-sacrifie-par-disney-.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/gros-bide-pour-pedro-pascal-behemoth-a-t-il-ete-sacrifie-par-disney-.png" length="3042048" type="image/png" /><category><![CDATA[News]]></category>
@@ -1251,28 +1272,6 @@
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/ecrans-samsung-qd-oled.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/ecrans-samsung-qd-oled.jpg" length="318368" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[High-tech]]></category>
-			</item>
-		<item>
-		<title>GTA 6 : combien Rockstar a vraiment payé les artistes de GTA 6 (et pourquoi ça râle)</title>
-		<link>https://www.ecranlarge.com/jeux-video/news/gta-6-rockstar-depenses-sommes-artistes-musique</link>
-					<comments>https://www.ecranlarge.com/jeux-video/news/gta-6-rockstar-depenses-sommes-artistes-musique#comments</comments>
-		
-		<dc:creator><![CDATA[Jacques Laurent Techer]]></dc:creator>
-		<pubDate>Thu, 03 Dec 2026 14:30:00 +0000</pubDate>
-				<category><![CDATA[Business]]></category>
-		<category><![CDATA[PS5]]></category>
-		<category><![CDATA[Xbox Series S]]></category>
-		<category><![CDATA[Xbox Series X]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/jeux-video/news/gta-6-rockstar-depenses-sommes-artistes-musique</guid>
-
-					<description><![CDATA[Avec ses 22 stations de radio et près de 800 morceaux sous licence, la bande-son de GTA 6 écrase toute la concurrence. Mais derrière une facture globale record qui vient de fuiter, la grille tarifaire imposée par Rockstar fait grincer des dents dans l&#8217;industrie musicale Plus de dix ans de production acharnée et un budget [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/jeux-video/news/gta-6-rockstar-depenses-sommes-artistes-musique/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/le-monstre-gta-6-les-sommes-hallucinantes-depensees-par-rockstar-pour-la-musique-du-jeu.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/le-monstre-gta-6-les-sommes-hallucinantes-depensees-par-rockstar-pour-la-musique-du-jeu.jpg" length="307137" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Jeux-vidéo]]></category>
 			</item>
 	</channel>
 </rss>
