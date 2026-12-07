@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 11:48:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 14:11:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,29 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/playerunknown-productions-le-studio-du-createur-de-pubg-a-discretement-fait-faillite-3050873348.html]]></guid>
+                                            <title><![CDATA[PlayerUnknown Productions : le studio du créateur de PUBG a discrètement fait faillite]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/playerunknown-productions-le-studio-du-createur-de-pubg-a-discretement-fait-faillite-3050873348.html</link>
+                    <pubDate>Mon, 07 Dec 2026 14:11:00 +0100</pubDate>
+                    <description><![CDATA[Fondé à Amsterdam en 2019 par Brendan Greene (l'homme derrière le phénomène PUBG), le studio indépendant PlayerUnknown Productions a déposé le bilan dans le plus grand silence. La faillite remonte au 18 août dernier, sans qu'aucune prise de parole publique ne soit venue acter la fermeture, près de quatre mois plus tard.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873348/playerunknown-productions-le-studio-du-createur-de-pubg-a-discretement-fait-faillite-bb0f256d__930_300__0-62-1920-683.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873348/playerunknown-productions-le-studio-du-createur-de-pubg-a-discretement-fait-faillite-bb0f256d__800_800__540-19-1304-784.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-3050873350.html]]></guid>
+                                            <title><![CDATA[De l'utilité d'un syndicat : chez Activision, les testeurs QA syndiqués ratifient leur premier contrat collectif]]></title>
+                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-3050873350.html</link>
+                    <pubDate>Mon, 07 Dec 2026 12:59:00 +0100</pubDate>
+                    <description><![CDATA[Les testeurs d'assurance qualité syndiqués d'Activision ont ratifié leur premier contrat collectif, après plus de deux ans de négociations entre le syndicat AQAU-CWA, affilié aux Communications Workers of America, et Activision. En totalité, le texte couvre plus de 260 testeurs du studio détenu par Microsoft.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873350/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-dc121866__930_300__0-848-2146-1538.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873350/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-dc121866__800_800__209-69-1931-1789.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/godot-les-outils-de-portage-console-de-w4-games-deviendront-gratuits-des-l-annee-prochaine-3050873349.html]]></guid>
                                             <title><![CDATA[Godot : les outils de portage console de W4 Games deviendront gratuits dès l'année prochaine]]></title>
                                         <dc:creator><![CDATA[Le Doc]]></dc:creator>
@@ -590,29 +613,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873313/combien-rockstar-a-paye-la-musique-de-gta-6-les-chiffres-fuitent-b76a2c07__930_300__0-0-1500-483.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873313/combien-rockstar-a-paye-la-musique-de-gta-6-les-chiffres-fuitent-b76a2c07__800_800__261-0-1261-1000.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/state-of-decay-3-l-arlesienne-d-xbox-arrive-sans-xbox-en-acces-anticipe-en-mars-2027-3050873304.html]]></guid>
-                                            <title><![CDATA[State of Decay 3 : l'arlésienne d'Xbox arrive (sans Xbox) en accès anticipé en mars 2027]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/state-of-decay-3-l-arlesienne-d-xbox-arrive-sans-xbox-en-acces-anticipe-en-mars-2027-3050873304.html</link>
-                    <pubDate>Thu, 03 Dec 2026 09:43:00 +0100</pubDate>
-                    <description><![CDATA[Préparé chez Xbox en cuisson lente depuis 2020, le simulateur de survie en apocalypse zombie State of Decay 3 achèvera son bonhomme de chemin en indépendant, avec le soutien des fans, puisque le studio Undead Labs choisit la voie de l'accès anticipé pour mars 2027 sur PC. Sur consoles, ça sera plus tard.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873304/ddb49a8e__930_300__0-124-1920-744.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873304/ddb49a8e__800_800__165-0-1246-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/alors-c-est-vraiment-la-fin-du-physique-pour-nintendo-3050873306.html]]></guid>
-                                            <title><![CDATA[Alors, c'est vraiment la fin du physique pour Nintendo ?]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/alors-c-est-vraiment-la-fin-du-physique-pour-nintendo-3050873306.html</link>
-                    <pubDate>Thu, 03 Dec 2026 08:37:00 +0100</pubDate>
-                    <description><![CDATA[Avec Pokémon Pokopia, puis maintenant Kirby and the World Beyond, Nintendo semble se tourner de plus en plus vers la carte-clé, au détriment du &quot;vrai&quot; produit physique (celui avec le jeu dans la cartouche, vous savez). Peut-on voir dans ce changement (jusqu'ici sporadique) un changement en profondeur dans la stratégie du physique de Nintendo ?
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873306/alors-c-est-vraiment-la-fin-du-physique-pour-nintendo-2fe483d3__930_300__0-107-1920-727.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873306/alors-c-est-vraiment-la-fin-du-physique-pour-nintendo-2fe483d3__800_800__439-0-1520-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

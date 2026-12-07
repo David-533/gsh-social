@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Mon, 07 Dec 2026 11:30:00 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 13:15:16 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,12 +20,12 @@
 	1	</sy:updateFrequency>
 	
 	<item>
-		<title>Un héros qu’on croyait abandonné a l’air de revenir dans Avengers Doomsday</title>
+		<title>Avengers Doomsday : ce personnage que tout le monde pensait abandonné devrait revenir</title>
 		<link>https://www.numerama.com/pop-culture/2394403-un-heros-quon-croyait-abandonne-a-lair-de-revenir-dans-avengers-doomsday.html</link>
 					<comments>https://www.numerama.com/pop-culture/2394403-un-heros-quon-croyait-abandonne-a-lair-de-revenir-dans-avengers-doomsday.html#respond</comments>
 		
 		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 11:30:00 +0000</pubDate>
+		<pubDate>Mon, 07 Dec 2026 13:13:00 +0000</pubDate>
 				<category><![CDATA[Pop culture]]></category>
 		<category><![CDATA[Séries et cinéma]]></category>
 		<category><![CDATA[Streaming]]></category>
@@ -43,11 +43,66 @@
 					<description><![CDATA[
 À moins de deux semaines de la sortie d’Avengers : Doomsday en salles, la fiche IMDb du film crédite une doublure cascade d’Oscar Isaac déjà employée sur la série Moon Knight. Absent en prise de vues réelles depuis la fin de sa série sur Disney+, en mai 2022, le justicier pourrait revenir dans le prochain blockbuster des frères Russo.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/07/avengers.jpg?resize=1200,675&key=d7a0bea0" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-07-a-141312.png?resize=1200,675&key=7432721a" class="attachment-full size-full" alt="" decoding="async" /></p><p>
 À moins de deux semaines de la sortie d’Avengers : Doomsday en salles, la fiche IMDb du film crédite une doublure cascade d’Oscar Isaac déjà employée sur la série Moon Knight. Absent en prise de vues réelles depuis la fin de sa série sur Disney+, en mai 2022, le justicier pourrait revenir dans le prochain blockbuster des frères Russo.
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2394403-un-heros-quon-croyait-abandonne-a-lair-de-revenir-dans-avengers-doomsday.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Un théorème « un peu trop faible » au départ : OpenAI croit prouver Yang-Mills, mais les physiciens publient tout avec la mention « non évalué »</title>
+		<link>https://www.numerama.com/tech/2394483-preuve-dopenai-sur-yang-mills-valide-pour-la-machine-mais-trop-faible-pour-les-physiciens.html</link>
+					<comments>https://www.numerama.com/tech/2394483-preuve-dopenai-sur-yang-mills-valide-pour-la-machine-mais-trop-faible-pour-les-physiciens.html#respond</comments>
+		
+		<dc:creator><![CDATA[Julien Lausson]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 12:31:00 +0000</pubDate>
+				<category><![CDATA[Découvertes]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Physique]]></category>
+		<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Mathématiques]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid>https://www.numerama.com/tech/2394483-preuve-dopenai-sur-yang-mills-valide-pour-la-machine-mais-trop-faible-pour-les-physiciens.html</guid>
+
+					<description><![CDATA[
+Le comité de cinq physiciens chargé d'examiner la preuve d'OpenAI sur la théorie de Yang-Mills a mis en ligne tous les documents que l'entreprise lui avait confiés, sans les valider. Il reconnaît aussi que le premier théorème formel d'OpenAI était au départ un peu trop faible pour démontrer ce qu'il annonçait, ce qui l'a obligé à écrire ses propres tests.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/10/yang-mills.jpg?resize=1200,675&key=5be27f78" class="attachment-full size-full" alt="Yang-Mills" decoding="async" loading="lazy" /></p><p>
+Le comité de cinq physiciens chargé d'examiner la preuve d'OpenAI sur la théorie de Yang-Mills a mis en ligne tous les documents que l'entreprise lui avait confiés, sans les valider. Il reconnaît aussi que le premier théorème formel d'OpenAI était au départ un peu trop faible pour démontrer ce qu'il annonçait, ce qui l'a obligé à écrire ses propres tests.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2394483-preuve-dopenai-sur-yang-mills-valide-pour-la-machine-mais-trop-faible-pour-les-physiciens.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>« Let&#8217;s talk » : deux mots du designer de Tesla qui font fantasmer sur une caravane Airstream autonome</title>
+		<link>https://www.numerama.com/vroom/2394471-lets-talk-deux-mots-du-designer-de-tesla-qui-font-fantasmer-sur-une-caravane-airstream-autonome.html</link>
+					<comments>https://www.numerama.com/vroom/2394471-lets-talk-deux-mots-du-designer-de-tesla-qui-font-fantasmer-sur-une-caravane-airstream-autonome.html#respond</comments>
+		
+		<dc:creator><![CDATA[Robin San Vicente]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 12:05:00 +0000</pubDate>
+				<category><![CDATA[Voiture]]></category>
+		<category><![CDATA[Voiture autonome]]></category>
+		<category><![CDATA[Vroom]]></category>
+		<category><![CDATA[Elon Musk]]></category>
+		<category><![CDATA[Tesla]]></category>
+		<category><![CDATA[Tesla Robovan]]></category>
+		<guid>https://www.numerama.com/vroom/2394471-lets-talk-deux-mots-du-designer-de-tesla-qui-font-fantasmer-sur-une-caravane-airstream-autonome.html</guid>
+
+					<description><![CDATA[
+Le 5 décembre 2026, Franz von Holzhausen, designer en chef de Tesla, a répondu « Let's talk! » à une invitation publique d'Airstream. Deux jours plus tôt, Elon Musk avait dit qu'une « Airstream autonome » serait « plutôt cool ». Aucune des deux marques n'a annoncé de partenariat.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/caravane-airstream-tesla-2.jpg?resize=1200,675&key=6eebd75b" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Le 5 décembre 2026, Franz von Holzhausen, designer en chef de Tesla, a répondu « Let's talk! » à une invitation publique d'Airstream. Deux jours plus tôt, Elon Musk avait dit qu'une « Airstream autonome » serait « plutôt cool ». Aucune des deux marques n'a annoncé de partenariat.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/vroom/2394471-lets-talk-deux-mots-du-designer-de-tesla-qui-font-fantasmer-sur-une-caravane-airstream-autonome.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
@@ -73,7 +128,7 @@
 					<description><![CDATA[
 Les laboratoires d'IA auraient suspendu leurs travaux en cryptographie à la demande de la NSA, dès octobre 2026 pour certains. Selon Axios et Reuters, l'agence était alertée depuis l'été de leurs progrès, et voudrait désormais encadrer durablement ces recherches.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/banque-populaire-9.png?resize=1200,675&key=b6b330ee" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/banque-populaire-9.png?resize=1200,675&key=b6b330ee" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 Les laboratoires d'IA auraient suspendu leurs travaux en cryptographie à la demande de la NSA, dès octobre 2026 pour certains. Selon Axios et Reuters, l'agence était alertée depuis l'été de leurs progrès, et voudrait désormais encadrer durablement ces recherches.
 </p>]]></content:encoded>
 					
@@ -400,65 +455,6 @@ Microsoft a signalé dimanche 6 décembre 2026 une faille dans Outlook Web Acces
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/cyberguerre/2394129-93-de-gravite-des-hackers-exploitent-une-faille-exchange-et-obligent-microsoft-a-reactiver-une-protection-bannie-en-juillet.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>IKEA connecte vos radiateurs pour seulement 20 € : le bon plan pour faire des économies de chauffage ?</title>
-		<link>https://www.numerama.com/tech/2394133-ikea-connecte-vos-radiateurs-pour-seulement-20-e-le-bon-plan-pour-faire-des-economies-de-chauffage.html</link>
-					<comments>https://www.numerama.com/tech/2394133-ikea-connecte-vos-radiateurs-pour-seulement-20-e-le-bon-plan-pour-faire-des-economies-de-chauffage.html#respond</comments>
-		
-		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 09:26:51 +0000</pubDate>
-				<category><![CDATA[Maison connectée]]></category>
-		<category><![CDATA[Objets connectés]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Alexa]]></category>
-		<category><![CDATA[chauffage]]></category>
-		<category><![CDATA[Domotique]]></category>
-		<category><![CDATA[énergie]]></category>
-		<category><![CDATA[Google Home]]></category>
-		<category><![CDATA[HomeKit]]></category>
-		<category><![CDATA[Ikea]]></category>
-		<category><![CDATA[Matter]]></category>
-		<category><![CDATA[Thermostat]]></category>
-		<guid>https://www.numerama.com/tech/2394133-ikea-connecte-vos-radiateurs-pour-seulement-20-e-le-bon-plan-pour-faire-des-economies-de-chauffage.html</guid>
-
-					<description><![CDATA[
-IKEA lance en France « LILJEBAGGE », sa tête thermostatique connectée à 19,99 €. Compatible Matter over Thread, elle fonctionne avec tous les écosystèmes de la maison connectée (Apple, Google, Amazon, Samsung) et permet de piloter un radiateur à distance, avec des automatisations intelligentes.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/09/ikea.png?resize=1200,675&key=038be5ae" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-IKEA lance en France « LILJEBAGGE », sa tête thermostatique connectée à 19,99 €. Compatible Matter over Thread, elle fonctionne avec tous les écosystèmes de la maison connectée (Apple, Google, Amazon, Samsung) et permet de piloter un radiateur à distance, avec des automatisations intelligentes.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2394133-ikea-connecte-vos-radiateurs-pour-seulement-20-e-le-bon-plan-pour-faire-des-economies-de-chauffage.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Sentinel sera « ce que les fans veulent » : un fan atteint d&#8217;un cancer a joué à The Elder Scrolls VI avant tout le monde</title>
-		<link>https://www.numerama.com/pop-culture/2393227-sentinel-sera-ce-que-les-fans-veulent-un-fan-atteint-dun-cancer-a-joue-a-the-elder-scrolls-vi-avant-tout-le-monde.html</link>
-					<comments>https://www.numerama.com/pop-culture/2393227-sentinel-sera-ce-que-les-fans-veulent-un-fan-atteint-dun-cancer-a-joue-a-the-elder-scrolls-vi-avant-tout-le-monde.html#respond</comments>
-		
-		<dc:creator><![CDATA[Matthieu Fabris]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 08:52:41 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[bethesda]]></category>
-		<category><![CDATA[The Elder Scrolls VI]]></category>
-		<category><![CDATA[The Elder Scrolls VI: Sentinel]]></category>
-		<guid>https://www.numerama.com/pop-culture/2393227-sentinel-sera-ce-que-les-fans-veulent-un-fan-atteint-dun-cancer-a-joue-a-the-elder-scrolls-vi-avant-tout-le-monde.html</guid>
-
-					<description><![CDATA[
-Craignant de ne pas vivre assez longtemps pour découvrir le prochain épisode de la saga, un fan de The Elder Scrolls a reçu une invitation exceptionnelle de Bethesda. Le studio lui a permis de visiter ses locaux, de rencontrer Todd Howard et surtout de jouer à The Elder Scrolls VI: Sentinel. 
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/the-elder-scrolls-vi-sentinel-2.png?resize=1200,675&key=4189cc20" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Craignant de ne pas vivre assez longtemps pour découvrir le prochain épisode de la saga, un fan de The Elder Scrolls a reçu une invitation exceptionnelle de Bethesda. Le studio lui a permis de visiter ses locaux, de rencontrer Todd Howard et surtout de jouer à The Elder Scrolls VI: Sentinel. 
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2393227-sentinel-sera-ce-que-les-fans-veulent-un-fan-atteint-dun-cancer-a-joue-a-the-elder-scrolls-vi-avant-tout-le-monde.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		

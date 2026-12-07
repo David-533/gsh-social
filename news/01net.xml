@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Mon, 07 Dec 2026 11:36:04 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 12:21:33 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,53 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Des jeux vidéo créés en quelques phrases&#160;: Unity et Epic misent tout sur les agents IA</title>
+		<link>https://www.01net.com/actualites/des-jeux-video-crees-en-quelques-phrases-unity-et-epic-misent-tout-sur-les-agents-ia.html</link>
+					<comments>https://www.01net.com/actualites/des-jeux-video-crees-en-quelques-phrases-unity-et-epic-misent-tout-sur-les-agents-ia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 13:08:22 +0000</pubDate>
+				<category><![CDATA[Gaming]]></category>
+		<category><![CDATA[gaming]]></category>
+		<category><![CDATA[unity]]></category>
+		<category><![CDATA[unreal engine]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387146</guid>
+
+					<description><![CDATA[Les moteurs de jeu promettent des titres conçus sans toucher à leurs éditeurs, agents à la manœuvre et récompenses à la clé. En face, Valve annule son grand rendez-vous des démos, débordé par le flot des nouveautés.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/06/steam-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/steam-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/06/steam-1344x896.jpg" type="image/jpeg" length="1006810" />
+	</item>
+		<item>
+		<title>Fuite de données&#160;: la France arrête les 4 hackers derrière le moteur pirate Brixhub</title>
+		<link>https://www.01net.com/actualites/fuite-donnees-france-arrete-4-pirates-derriere-moteur-recherche-pirate-brixhub.html</link>
+					<comments>https://www.01net.com/actualites/fuite-donnees-france-arrete-4-pirates-derriere-moteur-recherche-pirate-brixhub.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 12:01:44 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[arnaque bancaire]]></category>
+		<category><![CDATA[cybercriminalité]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[Fuite de donnees personnelles]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387233</guid>
+
+					<description><![CDATA[La France vient de s'attaquer à Brixhub, le moteur de recherche qui fiche des millions de Français grâce à des données volées. La justice vient de mettre la main sur un quatuor de pirates, suspectés d'avoir lancé le site. Trois d'entre eux ont été mis en examen, dont un placé en détention provisoire. Le parquet de Paris veut démanteler la plateforme au plus vite.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/01/Algorithme-data-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/01/Algorithme-data-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/01/Algorithme-data-1344x896.jpg" type="image/jpeg" length="163130" />
+	</item>
+		<item>
 		<title>Gmail&#160;: plus que quelques semaines avant la suppression de cette option très pratique</title>
 		<link>https://www.01net.com/actualites/gmail-bientot-bloquer-envoi-emails-avec-autre-adresse.html</link>
 					<comments>https://www.01net.com/actualites/gmail-bientot-bloquer-envoi-emails-avec-autre-adresse.html#respond</comments>
@@ -642,55 +689,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-zoe-3-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-zoe-3-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-zoe-3-1344x896.jpg" type="image/jpeg" length="393311" />
-	</item>
-		<item>
-		<title>Android revient sur Windows 11 par la petite porte, avec un atout que Microsoft n’a jamais offert</title>
-		<link>https://www.01net.com/actualites/android-revient-sur-windows-11-par-la-petite-porte-avec-un-atout-que-microsoft-na-jamais-offert.html</link>
-					<comments>https://www.01net.com/actualites/android-revient-sur-windows-11-par-la-petite-porte-avec-un-atout-que-microsoft-na-jamais-offert.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 15:00:39 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Android]]></category>
-		<category><![CDATA[Android 15]]></category>
-		<category><![CDATA[windows 11]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1385833</guid>
-
-					<description><![CDATA[Microsoft a enterré son sous-système Android début 2025. Un développeur polonais le ressuscite aujourd’hui, seul, armé d’Android 15 et du Play Store, grand absent de la version officielle.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/11/Canva1920_12802-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Canva1920_12802-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/11/Canva1920_12802-1344x896.jpg" type="image/jpeg" length="69875" />
-	</item>
-		<item>
-		<title>Piraté par un logiciel espion&#160;? Changer de mot de passe ne suffit pas, voici le geste qui compte</title>
-		<link>https://www.01net.com/actualites/pirate-par-un-logiciel-espion-changer-de-mot-de-passe-ne-suffit-pas-voici-le-geste-qui-compte.html</link>
-					<comments>https://www.01net.com/actualites/pirate-par-un-logiciel-espion-changer-de-mot-de-passe-ne-suffit-pas-voici-le-geste-qui-compte.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 14:32:23 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cookies]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[logiciel espion]]></category>
-		<category><![CDATA[malware]]></category>
-		<category><![CDATA[mots de passe]]></category>
-		<category><![CDATA[Sécurité]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387035</guid>
-
-					<description><![CDATA[Les infostealers, ces logiciels malveillants qui vident un ordinateur de ses identifiants, ont dérobé quelque 844 000 identifiants en un an selon Outpost24, avec la France parmi les pays les plus touchés en Europe. Et lorsqu'ils frappent, une simple réinitialisation ne règle rien.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/ecran-connexion-mot-passe-instagram-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/ecran-connexion-mot-passe-instagram-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/ecran-connexion-mot-passe-instagram-1344x896.jpg" type="image/jpeg" length="208812" />
 	</item>
 	</channel>
 </rss>
