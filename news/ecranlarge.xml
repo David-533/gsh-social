@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Mon, 07 Dec 2026 14:41:40 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 15:29:58 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,25 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Bonne nouvelle : l&#8217;Apple TV peut enfin lire les jeux PS2 (même sans avoir le dernier modèle)</title>
+		<link>https://www.ecranlarge.com/high-tech/actu/ps2-sur-apple-tv-4k</link>
+					<comments>https://www.ecranlarge.com/high-tech/actu/ps2-sur-apple-tv-4k#respond</comments>
+		
+		<dc:creator><![CDATA[Clément Goubil]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 15:30:00 +0000</pubDate>
+				<category><![CDATA[Streaming]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/high-tech/actu/ps2-sur-apple-tv-4k</guid>
+
+					<description><![CDATA[D&#8217;abord réservée aux testeurs, la version 2.0 de l&#8217;émulateur Consoles vient ajouter la PlayStation 2, la PSP et la Dreamcast à l&#8217;Apple TV 4K. Ses premières démos tournent déjà sur les boîtiers sortis en 2021 et en 2022, et il n&#8217;y a donc pas besoin de casser sa tirelire pour le tout dernier modèle. Jusqu&#8217;à [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/high-tech/actu/ps2-sur-apple-tv-4k/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/ps2-sur-apple-tv-4k.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/ps2-sur-apple-tv-4k.jpg" length="442752" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[High-tech]]></category>
+			</item>
+		<item>
 		<title>The Twin : bande-annonce pour le thriller psychologique Netflix attendu depuis longtemps</title>
 		<link>https://www.ecranlarge.com/series/news/the-twin-bande-annonce-serie-netflix-attendue-jamie-dornan</link>
 					<comments>https://www.ecranlarge.com/series/news/the-twin-bande-annonce-serie-netflix-attendue-jamie-dornan#respond</comments>
@@ -173,7 +192,7 @@
 					<description><![CDATA[Le grand final des aventures de Miles Morales arrive enfin. Sony vient de lâcher une énorme bande-annonce officielle pour Spider-Man : Beyond the Spider-Verse. Oui, Spider-Man reste l&#8217;inépuisable vache à lait de Sony, et il s&#8217;apprête à repartir au turbin une énième fois. Mais autant l&#8217;avouer, cette fois, on hâte à 2000 %. Si Spider-Man [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/spider-man-beyond-the-spider-verse-bande-annonce-dingue/feed</wfw:commentRss>
-			<slash:comments>3</slash:comments>
+			<slash:comments>4</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/spider-man-beyond-the-spider-verse--bande-annonce.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/spider-man-beyond-the-spider-verse--bande-annonce.jpg" length="261808" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -277,7 +296,7 @@
 					<description><![CDATA[Billie, à la croisée des mondes, le dernier film d&#8217;animation Disney avec la voix de Hailee Steinfeld et Jodie Foster, aurait été un bordel en coulisses. Sorti il y a quelques jours seulement, Billie, à la croisée des mondes, le nouveau film d&#8217;animation Disney, promet déjà d&#8217;être un bide au box-office. Produit pour 200 millions [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/bordel-billie-disney-film-risque-coulisses/feed</wfw:commentRss>
-			<slash:comments>5</slash:comments>
+			<slash:comments>6</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre-3.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre-3.jpg" length="261435" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -1252,26 +1271,6 @@
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre.jpg" length="640714" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Après Elden Ring, le film de science-fiction d&#8217;Alex Garland agrandit son casting</title>
-		<link>https://www.ecranlarge.com/films/news/alex-garland-science-fiction-zendaya-ajout-casting</link>
-					<comments>https://www.ecranlarge.com/films/news/alex-garland-science-fiction-zendaya-ajout-casting#comments</comments>
-		
-		<dc:creator><![CDATA[A Sebald]]></dc:creator>
-		<pubDate>Thu, 03 Dec 2026 12:30:00 +0000</pubDate>
-				<category><![CDATA[Science-fiction]]></category>
-		<category><![CDATA[Aventure]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/alex-garland-science-fiction-zendaya-ajout-casting</guid>
-
-					<description><![CDATA[Le mystérieux film de science-fiction d&#8217;Alex Garland (Ex machina, Civil War) avec Zendaya agrandit son casting avec une nouvelle recrue de choix. Chez Écran Large, on est toujours curieux du travail d&#8217;Alex Garland. D&#8217;abord, les films qui jalonnent sa filmographie, tant dans son travail de scénariste avec Danny Boyle que dans sa carrière de réalisateur, [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/alex-garland-science-fiction-zendaya-ajout-casting/feed</wfw:commentRss>
-			<slash:comments>7</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/zendaya-alex-garland.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/zendaya-alex-garland.jpg" length="1483941" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
 			</item>
 	</channel>
