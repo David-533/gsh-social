@@ -193,3 +193,12 @@ html[data-theme="dark"] .social-shell .notification-badge { color: #fff; backgro
 /* Barre de défilement de la page masquée (le défilement reste actif) */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
+
+/* Groupes dans Messages */
+html[data-theme="dark"] .new-group { border-color: #4a6a4d; color: #e7eee8; background: #243428; }
+html[data-theme="dark"] .new-group:hover { background: #2d4130; }
+html[data-theme="dark"] .group-icon, html[data-theme="dark"] .group-tag { color: #e7eee8; background: #3a513c; }
+html[data-theme="dark"] .conversation-item.is-selected { background: #243428; }
+html[data-theme="dark"] .group-invite { border-color: #5a4f26; color: #f1e6b6; background: #2e2a16; }
+html[data-theme="dark"] .group-invite button { border-color: #5a4f26; color: #f1e6b6; background: #3a3520; }
+html[data-theme="dark"] .group-invite button.primary { color: #fff; border-color: #3a513c; background: #3a513c; }

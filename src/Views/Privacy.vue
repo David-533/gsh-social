@@ -30,6 +30,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Profil :</strong> pseudo, photo, bio et choix de profil privé ou public.</li>
         <li><strong>Contenus :</strong> publications (texte, photos, vidéos), commentaires, « J’aime » et vues de tes publications.</li>
         <li><strong>Relations :</strong> les membres que tu suis, qui te suivent, et ceux que tu bloques.</li>
+        <li><strong>Groupes :</strong> le nom du groupe, la liste de ses membres et les messages échangés (textes et photos). Un groupe est privé : seuls ses membres peuvent le lire, et on n’y entre que sur invitation, acceptée, d’un abonné mutuel du créateur du groupe. Quand tu quittes un groupe, tes anciens messages y restent visibles pour ses membres.</li>
         <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres, textes et photos compris. Les textes ne sont lisibles que par les deux participants. Les photos sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir.</li>
         <li><strong>Signalements :</strong> si tu signales un contenu, ton identifiant, le contenu concerné, le motif et tes précisions.</li>
       </ul>

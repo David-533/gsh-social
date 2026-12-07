@@ -6,13 +6,29 @@
     </header>
 
     <section class="messenger" aria-label="Messagerie">
-      <aside class="conversation-sidebar" :class="{ 'sidebar-hidden': selectedMember }">
-        <div class="sidebar-heading"><h2>Messages</h2></div>
-        <p v-if="errorMessage && !selectedMember" class="chat-error" role="alert">{{ errorMessage }}</p>
+      <aside class="conversation-sidebar" :class="{ 'sidebar-hidden': selectedMember || selectedGroup }">
+        <div class="sidebar-heading"><h2>Messages</h2><button type="button" class="new-group" @click="showNewGroup = true">＋ Nouveau groupe</button></div>
+        <p v-if="errorMessage && !selectedMember && !selectedGroup" class="chat-error" role="alert">{{ errorMessage }}</p>
         <div class="message-tabs" role="tablist" aria-label="Boîtes de réception">
           <button v-for="tab in tabs" :key="tab.id" type="button" role="tab" :aria-selected="activeTab === tab.id" :class="{ active: activeTab === tab.id }" @click="activeTab = tab.id">{{ tab.label }} <span v-if="tabCount(tab.id)">{{ tabCount(tab.id) }}</span></button>
         </div>
         <p v-if="loading">Chargement…</p>
+        <template v-else-if="activeTab === 'groups'">
+          <div v-for="invite in groupInvites" :key="invite.id" class="group-invite">
+            <p><strong>{{ members[invite.ownerId]?.pseudo || 'Un membre' }}</strong> t’invite à rejoindre <strong>« {{ invite.name }} »</strong></p>
+            <div>
+              <button type="button" class="primary" :disabled="busy" @click="answerInvite(invite, true)">Accepter</button>
+              <button type="button" :disabled="busy" @click="answerInvite(invite, false)">Refuser</button>
+            </div>
+          </div>
+          <p v-if="!groups.length && !groupInvites.length">Aucun groupe. Crée le premier avec « Nouveau groupe ».</p>
+          <button v-for="group in groups" :key="group.id" class="conversation-item" :class="{ 'is-selected': selectedGroupId === group.id }" type="button" @click="openGroup(group)">
+            <img v-if="group.photo" class="group-photo-thumb" :src="photoThumbnail(group.photo, 120)" alt="" />
+            <span v-else class="group-icon" aria-hidden="true">👥</span>
+            <span class="conversation-copy"><strong>{{ group.name }} <em class="group-tag">GROUPE</em><em v-if="group.deleteAt" class="group-tag group-tag--warn">SUPPRESSION PRÉVUE</em></strong><small>{{ groupPreview(group) }}</small></span>
+            <span v-if="group.unread && selectedGroupId !== group.id" class="conversation-unread group-dot" aria-label="Nouveaux messages"></span>
+          </button>
+        </template>
         <p v-else-if="!visibleConversations.length">Aucune conversation ici.</p>
         <button v-for="conversation in visibleConversations" :key="conversation.id" class="conversation-item" type="button" @click="openConversation(conversation)">
           <img :src="members[otherId(conversation)]?.photo || defaultPhoto" alt="" />
@@ -20,7 +36,8 @@
           <span v-if="conversationUnreadCount(conversation)" class="conversation-unread" :aria-label="`${conversationUnreadCount(conversation)} messages non lus`">{{ conversationUnreadCount(conversation) > 99 ? "99+" : conversationUnreadCount(conversation) }}</span>
         </button>
       </aside>
-      <div v-if="!selectedMember" class="messages-empty">
+      <GroupChat v-if="selectedGroup" :group="selectedGroup" :members="members" :current-uid="currentUid" :blocked-ids="blockedIds" @close="closeGroup" @left="closeGroup" @zoom="lightboxSrc = $event" />
+      <div v-else-if="!selectedMember" class="messages-empty">
         <div class="empty-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
         </div>
@@ -68,6 +85,8 @@
       </section>
     </section>
 
+    <NewGroupDialog v-if="showNewGroup" :current-uid="currentUid" @close="showNewGroup = false" @created="onGroupCreated" />
+
     <div v-if="lightboxSrc" class="lightbox" role="dialog" aria-label="Photo agrandie" @click="lightboxSrc = ''">
       <img :src="lightboxSrc" alt="Photo agrandie" />
       <button type="button" aria-label="Fermer" @click.stop="lightboxSrc = ''">×</button>
@@ -81,16 +100,23 @@ import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { canRespondToRequest, canSendInConversation, conversationPreview, conversationSection } from "../utils/messagePolicy";
 import { photoThumbnail } from "../services/cloudinary";
+import GroupChat from "../components/GroupChat.vue";
+import NewGroupDialog from "../components/NewGroupDialog.vue";
+import { respondToGroupInvite, subscribeGroups } from "../services/groupService";
 import { getMessageMember, markConversationRead, respondToMessageRequest, sendConversationMessage, sendMessageRequest, setActiveMessageConversation, setUserBlocked, subscribeBlockedUsers, subscribeConversationMessages, subscribeConversations, subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();
 const router = useRouter();
 const currentUid = useUserStore().user.uid;
 const defaultPhoto = DEFAULT_PROFILE_PHOTO;
-const tabs = [{ id: "conversations", label: "Conversations" }, { id: "requests", label: "Demandes" }, { id: "sent", label: "Envoyées" }];
+const tabs = [{ id: "conversations", label: "Conversations" }, { id: "groups", label: "Groupes" }, { id: "requests", label: "Demandes" }, { id: "sent", label: "Envoyées" }];
 const activeTab = ref("conversations");
 const conversations = ref([]);
 const unreadByConversation = ref({});
+const groups = ref([]);
+const groupInvites = ref([]);
+const selectedGroupId = ref("");
+const showNewGroup = ref(false);
 const members = ref({});
 const blockedIds = ref([]);
 const selectedMember = ref(null);
@@ -108,13 +134,20 @@ let stopConversations;
 let stopBlocked;
 let stopMessages;
 let stopNotifications;
+let stopGroups;
 let memberRequest = 0;
 let lastMarkedMessageId = "";
 
+const selectedGroup = computed(() => groups.value.find(item => item.id === selectedGroupId.value) || null);
+const groupPreview = group => {
+  if (!group.lastMessage) return "Aucun message";
+  const author = group.lastSenderId === currentUid ? "Toi" : members.value[group.lastSenderId]?.pseudo;
+  return author ? `${author} : ${group.lastMessage}` : group.lastMessage;
+};
 const selectedConversation = computed(() => conversations.value.find(item => item.id === selectedId.value) || null);
 const visibleConversations = computed(() => conversations.value.filter(item => conversationSection(item, currentUid) === activeTab.value));
 const otherId = conversation => conversation.senderId === currentUid ? conversation.recipientId : conversation.senderId;
-const tabCount = tab => conversations.value.filter(item => conversationSection(item, currentUid) === tab).length;
+const tabCount = tab => tab === "groups" ? groupInvites.value.length : conversations.value.filter(item => conversationSection(item, currentUid) === tab).length;
 const conversationUnreadCount = conversation => selectedId.value === conversation.id ? 0 : (unreadByConversation.value[conversation.id] || 0);
 
 async function loadMember(uid) {
@@ -165,6 +198,12 @@ onMounted(() => {
       if (existing) selectedId.value = existing.id;
     }
   }, error => { loading.value = false; showError(error); }, { includeLegacyPreviews: true });
+  stopGroups = subscribeGroups(currentUid, state => {
+    groups.value = state.groups;
+    groupInvites.value = state.invites;
+    [...state.groups, ...state.invites].forEach(group => [...(group.memberIds || []), ...(group.invitedIds || []), group.ownerId].forEach(uid => uid && loadMember(uid).catch(() => {})));
+    if (selectedGroupId.value && !state.groups.some(group => group.id === selectedGroupId.value)) selectedGroupId.value = "";
+  }, error => console.error("Groups error", error));
   stopBlocked = subscribeBlockedUsers(currentUid, ids => { blockedIds.value = ids; }, showError);
   stopNotifications = subscribeMessageNotifications(currentUid, state => { unreadByConversation.value = state.unreadByConversation; }, showError);
 });
@@ -206,8 +245,37 @@ watch(selectedId, value => {
   }, showError);
 });
 
+function openGroup(group) {
+  errorMessage.value = "";
+  closeConversation();
+  selectedGroupId.value = group.id;
+}
+
+function closeGroup() {
+  selectedGroupId.value = "";
+}
+
+async function answerInvite(invite, accept) {
+  busy.value = true;
+  errorMessage.value = "";
+  try {
+    await respondToGroupInvite(invite.id, currentUid, accept);
+    if (accept) selectedGroupId.value = invite.id;
+  } catch (error) { showError(error); }
+  finally { busy.value = false; }
+}
+
+function onGroupCreated(result) {
+  showNewGroup.value = false;
+  activeTab.value = "groups";
+  closeConversation();
+  selectedGroupId.value = result.id;
+  if (result.failed) errorMessage.value = `${result.failed} invitation(s) n’ont pas pu être envoyées.`;
+}
+
 function openConversation(conversation) {
   errorMessage.value = "";
+  selectedGroupId.value = "";
   selectedId.value = conversation.id;
   selectedMember.value = members.value[otherId(conversation)] || { id: otherId(conversation), pseudo: "Membre" };
 }
@@ -260,7 +328,7 @@ async function toggleBlock() {
   finally { busy.value = false; }
 }
 
-onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clearImage(); memberRequest += 1; setActiveMessageConversation(""); stopConversations?.(); stopBlocked?.(); stopMessages?.(); stopNotifications?.(); });
+onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clearImage(); memberRequest += 1; setActiveMessageConversation(""); stopConversations?.(); stopBlocked?.(); stopGroups?.(); stopMessages?.(); stopNotifications?.(); });
 </script>
 
 <style scoped>
@@ -273,6 +341,19 @@ onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clea
 .sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sidebar-heading h2 { margin: 0; color: #263c31; font: 600 15px 'Space Grotesk', sans-serif; }
 .sidebar-heading span { color: #7d8b81; font-size: 11px; }
+.new-group { padding: 6px 9px; border: 1px dashed #9bc24a; border-radius: 4px; color: #19382f; background: #f3f8ea; font-size: 10px; font-weight: 700; cursor: pointer; }
+.new-group:hover { background: #e7f2d5; }
+.conversation-item img.group-photo-thumb { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; object-fit: cover; }
+.group-icon { display: grid !important; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 50%; background: #c9ef74; font-size: 17px; }
+.group-tag { padding: 1px 5px; border-radius: 3px; color: #19382f; background: #c9ef74; font-size: 8px; font-style: normal; font-weight: 700; letter-spacing: .04em; vertical-align: 1px; }
+.group-dot { width: 10px !important; height: 10px !important; flex: 0 0 10px !important; }
+.group-tag--warn { margin-left: 4px; color: #8a2f25; background: #fdeceb; }
+.conversation-item.is-selected { background: #edf4e5; }
+.group-invite { margin-top: 14px; padding: 11px; border: 1px solid #e2d9a8; border-radius: 6px; color: #5a4a12; background: #fff8dc; font-size: 11px; }
+.conversation-sidebar .group-invite p { margin: 0; line-height: 1.5; }
+.group-invite div { display: flex; gap: 6px; margin-top: 8px; }
+.group-invite button { padding: 6px 10px; border: 1px solid #dccd8e; border-radius: 4px; color: #5a4a12; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+.group-invite button.primary { color: #fff; border-color: #19382f; background: #19382f; }
 .conversation-sidebar p { margin: 22px 0 0; color: #7d8b81; font-size: 12px; line-height: 1.5; }
 .message-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 20px; }
 .message-tabs button { padding: 7px; border: 0; border-radius: 4px; background: transparent; color: #66776c; font-size: 10px; cursor: pointer; }
