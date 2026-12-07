@@ -14,7 +14,7 @@
 
     <div class="feed-columns">
     <section class="feed-column feed-scroll" :class="{ 'feed-column--inactive': activeFeed !== 'news' }" aria-labelledby="actualite-heading">
-      <div class="feed-column-heading"><h2 id="actualite-heading">Actualité</h2><span>Ton cercle</span></div>
+      <div class="feed-column-heading"><h2 id="actualite-heading">Actualité</h2><span>Pour toi</span></div>
       <div v-if="isLoading" class="empty-feed"><p>Chargement du fil…</p></div>
       <p v-else-if="feedError" class="feed-error" role="alert">{{ feedError }}</p>
 
