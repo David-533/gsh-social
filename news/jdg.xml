@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Mon, 07 Dec 2026 17:08:39 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 18:31:06 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,53 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Les Simpson se paie la tête d&#8217;Avengers&#160;: Doomsday pour leur film (et c&#8217;est génial)</title>
+		<link>https://www.journaldugeek.com/2026/12/07/les-simpson-se-paie-la-tete-davengers-doomsday-pour-leur-film-et-cest-genial/</link>
+					<comments>https://www.journaldugeek.com/2026/12/07/les-simpson-se-paie-la-tete-davengers-doomsday-pour-leur-film-et-cest-genial/#respond</comments>
+		
+		<dc:creator><![CDATA[Julie Hay]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 18:45:17 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Les Simpson]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662338</guid>
+
+					<description><![CDATA[On avait presque oublié qu'il y avait autre chose après Avengers : Doomsday. Les Simpson préparent leur retour au cinéma en 2027 et s'offrent une première bande-annonce parodique à souhait.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/les-simpsons-avengers-doomsday-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/les-simpsons-avengers-doomsday-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/les-simpsons-avengers-doomsday-1280x853.jpg" type="image/jpeg" length="1236386" />
+	</item>
+		<item>
+		<title>La chute de l’U.R.S.S. avait été en partie anticipée dans le film Star Trek 6&#160;: Terre inconnue</title>
+		<link>https://www.journaldugeek.com/2026/12/07/chute-lu-r-s-s-avait-ete-anticipee-dans-film-star-trek-6-terre-inconnue/</link>
+					<comments>https://www.journaldugeek.com/2026/12/07/chute-lu-r-s-s-avait-ete-anticipee-dans-film-star-trek-6-terre-inconnue/#respond</comments>
+		
+		<dc:creator><![CDATA[Camille Coirault]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 18:33:03 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Culture Geek]]></category>
+		<category><![CDATA[cinéma]]></category>
+		<category><![CDATA[politique]]></category>
+		<category><![CDATA[science-fiction]]></category>
+		<category><![CDATA[Star Trek]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661987</guid>
+
+					<description><![CDATA[Il y a 35 ans, l'équipage original de l'USS Enterprise tirait sa révérence au cinéma avec un excellent thriller diplomatique, le plus politique de la saga. Son intrigue collait tellement à l'actualité que celle-ci a fini par la rattraper… à quelques semaines près.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Communisme-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Communisme-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Communisme-1280x853.jpg" type="image/jpeg" length="814624" />
+	</item>
+		<item>
 		<title>Blizzard donne son bilan chiffré de fin d’année et les dates de sa prochaine BlizzCon</title>
 		<link>https://www.journaldugeek.com/2026/12/07/blizzard-donne-son-bilan-chiffre-de-fin-dannee-et-les-dates-de-sa-prochaine-blizzcon/</link>
 					<comments>https://www.journaldugeek.com/2026/12/07/blizzard-donne-son-bilan-chiffre-de-fin-dannee-et-les-dates-de-sa-prochaine-blizzcon/#respond</comments>
@@ -689,48 +736,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2025/07/hacker-pirate-internet-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/07/hacker-pirate-internet-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/07/hacker-pirate-internet-1280x853.jpg" type="image/jpeg" length="43678" />
-	</item>
-		<item>
-		<title>Ce casque audio permet de parler à ChatGPT sans faire le moindre bruit</title>
-		<link>https://www.journaldugeek.com/2026/12/06/ce-casque-audio-permet-de-parler-a-chatgpt-sans-faire-le-moindre-bruit/</link>
-					<comments>https://www.journaldugeek.com/2026/12/06/ce-casque-audio-permet-de-parler-a-chatgpt-sans-faire-le-moindre-bruit/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Sun, 06 Dec 2026 16:00:19 +0000</pubDate>
-				<category><![CDATA[Audio]]></category>
-		<category><![CDATA[tacit]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661499</guid>
-
-					<description><![CDATA[Dicter un e-mail ou discuter avec ChatGPT à voix haute dans un open space n'est pas forcément le meilleur moyen de se faire des amis au bureau. La start-up Tacit a développé un casque audio capable de retranscrire les mots articulés en silence. Une technologie à laquelle s'intéresse aussi Apple.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/tacit-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/tacit-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/tacit-1280x853.jpg" type="image/jpeg" length="363466" />
-	</item>
-		<item>
-		<title>Le monde croule sous les batteries usagées et personne ne sait pas quoi en faire</title>
-		<link>https://www.journaldugeek.com/2026/12/06/le-monde-croule-sous-les-batteries-usagees-et-personne-ne-sait-pas-quoi-en-faire/</link>
-					<comments>https://www.journaldugeek.com/2026/12/06/le-monde-croule-sous-les-batteries-usagees-et-personne-ne-sait-pas-quoi-en-faire/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Sun, 06 Dec 2026 15:02:40 +0000</pubDate>
-				<category><![CDATA[Energie]]></category>
-		<category><![CDATA[Batteries]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661482</guid>
-
-					<description><![CDATA[Les batteries sont indispensables pour réduire notre dépendance aux énergies fossiles, mais encore faut-il savoir quoi en faire une fois qu'elles sont usées. Un premier rapport des Nations unies révèle que près de la moitié des déchets de batteries produits dans le monde échappent aux filières de traitement.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/10/byd-batterie-solide-chassis-voiture-electrique-1280x853.jpeg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/10/byd-batterie-solide-chassis-voiture-electrique-1280x853.jpeg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/10/byd-batterie-solide-chassis-voiture-electrique-1280x853.jpeg" type="image/jpeg" length="488180" />
 	</item>
 	</channel>
 </rss>
