@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 14:57:54 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 15:29:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/crusader-kings-3-pris-la-main-dans-le-sac-d-ia-generative-le-directeur-du-jeu-plaide-l-erreur-de-relecture-3050873354.html]]></guid>
+                                            <title><![CDATA[Crusader Kings 3 : pris la main dans le sac d'IA générative, le directeur du jeu plaide l'erreur de relecture]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/crusader-kings-3-pris-la-main-dans-le-sac-d-ia-generative-le-directeur-du-jeu-plaide-l-erreur-de-relecture-3050873354.html</link>
+                    <pubDate>Mon, 07 Dec 2026 15:29:00 +0100</pubDate>
+                    <description><![CDATA[Sorti le mois dernier sur Steam, le DLC  de Crusader Kings III Silk &amp; Silver s'est rapidement attiré les soupçons de la  communauté quant au recours à l'IA. Face à des événements narratifs aux tournures maladroites et aux tics de langage typiques des chatbots, le directeur du jeu Alexander Oltner a fini par passer aux aveux sur les forums officiels de Paradox : oui, une partie des textes a bien été bricolée avec de l'intelligence artificielle.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873354/crusader-kings-3-pris-la-main-dans-le-sac-d-ia-generative-le-directeur-du-jeu-plaide-l-erreur-de-relecture-2a4eb6d5__930_300__0-0-1920-621.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873354/crusader-kings-3-pris-la-main-dans-le-sac-d-ia-generative-le-directeur-du-jeu-plaide-l-erreur-de-relecture-2a4eb6d5__800_800__423-0-1502-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/pokemon-pokopia-le-second-dlc-vit-en-mode-gloire-et-beaute-avec-l-introduction-des-accessoires-3050873334.html]]></guid>
                                             <title><![CDATA[Communiqué de presse - Pokémon Pokopia : le second DLC vit en mode gloire et beauté avec l'introduction des accessoires]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -600,20 +611,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873311/le-bide-dragon-age-the-veilguard-devait-lancer-une-trilogie-centree-sur-rook-2c784b0b__930_300__0-0-1920-621.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873311/le-bide-dragon-age-the-veilguard-devait-lancer-une-trilogie-centree-sur-rook-2c784b0b__800_800__330-0-1409-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/prince-of-persia-l-ame-du-guerrier-ou-la-crise-d-adolescence-de-la-saga-3050867241.html]]></guid>
-                                            <title><![CDATA[Mémoire cash - Prince of Persia : L'Âme du guerrier, ou la crise d'adolescence de la saga]]></title>
-                                        <dc:creator><![CDATA[meakaya]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/prince-of-persia-l-ame-du-guerrier-ou-la-crise-d-adolescence-de-la-saga-3050867241.html</link>
-                    <pubDate>Thu, 03 Dec 2026 12:00:00 +0100</pubDate>
-                    <description><![CDATA[Quand on parle des Prince of Persia, l’épisode qui revient le plus naturellement, c’est bien sûr Les Sables du Temps. Ce n’est pas pour rien si Ubisoft avait choisi cet opus pour un remake : c’est le mastodonte de la franchise. Mais comment fait-on quand on est celui qui suit ? Comment rivaliser avec le succès d’un jeu que l’on sait déjà historique ? C’est ce qu’a tenté de faire Prince of Persia : L'Âme du guerrier il y a 22 ans.
-
-
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867241/prince-of-persia-l-ame-du-guerrier-ou-quand-le-prince-de-perse-a-perdu-son-ame-d-enfant-2a7ffc96__930_300__49-0-1231-380.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867241/prince-of-persia-l-ame-du-guerrier-ou-quand-le-prince-de-perse-a-perdu-son-ame-d-enfant-2a7ffc96__800_800__456-0-834-379.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
