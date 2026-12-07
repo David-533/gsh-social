@@ -1,11 +1,12 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import { signOut } from "firebase/auth";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
 import { subscribeUserProfile, updateProfileVisibility } from "../services/socialService";
 import { useUserStore } from "../stores/userStore";
 import { setTheme, theme } from "../utils/theme";
+import { clearLocalAccountData, deleteAccount, downloadJson, exportUserData } from "../services/accountService";
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -14,6 +15,56 @@ const isSaving = ref(false);
 const errorMessage = ref("");
 const successMessage = ref("");
 let unsubscribe;
+const exportBusy = ref(false);
+const deleteOpen = ref(false);
+const deleteBusy = ref(false);
+const deletePassword = ref("");
+const hasPassword = computed(() => Boolean(auth.currentUser?.providerData.some(provider => provider.providerId === "password")));
+
+async function exportData() {
+  exportBusy.value = true;
+  errorMessage.value = "";
+  successMessage.value = "";
+  try {
+    downloadJson(await exportUserData(userStore.user.uid), "mes-donnees-sio-social.json");
+    successMessage.value = "Tes données ont été téléchargées.";
+  } catch (error) {
+    console.error("Export error", error);
+    errorMessage.value = "Impossible de préparer le téléchargement. Réessaie.";
+  } finally {
+    exportBusy.value = false;
+  }
+}
+
+function closeDelete() {
+  deleteOpen.value = false;
+  deletePassword.value = "";
+}
+
+async function removeAccount() {
+  if (deleteBusy.value) return;
+  deleteBusy.value = true;
+  errorMessage.value = "";
+  successMessage.value = "";
+  const uid = userStore.user.uid;
+  try {
+    await deleteAccount({ password: deletePassword.value });
+    clearLocalAccountData(uid);
+    userStore.logout();
+    await router.push("/login");
+  } catch (error) {
+    console.error("Delete account error", error);
+    errorMessage.value = ["auth/wrong-password", "auth/invalid-credential"].includes(error.code)
+      ? "Mot de passe incorrect."
+      : ["auth/popup-closed-by-user", "auth/cancelled-popup-request"].includes(error.code)
+        ? "Confirmation annulée. Ton compte n’a pas été supprimé."
+        : error.code === "auth/too-many-requests"
+          ? "Trop de tentatives. Réessaie dans quelques minutes."
+          : "La suppression a échoué. Ton compte est peut-être partiellement supprimé : réessaie.";
+  } finally {
+    deleteBusy.value = false;
+  }
+}
 
 onMounted(() => {
   unsubscribe = subscribeUserProfile(userStore.user.uid, value => {
@@ -101,6 +152,35 @@ async function logout() {
       </div>
     </section>
 
+    <section class="settings-section" aria-labelledby="data-heading">
+      <div class="section-heading"><h2 id="data-heading">Données et confidentialité</h2></div>
+      <div class="setting-row">
+        <div class="setting-copy"><strong>Politique de confidentialité</strong><p>Quelles données sont conservées, pourquoi, et quels sont tes droits.</p></div>
+        <RouterLink class="action-link" to="/confidentialite">Lire</RouterLink>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy"><strong>Télécharger mes données</strong><p>Profil, publications, abonnements et messages, au format JSON.</p></div>
+        <button class="action-link" type="button" :disabled="exportBusy" @click="exportData">{{ exportBusy ? "Préparation…" : "Télécharger" }}</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy">
+          <strong>Supprimer mon compte</strong>
+          <p>Action définitive : ton profil, tes publications et tes abonnements sont effacés. Les messages déjà envoyés restent visibles pour leurs destinataires.</p>
+          <form v-if="deleteOpen" class="delete-form" @submit.prevent="removeAccount">
+            <label v-if="hasPassword">Confirme avec ton mot de passe
+              <input v-model="deletePassword" type="password" autocomplete="current-password" required />
+            </label>
+            <p v-else>Google te demandera de confirmer ton identité.</p>
+            <div class="delete-actions">
+              <button type="button" class="action-link" @click="closeDelete">Annuler</button>
+              <button type="submit" class="logout-action" :disabled="deleteBusy">{{ deleteBusy ? "Suppression…" : "Supprimer définitivement" }}</button>
+            </div>
+          </form>
+        </div>
+        <button v-if="!deleteOpen" class="logout-action" type="button" @click="deleteOpen = true">Supprimer</button>
+      </div>
+    </section>
+
     <section class="settings-section" aria-labelledby="account-heading">
       <div class="section-heading"><h2 id="account-heading">Compte</h2></div>
       <div class="setting-row">
@@ -140,6 +220,11 @@ async function logout() {
 .switch input:checked + span::after { transform: translateX(18px); }
 .switch input:focus-visible + span { outline: 3px solid #8eaf91; outline-offset: 3px; }
 .switch-disabled { opacity: .55; cursor: wait; }
+.delete-form { display: grid; gap: 10px; margin-top: 12px; max-width: 360px; }
+.delete-form label { display: grid; gap: 6px; color: #34473b; font-size: 12px; font-weight: 600; }
+.delete-form input { height: 38px; padding: 0 10px; border: 1px solid #dfe6dc; border-radius: 4px; font: 13px 'DM Sans', sans-serif; box-sizing: border-box; }
+.delete-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.action-link:disabled, .logout-action:disabled { opacity: .55; cursor: wait; }
 .notice { margin: 0; padding: 12px; border-radius: 4px; font-size: 12px; line-height: 1.5; }
 .notice-error { color: #9c4037; background: #fff1ed; }
 .notice-success { color: #315d49; background: #edf4e5; }

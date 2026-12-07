@@ -8,6 +8,7 @@ import Messages from '../Views/Messages.vue';
 import Search from '../Views/Search.vue';
 import Settings from '../Views/Settings.vue';
 import ModifierProfil from '../Views/ModifierProfil.vue';
+import Privacy from '../Views/Privacy.vue';
 import NewsPreview from '../Views/NewsPreview.vue';
 import MobilePreview from '../Views/MobilePreview.vue';
 import { useUserStore } from "../stores/userStore";
@@ -21,6 +22,7 @@ const routes = [
   { path: '/', name: 'login', component: Login },            // Route par défaut - page de connexion
   { path: '/login', name: 'loginPage', component: Login },   // Route explicite pour la connexion
   { path: '/inscription', name: 'Inscription', component: Inscription }, // Page d'inscription
+  { path: '/confidentialite', name: 'Privacy', component: Privacy },
   { path: '/home', name: 'Home', component: Home, meta: { social: true } },
   { path: '/profil', name: 'Profil', component: Profil, meta: { social: true } },
   { path: '/profil/:memberId', name: 'MemberProfile', component: Profil, meta: { social: true } },

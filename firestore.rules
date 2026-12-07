@@ -190,6 +190,26 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
+    // Signalements : un par personne et par contenu (identifiant déterministe, pas de mise à jour).
+    // Illisibles depuis l'appli : l'administrateur les consulte dans la console Firebase.
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['reporterId', 'targetType', 'targetId', 'targetOwnerId', 'reason', 'details', 'createdAt'])
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.targetType in ['post', 'profile']
+        && request.resource.data.targetId is string
+        && request.resource.data.targetId.size() > 0
+        && request.resource.data.targetId.size() <= 128
+        && request.resource.data.targetOwnerId is string
+        && request.resource.data.targetOwnerId != request.auth.uid
+        && request.resource.data.reason in ['spam', 'harcelement', 'inapproprie', 'usurpation', 'autre']
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 500
+        && request.resource.data.createdAt == request.time
+        && reportId == request.auth.uid + '_' + request.resource.data.targetType + '_' + request.resource.data.targetId;
+      allow read, update, delete: if false;
+    }
+
     match /posts/{postId} {
       allow read: if canReadPostData(resource.data);
       allow create: if signedIn()

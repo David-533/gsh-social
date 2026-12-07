@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Run tests
+        run: npm test
       - name: Fetch news feeds
         run: node scripts/fetch-news.mjs
       - name: Validate Firebase configuration
@@ -36,6 +38,7 @@ jobs:
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
           VITE_CLOUDINARY_CLOUD_NAME: ${{ secrets.VITE_CLOUDINARY_CLOUD_NAME }}
           VITE_CLOUDINARY_UPLOAD_PRESET: ${{ secrets.VITE_CLOUDINARY_UPLOAD_PRESET }}
+          VITE_CONTACT_EMAIL: ${{ secrets.VITE_CONTACT_EMAIL }}
         run: npm run build
       - uses: peaceiris/actions-gh-pages@v3
         with:

@@ -39,6 +39,7 @@
             <span aria-hidden="true">{{ post.liked ? "♥" : "♡" }}</span>
             <span>{{ post.likeCount || 0 }} J’aime</span>
           </button>
+          <button class="report-link" type="button" @click="openReport(post)">Signaler</button>
           <span class="comment-count">{{ post.comments?.length || 0 }} commentaire{{ post.comments?.length === 1 ? '' : 's' }}</span>
         </div>
 
@@ -79,6 +80,7 @@
         </div>
       </form>
     </div>
+    <ReportDialog :target="reportTarget" @close="reportTarget = null" />
   </main>
 </template>
 
@@ -86,6 +88,7 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import NewsStream from "../components/NewsStream.vue";
+import ReportDialog from "../components/ReportDialog.vue";
 import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import {
@@ -99,6 +102,10 @@ import {
 } from "../services/socialService";
 
 const activeFeed = ref("news");
+const reportTarget = ref(null);
+const openReport = post => {
+  reportTarget.value = { type: "post", id: post.id, ownerId: post.authorId, label: `la publication de ${post.authorName || "ce membre"}` };
+};
 const route = useRoute();
 const router = useRouter();
 const userStore = useUserStore();
@@ -283,78 +290,8 @@ const formatPostDate = value => {
 
 
 <style scoped>
-.page-container {
-  display: flex;
-  font-family: 'Roboto', sans-serif;
-}
-
-.navbar {
-  width: 200px;
-  height: 100vh;
-  background-color: #000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px 0;
-  position: fixed;
-  top: 0;
-  left: 0;
-}
-
-.title {
-  font-size: 1.5rem;
-  color: #fff;
-  margin-bottom: 40px;
-}
-
-.nav-links {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  align-items: center;
-  gap: 20px;
-}
-
-.nav-item {
-  color: #fff;
-  font-size: 1.5rem;
-  text-align: center;
-  width: 100%;
-  padding: 5px 0;
-  text-decoration: none;
-}
-
-.logout-btn {
-  background: none;
-  border: none;
-  margin-top: 600px;
-  cursor: pointer;
-  padding: 15px;
-}
-
-.logout-btn svg {
-  fill: white;
-  width: 30px;
-  height: 30px;
-}
-
-.content {
-  margin-left: 200px;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: calc(100% - 200px);
-  box-sizing: border-box;
-}
-
-.posts-container {
-  width: 500px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
+.report-link { padding: 5px 0; border: 0; color: #849087; background: none; font-size: 10px; text-decoration: underline; cursor: pointer; }
+.report-link:hover { color: #a64e43; }
 .post-card {
   background: #fff;
   padding: 15px;
@@ -362,29 +299,21 @@ const formatPostDate = value => {
   width: 100%;
   box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
-
 .post-header {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-
 .post-pic {
   width: 50px;
   height: 50px;
   border-radius: 50%;
   object-fit: cover;
 }
-
-.post-user {
-  font-weight: bold;
-}
-
 .post-text {
   margin-top: 10px;
   font-size: 1.1rem;
 }
-
 .post-image-wrapper {
   width: 100%;
   max-height: 400px;
@@ -392,32 +321,26 @@ const formatPostDate = value => {
   border-radius: 10px;
   margin-top: 10px;
 }
-
 .post-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
 .post-actions {
   margin-top: 10px;
 }
-
 .like-btn {
   background: none;
   border: none;
   cursor: pointer;
   font-size: 1rem;
 }
-
 .liked {
   color: #e0245e;
 }
-
 .comments-section {
   margin-top: 10px;
 }
-
 .comment {
   font-size: 0.9rem;
   margin-bottom: 5px;
@@ -425,20 +348,17 @@ const formatPostDate = value => {
   align-items: center;
   gap: 5px;
 }
-
 .comment-pic {
   width: 30px;
   height: 30px;
   border-radius: 50%;
   object-fit: cover;
 }
-
 .add-comment {
   display: flex;
   gap: 5px;
   margin-top: 5px;
 }
-
 .add-comment input {
   flex: 1;
   padding: 8px 10px;
@@ -446,7 +366,6 @@ const formatPostDate = value => {
   border-radius: 6px;
   border: 1px solid #ccc;
 }
-
 .comment-btn {
   background: linear-gradient(135deg, #ff6ec7, #ff8e53);
   color: #fff;
@@ -457,12 +376,10 @@ const formatPostDate = value => {
   font-weight: bold;
   transition: all 0.3s ease;
 }
-
 .comment-btn:hover {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 }
-
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -472,7 +389,6 @@ const formatPostDate = value => {
   justify-content: center;
   z-index: 1000;
 }
-
 .modal {
   width: 400px;
   max-height: 90vh;
@@ -484,13 +400,6 @@ const formatPostDate = value => {
   gap: 10px;
   overflow-y: auto;
 }
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
 textarea {
   width: 100%;
   height: 200px;
@@ -501,15 +410,12 @@ textarea {
   resize: none;
   box-sizing: border-box;
 }
-
 .img-preview img {
   width: 100%;
   object-fit: cover;
   border-radius: 8px;
   margin-top: 5px;
 }
-
-
 .publish-btn {
   background: linear-gradient(135deg, #ff6ec7, #ff8e53);
   color: #fff;
@@ -520,61 +426,17 @@ textarea {
   cursor: pointer;
   transition: all 0.3s ease;
 }
-
 .publish-btn:hover {
   transform: scale(1.05);
   box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
-
-.cancel-btn { 
-  background: linear-gradient(135deg, #ccc, #999); 
-  color: #000; 
-  padding: 8px 16px; 
-  border-radius: 8px; 
-  border: none; 
-  font-weight: bold; 
-  cursor: pointer; 
-  transition: all 0.3s ease; } 
-
-.cancel-btn:hover { 
-  transform: scale(1.05); 
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-
 .error-message {
   color: red;
 }
-
-.floating-btn {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: black;
-  color: white;
-  border: none;
-  font-size: 2.2rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  transition: all 0.3s ease;
-}
-
-.floating-btn:hover {
-  transform: scale(1.15);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
-}
-
 .social-page { width: 100%; color: #23332d; }
 .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
 .page-eyebrow { margin: 0 0 7px; color: #66836f; font-size: 10px; font-weight: 700; }
 .page-heading h1 { margin: 0; color: #19382f; font: 600 30px/1.15 'Space Grotesk', sans-serif; }
-.page-description { margin: 8px 0 0; color: #77847d; font-size: 13px; }
-.primary-action { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 12px; font-weight: 700; cursor: pointer; }
-.primary-action:hover { background: #bce55e; }
 @media (min-width: 761px) {
   .feed-scroll { max-height: calc(100svh - 190px); overflow-y: auto; scrollbar-width: none; }
   .feed-scroll::-webkit-scrollbar { display: none; }
@@ -589,18 +451,10 @@ textarea {
 :global(html[data-theme="dark"]) .feed-column-heading h2 { color: #e7eee8; }
 :global(html[data-theme="dark"]) .feed-column-heading span { color: #a4b0a7; }
 .feed-column > .post-card, .feed-column > .empty-feed, .feed-column > .feed-error { width: min(100%, 660px); margin-inline: auto; }
-.quick-composer { display: flex; min-height: 68px; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #e4e9e3; border-radius: 7px; color: #78857e; background: #fff; text-align: left; cursor: pointer; }
-.quick-composer img, .composer-identity img { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; object-fit: cover; }
-.quick-composer > span:nth-child(2) { flex: 1; font-size: 13px; }
-.composer-photo { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; color: #4f7658; background: #edf4e5; font-size: 19px; }
-.feed-section-heading { display: flex; align-items: center; gap: 9px; margin: 7px 2px 0; }
-.feed-section-heading h2 { margin: 0; color: #34443c; font-size: 14px; }
-.feed-section-heading span { display: grid; min-width: 22px; height: 22px; place-items: center; border-radius: 50%; color: #617267; background: #e8eee7; font-size: 10px; }
+.composer-identity img { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; object-fit: cover; }
 .empty-feed { display: grid; justify-items: center; padding: 42px 22px; border: 0; border-radius: 0; background: transparent; text-align: center; }
-.empty-mark { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; color: #45694d; background: #e8f2d9; font-size: 23px; }
 .empty-feed h2 { margin: 15px 0 6px; color: #233b30; font: 600 17px 'Space Grotesk', sans-serif; }
 .empty-feed p { max-width: 330px; margin: 0; color: #77847d; font-size: 12px; line-height: 1.6; }
-.text-action { margin-top: 15px; padding: 8px 0; border: 0; color: #416247; background: none; font-size: 12px; font-weight: 700; cursor: pointer; }
 .post-card { width: 100%; padding: 17px; border: 1px solid #e4e9e3; border-radius: 7px; background: #fff; box-shadow: none; }
 .post-card--media { overflow: hidden; padding: 0; }
 .post-card--media .post-header { padding: 14px 16px; }
@@ -642,33 +496,10 @@ textarea {
 .upload-label { color: #4f7658; font-size: 12px; font-weight: 600; cursor: pointer; }
 .publish-btn { padding: 10px 18px; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 12px; }
 .error-message { margin: 0; color: #a9463b; font-size: 12px; }
-
 @media (max-width: 700px) {
-  .page-container { display: block; min-width: 0; }
-  .navbar {
-    width: 100%;
-    height: auto;
-    min-height: 62px;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 8px 10px;
-    z-index: 1000;
-  }
-  .title { margin: 0; font-size: 1rem; }
-  .nav-links { width: auto; flex: 1; flex-direction: row; justify-content: center; gap: 2px; }
-  .nav-item { width: auto; padding: 8px 6px; font-size: .78rem; white-space: nowrap; }
-  .logout-btn { width: auto; margin: 0; padding: 8px; }
-  .logout-btn svg { width: 24px; height: 24px; }
-  .content { width: 100%; min-width: 0; margin: 0; padding: 82px 12px 90px; box-sizing: border-box; }
-  .posts-container { width: 100%; max-width: 500px; }
   .modal { width: calc(100vw - 24px); box-sizing: border-box; }
   .page-heading { align-items: flex-start; margin-bottom: 18px; }
   .page-heading h1 { font-size: 25px; }
-  .page-description { max-width: 260px; font-size: 11px; line-height: 1.5; }
-  .primary-action { width: 40px; min-width: 40px; justify-content: center; padding: 0; font-size: 20px; }
-  .primary-action span { display: none; }
-  .quick-composer { min-height: 60px; padding: 10px; }
-  .quick-composer img { width: 36px; height: 36px; flex-basis: 36px; }
   .feed-column { gap: 11px; }
   .post-card { padding: 13px; }
   .post-card--media { padding: 0; }
@@ -682,7 +513,6 @@ textarea {
   .add-comment { flex-wrap: wrap; }
   .add-comment input { flex: 1 1 180px; }
 }
-
 @media (max-width: 760px) {
   .feed-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 18px; border: 1px solid #dfe6dc; border-radius: 5px; background: #eaf0e9; }
   .feed-tabs button { min-width: 0; min-height: 38px; flex: 1; border: 0; border-radius: 3px; color: #617267; background: transparent; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
@@ -693,11 +523,6 @@ textarea {
   :global(html[data-theme="dark"]) .feed-tabs { border-color: #34423a; background: #141b17; }
   :global(html[data-theme="dark"]) .feed-tabs button { color: #a4b0a7; }
   :global(html[data-theme="dark"]) .feed-tabs button[aria-pressed="true"] { color: #e7eee8; background: #34423a; box-shadow: none; }
-}
-
-@media (min-width: 701px) and (max-width: 900px) {
-  .content { padding: 32px 24px; }
-  .posts-container { width: min(100%, 500px); }
 }
 </style>
 

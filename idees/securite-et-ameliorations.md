@@ -1,6 +1,6 @@
 # Sécurité et améliorations de l'application
 
-**Statut :** 🔧 points 1 à 4 codés (non testés, non publiés), point 5 à faire dans Cloudinary
+**Statut :** 🔧 priorités 1 à 4 en ligne ; signalement, RGPD et nettoyage codés (à tester et publier) ; point 5 à faire dans Cloudinary
 
 Basé sur la lecture du code uniquement. Je n'ai pas vu la console Firebase : je ne sais
 pas si App Check ou les restrictions de clé sont en place, ni quelles règles sont
@@ -34,12 +34,27 @@ affiché échappé, flux d'actualités limité à une liste de thèmes connus.
    modération si besoin. Rien à changer dans le code.
 
 ## À mettre en place ensuite
-- App Check, une limite de budget Firebase, restriction de la clé d'API par domaine.
-- Vérification de l'e-mail à l'inscription (limite les faux comptes).
-- Bouton de signalement et moyen de modérer.
-- RGPD : suppression de compte, mentions légales, politique de confidentialité.
-- Coût et performance : le fil ouvre jusqu'à 200 écouteurs Firestore pour 100 publications ;
+- ✅ Vérification de l'e-mail à l'inscription (bandeau masquable, non obligatoire pour l'instant).
+- ⏳ App Check, limite de budget Firebase, restriction de la clé d'API par domaine : à faire
+  dans la console Firebase / Google Cloud avant d'ouvrir l'appli à du vrai public.
+- ✅ **Signalement** (codé, à tester) : bouton « Signaler » sur les publications du fil, sur les
+  profils et dans la visionneuse de publication. Motifs : spam, harcèlement, inapproprié,
+  usurpation, autre. Un seul signalement par personne et par contenu. Les signalements sont
+  dans la console Firebase, collection `reports` (illisible depuis l'appli). Pas d'outil de
+  modération : c'est toi qui lis et qui supprimes à la main.
+- ✅ **RGPD** (codé, à tester) : page /confidentialite (texte de base à faire relire),
+  « Télécharger mes données » (JSON) et « Supprimer mon compte » dans Paramètres.
+- ⏳ Coût et performance : le fil ouvre jusqu'à 200 écouteurs Firestore pour 100 publications ;
   les images en base64 alourdissent les documents.
+
+### À faire de ton côté pour le RGPD
+- Ajouter le secret GitHub `VITE_CONTACT_EMAIL` (dépôt → Settings → Secrets and variables →
+  Actions) avec ton adresse de contact. Sans lui, la page dit « contacte l'administrateur ».
+- Relire le texte de la politique (âge minimum de 15 ans, durée de conservation des
+  signalements, liste des prestataires). C'est une base, pas un avis juridique.
+- Limite connue : la suppression de compte ne retire pas les messages envoyés, ni les
+  commentaires et likes laissés sur d'autres publications (les règles l'interdisent depuis
+  l'appli). Un effacement complet demande une Cloud Function (offre Blaze).
 
 ## Obligation de confirmer l'e-mail (à activer plus tard)
 Le bandeau de rappel existe, mais la confirmation n'est pas encore exigée : un compte non
@@ -58,13 +73,17 @@ n'ont pas confirmé leur adresse**, sinon ils ne pourraient plus publier. Une fo
 règle publiée, un utilisateur qui vient de confirmer doit se reconnecter (ou attendre
 environ une heure) pour que Firebase mette son jeton à jour.
 
-## Nettoyage
-- Point `/api/login` du serveur Express : inutile.
-- [mediaStorage.js](../src/utils/mediaStorage.js) : inutilisé.
-- CSS mort dans [Home.vue](../src/Views/Home.vue).
-- `npm test` ne tourne pas dans le déploiement ; le script de test des règles
-  (`scripts/check-messaging-rules.cjs`) n'est branché nulle part et demande l'émulateur Firebase.
-- Le déploiement toutes les 30 minutes consomme des minutes GitHub Actions : à surveiller si le dépôt est privé.
+## Nettoyage (fait)
+- ✅ Point `/api/login` du serveur Express supprimé.
+- ✅ `mediaStorage.js` supprimé.
+- ✅ CSS mort retiré de Home.vue, Login.vue et Inscription.vue.
+- ✅ `dist/` n'est plus suivi par git (il est reconstruit par le déploiement).
+- ✅ `npm test` tourne maintenant avant chaque déploiement.
+- Reste : `scripts/check-messaging-rules.cjs` (test des règles) n'est branché nulle part et
+  demande l'émulateur Firebase (Java). `apercu-double-flux.html` et `scripts/preview-news.js`
+  sont d'anciens aperçus probablement inutiles : à supprimer si tu confirmes.
+- Le déploiement toutes les 30 minutes consomme des minutes GitHub Actions : à surveiller
+  si le dépôt est privé.
 
 ## Mise en ligne (ordre important)
 1. Commit et push de l'appli, attendre la fin du déploiement GitHub Actions.

@@ -274,7 +274,7 @@ const connectWithGoogle = async () => {
             {{ isRegister ? "Se connecter" : "Créer un compte" }}
           </RouterLink>
         </p>
-        <p class="legal-note">En continuant, tu acceptes de garder les échanges respectueux.</p>
+        <p class="legal-note">En continuant, tu acceptes de garder les échanges respectueux. <RouterLink to="/confidentialite">Confidentialité</RouterLink></p>
       </div>
     </section>
   </main>
@@ -464,6 +464,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .switch-mode { margin: 20px 0 0; color: #68756e; text-align: center; font-size: 12px; }
 .switch-mode a { margin-left: 4px; color: #285d49; font-weight: 700; text-decoration: none; }
 .switch-mode a:hover { text-decoration: underline; }
+.legal-note a { color: inherit; text-decoration: underline; }
 .legal-note { margin: 24px 0 0; color: #9aa39c; text-align: center; font-size: 10px; }
 .mobile-brand { display: none; }
 

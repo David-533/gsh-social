@@ -1,0 +1,102 @@
+<script setup>
+import { computed } from "vue";
+import { useUserStore } from "../stores/userStore";
+
+const userStore = useUserStore();
+const backPath = computed(() => userStore.isLoggedIn ? "/parametres" : "/login");
+const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
+</script>
+
+<template>
+  <main class="privacy-page">
+    <RouterLink class="privacy-back" :to="backPath">← Retour</RouterLink>
+    <h1>Politique de confidentialité</h1>
+    <p class="privacy-date">Dernière mise à jour : 7 décembre 2026</p>
+
+    <section>
+      <h2>Qui es-tu en train d’utiliser ?</h2>
+      <p>SIO Social est un projet d’application sociale réalisé dans un cadre pédagogique (BTS SIO). Il est édité par son auteur, qui est responsable du traitement de tes données.</p>
+      <p>
+        Pour toute question ou pour exercer tes droits :
+        <a v-if="contactEmail" :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>
+        <span v-else>contacte l’administrateur de l’application.</span>
+      </p>
+    </section>
+
+    <section>
+      <h2>Les données que nous conservons</h2>
+      <ul>
+        <li><strong>Compte :</strong> adresse e-mail et mot de passe (le mot de passe est géré par Firebase Authentication, nous ne le voyons jamais), ou compte Google.</li>
+        <li><strong>Profil :</strong> pseudo, photo, bio et choix de profil privé ou public.</li>
+        <li><strong>Contenus :</strong> publications (texte, photos, vidéos), commentaires, « J’aime » et vues de tes publications.</li>
+        <li><strong>Relations :</strong> les membres que tu suis, qui te suivent, et ceux que tu bloques.</li>
+        <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres.</li>
+        <li><strong>Signalements :</strong> si tu signales un contenu, ton identifiant, le contenu concerné, le motif et tes précisions.</li>
+      </ul>
+      <p>Nous n’utilisons ni publicité, ni outil de mesure d’audience, ni cookie de suivi.</p>
+    </section>
+
+    <section>
+      <h2>À quoi servent ces données</h2>
+      <ul>
+        <li>Faire fonctionner le service : te connecter, afficher ton profil, tes publications et tes messages.</li>
+        <li>Assurer la sécurité et la modération : limiter les abus, traiter les signalements.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Qui les héberge ou les reçoit</h2>
+      <ul>
+        <li><strong>Google Firebase</strong> (authentification et base de données) : héberge ton compte, ton profil, tes publications et tes messages.</li>
+        <li><strong>Cloudinary</strong> : héberge les vidéos que tu publies.</li>
+        <li><strong>GitHub Pages</strong> : héberge le site.</li>
+        <li><strong>Google Fonts et Unsplash</strong> : fournissent les polices et l’image de la page de connexion, ce qui leur permet de voir ton adresse IP.</li>
+        <li><strong>Sources d’actualités</strong> (France 24, Le Monde et autres médias) : les images des articles sont chargées depuis leurs serveurs, et ouvrir un article te mène sur leur site.</li>
+      </ul>
+      <p>Certains de ces prestataires peuvent traiter des données en dehors de l’Union européenne.</p>
+    </section>
+
+    <section>
+      <h2>Ce qui reste sur ton appareil</h2>
+      <p>L’application enregistre dans ton navigateur ta session, ton thème clair ou sombre et quelques réglages. Ce ne sont pas des cookies de suivi, et tu peux les effacer en te déconnectant ou en vidant les données du site.</p>
+    </section>
+
+    <section>
+      <h2>Combien de temps</h2>
+      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements et ton pseudo sont effacés. Les signalements sont gardés le temps nécessaire à leur traitement.</p>
+      <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), ainsi que les commentaires et « J’aime » laissés sur les publications d’autres membres.</p>
+    </section>
+
+    <section>
+      <h2>Tes droits</h2>
+      <ul>
+        <li><strong>Accès et portabilité :</strong> Paramètres → « Télécharger mes données ».</li>
+        <li><strong>Rectification :</strong> Paramètres → « Modifier » ton profil.</li>
+        <li><strong>Effacement :</strong> Paramètres → « Supprimer mon compte ».</li>
+        <li><strong>Opposition, limitation ou question :</strong> écris-nous via le contact ci-dessus.</li>
+      </ul>
+      <p>Tu peux aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
+    </section>
+
+    <section>
+      <h2>Âge minimum</h2>
+      <p>Le service est réservé aux personnes de 15 ans ou plus.</p>
+    </section>
+  </main>
+</template>
+
+<style scoped>
+.privacy-page { max-width: 720px; margin: 0 auto; padding: 32px 20px 70px; color: #23332d; font-family: 'DM Sans', sans-serif; line-height: 1.65; }
+.privacy-back { color: #4c6852; font-size: 12px; font-weight: 600; text-decoration: none; }
+h1 { margin: 18px 0 4px; color: #19382f; font: 600 28px 'Space Grotesk', sans-serif; }
+.privacy-date { margin: 0 0 26px; color: #849087; font-size: 12px; }
+h2 { margin: 28px 0 8px; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
+p, li { font-size: 14px; }
+p { margin: 8px 0; }
+ul { margin: 8px 0; padding-left: 20px; }
+li { margin: 6px 0; }
+a { color: #2f6b4a; }
+:global(html[data-theme="dark"]) .privacy-page { color: #d9e3dc; }
+:global(html[data-theme="dark"]) .privacy-page h1, :global(html[data-theme="dark"]) .privacy-page h2 { color: #e7eee8; }
+:global(html[data-theme="dark"]) .privacy-page a { color: #b7d8b8; }
+</style>

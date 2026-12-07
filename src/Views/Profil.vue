@@ -21,6 +21,7 @@
           {{ isFollowing(displayedAccountId) ? "Abonné" : "Suivre" }}
         </button>
         <RouterLink v-if="!isOwnProfile" class="edit-profile-action" :to="{ path: '/messages', query: { to: displayedAccountId } }">Message</RouterLink>
+        <button v-if="!isOwnProfile" class="report-profile" type="button" @click="reportProfile">Signaler</button>
       </section>
     </header>
 
@@ -81,11 +82,13 @@
               <input v-model="newMediaComment" type="text" aria-label="Écrire un commentaire" placeholder="Ajouter un commentaire…" maxlength="300" />
               <button type="submit" :disabled="!newMediaComment.trim()">Envoyer</button>
             </form>
+            <button v-if="selectedMedia.authorId !== currentUid" class="delete-media" type="button" @click="reportMedia(selectedMedia)">Signaler cette publication</button>
             <button v-if="isOwnProfile && selectedMedia.authorId === currentUid" class="delete-media" type="button" @click="removeMedia(selectedMedia)">Supprimer cette publication</button>
           </div>
         </aside>
       </div>
     </div>
+    <ReportDialog :target="reportTarget" @close="reportTarget = null" />
   </main>
 </template>
 
@@ -94,6 +97,7 @@ import { computed, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { canViewProfilePosts } from "../utils/profileVisibility";
+import ReportDialog from "../components/ReportDialog.vue";
 import {
   addPostComment,
   createPost,
@@ -125,6 +129,13 @@ const followCounts = ref({ followers: 0, following: 0 });
 const following = ref(false);
 const mediaLoading = ref(true);
 const isUploading = ref(false);
+const reportTarget = ref(null);
+const reportProfile = () => {
+  reportTarget.value = { type: "profile", id: displayedAccountId.value, ownerId: displayedAccountId.value, label: `le profil de ${profile.value.pseudo}` };
+};
+const reportMedia = media => {
+  reportTarget.value = { type: "post", id: media.id, ownerId: media.authorId, label: "cette publication" };
+};
 const displayedAccountId = computed(() => String(route.params.memberId || currentUid));
 const isOwnProfile = computed(() => displayedAccountId.value === currentUid);
 
@@ -348,6 +359,8 @@ const removeMedia = async item => {
 </script>
 
 <style scoped>
+.report-profile { min-height: 36px; padding: 0 8px; border: 0; color: #849087; background: none; font-size: 11px; text-decoration: underline; cursor: pointer; }
+.report-profile:hover { color: #a64e43; }
 .profile-page { --profile-text: #111; }
 .profile-cover { overflow: hidden; border: 1px solid #e3e9e1; border-radius: 7px; background: #fff; }
 .cover-art { display: flex; height: 118px; align-items: flex-start; justify-content: flex-end; padding: 18px; color: rgba(255,255,255,.82); background-color: #315d49; background-image: linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,.06) 50%, transparent 50.5%), linear-gradient(45deg, transparent 49.5%, rgba(255,255,255,.05) 50%, transparent 50.5%); background-size: 30px 30px; }
