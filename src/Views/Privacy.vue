@@ -48,7 +48,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
       <h2>Qui les héberge ou les reçoit</h2>
       <ul>
         <li><strong>Google Firebase</strong> (authentification et base de données) : héberge ton compte, ton profil, tes publications et tes messages.</li>
-        <li><strong>Cloudinary</strong> : héberge les vidéos que tu publies.</li>
+        <li><strong>Cloudinary</strong> : héberge les photos et les vidéos que tu publies.</li>
         <li><strong>GitHub Pages</strong> : héberge le site.</li>
         <li><strong>Google Fonts et Unsplash</strong> : fournissent les polices et l’image de la page de connexion, ce qui leur permet de voir ton adresse IP.</li>
         <li><strong>Sources d’actualités</strong> (France 24, Le Monde et autres médias) : les images des articles sont chargées depuis leurs serveurs, et ouvrir un article te mène sur leur site.</li>
@@ -64,7 +64,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
     <section>
       <h2>Combien de temps</h2>
       <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements et ton pseudo sont effacés. Les signalements sont gardés 12 mois au maximum, le temps de les traiter.</p>
-      <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), ainsi que les commentaires et « J’aime » laissés sur les publications d’autres membres.</p>
+      <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), ainsi que les commentaires et « J’aime » laissés sur les publications d’autres membres. Les photos et vidéos hébergées chez Cloudinary peuvent aussi y rester après la suppression d’une publication ou de ton compte : écris-nous pour demander leur retrait.</p>
     </section>
 
     <section>
