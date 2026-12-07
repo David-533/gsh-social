@@ -454,7 +454,7 @@ video.post-image { width: 100%; }
 .comment-count:hover { color: #2f6b4a; }
 .post-image--open { cursor: pointer; }
 .post-image-wrapper--blur, .viewer-media--blur { position: relative; overflow: hidden; }
-.post-image-wrapper--blur::before, .viewer-media--blur::before { content: ""; position: absolute; inset: -30px; background: var(--media) center / cover no-repeat; filter: blur(26px) brightness(.75) saturate(1.15); }
+.post-image-wrapper--blur::before, .viewer-media--blur::before { content: ""; position: absolute; inset: -30px; background: var(--media) center / cover no-repeat; filter: blur(30px) brightness(.62) saturate(.8); }
 .post-image-wrapper--blur .post-image, .viewer-media--blur > img { position: relative; z-index: 1; }
 
 .post-viewer { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 20px; background: rgba(10,18,13,.78); }
