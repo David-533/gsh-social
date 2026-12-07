@@ -1,0 +1,14 @@
+# Idées pour l'application
+
+Classées de la plus importante à la moins importante.
+Statut : 💡 idée · 🔧 en cours · ✅ fait
+
+| # | Idée | Type | Pourquoi à cet endroit | Statut |
+|---|---|---|---|---|
+| 1 | [Sécurité et améliorations](securite-et-ameliorations.md) | Correction | Des données privées (e-mails) sont exposées et des règles sont trop ouvertes. À faire avant d'ajouter quoi que ce soit | 💡 |
+| 2 | [Bouton "Créer une publication" et page Communauté](publier-depuis-la-navbar.md) | Correction / amélioration | Défaut visible dès l'usage : on publie sans voir son post | 💡 |
+| 3 | [Photos dans les messages](groupes-et-photos-messages.md) (partie 1) | Fonctionnalité | Petit effort, gros effet sur l'usage | 💡 |
+| 4 | [Bandeau d'annonces](annonces-bandeau.md) | Fonctionnalité | Simple, utile, et te démarque | 💡 |
+| 5 | [Groupes de discussion](groupes-et-photos-messages.md) (partie 2) | Fonctionnalité | Gros chantier : demande de refaire la messagerie | 💡 |
+
+Les points 1 et 2 sont des corrections de l'existant. À partir du 3, ce sont des nouveautés.

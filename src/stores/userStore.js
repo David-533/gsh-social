@@ -18,17 +18,21 @@ const accountStorageId = account => {
 
 const COMMUNITY_KEY = "sio:community:members";
 
-const readAccounts = () => {
-  const storedAccounts = readStoredValue("users", []);
-  const accounts = Array.isArray(storedAccounts)
-    ? storedAccounts.filter(account => account && typeof account === "object")
-    : [];
-  const legacyAccount = readStoredValue("user", null);
-  if (legacyAccount?.pseudo && legacyAccount?.password && !accounts.some(account => account.email === legacyAccount.email)) {
-    accounts.push(legacyAccount);
+// Anciens comptes locaux : ils stockaient des mots de passe en clair dans le navigateur.
+// L'authentification passe maintenant uniquement par Firebase, on supprime ces données.
+const purgeLegacyCredentials = () => {
+  try {
+    localStorage.removeItem("users");
+    const current = JSON.parse(localStorage.getItem("user"));
+    if (current && "password" in current) {
+      delete current.password;
+      localStorage.setItem("user", JSON.stringify(current));
+    }
+  } catch {
+    // stockage indisponible ou illisible : rien à nettoyer
   }
-  return accounts;
 };
+purgeLegacyCredentials();
 
 export const useUserStore = defineStore("user", {
   state: () => ({
@@ -37,25 +41,6 @@ export const useUserStore = defineStore("user", {
   }),
 
   actions: {
-    findLegacyAccount(identifier, password) {
-      const normalizedIdentifier = identifier.trim().toLowerCase();
-      return readAccounts().find(candidate =>
-        (candidate.email?.toLowerCase() === normalizedIdentifier || candidate.pseudo?.toLowerCase() === normalizedIdentifier)
-        && candidate.password === password
-      );
-    },
-
-    removeLegacyAccount(email) {
-      const users = readStoredValue("users", []);
-      if (Array.isArray(users)) {
-        const remaining = users.filter(account => account.email?.toLowerCase() !== email.toLowerCase());
-        if (remaining.length) localStorage.setItem("users", JSON.stringify(remaining));
-        else localStorage.removeItem("users");
-      }
-      const current = readStoredValue("user", null);
-      if (current?.email?.toLowerCase() === email.toLowerCase()) localStorage.removeItem("user");
-    },
-
     loginWithGoogle(profile) {
       const account = {
         id: profile.uid || profile.email.trim().toLowerCase(),

@@ -35,20 +35,38 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/users/$(secondUid)/following/$(firstUid));
     }
 
+    // Profil public : l'e-mail n'y figure plus (il est lisible par tous les membres connectés).
+    function validProfile(data) {
+      return data.keys().hasOnly([
+          'pseudo', 'usernameLower', 'photo', 'bio', 'profilePublic', 'createdAt', 'updatedAt'
+        ])
+        && data.pseudo is string
+        && data.pseudo.size() >= 3
+        && data.pseudo.size() <= 32
+        && data.usernameLower is string
+        && data.photo is string
+        && data.photo.size() <= 300000
+        && data.get('profilePublic', true) is bool;
+    }
+
+    // usernameLower doit correspondre au pseudo, et pour les pseudos simples (sans caractère
+    // encodé dans l'identifiant de réservation) la réservation doit appartenir à l'utilisateur.
+    function validUsername(data) {
+      return data.pseudo.lower() == data.usernameLower
+        && (data.usernameLower.matches(".*[^a-z0-9._~*!()'-].*")
+          || getAfter(/databases/$(database)/documents/usernameReservations/$(data.usernameLower)).data.uid == request.auth.uid);
+    }
+
     match /users/{uid} {
       allow read: if signedIn();
-      allow create, update: if owns(uid)
-        && request.resource.data.keys().hasOnly([
-          'pseudo', 'usernameLower', 'email', 'photo', 'bio', 'profilePublic', 'createdAt', 'updatedAt'
-        ])
-        && request.resource.data.pseudo is string
-        && request.resource.data.pseudo.size() >= 3
-        && request.resource.data.pseudo.size() <= 32
-        && request.resource.data.usernameLower is string
-        && request.resource.data.photo is string
-        && request.resource.data.photo.size() <= 300000
-        && request.resource.data.get('profilePublic', true) is bool
-        && request.resource.data.email == request.auth.token.email;
+      allow create: if owns(uid)
+        && validProfile(request.resource.data)
+        && validUsername(request.resource.data);
+      allow update: if owns(uid)
+        && validProfile(request.resource.data)
+        && ((request.resource.data.pseudo == resource.data.pseudo
+            && request.resource.data.usernameLower == resource.data.usernameLower)
+          || validUsername(request.resource.data));
       allow delete: if owns(uid);
 
       match /following/{targetUid} {
@@ -146,17 +164,29 @@ service cloud.firestore {
       }
     }
 
+    function reservedUsername(key) {
+      return key in ['admin', 'administrateur', 'administrator', 'moderateur', 'modo', 'support',
+        'cercle', 'sio', 'sio-social', 'system', 'root', 'staff', 'officiel', 'equipe'];
+    }
+
+    // L'identifiant du document est le pseudo en minuscules encodé (encodeURIComponent) :
+    // s'il ne contient aucun caractère encodé (« % »), il doit être égal à usernameLower.
+    function validReservation(key, data) {
+      return data.uid == request.auth.uid
+        && data.keys().hasOnly(['uid', 'usernameLower'])
+        && data.usernameLower is string
+        && data.usernameLower.size() >= 3
+        && data.usernameLower.size() <= 32
+        && (key.matches('.*%.*') || data.usernameLower == key);
+    }
+
     match /usernameReservations/{usernameKey} {
       allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'usernameLower'])
-        && request.resource.data.usernameLower is string
-        && request.resource.data.usernameLower.size() >= 3
-        && request.resource.data.usernameLower.size() <= 32;
+      allow create: if signedIn()
+        && !reservedUsername(usernameKey)
+        && validReservation(usernameKey, request.resource.data);
       allow update: if signedIn() && resource.data.uid == request.auth.uid
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'usernameLower'])
-        && request.resource.data.usernameLower is string;
+        && validReservation(usernameKey, request.resource.data);
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
@@ -166,17 +196,30 @@ service cloud.firestore {
         && request.resource.data.authorId == request.auth.uid
         && request.resource.data.authorName is string
         && request.resource.data.text is string
+        && request.resource.data.authorName.size() <= 64
+        && request.resource.data.authorPhoto is string
+        && request.resource.data.authorPhoto.size() <= 300000
         && request.resource.data.text.size() <= 5000
+        && request.resource.data.mediaUrl is string
         && request.resource.data.mediaUrl.size() <= 700000
+        && request.resource.data.mediaType in ['', 'image', 'video']
+        && request.resource.data.mediaPath is string
+        && request.resource.data.createdAt == request.time
         && request.resource.data.surface in ['feed', 'profile']
         && request.resource.data.keys().hasOnly([
           'authorId', 'authorName', 'authorPhoto', 'text', 'mediaUrl', 'mediaType', 'mediaPath', 'surface', 'createdAt'
         ]);
-      allow update, delete: if signedIn() && resource.data.authorId == request.auth.uid;
+      // L'auteur ne peut modifier que le texte (pas l'auteur, le média, ni la date).
+      allow update: if signedIn() && resource.data.authorId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 5000;
+      allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
 
       match /likes/{uid} {
         allow read: if canReadPost(postId);
         allow create: if canReadPost(postId) && owns(uid) && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
           && !exists(/databases/$(database)/documents/posts/$(postId)/likes/$(uid));
         allow delete: if owns(uid);
         allow update: if false;
@@ -185,11 +228,16 @@ service cloud.firestore {
       match /comments/{commentId} {
         allow read: if canReadPost(postId);
         allow create: if canReadPost(postId)
+          && request.resource.data.keys().hasOnly(['authorId', 'authorName', 'authorPhoto', 'text', 'createdAt'])
           && request.resource.data.authorId == request.auth.uid
           && request.resource.data.authorName is string
+          && request.resource.data.authorName.size() <= 64
+          && request.resource.data.authorPhoto is string
+          && request.resource.data.authorPhoto.size() <= 300000
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
-          && request.resource.data.text.size() <= 1000;
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt == request.time;
         allow update: if false;
         allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
       }

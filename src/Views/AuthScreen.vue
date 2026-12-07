@@ -99,18 +99,7 @@ const handleSubmit = async () => {
     }
     loading.value = true;
     try {
-      const legacyAccount = userStore.findLegacyAccount(email.value.trim(), password.value);
-      const loginEmail = email.value.trim().includes("@") ? email.value.trim().toLowerCase() : legacyAccount?.email;
-      if (!loginEmail) throw new Error("Identifiants incorrects.");
-      let credential;
-      try {
-        credential = await signInWithEmailAndPassword(auth, loginEmail, password.value);
-      } catch (firebaseLoginError) {
-        if (firebaseLoginError.code !== "auth/user-not-found" || !legacyAccount) throw firebaseLoginError;
-        credential = await createUserWithEmailAndPassword(auth, loginEmail, password.value);
-        await updateProfile(credential.user, { displayName: legacyAccount.pseudo });
-        userStore.removeLegacyAccount(loginEmail);
-      }
+      const credential = await signInWithEmailAndPassword(auth, email.value.trim().toLowerCase(), password.value);
       const profile = await ensureUserProfile(credential.user);
       userStore.setSession({ ...profile, provider: credential.user.providerData.some(provider => provider.providerId === "password") ? "password" : "google" });
     } catch (loginError) {

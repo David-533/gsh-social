@@ -2,6 +2,7 @@ import {
   addDoc,
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -41,7 +42,12 @@ const usernameReference = pseudo => doc(db, "usernameReservations", usernameKey(
 export const ensureUserProfile = async (firebaseUser, requestedPseudo = "") => {
   const profileRef = userReference(firebaseUser.uid);
   const profileSnapshot = await getDoc(profileRef);
-  if (profileSnapshot.exists()) return { id: firebaseUser.uid, uid: firebaseUser.uid, ...profileSnapshot.data() };
+  if (profileSnapshot.exists()) {
+    // L'e-mail ne doit plus être stocké dans le profil public : on le retire des anciens profils.
+    const { email: legacyEmail, ...publicProfile } = profileSnapshot.data();
+    if (legacyEmail !== undefined) updateDoc(profileRef, { email: deleteField() }).catch(() => {});
+    return { id: firebaseUser.uid, uid: firebaseUser.uid, ...publicProfile, email: firebaseUser.email || "" };
+  }
 
   const pseudo = requestedPseudo.trim() || firebaseUser.displayName || firebaseUser.email?.split("@")[0] || "Membre";
   const normalizedPseudo = pseudo.toLocaleLowerCase("fr-FR");
@@ -49,7 +55,6 @@ export const ensureUserProfile = async (firebaseUser, requestedPseudo = "") => {
   const profile = {
     pseudo,
     usernameLower: normalizedPseudo,
-    email: firebaseUser.email || "",
     photo: firebaseUser.photoURL || "",
     bio: "",
     profilePublic: true,
@@ -66,7 +71,7 @@ export const ensureUserProfile = async (firebaseUser, requestedPseudo = "") => {
     transaction.set(profileRef, profile);
   });
 
-  return { id: firebaseUser.uid, uid: firebaseUser.uid, ...profile };
+  return { id: firebaseUser.uid, uid: firebaseUser.uid, ...profile, email: firebaseUser.email || "" };
 };
 
 export const updateUserProfile = async (uid, changes) => {
@@ -95,6 +100,7 @@ export const updateUserProfile = async (uid, changes) => {
       ...changes,
       pseudo: nextPseudo,
       usernameLower: nextLower,
+      email: deleteField(),
       updatedAt: serverTimestamp(),
     }, { merge: true });
   });
@@ -128,17 +134,9 @@ export const subscribeUserProfile = (uid, callback, onError) => onSnapshot(
 
 export const updateProfileVisibility = (uid, profilePublic) => updateDoc(userReference(uid), {
   profilePublic,
+  email: deleteField(),
   updatedAt: serverTimestamp(),
 });
-
-export const resolveLoginEmail = async identifier => {
-  const normalized = identifier.trim().toLocaleLowerCase("fr-FR");
-  if (normalized.includes("@")) return normalized;
-  const reservation = await getDoc(usernameReference(normalized));
-  if (!reservation.exists()) return null;
-  const profile = await getDoc(userReference(reservation.data().uid));
-  return profile.exists() ? profile.data().email || null : null;
-};
 
 export const subscribeFeed = (currentUid, callback, onError) => {
   const feedQuery = query(
