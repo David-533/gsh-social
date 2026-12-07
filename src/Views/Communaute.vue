@@ -53,7 +53,7 @@
           </div>
         </header>
 
-        <div v-if="post.mediaUrl" class="post-image-wrapper">
+        <div v-if="post.mediaUrl" class="post-image-wrapper" :class="{ 'post-image-wrapper--blur': canBlur(post) }" :style="blurStyle(post)">
           <video v-if="post.mediaType === 'video'" :src="post.mediaUrl" class="post-image" controls playsinline preload="metadata"></video>
           <img v-else :src="post.mediaUrl" :alt="`Publication de ${post.authorName}`" class="post-image post-image--open" @click="openPost(post)" />
         </div>
@@ -78,7 +78,7 @@
     <div v-if="openedPost" class="post-viewer" role="dialog" aria-modal="true" aria-label="Publication et commentaires" @click.self="closePost">
       <div class="viewer-panel" :class="{ 'viewer-panel--media': openedPost.mediaUrl }">
         <button class="viewer-close" type="button" aria-label="Fermer" @click="closePost">×</button>
-        <div v-if="openedPost.mediaUrl" class="viewer-media">
+        <div v-if="openedPost.mediaUrl" class="viewer-media" :class="{ 'viewer-media--blur': canBlur(openedPost) }" :style="blurStyle(openedPost)">
           <video v-if="openedPost.mediaType === 'video'" :src="openedPost.mediaUrl" controls playsinline></video>
           <img v-else :src="openedPost.mediaUrl" :alt="`Publication de ${openedPost.authorName}`" />
         </div>
@@ -116,6 +116,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import ReportDialog from "../components/ReportDialog.vue";
+import { photoThumbnail } from "../services/cloudinary";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import {
   addPostComment,
@@ -173,6 +174,11 @@ let postViewObserver = null;
 let noticeTimer = null;
 
 const isMine = post => post.authorId === myUid;
+
+// Fond flou : la photo elle-même, agrandie et floutée, remplit les bandes autour d'une photo qui ne
+// couvre pas toute la zone. Pour les vidéos (et les anciennes photos stockées en data URL), le fond reste uni.
+const canBlur = post => post?.mediaType !== "video" && /^https?:/.test(post?.mediaUrl || "");
+const blurStyle = post => canBlur(post) ? { "--media": `url("${photoThumbnail(post.mediaUrl, 240)}")` } : null;
 const toggleMenu = postId => { openMenuId.value = openMenuId.value === postId ? "" : postId; };
 const closeMenu = () => { openMenuId.value = ""; };
 const onEscape = event => { if (event.key === "Escape") { closeMenu(); closePost(); } };
@@ -447,6 +453,9 @@ video.post-image { width: 100%; }
 .comment-count svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .comment-count:hover { color: #2f6b4a; }
 .post-image--open { cursor: pointer; }
+.post-image-wrapper--blur, .viewer-media--blur { position: relative; overflow: hidden; }
+.post-image-wrapper--blur::before, .viewer-media--blur::before { content: ""; position: absolute; inset: -30px; background: var(--media) center / cover no-repeat; filter: blur(26px) brightness(.75) saturate(1.15); }
+.post-image-wrapper--blur .post-image, .viewer-media--blur > img { position: relative; z-index: 1; }
 
 .post-viewer { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 20px; background: rgba(10,18,13,.78); }
 .viewer-panel { position: relative; display: grid; width: min(100%, 520px); max-height: 92svh; overflow: hidden; border-radius: 10px; background: #fff; }
