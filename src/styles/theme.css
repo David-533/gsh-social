@@ -189,3 +189,7 @@ html[data-theme="dark"] .separator::after { background: var(--dark-border); }
 html[data-theme="dark"] .separator { color: var(--dark-muted); }
 html[data-theme="dark"] .mobile-brand { color: var(--dark-text); }
 html[data-theme="dark"] .social-shell .notification-badge { color: #fff; background: #d65b54; }
+
+/* Barre de défilement de la page masquée (le défilement reste actif) */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
