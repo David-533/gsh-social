@@ -27,6 +27,31 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Apple a vendu la première place de l&#8217;App Store à de fausses applis qui volaient des comptes Facebook</title>
+		<link>https://www.01net.com/actualites/apple-a-vendu-la-premiere-place-de-lapp-store-a-de-fausses-applis-qui-volaient-des-comptes-facebook.html</link>
+					<comments>https://www.01net.com/actualites/apple-a-vendu-la-premiere-place-de-lapp-store-a-de-fausses-applis-qui-volaient-des-comptes-facebook.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 17:02:40 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[App Store]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[arnaque]]></category>
+		<category><![CDATA[Facebook]]></category>
+		<category><![CDATA[Meta]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387306</guid>
+
+					<description><![CDATA[Un chercheur en sécurité a découvert 19 fausses versions de Meta Ads Manager sur l'App Store, validées par Apple en moins de deux semaines. Deux d'entre elles s'affichaient même en publicité au-dessus de l'application officielle.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/11/app-store-logo-icone-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/app-store-logo-icone-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/11/app-store-logo-icone-1344x896.jpg" type="image/jpeg" length="722899" />
+	</item>
+		<item>
 		<title>Chrome va bientôt bloquer des milliers de sites web, on vous explique pourquoi</title>
 		<link>https://www.01net.com/actualites/chrome-va-bientot-bloquer-des-milliers-de-sites-web-on-vous-explique-pourquoi.html</link>
 					<comments>https://www.01net.com/actualites/chrome-va-bientot-bloquer-des-milliers-de-sites-web-on-vous-explique-pourquoi.html#respond</comments>
@@ -662,33 +687,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva192012801-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva192012801-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva192012801-1344x896.jpg" type="image/jpeg" length="79644" />
-	</item>
-		<item>
-		<title>J’ai installé macOS dans Windows 11, et c’est étonnement facile</title>
-		<link>https://www.01net.com/astuces/jai-installe-macos-dans-windows-11-et-cest-etonnement-facile.html</link>
-					<comments>https://www.01net.com/astuces/jai-installe-macos-dans-windows-11-et-cest-etonnement-facile.html#respond</comments>
-		
-		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
-		<pubDate>Sun, 06 Dec 2026 11:00:01 +0000</pubDate>
-				<category><![CDATA[macOS]]></category>
-		<category><![CDATA[Windows]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[hackintosh]]></category>
-		<category><![CDATA[MacOS]]></category>
-		<category><![CDATA[reims-go]]></category>
-		<category><![CDATA[virtualisation]]></category>
-		<category><![CDATA[windows 11]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1386234</guid>
-
-					<description><![CDATA[Utiliser le système d’exploitation d’Apple sans posséder un Mac et sans avoir de connaissances techniques particulières est désormais possible. Une nouvelle application permet d’installer une machine virtuelle de macOS dans Windows 11 en quelques clics. Voici comment procéder.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Windows-11-Apple-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Windows-11-Apple-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Windows-11-Apple-1344x896.jpg" type="image/jpeg" length="432864" />
 	</item>
 	</channel>
 </rss>

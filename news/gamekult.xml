@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 17:32:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 18:05:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/gran-turismo-7-la-mise-a-jour-spec-iv-arrive-le-10-decembre-pendant-que-kazunori-yamauchi-prepare-un-nouveau-concept-pour-gt8-3050873355.html]]></guid>
+                                            <title><![CDATA[Gran Turismo 7 : la mise à jour Spec IV arrive le 10 décembre, pendant que Kazunori Yamauchi prépare « un nouveau concept » pour GT8]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/gran-turismo-7-la-mise-a-jour-spec-iv-arrive-le-10-decembre-pendant-que-kazunori-yamauchi-prepare-un-nouveau-concept-pour-gt8-3050873355.html</link>
+                    <pubDate>Mon, 07 Dec 2026 18:05:00 +0100</pubDate>
+                    <description><![CDATA[Sony Interactive Entertainment et Polyphony Digital ont profité des finales mondiales des GT World Series à Tokyo pour lever le voile sur la bande-annonce de la deuxième partie de la mise à jour Spec IV, qui sera disponible le 10 décembre dans Gran Turismo 7.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873355/gran-turismo-7-ca6cb410__930_300__0-338-3840-1572.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873355/gran-turismo-7-ca6cb410__800_800__798-0-2958-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/devolver-devoile-basalt-the-cursed-vein-un-match-3-hante-dans-une-mine-en-delire-3050873353.html]]></guid>
                                             <title><![CDATA[Devolver dévoile Basalt : The Cursed Vein, un « match-3 hanté » dans une mine en délire]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -598,18 +609,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873317/les-boucliers-de-quetzalcoatl-reforged-0790d590__930_300__541-89-2000-561.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873317/les-boucliers-de-quetzalcoatl-reforged-0790d590__800_800__967-87-1696-816.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/cronos-lazarus-ressuscite-juste-a-moitie-3050873309.html]]></guid>
-                                            <title><![CDATA[Tournez manette - Cronos : Lazarus, ressuscité juste à moitié]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/cronos-lazarus-ressuscite-juste-a-moitie-3050873309.html</link>
-                    <pubDate>Thu, 03 Dec 2026 15:00:00 +0100</pubDate>
-                    <description><![CDATA[À la Gamescom 2026, le studio Bloober Team comparait directement l'extension Cronos : Lazarus au monument de l'action-horreur Resident Evil 4 (c'était dans notre preview). Belle inspiration, n'est-ce pas ? C'était pour dire que le DLC serait certes bourré d'action mais pas moins flippant ni plus facile. Ça, c'était la note d'intention. Depuis, le réel est survenu, et c'est quand même un gros bâton dans les roues de ce prologue, qui n'atteint clairement pas ses riches ambitions. Attention, cette critique contient des spoilers sur l'histoire principale, qui est considérée comme acquise au lancement du DLC !
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873309/cronos-lazarus-cda3f2ae__930_300__0-126-1920-746.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873309/cronos-lazarus-cda3f2ae__800_800__162-0-1242-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
