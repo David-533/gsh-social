@@ -63,7 +63,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Combien de temps</h2>
-      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements et ton pseudo sont effacés. Les signalements sont gardés le temps nécessaire à leur traitement.</p>
+      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements et ton pseudo sont effacés. Les signalements sont gardés 12 mois au maximum, le temps de les traiter.</p>
       <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), ainsi que les commentaires et « J’aime » laissés sur les publications d’autres membres.</p>
     </section>
 

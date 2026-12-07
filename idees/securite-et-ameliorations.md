@@ -2,13 +2,12 @@
 
 **Statut :** 🔧 en cours. Le reste est fait et en ligne (voir l'historique git pour le détail).
 
-## À faire de ton côté (rapide)
-- **Cloudinary :** limiter le préréglage d'envoi (Settings → Upload → ton préréglage). Aujourd'hui
-  il est public (`unsigned`) : n'importe qui peut envoyer des fichiers sur ton compte. À limiter :
-  formats (image / vidéo), taille maximale, dossier imposé, modération si besoin.
-- **Relire la page de confidentialité** ([Privacy.vue](../src/Views/Privacy.vue)) : âge minimum de
-  15 ans, durée de conservation des signalements, liste des prestataires. C'est une base, pas un
-  avis juridique.
+## À faire de ton côté
+- **Surveiller le quota Cloudinary** (forfait gratuit, préréglage `sio-social-videos` limité à
+  mp4/mov/webm). Les vidéos sont limitées à 25 Mo côté appli. Si l'appli grandit : limiter la durée
+  ou changer d'hébergeur (l'envoi vidéo est isolé dans `socialService.js`).
+- **Page de confidentialité** : relue. Quand App Check sera activé, y ajouter Google reCAPTCHA
+  dans la liste des prestataires. C'est une base, pas un avis juridique.
 
 ## Avant d'ouvrir l'appli à du vrai public
 - **App Check** (Firebase) : le code est prêt (`src/firebase.js`), inactif sans clé. Reste à faire :
