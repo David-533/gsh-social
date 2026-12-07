@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Mon, 07 Dec 2026 13:15:16 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 14:01:44 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,35 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Meta lance Muse en France : on a testé l&#8217;agent IA qui impressionne les États-Unis</title>
+		<link>https://www.numerama.com/tech/2394503-meta-lance-muse-en-france-on-a-teste-lagent-ia-qui-impressionne-les-etats-unis.html</link>
+					<comments>https://www.numerama.com/tech/2394503-meta-lance-muse-en-france-on-a-teste-lagent-ia-qui-impressionne-les-etats-unis.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 14:00:15 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[Meta]]></category>
+		<category><![CDATA[Meta Muse]]></category>
+		<category><![CDATA[Numerama Plus]]></category>
+		<category><![CDATA[OpenAI dots]]></category>
+		<category><![CDATA[WhatsApp]]></category>
+		<guid>https://www.numerama.com/tech/2394503-meta-lance-muse-en-france-on-a-teste-lagent-ia-qui-impressionne-les-etats-unis.html</guid>
+
+					<description><![CDATA[
+Quelques jours après OpenAI et ses dots, Meta lance Muse en France. Le service prend la forme d'un assistant qui vous envoie des messages et utilise vos applications à votre place. Meta a plusieurs avantages sur la concurrence : un Muse peut accéder à vos mails, iMessage ou WhatsApp sans passer par des connecteurs MCP, est directement joignable via WhatsApp et, surtout, fonctionne sans abonnement payant.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/muse.jpg?resize=1200,675&key=a544865b" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Quelques jours après OpenAI et ses dots, Meta lance Muse en France. Le service prend la forme d'un assistant qui vous envoie des messages et utilise vos applications à votre place. Meta a plusieurs avantages sur la concurrence : un Muse peut accéder à vos mails, iMessage ou WhatsApp sans passer par des connecteurs MCP, est directement joignable via WhatsApp et, surtout, fonctionne sans abonnement payant.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2394503-meta-lance-muse-en-france-on-a-teste-lagent-ia-qui-impressionne-les-etats-unis.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Avengers Doomsday : ce personnage que tout le monde pensait abandonné devrait revenir</title>
 		<link>https://www.numerama.com/pop-culture/2394403-un-heros-quon-croyait-abandonne-a-lair-de-revenir-dans-avengers-doomsday.html</link>
 					<comments>https://www.numerama.com/pop-culture/2394403-un-heros-quon-croyait-abandonne-a-lair-de-revenir-dans-avengers-doomsday.html#respond</comments>
@@ -43,7 +72,7 @@
 					<description><![CDATA[
 À moins de deux semaines de la sortie d’Avengers : Doomsday en salles, la fiche IMDb du film crédite une doublure cascade d’Oscar Isaac déjà employée sur la série Moon Knight. Absent en prise de vues réelles depuis la fin de sa série sur Disney+, en mai 2022, le justicier pourrait revenir dans le prochain blockbuster des frères Russo.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-07-a-141312.png?resize=1200,675&key=7432721a" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-07-a-141312.png?resize=1200,675&key=7432721a" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 À moins de deux semaines de la sortie d’Avengers : Doomsday en salles, la fiche IMDb du film crédite une doublure cascade d’Oscar Isaac déjà employée sur la série Moon Knight. Absent en prise de vues réelles depuis la fin de sa série sur Disney+, en mai 2022, le justicier pourrait revenir dans le prochain blockbuster des frères Russo.
 </p>]]></content:encoded>
 					
@@ -426,36 +455,6 @@ Les RayNeo iO sont des lunettes de réalité augmentée qui affichent les répon
 </p>
 ]]></content:encoded>
 					
-		
-		
-			</item>
-		<item>
-		<title>9,3 de gravité : des hackers exploitent une faille Exchange et obligent Microsoft à réactiver une protection bannie en juillet</title>
-		<link>https://www.numerama.com/cyberguerre/2394129-93-de-gravite-des-hackers-exploitent-une-faille-exchange-et-obligent-microsoft-a-reactiver-une-protection-bannie-en-juillet.html</link>
-					<comments>https://www.numerama.com/cyberguerre/2394129-93-de-gravite-des-hackers-exploitent-une-faille-exchange-et-obligent-microsoft-a-reactiver-une-protection-bannie-en-juillet.html#respond</comments>
-		
-		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 09:35:34 +0000</pubDate>
-				<category><![CDATA[Cybercriminalité]]></category>
-		<category><![CDATA[Cyberguerre]]></category>
-		<category><![CDATA[Entreprise]]></category>
-		<category><![CDATA[Sécurité informatique B2B]]></category>
-		<category><![CDATA[email]]></category>
-		<category><![CDATA[faille]]></category>
-		<category><![CDATA[Hacker]]></category>
-		<category><![CDATA[Microsoft]]></category>
-		<category><![CDATA[Outlook]]></category>
-		<guid>https://www.numerama.com/cyberguerre/2394129-93-de-gravite-des-hackers-exploitent-une-faille-exchange-et-obligent-microsoft-a-reactiver-une-protection-bannie-en-juillet.html</guid>
-
-					<description><![CDATA[
-Microsoft a signalé dimanche 6 décembre 2026 une faille dans Outlook Web Access, l'interface webmail d'Exchange Server, que des attaquants exploitent déjà.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/banque-populaire-8.png?resize=1200,675&key=f7086c44" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Microsoft a signalé dimanche 6 décembre 2026 une faille dans Outlook Web Access, l'interface webmail d'Exchange Server, que des attaquants exploitent déjà.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/cyberguerre/2394129-93-de-gravite-des-hackers-exploitent-une-faille-exchange-et-obligent-microsoft-a-reactiver-une-protection-bannie-en-juillet.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 			</item>
