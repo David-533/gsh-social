@@ -10,6 +10,14 @@
   dans la liste des prestataires. C'est une base, pas un avis juridique.
 
 ## Avant d'ouvrir l'appli à du vrai public
+- **Faire le ménage des données de test** (en dernier, quand les améliorations sont finies) :
+  - Authentication → Users : supprimer les comptes de test.
+  - Firestore : supprimer leurs documents dans `users`, `usernameReservations`, `posts`,
+    `conversations` (et messages) et tous les `reports` de test. Supprimer un compte dans
+    Authentication n'efface pas ses données.
+  - Cloudinary : vider le dossier `sio-social` des vidéos de test.
+  - Après le lancement : supprimer les signalements traités, et au plus tard 12 mois après leur
+    création (promesse de la page de confidentialité).
 - **App Check** (Firebase) : le code est prêt (`src/firebase.js`), inactif sans clé. Reste à faire :
   1. créer une clé reCAPTCHA v3 (google.com/recaptcha/admin) pour `david-533.github.io`,
      `projet-sio-83c18.firebaseapp.com` et `localhost` ;
@@ -54,8 +62,6 @@
 ## Nettoyage restant
 - [scripts/check-messaging-rules.cjs](../scripts/check-messaging-rules.cjs) (test des règles de la
   messagerie) n'est branché nulle part et demande l'émulateur Firebase (Java).
-- `apercu-double-flux.html` et `scripts/preview-news.js` sont d'anciens aperçus probablement inutiles :
-  à supprimer si tu confirmes.
 - Les pages d'aperçu `/apercu-actualites` et `/apercu-mobile` n'existent qu'en mode développement :
   à retirer quand tu n'en auras plus besoin.
 
