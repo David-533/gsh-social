@@ -393,7 +393,9 @@ const formatPostDate = value => {
 .post-card--media .post-text { margin: 0; padding: 14px 16px 0; }
 .post-image-wrapper { display: grid; max-height: 78svh; place-items: center; overflow: hidden; margin-top: 10px; border-radius: 5px; background: #f0f3ef; }
 .post-card--media .post-image-wrapper { margin: 0; border-radius: 0; background: #111713; }
-.post-image { display: block; width: 100%; height: auto; max-height: min(78svh, 720px); object-fit: contain; }
+/* Une photo n'est jamais agrandie au-delà de sa taille réelle (sinon elle devient floue sur grand écran). */
+.post-image { display: block; width: auto; max-width: 100%; height: auto; max-height: min(78svh, 720px); object-fit: contain; }
+video.post-image { width: 100%; }
 .post-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 11px 0 4px; border-top: 1px solid #edf0ec; }
 .post-card--media .post-actions { margin: 0 16px; }
 .like-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; border: 0; color: #64736a; background: none; font-size: 11px; cursor: pointer; }

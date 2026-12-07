@@ -400,6 +400,7 @@ const removeMedia = async item => {
 .media-viewer-panel { position: relative; display: grid; width: min(100%, 1120px); height: min(82svh, 760px); grid-template-columns: minmax(0, 1fr) 330px; overflow: hidden; border-radius: 7px; background: #fff; }
 .viewer-media { display: grid; min-width: 0; min-height: 0; place-items: center; background: #101411; }
 .viewer-media > img, .viewer-media > video { display: block; width: 100%; height: 100%; max-height: 82svh; object-fit: contain; }
+.viewer-media > img { width: auto; height: auto; max-width: 100%; }
 .viewer-details { display: flex; min-width: 0; flex-direction: column; background: #fff; }
 .viewer-author { display: flex; min-height: 63px; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #e8ede7; }
 .viewer-author img, .viewer-comment img { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; object-fit: cover; }

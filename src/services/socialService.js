@@ -44,7 +44,7 @@ const uploadPhoto = async file => {
   try {
     const source = await compressImage(file, 2560, 4000000, 0.9);
     const url = await uploadToCloudinary(source, "image");
-    return url.replace("/upload/", "/upload/f_auto,q_auto,w_2000,c_limit/");
+    return url.replace("/upload/", "/upload/f_auto,q_auto:best,w_2000,c_limit/");
   } catch (error) {
     console.warn("Photo enregistrée dans Firestore (Cloudinary indisponible)", error);
     // Plafond des règles Firestore : 850 000 caractères (un document fait 1 Mo au maximum).
