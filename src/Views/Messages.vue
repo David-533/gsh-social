@@ -294,8 +294,10 @@ onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clea
 .chat-messages { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
 .message-bubble { max-width: 80%; padding: 10px 12px; border-radius: 6px; color: #263c31; background: #f0f3ef; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
 .message-bubble.own { align-self: flex-end; background: #e7f2d5; }
-.message-bubble.has-image { display: grid; gap: 7px; padding: 5px; }
-.message-bubble.has-image > span { padding: 3px 7px 4px; }
+/* Message avec photo : pas de cadre autour de la photo ; seul le texte éventuel garde sa bulle. */
+.message-bubble.has-image { display: grid; gap: 5px; padding: 0; background: transparent; }
+.message-bubble.has-image > span { padding: 10px 12px; border-radius: 6px; background: #f0f3ef; }
+.message-bubble.has-image.own > span { background: #e7f2d5; }
 .bubble-image { display: block; padding: 0; border: 0; border-radius: 4px; background: none; cursor: zoom-in; overflow: hidden; }
 .bubble-image img { display: block; width: 100%; max-width: 320px; max-height: 360px; border-radius: 4px; object-fit: cover; }
 .chat-notice { color: #718078; font-size: 12px; line-height: 1.5; }
