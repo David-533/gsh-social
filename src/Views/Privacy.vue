@@ -30,7 +30,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Profil :</strong> pseudo, photo, bio et choix de profil privé ou public.</li>
         <li><strong>Contenus :</strong> publications (texte, photos, vidéos), commentaires, « J’aime » et vues de tes publications.</li>
         <li><strong>Relations :</strong> les membres que tu suis, qui te suivent, et ceux que tu bloques.</li>
-        <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres.</li>
+        <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres, textes et photos compris. Seuls les deux participants peuvent les lire.</li>
         <li><strong>Signalements :</strong> si tu signales un contenu, ton identifiant, le contenu concerné, le motif et tes précisions.</li>
       </ul>
       <p>Nous n’utilisons ni publicité, ni outil de mesure d’audience, ni cookie de suivi.</p>

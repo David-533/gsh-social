@@ -164,7 +164,7 @@ export const createPost = async ({ user, text, file, surface = "feed" }) => {
       mediaUrl = await uploadVideo(file);
       mediaType = "video";
     } else {
-      mediaUrl = await compressImage(file, 1920, 650000, 0.92);
+      mediaUrl = await compressImage(file, 1920, 690000, 0.92);
       mediaType = "image";
     }
   }

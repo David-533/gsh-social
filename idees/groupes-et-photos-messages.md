@@ -6,6 +6,12 @@ Deux idées liées, mais de taille très différente. Je les sépare.
 
 ## 1. Photos dans les messages
 
+**Statut : ✅ fait.** Photo (JPEG réduit à 1024 px, moins de 150 Ko) stockée dans le message Firestore,
+donc lisible seulement par les deux participants. Réservée aux conversations acceptées (pas dans la
+première demande). Photo seule autorisée (aperçu « 📷 Photo »). Règles publiées et testées en réel
+(18 contrôles). Limite : le compteur de non lus lit 30 messages par conversation. Une conversation
+pleine de photos reste lourde à ouvrir : la vraie solution serait Firebase Storage (forfait Blaze).
+
 **Avis :** utile et attendu, mais pas ce qui te démarquera. À faire en premier :
 c'est le plus simple et ça change beaucoup l'usage.
 

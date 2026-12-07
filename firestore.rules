@@ -140,11 +140,15 @@ service cloud.firestore {
         allow read: if signedIn()
           && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants;
         allow create: if signedIn()
-          && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'image', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
-          && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000
+          && (request.resource.data.keys().hasAny(['image'])
+            ? (request.resource.data.image is string
+              && request.resource.data.image.size() <= 300000
+              && request.resource.data.image.matches('data:image/jpeg;base64,.*'))
+            : request.resource.data.text.size() > 0)
           && request.resource.data.createdAt == request.time
           && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants
           && get(/databases/$(database)/documents/conversations/$(conversationId)).data.status == 'accepted'

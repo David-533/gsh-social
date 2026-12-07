@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { canRespondToRequest, canSendInConversation, conversationPreview, conversationSection, messageNotificationCount, unreadMessageCount } from "../src/utils/messagePolicy.js";
+import { canRespondToRequest, canSendInConversation, conversationPreview, conversationSection, messageNotificationCount, outgoingMessagePreview, unreadMessageCount } from "../src/utils/messagePolicy.js";
 
 const pending = { senderId: "alice", recipientId: "bob", participants: ["alice", "bob"], status: "pending" };
 
@@ -64,4 +64,10 @@ test("an open chat does not flash, while other unread chats and requests stay no
 test("conversation preview follows the latest message and supports older records", () => {
   assert.equal(conversationPreview({ initialText: "Premier message", lastMessage: "Dernière réponse" }), "Dernière réponse");
   assert.equal(conversationPreview({ initialText: "Premier message" }), "Premier message");
+});
+test("a photo without text shows a photo preview, a photo with text keeps the text", () => {
+  assert.equal(outgoingMessagePreview("  ", true), "📷 Photo");
+  assert.equal(outgoingMessagePreview("Regarde", true), "Regarde");
+  assert.equal(outgoingMessagePreview("Salut", false), "Salut");
+  assert.equal(outgoingMessagePreview("", false), "");
 });

@@ -38,7 +38,10 @@
           <p v-if="loadingMember" class="chat-notice">Chargement…</p>
           <template v-else-if="selectedConversation">
             <article class="message-bubble" :class="{ own: selectedConversation.senderId === currentUid }">{{ selectedConversation.initialText }}</article>
-            <article v-for="message in conversationMessages" :key="message.id" class="message-bubble" :class="{ own: message.senderId === currentUid }">{{ message.text }}</article>
+            <article v-for="message in conversationMessages" :key="message.id" class="message-bubble" :class="{ own: message.senderId === currentUid, 'has-image': message.image }">
+              <button v-if="message.image" class="bubble-image" type="button" aria-label="Agrandir la photo" @click="lightboxSrc = message.image"><img :src="message.image" alt="Photo envoyée" /></button>
+              <span v-if="message.text">{{ message.text }}</span>
+            </article>
           </template>
           <p v-else class="chat-notice">Commencer une conversation</p>
         </div>
@@ -51,11 +54,24 @@
         </div>
         <p v-else-if="selectedConversation?.status === 'pending'" class="chat-notice action-notice">Demande envoyée. Attends son acceptation pour écrire à nouveau.</p>
         <form v-else class="chat-input" @submit.prevent="send">
+          <div v-if="imagePreview" class="attach-preview">
+            <img :src="imagePreview" alt="Photo à envoyer" />
+            <button type="button" aria-label="Retirer la photo" @click="clearImage">×</button>
+          </div>
+          <label v-if="selectedConversation" class="attach-btn" title="Envoyer une photo" aria-label="Envoyer une photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <input type="file" accept="image/*" :disabled="busy" @change="pickImage" />
+          </label>
           <input v-model="newMessage" type="text" maxlength="2000" aria-label="Écrire un message" placeholder="Écrire un message…" :disabled="busy || loading || loadingMember" />
-          <button type="submit" :disabled="busy || loading || loadingMember || !newMessage.trim()">Envoyer</button>
+          <button type="submit" :disabled="busy || loading || loadingMember || (!newMessage.trim() && !pendingImage)">Envoyer</button>
         </form>
       </section>
     </section>
+
+    <div v-if="lightboxSrc" class="lightbox" role="dialog" aria-label="Photo agrandie" @click="lightboxSrc = ''">
+      <img :src="lightboxSrc" alt="Photo agrandie" />
+      <button type="button" aria-label="Fermer" @click.stop="lightboxSrc = ''">×</button>
+    </div>
   </main>
 </template>
 
@@ -80,6 +96,9 @@ const selectedMember = ref(null);
 const selectedId = ref("");
 const conversationMessages = ref([]);
 const newMessage = ref("");
+const pendingImage = ref(null);
+const imagePreview = ref("");
+const lightboxSrc = ref("");
 const errorMessage = ref("");
 const loading = ref(true);
 const loadingMember = ref(false);
@@ -109,10 +128,33 @@ function showError(error) {
   console.error("Messaging error", error);
   errorMessage.value = error.code === "permission-denied"
     ? "Envoi ou accès refusé. Vérifie les règles Firestore ou le blocage de ce membre."
-    : error.message === "member-not-found" ? "Ce membre est introuvable." : "Impossible de charger ou d’envoyer le message. Réessaie.";
+    : error.message === "member-not-found" ? "Ce membre est introuvable."
+      : error.message === "image-too-large" || error.message === "image-invalid" ? "Cette photo ne peut pas être envoyée. Essaie une autre image."
+        : "Impossible de charger ou d’envoyer le message. Réessaie.";
 }
 
+function clearImage() {
+  pendingImage.value = null;
+  if (imagePreview.value) URL.revokeObjectURL(imagePreview.value);
+  imagePreview.value = "";
+}
+
+function pickImage(event) {
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  errorMessage.value = "";
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { errorMessage.value = "Choisis une image."; return; }
+  if (file.size > 10 * 1024 * 1024) { errorMessage.value = "La photo doit faire 10 Mo maximum."; return; }
+  clearImage();
+  pendingImage.value = file;
+  imagePreview.value = URL.createObjectURL(file);
+}
+
+const closeLightbox = event => { if (event.key === "Escape") lightboxSrc.value = ""; };
+
 onMounted(() => {
+  document.addEventListener("keydown", closeLightbox);
   stopConversations = subscribeConversations(currentUid, items => {
     conversations.value = items;
     loading.value = false;
@@ -142,6 +184,7 @@ watch(() => route.query.to, async value => {
 }, { immediate: true });
 
 watch(selectedId, value => {
+  clearImage();
   stopMessages?.();
   conversationMessages.value = [];
   lastMarkedMessageId = "";
@@ -179,18 +222,20 @@ function closeConversation() {
 
 async function send() {
   const text = newMessage.value.trim();
-  if (!text || busy.value || loading.value || !selectedMember.value) return;
+  const image = selectedConversation.value ? pendingImage.value : null;
+  if ((!text && !image) || busy.value || loading.value || !selectedMember.value) return;
   busy.value = true;
   errorMessage.value = "";
   try {
     if (selectedConversation.value) {
       if (!canSendInConversation(selectedConversation.value, currentUid)) return;
-      await sendConversationMessage(selectedConversation.value.id, currentUid, text);
+      await sendConversationMessage(selectedConversation.value.id, currentUid, text, image);
     } else {
       selectedId.value = await sendMessageRequest(currentUid, selectedMember.value.id, text);
       activeTab.value = "sent";
     }
     newMessage.value = "";
+    clearImage();
   } catch (error) { showError(error); }
   finally { busy.value = false; }
 }
@@ -214,7 +259,7 @@ async function toggleBlock() {
   finally { busy.value = false; }
 }
 
-onUnmounted(() => { memberRequest += 1; setActiveMessageConversation(""); stopConversations?.(); stopBlocked?.(); stopMessages?.(); stopNotifications?.(); });
+onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clearImage(); memberRequest += 1; setActiveMessageConversation(""); stopConversations?.(); stopBlocked?.(); stopMessages?.(); stopNotifications?.(); });
 </script>
 
 <style scoped>
@@ -248,10 +293,26 @@ onUnmounted(() => { memberRequest += 1; setActiveMessageConversation(""); stopCo
 .chat-messages { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
 .message-bubble { max-width: 80%; padding: 10px 12px; border-radius: 6px; color: #263c31; background: #f0f3ef; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
 .message-bubble.own { align-self: flex-end; background: #e7f2d5; }
+.message-bubble.has-image { display: grid; gap: 7px; padding: 5px; }
+.message-bubble.has-image > span { padding: 3px 7px 4px; }
+.bubble-image { display: block; padding: 0; border: 0; border-radius: 4px; background: none; cursor: zoom-in; overflow: hidden; }
+.bubble-image img { display: block; width: 100%; max-width: 320px; max-height: 360px; border-radius: 4px; object-fit: cover; }
 .chat-notice { color: #718078; font-size: 12px; line-height: 1.5; }
 .chat-error { margin: 0; padding: 10px 14px; color: #a64e43; font-size: 12px; }
 .action-notice { margin: 0; padding: 14px; border-top: 1px solid #e6ebe5; }
 .request-actions, .chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #e6ebe5; }
+.chat-input { flex-wrap: wrap; align-items: center; }
+.chat-input > input[type="text"] { flex: 1 1 140px; }
+.attach-btn { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 4px; color: #4f7658; cursor: pointer; }
+.attach-btn:hover { background: #edf4e5; }
+.attach-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.attach-btn input { display: none; }
+.attach-preview { position: relative; flex: 0 0 100%; }
+.attach-preview img { display: block; max-width: 140px; max-height: 140px; border-radius: 6px; object-fit: cover; }
+.chat-input .attach-preview button { position: absolute; top: -7px; left: 126px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(20,35,27,.8); font-size: 15px; line-height: 1; cursor: pointer; }
+.lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(10,18,13,.88); cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 92svh; border-radius: 6px; object-fit: contain; }
+.lightbox button { position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.16); font-size: 24px; cursor: pointer; }
 .request-actions { justify-content: flex-end; }
 .request-actions button, .chat-input button { padding: 9px 12px; border: 0; border-radius: 4px; color: #19382f; background: #edf4e5; font-size: 11px; font-weight: 700; cursor: pointer; }
 .request-actions .primary, .chat-input button { background: #c9ef74; }

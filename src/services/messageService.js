@@ -1,6 +1,7 @@
 import { collection, deleteDoc, doc, getDoc, limit, limitToLast, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } from "firebase/firestore";
 import { db } from "../firebase";
-import { conversationSection, messageNotificationCount, unreadMessageCount } from "../utils/messagePolicy";
+import { compressImage } from "../utils/imageCompression";
+import { conversationSection, messageNotificationCount, outgoingMessagePreview, unreadMessageCount } from "../utils/messagePolicy";
 
 export const subscribeConversations = (uid, callback, onError, { includeLegacyPreviews = false } = {}) => {
   const legacyPreviews = new Map();
@@ -52,8 +53,8 @@ export const subscribeConversations = (uid, callback, onError, { includeLegacyPr
   };
 };
 
-export const subscribeConversationMessages = (conversationId, callback, onError) => onSnapshot(
-  query(collection(db, "conversations", conversationId, "messages"), orderBy("createdAt", "asc"), limitToLast(100)),
+export const subscribeConversationMessages = (conversationId, callback, onError, count = 100) => onSnapshot(
+  query(collection(db, "conversations", conversationId, "messages"), orderBy("createdAt", "asc"), limitToLast(count)),
   snapshot => callback(snapshot.docs.map(message => ({ id: message.id, ...message.data() }))),
   onError,
 );
@@ -113,11 +114,12 @@ export const subscribeMessageNotifications = (uid, callback, onError) => {
       if (conversation.status !== "accepted" || watchers.has(conversation.id)) return;
       const watcher = { messages: [], lastReadAt: null, messagesReady: false, readReady: false, stopMessages: null, stopRead: null };
       watchers.set(conversation.id, watcher);
+      // 30 messages suffisent pour compter les non lus sans télécharger tout l'historique (photos comprises).
       watcher.stopMessages = subscribeConversationMessages(conversation.id, messages => {
         watcher.messages = messages;
         watcher.messagesReady = true;
         publish();
-      }, onError);
+      }, onError, 30);
       watcher.stopRead = onSnapshot(doc(db, "conversations", conversation.id, "reads", uid), snapshot => {
         watcher.lastReadAt = snapshot.data()?.lastReadAt || null;
         watcher.readReady = true;
@@ -174,21 +176,26 @@ export const respondToMessageRequest = async (conversationId, uid, status) => {
   await batch.commit();
 };
 
-export const sendConversationMessage = async (conversationId, uid, text) => {
+// Une photo est réduite puis stockée dans le message (privé : seuls les deux participants le lisent).
+// Les règles Firestore limitent l'image à 300 000 caractères ; on vise bien en dessous.
+export const sendConversationMessage = async (conversationId, uid, text, imageFile = null) => {
   const message = text.trim();
-  if (!message || message.length > 2000) throw new Error("invalid-message");
+  if ((!message && !imageFile) || message.length > 2000) throw new Error("invalid-message");
+  if (imageFile && !imageFile.type?.startsWith("image/")) throw new Error("invalid-image");
+  const image = imageFile ? await compressImage(imageFile, 1024, 150000, 0.8) : "";
   const batch = writeBatch(db);
   const messageRef = doc(collection(db, "conversations", conversationId, "messages"));
   batch.set(messageRef, {
     senderId: uid,
     text: message,
+    ...(image ? { image } : {}),
     createdAt: serverTimestamp(),
   });
   batch.set(doc(db, "conversations", conversationId, "reads", uid), {
     lastReadAt: serverTimestamp(),
   }, { merge: true });
   batch.update(doc(db, "conversations", conversationId), {
-    lastMessage: message,
+    lastMessage: outgoingMessagePreview(message, Boolean(image)),
     lastMessageAt: serverTimestamp(),
   });
   await batch.commit();

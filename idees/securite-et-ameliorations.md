@@ -54,6 +54,9 @@
 
 ## Performance et coût
 - Le fil ouvre jusqu'à 200 écouteurs Firestore pour 100 publications.
+- Les photos des publications sont des images en base64 (1920 px, environ 500 Ko) : chaque page de
+  Communauté télécharge donc plusieurs Mo. Pour de la netteté et du poids léger, l'étape suivante est
+  de les envoyer sur Cloudinary (il faudrait ajouter les formats image au préréglage `sio-social-videos`).
 - Les images en base64 alourdissent les documents Firestore (voir aussi
   [groupes-et-photos-messages.md](groupes-et-photos-messages.md)).
 - Le déploiement toutes les 30 minutes consomme des minutes GitHub Actions : à surveiller si le

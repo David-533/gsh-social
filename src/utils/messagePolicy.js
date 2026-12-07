@@ -30,4 +30,7 @@ export const messageNotificationCount = (conversations, activeConversationId = "
   return total + (conversation.unreadCount || 0);
 }, 0);
 
+// Aperçu dans la liste des conversations : le texte, ou « Photo » si le message n'en a pas.
+export const outgoingMessagePreview = (text, hasImage) => text.trim() || (hasImage ? "📷 Photo" : "");
+
 export const conversationPreview = conversation => conversation?.lastMessage || conversation?.initialText || "";
