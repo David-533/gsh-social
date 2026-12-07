@@ -13,24 +13,8 @@
     </div>
 
     <div class="feed-columns">
-    <section class="feed-column" :class="{ 'feed-column--inactive': activeFeed !== 'news' }" aria-labelledby="actualite-heading">
+    <section class="feed-column feed-scroll" :class="{ 'feed-column--inactive': activeFeed !== 'news' }" aria-labelledby="actualite-heading">
       <div class="feed-column-heading"><h2 id="actualite-heading">Actualité</h2><span>Ton cercle</span></div>
-      <section class="news-section" aria-labelledby="news-heading">
-        <div class="news-heading"><h2 id="news-heading">À la une</h2><span>France 24</span></div>
-        <p v-if="newsLoading" class="news-status" role="status">Chargement des actualités…</p>
-        <div v-else-if="newsError" class="news-status" role="status">
-          <p>Les actualités sont momentanément indisponibles.</p>
-          <button type="button" class="news-retry" @click="loadNews">Réessayer</button>
-        </div>
-        <p v-else-if="!newsItems.length" class="news-status">Aucune actualité disponible pour le moment.</p>
-        <div v-else class="news-list">
-          <a v-for="item in newsItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
-            <span class="news-meta">{{ item.meta }}</span>
-            <strong>{{ item.title }}</strong>
-            <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
-          </a>
-        </div>
-      </section>
       <div v-if="isLoading" class="empty-feed"><p>Chargement du fil…</p></div>
       <p v-else-if="feedError" class="feed-error" role="alert">{{ feedError }}</p>
 
@@ -70,26 +54,11 @@
           </form>
         </div>
       </article>
+      <NewsStream :themes="newsThemes" />
     </section>
-    <section class="feed-column entertainment-column" :class="{ 'feed-column--inactive': activeFeed !== 'entertainment' }" aria-labelledby="entertainment-heading">
+    <section class="feed-column feed-scroll entertainment-column" :class="{ 'feed-column--inactive': activeFeed !== 'entertainment' }" aria-labelledby="entertainment-heading">
       <div class="feed-column-heading"><h2 id="entertainment-heading">Divertissement</h2><span>Pour toi</span></div>
-      <p v-if="entertainmentLoading" class="news-status" role="status">Chargement des sujets culture et sport…</p>
-      <div v-else-if="entertainmentError" class="news-status" role="status">
-        <p>Les sujets culture et sport sont momentanément indisponibles.</p>
-        <button type="button" class="news-retry" @click="loadEntertainment">Réessayer</button>
-      </div>
-      <p v-else-if="!entertainmentItems.length" class="entertainment-empty">Aucun sujet disponible pour le moment.</p>
-      <div v-else class="news-list">
-        <a v-for="item in entertainmentItems" :key="item.url" class="news-item" :href="item.url" target="_blank" rel="noopener noreferrer">
-          <span class="news-meta">{{ item.topic }} · {{ item.meta }}</span>
-          <strong>{{ item.title }}</strong>
-          <span v-if="item.isVideo" class="news-video-label">Vidéo sur France 24</span>
-        </a>
-      </div>
-      <div v-if="entertainmentPartial && !entertainmentLoading" class="news-status" role="status">
-        <p>Une rubrique est momentanément indisponible.</p>
-        <button type="button" class="news-retry" @click="loadEntertainment">Réessayer</button>
-      </div>
+      <NewsStream :themes="entertainmentThemes" />
     </section>
     </div>
 
@@ -116,6 +85,8 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import NewsStream from "../components/NewsStream.vue";
+import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import {
   addPostComment,
@@ -127,6 +98,7 @@ import {
   togglePostLike,
 } from "../services/socialService";
 
+const activeFeed = ref("news");
 const route = useRoute();
 const router = useRouter();
 const userStore = useUserStore();
@@ -135,16 +107,6 @@ const profile = userStore.getProfile();
 const userPseudo = ref(profile.pseudo || "Utilisateur");
 const userPhoto = ref(profile.photo || defaultPhoto);
 const posts = ref([]);
-const activeFeed = ref('news');
-const newsItems = ref([]);
-const newsLoading = ref(true);
-const newsError = ref(false);
-let newsController = null;
-const entertainmentItems = ref([]);
-const entertainmentLoading = ref(true);
-const entertainmentError = ref(false);
-const entertainmentPartial = ref(false);
-let entertainmentController = null;
 const isLoading = ref(true);
 const feedError = ref("");
 const isModalOpen = ref(false);
@@ -174,8 +136,6 @@ const stopPostSubscriptions = postId => {
 };
 
 onMounted(() => {
-  loadNews();
-  loadEntertainment();
   if ("IntersectionObserver" in window) {
     postViewObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -223,8 +183,6 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  newsController?.abort();
-  entertainmentController?.abort();
   postViewObserver?.disconnect();
   stopFeed?.();
   postSubscriptions.forEach(unsubscribers => unsubscribers.forEach(unsubscribe => unsubscribe()));
@@ -237,76 +195,6 @@ function handleFeedError(error) {
   feedError.value = error.code === "permission-denied"
     ? "Active Firestore et déploie firestore.rules pour voir le fil."
     : "Le fil n’a pas pu être chargé. Vérifie la configuration Firestore.";
-}
-
-async function loadNews() {
-  newsController?.abort();
-  const controller = new AbortController();
-  newsController = controller;
-  newsLoading.value = true;
-  newsError.value = false;
-  try {
-    const items = await fetchNewsItems('general', controller.signal);
-    if (!controller.signal.aborted) newsItems.value = items.slice(0, 8);
-  } catch (error) {
-    if (!controller.signal.aborted) newsError.value = true;
-  } finally {
-    if (!controller.signal.aborted) newsLoading.value = false;
-  }
-}
-
-async function fetchNewsItems(topic, signal) {
-  const response = await fetch(`/api/news.xml?topic=${encodeURIComponent(topic)}`, { signal });
-  if (!response.ok) throw new Error('News feed unavailable');
-  const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
-  if (xml.querySelector('parsererror')) throw new Error('Invalid news feed');
-  const seen = new Set();
-  return [...xml.querySelectorAll('item')].flatMap(item => {
-    const title = item.querySelector('title')?.textContent?.trim();
-    const published = item.querySelector('pubDate')?.textContent?.trim();
-    try {
-      const url = new URL(item.querySelector('link')?.textContent?.trim());
-      if (url.protocol !== 'https:' || !['france24.com', 'www.france24.com'].includes(url.hostname) || !title || seen.has(url.href)) return [];
-      seen.add(url.href);
-      const date = new Date(published);
-      const meta = Number.isNaN(date.getTime()) ? 'France 24' : `France 24 · ${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(date)}`;
-      const isVideo = decodeURIComponent(url.pathname).split('/').includes('vidéo');
-      return [{ title, url: url.href, meta, isVideo }];
-    } catch {
-      return [];
-    }
-  });
-}
-
-async function loadEntertainment() {
-  entertainmentController?.abort();
-  const controller = new AbortController();
-  entertainmentController = controller;
-  entertainmentLoading.value = true;
-  entertainmentError.value = false;
-  entertainmentPartial.value = false;
-  try {
-    const results = await Promise.allSettled(['culture', 'sports'].map(topic => fetchNewsItems(topic, controller.signal)));
-    if (controller.signal.aborted) return;
-    const succeeded = results.filter(result => result.status === 'fulfilled');
-    if (!succeeded.length) {
-      entertainmentError.value = true;
-      return;
-    }
-    const groups = results.map((result, index) => result.status === 'fulfilled'
-      ? result.value.slice(0, 4).map(item => ({ ...item, topic: index === 0 ? 'Culture' : 'Sport' }))
-      : []);
-    const seen = new Set();
-    entertainmentItems.value = Array.from({ length: 4 }, (_, index) => groups.map(group => group[index]).filter(Boolean))
-      .flat().filter(item => {
-        if (seen.has(item.url)) return false;
-        seen.add(item.url);
-        return true;
-      });
-    entertainmentPartial.value = succeeded.length < results.length;
-  } finally {
-    if (!controller.signal.aborted) entertainmentLoading.value = false;
-  }
 }
 
 const openPostModal = () => { isModalOpen.value = true; errorMessage.value = ""; };
@@ -687,35 +575,18 @@ textarea {
 .page-description { margin: 8px 0 0; color: #77847d; font-size: 13px; }
 .primary-action { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 12px; font-weight: 700; cursor: pointer; }
 .primary-action:hover { background: #bce55e; }
+@media (min-width: 761px) {
+  .feed-scroll { max-height: calc(100svh - 190px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; }
+}
 .feed-tabs { display: none; }
 .feed-columns { display: grid; width: min(100%, 1120px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; align-items: start; margin: 0 auto; }
 .feed-column { display: grid; min-width: 0; gap: 14px; align-content: start; }
 .feed-column-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #dfe7df; }
 .feed-column-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
 .feed-column-heading span { color: #718078; font-size: 11px; }
-.entertainment-empty { margin: 0; color: #718078; font-size: 12px; line-height: 1.5; }
 :global(html[data-theme="dark"]) .feed-column-heading { border-color: #34423a; }
 :global(html[data-theme="dark"]) .feed-column-heading h2 { color: #e7eee8; }
-:global(html[data-theme="dark"]) .feed-column-heading span, :global(html[data-theme="dark"]) .entertainment-empty { color: #a4b0a7; }
-.news-section { min-width: 0; }
-.news-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #dfe7df; }
-.news-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
-.news-heading span, .news-meta { color: #718078; font-size: 11px; }
-.news-list { display: grid; }
-.news-item { display: grid; gap: 5px; padding: 14px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; text-decoration: none; }
-.news-item strong { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
-.news-video-label { color: #527d5a; font-size: 11px; font-weight: 600; }
-.news-item:hover strong { text-decoration: underline; }
-.news-item:focus-visible { outline: 2px solid #527d5a; outline-offset: 3px; }
-.news-status { margin: 14px 0; color: #718078; font-size: 12px; line-height: 1.5; }
-.news-status p { margin: 0 0 8px; }
-.news-retry { padding: 7px 10px; border: 1px solid #dfe6dc; border-radius: 4px; color: #405c47; background: #fff; font: inherit; cursor: pointer; }
-:global(html[data-theme="dark"]) .news-heading { border-color: #34423a; }
-:global(html[data-theme="dark"]) .news-heading h2, :global(html[data-theme="dark"]) .news-item { color: #e7eee8; }
-:global(html[data-theme="dark"]) .news-item { border-color: #34423a; }
-:global(html[data-theme="dark"]) .news-heading span, :global(html[data-theme="dark"]) .news-meta, :global(html[data-theme="dark"]) .news-status { color: #a4b0a7; }
-:global(html[data-theme="dark"]) .news-video-label { color: #b7d8b8; }
-:global(html[data-theme="dark"]) .news-retry { border-color: #34423a; color: #e7eee8; background: #222d27; }
+:global(html[data-theme="dark"]) .feed-column-heading span { color: #a4b0a7; }
 .feed-column > .post-card, .feed-column > .empty-feed, .feed-column > .feed-error { width: min(100%, 660px); margin-inline: auto; }
 .quick-composer { display: flex; min-height: 68px; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #e4e9e3; border-radius: 7px; color: #78857e; background: #fff; text-align: left; cursor: pointer; }
 .quick-composer img, .composer-identity img { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; object-fit: cover; }

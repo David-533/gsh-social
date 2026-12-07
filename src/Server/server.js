@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import { loadNewsFeed } from "./newsFeed.js";
+import { loadNewsFeed, newsTopics } from "./newsFeed.js";
 
 // Crée l'application Express
 const app = express();
@@ -55,7 +55,7 @@ app.get("/api/user", (req, res) => {
 
 app.get("/api/news.xml", async (req, res) => {
   const topic = req.query.topic ?? "general";
-  if (typeof topic !== "string" || !["general", "culture", "sports"].includes(topic)) {
+  if (typeof topic !== "string" || !newsTopics.includes(topic)) {
     return res.status(400).type("text/plain").send("Rubrique inconnue");
   }
   try {

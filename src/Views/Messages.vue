@@ -200,7 +200,7 @@ async function respond(status) {
   busy.value = true;
   errorMessage.value = "";
   try {
-    await respondToMessageRequest(selectedConversation.value.id, status);
+    await respondToMessageRequest(selectedConversation.value.id, currentUid, status);
     activeTab.value = status === "accepted" ? "conversations" : "requests";
   } catch (error) { showError(error); }
   finally { busy.value = false; }

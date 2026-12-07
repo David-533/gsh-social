@@ -8,6 +8,8 @@ import Messages from '../Views/Messages.vue';
 import Search from '../Views/Search.vue';
 import Settings from '../Views/Settings.vue';
 import ModifierProfil from '../Views/ModifierProfil.vue';
+import NewsPreview from '../Views/NewsPreview.vue';
+import MobilePreview from '../Views/MobilePreview.vue';
 import { useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 
@@ -26,6 +28,7 @@ const routes = [
   { path: '/recherche', name: 'Recherche', component: Search, meta: { social: true } },
   { path: '/parametres', name: 'Parametres', component: Settings, meta: { social: true } },
   { path: '/modifier-profil', name: 'ModifierProfil', component: ModifierProfil, meta: { social: true } },
+  ...(import.meta.env.DEV ? [{ path: '/apercu-actualites', name: 'NewsPreview', component: NewsPreview }, { path: '/apercu-mobile', name: 'MobilePreview', component: MobilePreview }] : []),
   { path: '/:pathMatch(.*)*', redirect: '/' }               // Redirige vers la page de connexion si la route n'existe pas
 ];
 
