@@ -22,6 +22,31 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Blizzard donne son bilan chiffré de fin d’année et les dates de sa prochaine BlizzCon</title>
+		<link>https://www.journaldugeek.com/2026/12/07/blizzard-donne-son-bilan-chiffre-de-fin-dannee-et-les-dates-de-sa-prochaine-blizzcon/</link>
+					<comments>https://www.journaldugeek.com/2026/12/07/blizzard-donne-son-bilan-chiffre-de-fin-dannee-et-les-dates-de-sa-prochaine-blizzcon/#respond</comments>
+		
+		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 18:00:05 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Blizzard]]></category>
+		<category><![CDATA[BlizzCon]]></category>
+		<category><![CDATA[Diablo]]></category>
+		<category><![CDATA[Overwatch]]></category>
+		<category><![CDATA[World of Warcraft]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662068</guid>
+
+					<description><![CDATA[Blizzard boucle son année avec son traditionnel bilan chiffré. Il y a beaucoup de stats rigolotes dedans, et une date pour la prochaine BlizzCon.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2022/07/template-jdg-80.jpg" medium="image" type="image/jpeg" width="1280" height="852" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2022/07/template-jdg-80.jpg" width="1280" height="852" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2022/07/template-jdg-80.jpg" type="image/jpeg" length="208299" />
+	</item>
+		<item>
 		<title>Test Attack on Titan 3 sur PS5&#160;: jeu trop colossal pour son propre bien&#160;?</title>
 		<link>https://www.journaldugeek.com/test/test-attack-on-titan-3-sur-ps5-jeu-trop-colossal-pour-son-propre-bien/</link>
 					<comments>https://www.journaldugeek.com/test/test-attack-on-titan-3-sur-ps5-jeu-trop-colossal-pour-son-propre-bien/#respond</comments>
@@ -706,27 +731,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/10/byd-batterie-solide-chassis-voiture-electrique-1280x853.jpeg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/10/byd-batterie-solide-chassis-voiture-electrique-1280x853.jpeg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/10/byd-batterie-solide-chassis-voiture-electrique-1280x853.jpeg" type="image/jpeg" length="488180" />
-	</item>
-		<item>
-		<title>Ça y est, l’électrique dépasse l’essence en Europe</title>
-		<link>https://www.journaldugeek.com/2026/12/06/ca-y-est-lelectrique-depasse-lessence-en-europe/</link>
-					<comments>https://www.journaldugeek.com/2026/12/06/ca-y-est-lelectrique-depasse-lessence-en-europe/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Sun, 06 Dec 2026 14:00:34 +0000</pubDate>
-				<category><![CDATA[Automobile]]></category>
-		<category><![CDATA[voiture électrique]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661280</guid>
-
-					<description><![CDATA[Pour la première fois, l’Union européenne a immatriculé plus de voitures 100 % électriques que de modèles à essence sur douze mois. Un petit point sépare les deux motorisations. Depuis août, l’électrique dépasse même chaque mois l’essence et le diesel réunis.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2025/02/R5-Etech-partie-II-2-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/02/R5-Etech-partie-II-2-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/02/R5-Etech-partie-II-2-1280x853.jpg" type="image/jpeg" length="1169325" />
 	</item>
 	</channel>
 </rss>

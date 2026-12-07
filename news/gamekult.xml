@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 18:05:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 19:00:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/cairn-un-premier-dlc-gratuit-deja-bien-genereux-3050873356.html]]></guid>
+                                            <title><![CDATA[Tournez manette - Cairn : Un premier DLC gratuit déjà bien généreux]]></title>
+                                        <dc:creator><![CDATA[Kelma]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/cairn-un-premier-dlc-gratuit-deja-bien-genereux-3050873356.html</link>
+                    <pubDate>Mon, 07 Dec 2026 19:00:00 +0100</pubDate>
+                    <description><![CDATA[Avec On the Trail, Cairn nous fait ressortir notre équipement d’escalade le temps de quelques heures. Et si la tension du Mont Kami n’est pas de la partie, le plaisir de la grimpe est toujours là.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873356/cairn-un-premier-dlc-gratuit-deja-bien-genereux-e59f0f27__930_300__0-583-3840-1819.jpeg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873356/cairn-un-premier-dlc-gratuit-deja-bien-genereux-e59f0f27__800_800__1681-0-3840-2160.jpeg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/gran-turismo-7-la-mise-a-jour-spec-iv-arrive-le-10-decembre-pendant-que-kazunori-yamauchi-prepare-un-nouveau-concept-pour-gt8-3050873355.html]]></guid>
                                             <title><![CDATA[Gran Turismo 7 : la mise à jour Spec IV arrive le 10 décembre, pendant que Kazunori Yamauchi prépare « un nouveau concept » pour GT8]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -597,18 +608,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873315/dotemu-absorbe-le-label-the-arcade-crew-et-les-jeux-qui-vont-avec-dfade9b2__930_300__0-1381-5760-3240.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873315/dotemu-absorbe-le-label-the-arcade-crew-et-les-jeux-qui-vont-avec-dfade9b2__800_800__29-0-3269-3240.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/nostalgiques-du-point-click-les-boucliers-de-quetzalcoatl-reforged-prend-date-pour-janvier-2027-3050873317.html]]></guid>
-                                            <title><![CDATA[Nostalgiques du point & click, Les Boucliers de Quetzalcoatl : Reforged prend date pour janvier 2027]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/nostalgiques-du-point-click-les-boucliers-de-quetzalcoatl-reforged-prend-date-pour-janvier-2027-3050873317.html</link>
-                    <pubDate>Thu, 03 Dec 2026 15:05:00 +0100</pubDate>
-                    <description><![CDATA[En attendant des nouvelles de La Pierre de Perceval, le sixième chapitre des aventures de George Stobbart et Nicole Collard, Revolution Software annonce la date de sortie des Boucliers de Quetzalcoatl : Reforged, la refonte du second épisode de la saga Broken Sword (Les Chevaliers de Baphomet).
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873317/les-boucliers-de-quetzalcoatl-reforged-0790d590__930_300__541-89-2000-561.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873317/les-boucliers-de-quetzalcoatl-reforged-0790d590__800_800__967-87-1696-816.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

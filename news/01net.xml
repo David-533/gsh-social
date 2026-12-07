@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Mon, 07 Dec 2026 16:16:44 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 17:49:36 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -149,7 +149,7 @@
 		<category><![CDATA[souveraineté numérique]]></category>
 		<guid isPermaLink="false">https://www.01net.com/?p=1387342</guid>
 
-					<description><![CDATA[Un nouveau moteur de recherche vient d’être mis en ligne ce matin. Ibou, c’est son nom, est un moteur de recherche 100 % français qui dispose de son propre index de recherche « construit et hébergé en France ».]]></description>
+					<description><![CDATA[Un nouveau moteur de recherche vient d’être mis en ligne ce matin. ibou, c’est son nom, est un moteur de recherche 100 % français qui dispose de son propre index de recherche « construit et hébergé en France ».]]></description>
 		
 					<wfw:commentRss></wfw:commentRss>
 			<slash:comments>0</slash:comments>
