@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Mon, 07 Dec 2026 16:29:02 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 17:08:39 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,56 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Test de la Cricut Maker 5&#160;: la reine du DIY a fondu de 30&#160;%, pour encore plus de polyvalence</title>
+		<link>https://www.journaldugeek.com/test/test-de-la-cricut-maker-5-la-reine-du-diy-a-fondu-de-30-pour-encore-plus-de-polyvalence/</link>
+					<comments>https://www.journaldugeek.com/test/test-de-la-cricut-maker-5-la-reine-du-diy-a-fondu-de-30-pour-encore-plus-de-polyvalence/#respond</comments>
+		
+		<dc:creator><![CDATA[Amandine Jonniaux]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 17:09:20 +0000</pubDate>
+				<category><![CDATA[DIY]]></category>
+		<category><![CDATA[Tests et critiques]]></category>
+		<category><![CDATA[Cricut]]></category>
+		<category><![CDATA[Machine de découpe]]></category>
+		<category><![CDATA[Test]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=test&#038;p=50660735</guid>
+
+					<description><![CDATA[Cricut a fait maigrir sa machine de découpe la plus polyvalente sans lui retirer un centimètre de surface de coupe. Sur le bureau, la différence saute aux yeux.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/cricut-maker-5-15-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/cricut-maker-5-15-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/cricut-maker-5-15-1280x853.jpg" type="image/jpeg" length="947360" />
+	</item>
+		<item>
+		<title>Comment ces caisses reconnaissent vos articles sans scanner le code-barres&#160;?</title>
+		<link>https://www.journaldugeek.com/2026/12/07/comment-ces-caisses-reconnaissent-vos-articles-sans-scanner-le-code-barres/</link>
+					<comments>https://www.journaldugeek.com/2026/12/07/comment-ces-caisses-reconnaissent-vos-articles-sans-scanner-le-code-barres/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 17:08:59 +0000</pubDate>
+				<category><![CDATA[Conso]]></category>
+		<category><![CDATA[caisse automatique]]></category>
+		<category><![CDATA[commerce]]></category>
+		<category><![CDATA[Inditex]]></category>
+		<category><![CDATA[RFID]]></category>
+		<category><![CDATA[technologie]]></category>
+		<category><![CDATA[Zara]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661688</guid>
+
+					<description><![CDATA[Chez Zara comme d'autres (Decathlon, Uniqlo, etc.), il suffit de déposer ses vêtements dans un bac pour que la caisse automatique les reconnaisse tous en même temps, sans scanner un seul code-barres. Cette technologie s'appelle la RFID, et le groupe Inditex l'a déployée dans ses magasins il y a déjà dix ans.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" type="image/jpeg" length="259359" />
+	</item>
+		<item>
 		<title>Brain Station&#160;: on a testé la salle de quiz qui s&#8217;inspire de 100% logique</title>
 		<link>https://www.journaldugeek.com/test/brain-station-on-a-teste-la-salle-de-quiz-qui-sinspire-de-100-logique/</link>
 					<comments>https://www.journaldugeek.com/test/brain-station-on-a-teste-la-salle-de-quiz-qui-sinspire-de-100-logique/#respond</comments>
@@ -674,52 +724,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2025/12/radar-intelligent-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/12/radar-intelligent-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/12/radar-intelligent-1280x853.jpg" type="image/jpeg" length="264655" />
-	</item>
-		<item>
-		<title>Avengers Doomsday&#160;: qui sont les Sorcières Latvériennes et pourquoi sont-elles cruciales&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/06/avengers-doomsday-qui-sont-les-sorcieres-latveriennes-et-pourquoi-sont-elles-cruciales/</link>
-					<comments>https://www.journaldugeek.com/2026/12/06/avengers-doomsday-qui-sont-les-sorcieres-latveriennes-et-pourquoi-sont-elles-cruciales/#respond</comments>
-		
-		<dc:creator><![CDATA[Julie Hay]]></dc:creator>
-		<pubDate>Sun, 06 Dec 2026 09:04:20 +0000</pubDate>
-				<category><![CDATA[Cinéma]]></category>
-		<category><![CDATA[Avengers : Doomsday]]></category>
-		<category><![CDATA[Doctor Doom]]></category>
-		<category><![CDATA[Marvel]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661922</guid>
-
-					<description><![CDATA[Dévoilées au Comic-Con de San Diego, les Sorcières Latvériennes pourraient être la clé de la victoire pour Doctor Doom face aux Avengers. On fait le point.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/sorcieres-latveriennes-marvel-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/sorcieres-latveriennes-marvel-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/sorcieres-latveriennes-marvel-1280x853.jpg" type="image/jpeg" length="1766538" />
-	</item>
-		<item>
-		<title>Anthropic et OpenAI confirment&#160;: des chiffrements qui protègent internet ont des faiblesses, mais pas au point de nous faire paniquer tout de suite</title>
-		<link>https://www.journaldugeek.com/2026/12/05/anthropic-openai-confirment-chiffrements-internet-affaiblis/</link>
-					<comments>https://www.journaldugeek.com/2026/12/05/anthropic-openai-confirment-chiffrements-internet-affaiblis/#respond</comments>
-		
-		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 21:02:53 +0000</pubDate>
-				<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[anthropic]]></category>
-		<category><![CDATA[chiffrement]]></category>
-		<category><![CDATA[openai]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661975</guid>
-
-					<description><![CDATA[Anthropic et OpenAI confirment qu'ils sont les auteurs des découvertes annoncées par la NSA cette semaine. Il s'agit de "faiblesses" au niveau de certains chiffrements qui protègent internet, mais la menace n'est pas immédiate.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2025/07/code-informatique-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/07/code-informatique-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/07/code-informatique-1280x853.jpg" type="image/jpeg" length="887734" />
 	</item>
 	</channel>
 </rss>
