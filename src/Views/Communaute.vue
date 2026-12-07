@@ -64,15 +64,14 @@
             <span aria-hidden="true">{{ post.liked ? "♥" : "♡" }}</span>
             <span>{{ post.likeCount || 0 }} J’aime</span>
           </button>
-          <span class="comment-count">{{ post.comments?.length || 0 }} commentaire{{ post.comments?.length === 1 ? '' : 's' }}</span>
+          <button class="comment-count" type="button" :disabled="!post.comments?.length" :aria-expanded="expandedPosts.has(post.id)" @click="toggleComments(post.id)">
+            {{ post.comments?.length || 0 }} commentaire{{ post.comments?.length === 1 ? '' : 's' }}<span v-if="post.comments?.length" aria-hidden="true"> {{ expandedPosts.has(post.id) ? "▴" : "▾" }}</span>
+          </button>
         </div>
 
         <div class="comments-section">
-          <button v-if="(post.comments?.length || 0) > COLLAPSED_COMMENTS" class="comments-toggle" type="button" :aria-expanded="expandedPosts.has(post.id)" @click="toggleComments(post.id)">
-            {{ expandedPosts.has(post.id) ? "Réduire les commentaires" : `Voir les ${post.comments.length} commentaires` }}
-          </button>
-          <div class="comments-list" :class="{ 'comments-list--open': expandedPosts.has(post.id) }">
-            <div v-for="(comment, index) in shownComments(post)" :key="comment.id || index" class="comment">
+          <div v-if="expandedPosts.has(post.id) && post.comments?.length" class="comments-list">
+            <div v-for="(comment, index) in post.comments" :key="comment.id || index" class="comment">
               <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" class="comment-pic" />
               <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
             </div>
@@ -130,18 +129,15 @@ const sentinel = ref(null);
 const reportTarget = ref(null);
 const openMenuId = ref("");
 
-// Commentaires repliés : on ne montre que les derniers, le reste s'ouvre à la demande (la carte ne grandit pas sans fin).
-const COLLAPSED_COMMENTS = 2;
+// Commentaires fermés par défaut : un clic sur « N commentaires » ouvre la liste, qui défile dans la carte
+// (la carte ne s'allonge pas à chaque commentaire).
 const expandedPosts = ref(new Set());
-const toggleComments = postId => {
+const setCommentsOpen = (postId, open) => {
   const next = new Set(expandedPosts.value);
-  if (next.has(postId)) next.delete(postId); else next.add(postId);
+  if (open) next.add(postId); else next.delete(postId);
   expandedPosts.value = next;
 };
-const shownComments = post => {
-  const comments = post.comments || [];
-  return expandedPosts.value.has(post.id) ? comments : comments.slice(-COLLAPSED_COMMENTS);
-};
+const toggleComments = postId => setCommentsOpen(postId, !expandedPosts.value.has(postId));
 
 const postText = ref("");
 const selectedFile = ref(null);
@@ -351,6 +347,7 @@ const addComment = async post => {
   updatePost(post.id, { newComment: "" });
   try {
     await addPostComment(post.id, { ...userStore.user, ...userStore.getProfile() }, text);
+    setCommentsOpen(post.id, true);
   } catch (error) {
     console.error("Comment Firebase error", error);
     updatePost(post.id, { newComment: text });
@@ -428,13 +425,12 @@ video.post-image { width: 100%; }
 .menu-item:hover { background: #f0f3ef; }
 .menu-item--danger { color: #a64e43; }
 .menu-item--danger:hover { background: #fdf0ed; }
-.comment-count { color: #849087; font-size: 10px; }
+.comment-count { padding: 5px 0; border: 0; color: #849087; background: none; font-size: 10px; cursor: pointer; }
+.comment-count:hover:not(:disabled) { color: #2f6b4a; text-decoration: underline; }
+.comment-count:disabled { cursor: default; }
 .comments-section { display: grid; gap: 8px; margin-top: 10px; }
-.comments-toggle { justify-self: start; padding: 2px 0; border: 0; color: #5f7468; background: none; font: 600 11px 'DM Sans', sans-serif; cursor: pointer; }
-.comments-toggle:hover { color: #2f6b4a; text-decoration: underline; }
-.comments-list { display: grid; gap: 8px; }
-/* Une fois ouverte, la liste défile dans la carte au lieu de l'allonger. */
-.comments-list--open { max-height: 260px; overflow-y: auto; padding-right: 4px; }
+/* La liste défile dans la carte au lieu de l'allonger. */
+.comments-list { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; padding-right: 4px; }
 .post-card--media .comments-section { padding: 0 16px 14px; }
 .comment { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
 .comment-pic { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; object-fit: cover; }
