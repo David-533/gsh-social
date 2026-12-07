@@ -333,8 +333,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(460px, 1.05fr);
   min-height: 100svh;
-  padding: 16px;
-  gap: 22px;
+  padding: 0;
+  gap: 0;
   background-color: #edf1ec;
   background-image: linear-gradient(rgba(18, 58, 48, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 58, 48, .035) 1px, transparent 1px);
   background-size: 32px 32px;
@@ -506,7 +506,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes marker-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
 @media (max-width: 900px) {
-  .auth-page { grid-template-columns: minmax(0, .85fr) minmax(400px, 1.15fr); gap: 12px; padding: 12px; }
+  .auth-page { grid-template-columns: minmax(0, .85fr) minmax(400px, 1.15fr); }
   .auth-visual { padding: 24px; }
   .visual-copy { max-width: 100%; }
   .visual-copy h1 { max-width: 100%; font-size: 36px; }
@@ -535,7 +535,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-height: 740px) and (min-width: 701px) {
-  .auth-page { padding: 10px; }
+  .auth-page { padding: 0; }
   .auth-visual { padding-block: 20px; }
   .visual-copy { padding: 28px 0; }
   .visual-copy h1 { margin: 14px 0; font-size: 46px; }
