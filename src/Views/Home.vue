@@ -1,5 +1,5 @@
 <template>
-  <main class="social-page feed-page">
+  <main class="social-page feed-page" :style="{ '--announce-extra': announcementVisible ? '36px' : '0px' }">
     <header class="page-heading">
       <div>
         <p class="page-eyebrow">TON CERCLE, EN DIRECT</p>
@@ -26,11 +26,16 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { announcementVisible } from "../data/announcementState";
 import NewsStream from "../components/NewsStream.vue";
 import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
 
 const activeFeed = ref("news");
+
+// Sur ordinateur, seule la liste des actualités défile : la page elle-même reste en place.
+onMounted(() => document.documentElement.classList.add("feed-locked"));
+onBeforeUnmount(() => document.documentElement.classList.remove("feed-locked"));
 </script>
 
 <style scoped>
@@ -39,7 +44,8 @@ const activeFeed = ref("news");
 .page-eyebrow { margin: 0 0 7px; color: #66836f; font-size: 10px; font-weight: 700; }
 .page-heading h1 { margin: 0; color: #19382f; font: 600 30px/1.15 'Space Grotesk', sans-serif; }
 @media (min-width: 761px) {
-  .feed-scroll { max-height: calc(100svh - 190px); overflow-y: auto; scrollbar-width: none; }
+  .feed-scroll { max-height: calc(100svh - 190px - var(--announce-extra, 0px)); overflow-y: auto; scrollbar-width: none; }
+  :global(html.feed-locked) { overflow: hidden; }
   .feed-scroll::-webkit-scrollbar { display: none; }
 }
 .feed-tabs { display: none; }
@@ -48,9 +54,6 @@ const activeFeed = ref("news");
 .feed-column-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #dfe7df; }
 .feed-column-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
 .feed-column-heading span { color: #718078; font-size: 11px; }
-:global(html[data-theme="dark"]) .feed-column-heading { border-color: #34423a; }
-:global(html[data-theme="dark"]) .feed-column-heading h2 { color: #e7eee8; }
-:global(html[data-theme="dark"]) .feed-column-heading span { color: #a4b0a7; }
 @media (max-width: 700px) {
   .page-heading { align-items: flex-start; margin-bottom: 18px; }
   .page-heading h1 { font-size: 25px; }
@@ -63,8 +66,15 @@ const activeFeed = ref("news");
   .feed-columns { display: block; }
   .feed-column--inactive { display: none; }
   .feed-column-heading h2 { font-size: 15px; }
-  :global(html[data-theme="dark"]) .feed-tabs { border-color: #34423a; background: #141b17; }
-  :global(html[data-theme="dark"]) .feed-tabs button { color: #a4b0a7; }
-  :global(html[data-theme="dark"]) .feed-tabs button[aria-pressed="true"] { color: #e7eee8; background: #34423a; box-shadow: none; }
 }
+</style>
+
+<style>
+/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
+html[data-theme="dark"] .feed-column-heading { border-color: #34423a; }
+html[data-theme="dark"] .feed-column-heading h2 { color: #e7eee8; }
+html[data-theme="dark"] .feed-column-heading span { color: #a4b0a7; }
+html[data-theme="dark"] .feed-tabs { border-color: #34423a; background: #141b17; }
+html[data-theme="dark"] .feed-tabs button { color: #a4b0a7; }
+html[data-theme="dark"] .feed-tabs button[aria-pressed="true"] { color: #e7eee8; background: #34423a; box-shadow: none; }
 </style>

@@ -5,7 +5,6 @@ import { onAuthStateChanged, sendEmailVerification, signOut } from "firebase/aut
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 import AnnouncementBar from "./AnnouncementBar.vue";
-import { announcementVisible } from "../data/announcementState";
 import { subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();
@@ -86,8 +85,7 @@ const logout = async () => {
 </script>
 
 <template>
-  <div class="social-shell" :style="{ '--announce-h': announcementVisible ? '44px' : '0px' }">
-    <AnnouncementBar />
+  <div class="social-shell">
     <aside class="desktop-sidebar">
       <div class="sidebar-brand">
         <span class="brand-symbol">s</span>
@@ -141,6 +139,7 @@ const logout = async () => {
     </header>
 
     <main class="social-workspace">
+      <AnnouncementBar />
       <div class="workspace-inner">
         <div v-if="unverifiedEmail && !bannerDismissed" class="verify-banner" role="status">
           <p>Confirme ton adresse e-mail (<strong>{{ unverifiedEmail }}</strong>) avec le lien que nous t’avons envoyé.<span v-if="verificationError"> {{ verificationError }}</span></p>
@@ -220,7 +219,7 @@ const logout = async () => {
 .logout-button svg { width: 18px; height: 18px; fill: currentColor; }
 .notification-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; padding: 0 5px; border-radius: 9px; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 
-.social-workspace { min-height: 100svh; margin-left: 248px; padding: calc(36px + var(--announce-h, 0px)) 34px 60px; }
+.social-workspace { min-height: 100svh; margin-left: 248px; padding: 36px 34px 60px; }
 .workspace-inner { width: min(100%, 1120px); margin: 0 auto; }
 .mobile-header, .mobile-nav { display: none; }
 .verify-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; padding: 11px 14px; border: 1px solid #e9dca8; border-radius: 6px; color: #5a4a12; background: #fff8dc; font-size: 12px; line-height: 1.5; }
@@ -229,17 +228,15 @@ const logout = async () => {
 .verify-actions button { padding: 7px 11px; border: 1px solid #dccd8e; border-radius: 4px; color: #5a4a12; background: #fff; font: 600 11px 'DM Sans', sans-serif; cursor: pointer; }
 .verify-actions .verify-close { padding: 7px 9px; font-size: 14px; line-height: 1; }
 .verify-actions button:disabled { opacity: .6; cursor: default; }
-:global(html[data-theme="dark"]) .verify-banner { border-color: #5a4f26; color: #f1e6b6; background: #2e2a16; }
-:global(html[data-theme="dark"]) .verify-actions button { border-color: #5a4f26; color: #f1e6b6; background: #3a3520; }
 
 @media (max-width: 760px) {
   .verify-banner { flex-direction: column; align-items: flex-start; }
   .desktop-sidebar { display: none; }
-  .mobile-header { position: fixed; inset: var(--announce-h, 0px) 0 auto; z-index: 30; display: flex; height: 62px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); }
+  .mobile-header { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; height: 62px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); }
   .mobile-header .sidebar-brand { font-size: 18px; }
   .mobile-header .brand-symbol { width: 30px; height: 30px; font-size: 21px; }
   .mobile-account { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
-  .social-workspace { width: 100%; min-height: 100svh; margin: 0 !important; padding: calc(78px + var(--announce-h, 0px)) 14px 92px; }
+  .social-workspace { width: 100%; min-height: 100svh; margin: 0 !important; padding: 78px 14px 92px; }
   .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: 66px; padding: 6px 4px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
   .mobile-nav-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 3px; overflow: hidden; color: #738078; font-size: 9px; font-weight: 600; text-decoration: none; }
   .mobile-nav-link--active { color: var(--ink); }
@@ -247,4 +244,10 @@ const logout = async () => {
   .mobile-nav-link { position: relative; }
   .mobile-nav-link .notification-badge { position: absolute; top: 3px; right: calc(50% - 25px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
 }
+</style>
+
+<style>
+/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
+html[data-theme="dark"] .verify-banner { border-color: #5a4f26; color: #f1e6b6; background: #2e2a16; }
+html[data-theme="dark"] .verify-actions button { border-color: #5a4f26; color: #f1e6b6; background: #3a3520; }
 </style>

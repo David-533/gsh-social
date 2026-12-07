@@ -202,3 +202,9 @@ html[data-theme="dark"] .conversation-item.is-selected { background: #243428; }
 html[data-theme="dark"] .group-invite { border-color: #5a4f26; color: #f1e6b6; background: #2e2a16; }
 html[data-theme="dark"] .group-invite button { border-color: #5a4f26; color: #f1e6b6; background: #3a3520; }
 html[data-theme="dark"] .group-invite button.primary { color: #fff; border-color: #3a513c; background: #3a513c; }
+
+/* Fil d’actualité en mode sombre : tous les titres en blanc */
+html[data-theme="dark"] .feed-page .page-heading h1,
+html[data-theme="dark"] .feed-page .feed-column-heading h2,
+html[data-theme="dark"] .feed-page .news-card,
+html[data-theme="dark"] .feed-page .news-card-body strong { color: #fff; }

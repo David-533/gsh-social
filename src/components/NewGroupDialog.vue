@@ -149,13 +149,17 @@ async function submit() {
 .ghost { color: #4f5f56; background: #edf1ec; }
 .primary { color: #19382f; background: #c9ef74; }
 .dialog footer button:disabled { opacity: .5; cursor: not-allowed; }
-:global(html[data-theme="dark"]) .dialog { color: #dfe8e1; background: #18211c; }
-:global(html[data-theme="dark"]) .dialog h2 { color: #e7eee8; }
-:global(html[data-theme="dark"]) .dialog header, :global(html[data-theme="dark"]) .dialog footer, :global(html[data-theme="dark"]) .people { border-color: #34423a; }
-:global(html[data-theme="dark"]) .dialog-body input[type="text"], :global(html[data-theme="dark"]) .dialog-body input[type="search"] { border-color: #34423a; color: #e7eee8; background: #202b25; }
-:global(html[data-theme="dark"]) .photo-circle { border-color: #4a6a4d; background: #3a513c; }
-:global(html[data-theme="dark"]) .photo-text strong { color: #e7eee8; }
-:global(html[data-theme="dark"]) .person:hover { background: #1f2a24; }
-:global(html[data-theme="dark"]) .ghost { color: #dfe8e1; background: #2a342e; }
-:global(html[data-theme="dark"]) .primary { color: #e7eee8; background: #3a513c; }
+</style>
+
+<style>
+/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
+html[data-theme="dark"] .dialog { color: #dfe8e1; background: #18211c; }
+html[data-theme="dark"] .dialog h2 { color: #e7eee8; }
+html[data-theme="dark"] .dialog header, html[data-theme="dark"] .dialog footer, html[data-theme="dark"] .people { border-color: #34423a; }
+html[data-theme="dark"] .dialog-body input[type="text"], html[data-theme="dark"] .dialog-body input[type="search"] { border-color: #34423a; color: #e7eee8; background: #202b25; }
+html[data-theme="dark"] .photo-circle { border-color: #4a6a4d; background: #3a513c; }
+html[data-theme="dark"] .photo-text strong { color: #e7eee8; }
+html[data-theme="dark"] .person:hover { background: #1f2a24; }
+html[data-theme="dark"] .ghost { color: #dfe8e1; background: #2a342e; }
+html[data-theme="dark"] .primary { color: #e7eee8; background: #3a513c; }
 </style>

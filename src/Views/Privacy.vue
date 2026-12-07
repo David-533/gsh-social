@@ -97,7 +97,16 @@ p { margin: 8px 0; }
 ul { margin: 8px 0; padding-left: 20px; }
 li { margin: 6px 0; }
 a { color: #2f6b4a; }
-:global(html[data-theme="dark"]) .privacy-page { color: #d9e3dc; }
-:global(html[data-theme="dark"]) .privacy-page h1, :global(html[data-theme="dark"]) .privacy-page h2 { color: #e7eee8; }
-:global(html[data-theme="dark"]) .privacy-page a { color: #b7d8b8; }
+</style>
+
+<style>
+/* Mode sombre : tout le texte de la page en blanc (règles hors du bloc « scoped »). */
+html[data-theme="dark"] .privacy-page,
+html[data-theme="dark"] .privacy-page h1,
+html[data-theme="dark"] .privacy-page h2,
+html[data-theme="dark"] .privacy-page p,
+html[data-theme="dark"] .privacy-page li,
+html[data-theme="dark"] .privacy-page strong,
+html[data-theme="dark"] .privacy-page a { color: #fff; }
+html[data-theme="dark"] .privacy-page .privacy-date { color: #fff; }
 </style>

@@ -135,17 +135,21 @@ const summary = computed(() => props.modelValue
 .cal-time select:disabled { opacity: .5; }
 .cal-summary { margin: 10px 0 0; color: #2f6b4a; font-size: 12px; font-weight: 700; line-height: 1.4; }
 .cal-summary.empty { color: #7d8b81; font-weight: 500; }
-:global(html[data-theme="dark"]) .cal { border-color: #34423a; background: #18211c; }
-:global(html[data-theme="dark"]) .cal-head strong { color: #e7eee8; }
-:global(html[data-theme="dark"]) .cal-head button { color: #dfe8e1; background: #2a342e; }
-:global(html[data-theme="dark"]) .cal-head button:hover:not(:disabled) { background: #34423a; }
-:global(html[data-theme="dark"]) .cal-day { color: #dfe8e1; }
-:global(html[data-theme="dark"]) .cal-day:hover:not(:disabled):not(.selected) { background: #243428; }
-:global(html[data-theme="dark"]) .cal-day.today { border-color: #4a6a4d; }
-:global(html[data-theme="dark"]) .cal-day.selected { color: #18211c; background: #c9ef74; }
-:global(html[data-theme="dark"]) .cal-day:disabled { color: #4a564f; }
-:global(html[data-theme="dark"]) .cal-time { border-color: #2a342e; }
-:global(html[data-theme="dark"]) .cal-time select { border-color: #34423a; color: #e7eee8; background: #202b25; }
-:global(html[data-theme="dark"]) .cal-summary { color: #8fd3a8; }
-:global(html[data-theme="dark"]) .cal-summary.empty { color: #a4b0a7; }
+</style>
+
+<style>
+/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
+html[data-theme="dark"] .cal { border-color: #34423a; background: #18211c; }
+html[data-theme="dark"] .cal-head strong { color: #e7eee8; }
+html[data-theme="dark"] .cal-head button { color: #dfe8e1; background: #2a342e; }
+html[data-theme="dark"] .cal-head button:hover:not(:disabled) { background: #34423a; }
+html[data-theme="dark"] .cal-day { color: #dfe8e1; }
+html[data-theme="dark"] .cal-day:hover:not(:disabled):not(.selected) { background: #243428; }
+html[data-theme="dark"] .cal-day.today { border-color: #4a6a4d; }
+html[data-theme="dark"] .cal-day.selected { color: #18211c; background: #c9ef74; }
+html[data-theme="dark"] .cal-day:disabled { color: #4a564f; }
+html[data-theme="dark"] .cal-time { border-color: #2a342e; }
+html[data-theme="dark"] .cal-time select { border-color: #34423a; color: #e7eee8; background: #202b25; }
+html[data-theme="dark"] .cal-summary { color: #8fd3a8; }
+html[data-theme="dark"] .cal-summary.empty { color: #a4b0a7; }
 </style>

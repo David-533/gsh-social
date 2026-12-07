@@ -167,15 +167,19 @@ onUnmounted(() => {
 .news-status { margin: 8px 0; color: #718078; font-size: 12px; }
 .news-status button { margin-left: 6px; }
 
-:global(html[data-theme="dark"]) .theme-chips { background: var(--paper, #141b17); }
-:global(html[data-theme="dark"]) .theme-chips button, :global(html[data-theme="dark"]) .news-status button { border-color: #34423a; color: #e7eee8; background: #222d27; }
-:global(html[data-theme="dark"]) .theme-chips button[aria-pressed="true"] { border-color: #c9ef74; color: #19382f; background: #c9ef74; }
-:global(html[data-theme="dark"]) .news-card { border-color: #34423a; color: #e7eee8; }
-:global(html[data-theme="dark"]) .news-card-meta, :global(html[data-theme="dark"]) .news-status { color: #a4b0a7; }
-:global(html[data-theme="dark"]) .news-card-meta b { color: #c9ef74; background: #2c3a32; }
-:global(html[data-theme="dark"]) .news-card-image { background: #141b17; }
-:global(html[data-theme="dark"]) .news-skeletons span { background: #222d27; }
 
 @keyframes news-shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .news-skeletons span, .news-card-image img { animation: none; transition: none; } }
+</style>
+
+<style>
+/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
+html[data-theme="dark"] .theme-chips { background: var(--paper, #141b17); }
+html[data-theme="dark"] .theme-chips button, html[data-theme="dark"] .news-status button { border-color: #34423a; color: #e7eee8; background: #222d27; }
+html[data-theme="dark"] .theme-chips button[aria-pressed="true"] { border-color: #c9ef74; color: #19382f; background: #c9ef74; }
+html[data-theme="dark"] .news-card { border-color: #34423a; color: #e7eee8; }
+html[data-theme="dark"] .news-card-meta, html[data-theme="dark"] .news-status { color: #a4b0a7; }
+html[data-theme="dark"] .news-card-meta b { color: #c9ef74; background: #2c3a32; }
+html[data-theme="dark"] .news-card-image { background: #141b17; }
+html[data-theme="dark"] .news-skeletons span { background: #222d27; }
 </style>
