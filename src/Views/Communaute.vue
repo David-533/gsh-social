@@ -68,9 +68,14 @@
         </div>
 
         <div class="comments-section">
-          <div v-for="(comment, index) in post.comments || []" :key="comment.id || index" class="comment">
-            <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" class="comment-pic" />
-            <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
+          <button v-if="(post.comments?.length || 0) > COLLAPSED_COMMENTS" class="comments-toggle" type="button" :aria-expanded="expandedPosts.has(post.id)" @click="toggleComments(post.id)">
+            {{ expandedPosts.has(post.id) ? "Réduire les commentaires" : `Voir les ${post.comments.length} commentaires` }}
+          </button>
+          <div class="comments-list" :class="{ 'comments-list--open': expandedPosts.has(post.id) }">
+            <div v-for="(comment, index) in shownComments(post)" :key="comment.id || index" class="comment">
+              <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" class="comment-pic" />
+              <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
+            </div>
           </div>
           <form class="add-comment" @submit.prevent="addComment(post)">
             <img :src="userPhoto" :alt="`Photo de ${userPseudo}`" class="comment-pic" />
@@ -124,6 +129,19 @@ const feedError = ref("");
 const sentinel = ref(null);
 const reportTarget = ref(null);
 const openMenuId = ref("");
+
+// Commentaires repliés : on ne montre que les derniers, le reste s'ouvre à la demande (la carte ne grandit pas sans fin).
+const COLLAPSED_COMMENTS = 2;
+const expandedPosts = ref(new Set());
+const toggleComments = postId => {
+  const next = new Set(expandedPosts.value);
+  if (next.has(postId)) next.delete(postId); else next.add(postId);
+  expandedPosts.value = next;
+};
+const shownComments = post => {
+  const comments = post.comments || [];
+  return expandedPosts.value.has(post.id) ? comments : comments.slice(-COLLAPSED_COMMENTS);
+};
 
 const postText = ref("");
 const selectedFile = ref(null);
@@ -411,11 +429,16 @@ video.post-image { width: 100%; }
 .menu-item--danger { color: #a64e43; }
 .menu-item--danger:hover { background: #fdf0ed; }
 .comment-count { color: #849087; font-size: 10px; }
-.comments-section { display: grid; gap: 10px; margin-top: 10px; }
+.comments-section { display: grid; gap: 8px; margin-top: 10px; }
+.comments-toggle { justify-self: start; padding: 2px 0; border: 0; color: #5f7468; background: none; font: 600 11px 'DM Sans', sans-serif; cursor: pointer; }
+.comments-toggle:hover { color: #2f6b4a; text-decoration: underline; }
+.comments-list { display: grid; gap: 8px; }
+/* Une fois ouverte, la liste défile dans la carte au lieu de l'allonger. */
+.comments-list--open { max-height: 260px; overflow-y: auto; padding-right: 4px; }
 .post-card--media .comments-section { padding: 0 16px 14px; }
-.comment { display: flex; align-items: flex-start; gap: 6px; margin: 0; }
+.comment { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
 .comment-pic { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; object-fit: cover; }
-.comment p { margin: 0; color: #536159; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.comment p { min-width: 0; margin: 0; padding: 7px 11px; border-radius: 10px; color: #536159; background: #f3f6f1; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
 .comment p strong { margin-right: 4px; color: #2f4538; }
 .add-comment { display: flex; align-items: center; gap: 9px; margin-top: 3px; }
 .add-comment input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #e4e9e3; border-radius: 6px; background: #fafbf9; font-size: 11px; }
