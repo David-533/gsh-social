@@ -11,9 +11,16 @@
   avis juridique.
 
 ## Avant d'ouvrir l'appli à du vrai public
-- **App Check** (Firebase) : vérifie que les requêtes viennent bien de ton site.
-- **Limite de budget** Firebase, pour éviter une mauvaise surprise de facturation.
-- **Restreindre la clé d'API** par domaine (Google Cloud → Identifiants).
+- **App Check** (Firebase) : le code est prêt (`src/firebase.js`), inactif sans clé. Reste à faire :
+  1. créer une clé reCAPTCHA v3 (google.com/recaptcha/admin) pour `david-533.github.io`,
+     `projet-sio-83c18.firebaseapp.com` et `localhost` ;
+  2. Firebase → App Check → Applications : enregistrer l'appli avec la clé secrète ;
+  3. GitHub → secret `VITE_RECAPTCHA_SITE_KEY` = clé de site (publique), puis redéployer ;
+  4. observer les statistiques quelques jours, puis seulement **appliquer** pour Cloud Firestore
+     (trop tôt, tout le monde est bloqué). En local, enregistrer le jeton de débogage affiché
+     dans la console du navigateur.
+- Si tu passes sur le forfait **Blaze** : créer une alerte de budget (Google Cloud → Facturation).
+  Sur Spark (cas actuel), rien à faire.
 - **Exiger l'e-mail confirmé** pour publier et pour écrire à quelqu'un qu'on ne suit pas. La règle
   à ajouter dans `firestore.rules` (créations de `posts` et de `conversations`) :
 
