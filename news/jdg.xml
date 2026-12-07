@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Mon, 07 Dec 2026 13:58:33 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 14:50:41 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,52 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Muse, l&#8217;agent IA de Meta, arrive en France, et il peut utiliser votre carte bancaire à votre place</title>
+		<link>https://www.journaldugeek.com/2026/12/07/muse-lagent-ia-de-meta-arrive-en-france-et-il-peut-utiliser-votre-carte-bancaire-a-votre-place/</link>
+					<comments>https://www.journaldugeek.com/2026/12/07/muse-lagent-ia-de-meta-arrive-en-france-et-il-peut-utiliser-votre-carte-bancaire-a-votre-place/#respond</comments>
+		
+		<dc:creator><![CDATA[Amandine Jonniaux]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 14:50:41 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Assistant IA]]></category>
+		<category><![CDATA[IA]]></category>
+		<category><![CDATA[Meta]]></category>
+		<category><![CDATA[muse]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662172</guid>
+
+					<description><![CDATA[L'assistant qui envoie vos mails, négocie vos factures et paie à votre place débarque avec une liste d'enseignes françaises longue comme un ticket de caisse.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/muse-meta-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/muse-meta-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/muse-meta-1280x853.jpg" type="image/jpeg" length="922716" />
+	</item>
+		<item>
+		<title>GTA 6 &#8211; comment voler un avion de ligne et débloquer le succès/trophée qui va avec&#160;?</title>
+		<link>https://www.journaldugeek.com/2026/12/07/gta-6-comment-voler-un-avion-de-ligne-et-debloquer-le-succes-trophee-qui-va-avec/</link>
+					<comments>https://www.journaldugeek.com/2026/12/07/gta-6-comment-voler-un-avion-de-ligne-et-debloquer-le-succes-trophee-qui-va-avec/#respond</comments>
+		
+		<dc:creator><![CDATA[Chris Klippel]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 14:32:16 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[GTA]]></category>
+		<category><![CDATA[GTA 6]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662122</guid>
+
+					<description><![CDATA[Il est possible de temporairement voler un avion de ligne dans GTA 6 pour débloquer un succès/trophée. Voici la technique !]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-astuce-voler-avion-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-astuce-voler-avion-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-astuce-voler-avion-1280x853.jpg" type="image/jpeg" length="678201" />
+	</item>
+		<item>
 		<title>Après Afflelou et Holcim, le gang Emperador s&#8217;attaque à Nestlé et réclame 80 millions de dollars</title>
 		<link>https://www.journaldugeek.com/2026/12/07/apres-afflelou-et-holcim-le-gang-emperador-sattaque-a-nestle-et-reclame-80-millions-de-dollars/</link>
 					<comments>https://www.journaldugeek.com/2026/12/07/apres-afflelou-et-holcim-le-gang-emperador-sattaque-a-nestle-et-reclame-80-millions-de-dollars/#respond</comments>
@@ -170,7 +216,7 @@
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/controle-technique-voiture-10-ans-europe-accord-1280x853.jpg" type="image/jpeg" length="550404" />
 	</item>
 		<item>
-		<title>Spider-Man&#160;: Beyond the Spider-Verse lance sa bande-annonce sur la toile et elle est INCROYABLE&#160;!</title>
+		<title>Spider-Man&#160;: Beyond the Spider-Verse&#160;: une bande-annonce qui éclate Marvel</title>
 		<link>https://www.journaldugeek.com/2026/12/07/spider-man-beyond-the-spider-verse-lance-sa-bande-annonce-sur-la-toile-et-elle-est-incroyable/</link>
 					<comments>https://www.journaldugeek.com/2026/12/07/spider-man-beyond-the-spider-verse-lance-sa-bande-annonce-sur-la-toile-et-elle-est-incroyable/#respond</comments>
 		
@@ -686,48 +732,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2025/12/plaque-immatriculation-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/12/plaque-immatriculation-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/12/plaque-immatriculation-1280x853.jpg" type="image/jpeg" length="383543" />
-	</item>
-		<item>
-		<title>Mercedes veut mettre les coups de fil dans les lunettes Meta</title>
-		<link>https://www.journaldugeek.com/2026/12/05/mercedes-veut-mettre-les-coups-de-fil-dans-les-lunettes-meta/</link>
-					<comments>https://www.journaldugeek.com/2026/12/05/mercedes-veut-mettre-les-coups-de-fil-dans-les-lunettes-meta/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 17:01:54 +0000</pubDate>
-				<category><![CDATA[Automobile]]></category>
-		<category><![CDATA[Mercedes]]></category>
-		<category><![CDATA[Meta]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661133</guid>
-
-					<description><![CDATA[Un appel en pleine chanson sur la route ? Mercedes-Benz et Meta ont prévu de laisser la radio aux passagers et la conversation au conducteur. À condition qu’il porte des lunettes Meta AI compatibles et que la voiture soit équipée du système MB.OS et d’un écran côté passager.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/mercedes-benz-meta-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/mercedes-benz-meta-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/mercedes-benz-meta-1280x853.jpg" type="image/jpeg" length="2147222" />
-	</item>
-		<item>
-		<title>Quand le QR code d’une imprimante Xerox mène à un site pour adultes</title>
-		<link>https://www.journaldugeek.com/2026/12/05/quand-le-qr-code-dune-imprimante-xerox-mene-a-un-site-pour-adultes/</link>
-					<comments>https://www.journaldugeek.com/2026/12/05/quand-le-qr-code-dune-imprimante-xerox-mene-a-un-site-pour-adultes/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 16:00:51 +0000</pubDate>
-				<category><![CDATA[Sur le web]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661128</guid>
-
-					<description><![CDATA[Xerox remplace les étiquettes de maintenance de certaines imprimantes au Royaume-Uni. Le nom de domaine indiqué dans leurs codes QR a expiré, puis il a changé de propriétaire : l’ancien site d’assistance affiche désormais du contenu… pornographique, en chinois !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/xerox-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/xerox-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/xerox-1280x853.jpg" type="image/jpeg" length="1849081" />
 	</item>
 	</channel>
 </rss>

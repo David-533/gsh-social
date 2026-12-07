@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 15:29:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 16:05:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/fortnite-bat-son-record-de-frequentation-grace-a-drake-et-ouvre-une-nouvelle-ere-avec-fortnite-infinite-3050873351.html]]></guid>
+                                            <title><![CDATA[Fortnite bat son record de fréquentation grâce à Drake et ouvre une nouvelle ère avec Fortnite Infinité]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/fortnite-bat-son-record-de-frequentation-grace-a-drake-et-ouvre-une-nouvelle-ere-avec-fortnite-infinite-3050873351.html</link>
+                    <pubDate>Mon, 07 Dec 2026 16:05:00 +0100</pubDate>
+                    <description><![CDATA[Epic Games peut se frotter les mains. Alors que Grand Theft Auto VI a siphonné le public de nombreux jeux en ligne depuis sa sortie en novembre, Fortnite peut se targuer d'avoir battu son record d'utilisateurs simultanés, samedi 5 décembre 2026. Il faut dire que les enjeux étaient nombreux : Epic Games avait organisé un concert virtuel de Drake pour fêter la fin du chapitre 7 et le lancement de Fortnite : Infinité.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873351/fortnite-bat-son-record-de-frequentation-et-ouvre-une-nouvelle-ere-avec-fortnite-infinite-c74eeb6d__930_300__0-0-1920-622.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873351/fortnite-bat-son-record-de-frequentation-et-ouvre-une-nouvelle-ere-avec-fortnite-infinite-c74eeb6d__800_800__0-0-1080-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/crusader-kings-3-pris-la-main-dans-le-sac-d-ia-generative-le-directeur-du-jeu-plaide-l-erreur-de-relecture-3050873354.html]]></guid>
                                             <title><![CDATA[Crusader Kings 3 : pris la main dans le sac d'IA générative, le directeur du jeu plaide l'erreur de relecture]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -600,17 +611,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873312/blizzard-deterre-ses-classiques-et-cree-une-equipe-dediee-a-son-catalogue-historique-3576f53e__930_300__0-301-1701-849.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873312/blizzard-deterre-ses-classiques-et-cree-une-equipe-dediee-a-son-catalogue-historique-3576f53e__800_800__413-0-1369-957.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/dragon-age-the-veilguard-devait-lancer-une-trilogie-et-ca-explique-pas-mal-de-problemes-3050873311.html]]></guid>
-                                            <title><![CDATA[Dragon Age : The Veilguard devait lancer une trilogie, et ça explique pas mal de problèmes]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/dragon-age-the-veilguard-devait-lancer-une-trilogie-et-ca-explique-pas-mal-de-problemes-3050873311.html</link>
-                    <pubDate>Thu, 03 Dec 2026 13:01:00 +0100</pubDate>
-                    <description><![CDATA[Dans le premier volet d'une rétrospective consacrée à la saga Dragon Age sur sa chaîne YouTube, l'ancien producteur exécutif Mark Darrah est revenu sur la genèse de Dragon Age 4 : The Veilguard. Baptisé en interne Project Joplin autour de 2017, ce premier jet avait pour ambition d'installer le personnage de Rook en tête d'affiche d'une toute nouvelle trilogie. Un plan abandonné en cours de route qui éclaire d'un jour nouveau certaines bizarreries du jeu final.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873311/le-bide-dragon-age-the-veilguard-devait-lancer-une-trilogie-centree-sur-rook-2c784b0b__930_300__0-0-1920-621.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873311/le-bide-dragon-age-the-veilguard-devait-lancer-une-trilogie-centree-sur-rook-2c784b0b__800_800__330-0-1409-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
