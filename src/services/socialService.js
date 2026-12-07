@@ -19,7 +19,6 @@ import {
 import { db } from "../firebase";
 import { compressImage } from "../utils/imageCompression";
 import { filterSearchableUsers } from "../utils/userSearch";
-import { filterPublicFeed } from "../utils/followedFeed";
 
 const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
@@ -138,15 +137,20 @@ export const updateProfileVisibility = (uid, profilePublic) => updateDoc(userRef
   updatedAt: serverTimestamp(),
 });
 
-export const subscribeFeed = (currentUid, callback, onError) => {
+// Les `limitCount` publications les plus récentes de la communauté (toi compris), en direct.
+// Les dates en attente d'écriture sont estimées pour qu'une nouvelle publication s'affiche aussitôt.
+export const subscribeCommunity = (limitCount, callback, onError) => {
   const feedQuery = query(
     collection(db, "posts"),
     where("surface", "==", "feed"),
     orderBy("createdAt", "desc"),
-    limit(100),
+    limit(limitCount),
   );
   return onSnapshot(feedQuery, snapshot => {
-    callback(filterPublicFeed(snapshot.docs.map(post => ({ id: post.id, ...post.data() })), currentUid));
+    callback(
+      snapshot.docs.map(post => ({ id: post.id, ...post.data({ serverTimestamps: "estimate" }) })),
+      snapshot.size >= limitCount,
+    );
   }, onError);
 };
 

@@ -57,6 +57,7 @@ const refreshVerification = async () => {
 };
 const links = [
   { to: "/home", label: "Accueil", icon: "home" },
+  { to: "/communaute", label: "Communauté", icon: "community" },
   { to: "/recherche", label: "Recherche", icon: "search" },
   { to: "/profil", label: "Profil", icon: "profile" },
   { to: "/messages", label: "Messages", icon: "messages" },
@@ -101,6 +102,7 @@ const logout = async () => {
           :aria-current="isActive(link.to) ? 'page' : undefined"
         >
           <svg v-if="link.icon === 'home'" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+          <svg v-else-if="link.icon === 'community'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5.3"/></svg>
           <svg v-else-if="link.icon === 'profile'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0" /></svg>
           <svg v-else-if="link.icon === 'messages'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" /></svg>
           <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
@@ -109,11 +111,6 @@ const logout = async () => {
           <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
         </RouterLink>
       </nav>
-
-      <RouterLink class="compose-link" to="/home?compose=1">
-        <span aria-hidden="true">＋</span>
-        <span>Créer une publication</span>
-      </RouterLink>
 
       <div class="sidebar-account">
         <img :src="avatar" :alt="`Photo de ${displayName}`" />
@@ -164,6 +161,7 @@ const logout = async () => {
         :aria-current="isActive(link.to) ? 'page' : undefined"
       >
         <svg v-if="link.icon === 'home'" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+        <svg v-else-if="link.icon === 'community'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5.3"/></svg>
         <svg v-else-if="link.icon === 'profile'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0" /></svg>
         <svg v-else-if="link.icon === 'messages'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" /></svg>
         <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
@@ -209,8 +207,6 @@ const logout = async () => {
 .nav-link svg, .mobile-nav-link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .nav-link:hover { background: #f2f5ef; color: var(--ink); }
 .nav-link--active { color: var(--ink); background: #edf4e5; }
-.compose-link { display: flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; border-radius: 5px; color: var(--ink); background: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none; }
-.compose-link span:first-child { font-size: 21px; line-height: 1; }
 .sidebar-account { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 13px 3px 0; border-top: 1px solid var(--line); }
 .sidebar-account img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
 .account-copy { display: grid; min-width: 0; flex: 1; gap: 3px; }
@@ -241,8 +237,8 @@ const logout = async () => {
   .mobile-header .brand-symbol { width: 30px; height: 30px; font-size: 21px; }
   .mobile-account { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
   .social-workspace { width: 100%; min-height: 100svh; margin: 0 !important; padding: 78px 14px 92px; }
-  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: 66px; padding: 6px 4px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
-  .mobile-nav-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #738078; font-size: 10px; font-weight: 600; text-decoration: none; }
+  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: 66px; padding: 6px 4px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
+  .mobile-nav-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 3px; overflow: hidden; color: #738078; font-size: 9px; font-weight: 600; text-decoration: none; }
   .mobile-nav-link--active { color: var(--ink); }
   .mobile-nav-link--active svg { color: #5b7d44; }
   .mobile-nav-link { position: relative; }

@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Login from '../Views/Login.vue';
 import Inscription from '../Views/Inscription.vue';
 import Home from '../Views/Home.vue';
+import Communaute from '../Views/Communaute.vue';
 import Profil from '../Views/Profil.vue';
 import Messages from '../Views/Messages.vue';
 import Search from '../Views/Search.vue';
@@ -24,6 +25,7 @@ const routes = [
   { path: '/inscription', name: 'Inscription', component: Inscription }, // Page d'inscription
   { path: '/confidentialite', name: 'Privacy', component: Privacy },
   { path: '/home', name: 'Home', component: Home, meta: { social: true } },
+  { path: '/communaute', name: 'Communaute', component: Communaute, meta: { social: true } },
   { path: '/profil', name: 'Profil', component: Profil, meta: { social: true } },
   { path: '/profil/:memberId', name: 'MemberProfile', component: Profil, meta: { social: true } },
   { path: '/messages', name: 'Messages', component: Messages, meta: { social: true } },

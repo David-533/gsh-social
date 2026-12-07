@@ -1,6 +1,15 @@
 # Bouton "Créer une publication" et page Communauté
 
-**Statut :** 💡 idée, analysée (à reprendre plus tard)
+**Statut :** 🔧 construit, à valider en usage réel
+
+## Ce qui a été fait
+- Nouvelle page **Communauté** (`/communaute`, [Communaute.vue](../src/Views/Communaute.vue)) : champ de
+  publication en haut, publications de **tous les membres, toi compris**, défilement continu par
+  lots de 12 (plafond 120).
+- Tes publications portent la pastille « Toi » et un bouton Supprimer ; message « Publié » après l'envoi.
+- Le bouton « Créer une publication » a quitté la barre ; l'accueil ne garde que Actualité et Divertissement.
+- Plus tard : onglet « Abonnements » pour filtrer sur les personnes suivies.
+- Les vidéos supprimées d'une publication restent sur Cloudinary (envoi non signé : suppression impossible depuis l'appli).
 
 ## Le constat
 Le bouton "Créer une publication" de la navbar paraît décoratif. Tout le monde peut

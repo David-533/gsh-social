@@ -1,0 +1,415 @@
+<template>
+  <main class="social-page community-page">
+    <header class="page-heading">
+      <div>
+        <p class="page-eyebrow">TON CERCLE, EN DIRECT</p>
+        <h1>Communauté</h1>
+      </div>
+    </header>
+
+    <form class="composer" @submit.prevent="submitPost">
+      <img :src="userPhoto" :alt="`Photo de ${userPseudo}`" class="composer-pic" />
+      <div class="composer-body">
+        <textarea v-model="postText" :aria-label="`Texte de la publication`" :placeholder="`Quoi de neuf, ${userPseudo} ?`" rows="2"></textarea>
+        <div v-if="mediaPreview" class="img-preview">
+          <video v-if="selectedFile?.type.startsWith('video/')" :src="mediaPreview" controls></video>
+          <img v-else :src="mediaPreview" alt="Aperçu de la photo" />
+          <button class="preview-remove" type="button" aria-label="Retirer le fichier" @click="clearMedia">×</button>
+        </div>
+        <p v-if="errorMessage" class="error-message" role="alert">{{ errorMessage }}</p>
+        <div class="composer-tools">
+          <label class="upload-label" for="community-file"><span aria-hidden="true">▧</span> Photo ou vidéo</label>
+          <input id="community-file" type="file" accept="image/*,video/*" @change="handleMediaUpload" />
+          <button class="publish-btn" type="submit" :disabled="isPublishing">{{ isPublishing ? "Publication…" : "Publier" }}</button>
+        </div>
+      </div>
+    </form>
+
+    <p v-if="publishedNotice" class="publish-notice" role="status"><span aria-hidden="true">✓</span> Publié. Ta publication est en haut de la page.</p>
+
+    <section class="community-feed" aria-label="Publications des membres">
+      <div v-if="isLoading" class="empty-feed"><p>Chargement…</p></div>
+      <p v-else-if="feedError" class="feed-error" role="alert">{{ feedError }}</p>
+      <div v-else-if="!posts.length" class="empty-feed">
+        <h2>Aucune publication pour l’instant</h2>
+        <p>Sois le premier à partager quelque chose avec la communauté.</p>
+      </div>
+
+      <article v-for="post in posts" :key="post.id" :ref="element => observePost(post, element)" class="post-card" :class="{ 'post-card--media': post.mediaUrl, 'post-card--mine': isMine(post) }">
+        <header class="post-header">
+          <img :src="post.authorPhoto || defaultPhoto" :alt="`Photo de ${post.authorName}`" class="post-pic" />
+          <div class="post-author">
+            <RouterLink :to="`/profil/${encodeURIComponent(post.authorId)}`">{{ post.authorName }}</RouterLink>
+            <time :datetime="toIso(post.createdAt)">{{ formatPostDate(post.createdAt) }}</time>
+          </div>
+          <span v-if="isMine(post)" class="post-mine-label">Toi</span>
+        </header>
+
+        <div v-if="post.mediaUrl" class="post-image-wrapper">
+          <video v-if="post.mediaType === 'video'" :src="post.mediaUrl" class="post-image" controls playsinline preload="metadata"></video>
+          <img v-else :src="post.mediaUrl" :alt="`Publication de ${post.authorName}`" class="post-image" />
+        </div>
+        <p v-if="post.text" class="post-text">{{ post.text }}</p>
+
+        <div class="post-actions">
+          <button class="like-btn" :class="{ liked: post.liked }" type="button" :aria-pressed="post.liked" @click="toggleLike(post)">
+            <span aria-hidden="true">{{ post.liked ? "♥" : "♡" }}</span>
+            <span>{{ post.likeCount || 0 }} J’aime</span>
+          </button>
+          <button v-if="isMine(post)" class="delete-link" type="button" @click="removePost(post)">Supprimer</button>
+          <button v-else class="report-link" type="button" @click="openReport(post)">Signaler</button>
+          <span class="comment-count">{{ post.comments?.length || 0 }} commentaire{{ post.comments?.length === 1 ? '' : 's' }}</span>
+        </div>
+
+        <div class="comments-section">
+          <div v-for="(comment, index) in post.comments || []" :key="comment.id || index" class="comment">
+            <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" class="comment-pic" />
+            <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
+          </div>
+          <form class="add-comment" @submit.prevent="addComment(post)">
+            <img :src="userPhoto" :alt="`Photo de ${userPseudo}`" class="comment-pic" />
+            <input v-model="post.newComment" :aria-label="`Commenter la publication de ${post.authorName}`" type="text" placeholder="Écrire un commentaire…" />
+            <button class="comment-btn" type="submit" :disabled="!post.newComment?.trim()">Envoyer</button>
+          </form>
+        </div>
+      </article>
+
+      <div ref="sentinel" class="feed-sentinel" aria-hidden="true"></div>
+      <p v-if="loadingMore" class="loading-more">Chargement…</p>
+    </section>
+
+    <ReportDialog :target="reportTarget" @close="reportTarget = null" />
+  </main>
+</template>
+
+<script setup>
+import { nextTick, onMounted, onUnmounted, ref } from "vue";
+import ReportDialog from "../components/ReportDialog.vue";
+import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
+import {
+  addPostComment,
+  createPost,
+  deletePost,
+  recordPostView,
+  subscribeCommunity,
+  subscribePostComments,
+  subscribePostLikes,
+  togglePostLike,
+} from "../services/socialService";
+
+// Défilement continu : on écoute les N publications les plus récentes et N grandit de PAGE_SIZE
+// quand on approche du bas de la page. Les publications déjà affichées restent à l'écran
+// pendant le rechargement, et les nouvelles (dont les tiennes) arrivent en direct en haut.
+const PAGE_SIZE = 12;
+const MAX_POSTS = 120;
+
+const userStore = useUserStore();
+const defaultPhoto = DEFAULT_PROFILE_PHOTO;
+const profile = userStore.getProfile();
+const userPseudo = ref(profile.pseudo || "Utilisateur");
+const userPhoto = ref(profile.photo || defaultPhoto);
+const myUid = userStore.user.uid;
+
+const posts = ref([]);
+const isLoading = ref(true);
+const loadingMore = ref(false);
+const hasMore = ref(true);
+const feedError = ref("");
+const sentinel = ref(null);
+const reportTarget = ref(null);
+
+const postText = ref("");
+const selectedFile = ref(null);
+const mediaPreview = ref("");
+const errorMessage = ref("");
+const isPublishing = ref(false);
+const publishedNotice = ref(false);
+
+const postSubscriptions = new Map();
+const viewedPostIds = new Set();
+let limitCount = PAGE_SIZE;
+let stopFeed = null;
+let scrollObserver = null;
+let postViewObserver = null;
+let noticeTimer = null;
+
+const isMine = post => post.authorId === myUid;
+const openReport = post => {
+  reportTarget.value = { type: "post", id: post.id, ownerId: post.authorId, label: `la publication de ${post.authorName || "ce membre"}` };
+};
+
+const observePost = (post, element) => {
+  if (!element || !postViewObserver || viewedPostIds.has(post.id) || element.dataset.postId === post.id) return;
+  element.dataset.postId = post.id;
+  postViewObserver.observe(element);
+};
+
+const updatePost = (postId, changes) => {
+  posts.value = posts.value.map(post => post.id === postId ? { ...post, ...changes } : post);
+};
+
+const stopPostSubscriptions = postId => {
+  postSubscriptions.get(postId)?.forEach(unsubscribe => unsubscribe());
+  postSubscriptions.delete(postId);
+};
+
+function handleFeedError(error) {
+  console.error("Feed Firebase error", error);
+  isLoading.value = false;
+  loadingMore.value = false;
+  feedError.value = error.code === "permission-denied"
+    ? "Active Firestore et déploie firestore.rules pour voir le fil."
+    : "Le fil n’a pas pu être chargé. Vérifie la configuration Firestore.";
+}
+
+const startFeed = () => {
+  const previousStop = stopFeed;
+  stopFeed = subscribeCommunity(limitCount, (feedPosts, canLoadMore) => {
+    previousStop?.();
+    isLoading.value = false;
+    loadingMore.value = false;
+    feedError.value = "";
+    hasMore.value = canLoadMore && limitCount < MAX_POSTS;
+
+    const previous = new Map(posts.value.map(post => [post.id, post]));
+    const activeIds = new Set(feedPosts.map(post => post.id));
+    for (const postId of postSubscriptions.keys()) if (!activeIds.has(postId)) stopPostSubscriptions(postId);
+    posts.value = feedPosts.map(post => ({
+      ...post,
+      comments: previous.get(post.id)?.comments || [],
+      likeCount: previous.get(post.id)?.likeCount || 0,
+      liked: previous.get(post.id)?.liked || false,
+      newComment: previous.get(post.id)?.newComment || "",
+    }));
+
+    feedPosts.forEach(post => {
+      if (postSubscriptions.has(post.id)) return;
+      const stopLikes = subscribePostLikes(post.id, myUid, state => updatePost(post.id, { likeCount: state.count, liked: state.liked }), handleFeedError);
+      const stopComments = subscribePostComments(post.id, comments => updatePost(post.id, { comments }), handleFeedError);
+      postSubscriptions.set(post.id, [stopLikes, stopComments]);
+    });
+
+    checkFill();
+  }, handleFeedError);
+};
+
+const loadMore = () => {
+  if (!hasMore.value || loadingMore.value || isLoading.value || limitCount >= MAX_POSTS) return;
+  loadingMore.value = true;
+  limitCount += PAGE_SIZE;
+  startFeed();
+};
+
+// Si la liste est trop courte pour remplir l'écran, l'observateur ne se redéclencherait pas :
+// on vérifie donc après chaque mise à jour s'il faut charger la suite.
+const checkFill = async () => {
+  await nextTick();
+  const top = sentinel.value?.getBoundingClientRect().top;
+  if (top !== undefined && top < window.innerHeight + 700) loadMore();
+};
+
+onMounted(() => {
+  if ("IntersectionObserver" in window) {
+    scrollObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) loadMore();
+    }, { rootMargin: "700px 0px" });
+    if (sentinel.value) scrollObserver.observe(sentinel.value);
+
+    postViewObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const postId = entry.target.dataset.postId;
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.15 || viewedPostIds.has(postId)) return;
+        const post = posts.value.find(item => item.id === postId);
+        if (!post) return;
+        viewedPostIds.add(postId);
+        postViewObserver.unobserve(entry.target);
+        recordPostView(post.id, myUid, post.authorId).catch(error => console.warn("Post view could not be recorded", error));
+      });
+    }, { threshold: 0.15 });
+  }
+  startFeed();
+});
+
+onUnmounted(() => {
+  scrollObserver?.disconnect();
+  postViewObserver?.disconnect();
+  stopFeed?.();
+  clearTimeout(noticeTimer);
+  postSubscriptions.forEach(unsubscribers => unsubscribers.forEach(unsubscribe => unsubscribe()));
+  if (mediaPreview.value) URL.revokeObjectURL(mediaPreview.value);
+});
+
+const clearMedia = () => {
+  selectedFile.value = null;
+  if (mediaPreview.value) URL.revokeObjectURL(mediaPreview.value);
+  mediaPreview.value = "";
+};
+
+const handleMediaUpload = event => {
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  errorMessage.value = "";
+  if (!file) return;
+  if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
+    errorMessage.value = "Choisis une image ou une vidéo.";
+    return;
+  }
+  const maxSize = file.type.startsWith("video/") ? 25 : 10;
+  if (file.size > maxSize * 1024 * 1024) {
+    errorMessage.value = `Le fichier doit faire ${maxSize} Mo maximum.`;
+    return;
+  }
+  clearMedia();
+  selectedFile.value = file;
+  mediaPreview.value = URL.createObjectURL(file);
+};
+
+const submitPost = async () => {
+  if (isPublishing.value) return;
+  if (!postText.value.trim() && !selectedFile.value) {
+    errorMessage.value = "Ajoute un texte, une photo ou une vidéo.";
+    return;
+  }
+  isPublishing.value = true;
+  errorMessage.value = "";
+  try {
+    await createPost({ user: { ...userStore.user, ...userStore.getProfile() }, text: postText.value, file: selectedFile.value });
+    postText.value = "";
+    clearMedia();
+    publishedNotice.value = true;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { publishedNotice.value = false; }, 5000);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (error) {
+    console.error("Publish Firebase error", error);
+    errorMessage.value = error.message === "cloudinary-not-configured"
+      ? "Les vidéos demandent Cloudinary (voir .env.local). Les photos fonctionnent sans."
+      : error.code === "permission-denied"
+        ? "Publie les règles de firestore.rules dans Firebase."
+        : "Impossible de publier. Vérifie Firestore et Cloudinary puis réessaie.";
+  } finally {
+    isPublishing.value = false;
+  }
+};
+
+const removePost = async post => {
+  if (!window.confirm("Supprimer cette publication ?")) return;
+  try {
+    await deletePost(post);
+  } catch (error) {
+    console.error("Delete post error", error);
+    feedError.value = "Impossible de supprimer la publication. Réessaie.";
+  }
+};
+
+const toggleLike = async post => {
+  try {
+    await togglePostLike(post.id, myUid);
+  } catch (error) {
+    console.error("Like Firebase error", error);
+    feedError.value = "Impossible d’enregistrer le J’aime. Vérifie les règles Firestore.";
+  }
+};
+
+const addComment = async post => {
+  const text = post.newComment?.trim();
+  if (!text) return;
+  updatePost(post.id, { newComment: "" });
+  try {
+    await addPostComment(post.id, { ...userStore.user, ...userStore.getProfile() }, text);
+  } catch (error) {
+    console.error("Comment Firebase error", error);
+    updatePost(post.id, { newComment: text });
+    feedError.value = "Impossible d’ajouter le commentaire. Vérifie les règles Firestore.";
+  }
+};
+
+const toDate = value => value?.toDate ? value.toDate() : value ? new Date(value) : null;
+const toIso = value => toDate(value)?.toISOString();
+const formatPostDate = value => {
+  const date = toDate(value);
+  return !date || Number.isNaN(date.getTime())
+    ? "À l’instant"
+    : new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" }).format(date);
+};
+</script>
+
+<style scoped>
+.social-page { width: 100%; color: #23332d; }
+.community-page { max-width: 700px; margin: 0 auto; }
+.page-heading { margin-bottom: 22px; }
+.page-eyebrow { margin: 0 0 7px; color: #66836f; font-size: 10px; font-weight: 700; }
+.page-heading h1 { margin: 0; color: #19382f; font: 600 30px/1.15 'Space Grotesk', sans-serif; }
+
+.composer { display: flex; gap: 12px; margin-bottom: 16px; padding: 16px; border: 1px solid #e4e9e3; border-radius: 7px; background: #fff; }
+.composer-pic { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; object-fit: cover; }
+.composer-body { display: grid; min-width: 0; flex: 1; gap: 10px; }
+.composer textarea { width: 100%; min-height: 64px; padding: 11px 13px; border: 1px solid #e3e8e2; border-radius: 6px; background: #fafbf9; font: inherit; font-size: 14px; resize: vertical; box-sizing: border-box; }
+.img-preview { position: relative; }
+.img-preview img, .img-preview video { display: block; width: 100%; max-height: 320px; border-radius: 6px; object-fit: cover; }
+.preview-remove { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(20,35,27,.7); font-size: 18px; cursor: pointer; }
+.composer-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid #edf0ec; }
+.composer-tools input[type="file"] { display: none; }
+.upload-label { color: #4f7658; font-size: 12px; font-weight: 600; cursor: pointer; }
+.publish-btn { padding: 10px 20px; border: 0; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 12px; font-weight: 700; cursor: pointer; }
+.publish-btn:disabled { opacity: .6; cursor: default; }
+.error-message { margin: 0; color: #a9463b; font-size: 12px; }
+.publish-notice { display: flex; align-items: center; gap: 9px; margin: 0 0 16px; padding: 11px 14px; border-radius: 6px; color: #1f5238; background: #e4efe6; font-size: 13px; font-weight: 600; }
+
+.community-feed { display: grid; gap: 14px; }
+.empty-feed { display: grid; justify-items: center; padding: 42px 22px; text-align: center; }
+.empty-feed h2 { margin: 0 0 6px; color: #233b30; font: 600 17px 'Space Grotesk', sans-serif; }
+.empty-feed p { max-width: 330px; margin: 0; color: #77847d; font-size: 12px; line-height: 1.6; }
+.feed-error { padding: 12px 14px; border-radius: 6px; color: #a9463b; background: #fdf0ed; font-size: 12px; }
+.feed-sentinel { height: 1px; }
+.loading-more { margin: 0; padding: 10px 0 24px; color: #849087; font-size: 11px; text-align: center; }
+
+.post-card { width: 100%; padding: 17px; border: 1px solid #e4e9e3; border-radius: 7px; background: #fff; box-sizing: border-box; }
+.post-card--mine { border-color: #9bc2a6; box-shadow: 0 0 0 3px #e4efe6; }
+.post-card--media { overflow: hidden; padding: 0; }
+.post-header { display: flex; align-items: center; gap: 11px; }
+.post-card--media .post-header { padding: 14px 16px; }
+.post-pic { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; object-fit: cover; }
+.post-author { display: grid; min-width: 0; flex: 1; gap: 4px; }
+.post-author a { overflow: hidden; color: #243a30; font-size: 12px; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.post-author time { color: #849087; font-size: 10px; }
+.post-mine-label { padding: 4px 9px; border-radius: 99px; color: #fff; background: #2f6b4a; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.post-text { margin: 15px 0 12px; color: #34423a; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.post-card--media .post-text { margin: 0; padding: 14px 16px 0; }
+.post-image-wrapper { display: grid; max-height: 78svh; place-items: center; overflow: hidden; margin-top: 10px; border-radius: 5px; background: #f0f3ef; }
+.post-card--media .post-image-wrapper { margin: 0; border-radius: 0; background: #111713; }
+.post-image { display: block; width: 100%; height: auto; max-height: min(78svh, 720px); object-fit: contain; }
+.post-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 11px 0 4px; border-top: 1px solid #edf0ec; }
+.post-card--media .post-actions { margin: 0 16px; }
+.like-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; border: 0; color: #64736a; background: none; font-size: 11px; cursor: pointer; }
+.like-btn span:first-child { font-size: 19px; line-height: 1; }
+.like-btn.liked { color: #bd5b54; }
+.report-link, .delete-link { padding: 5px 0; border: 0; color: #849087; background: none; font-size: 10px; text-decoration: underline; cursor: pointer; }
+.report-link:hover, .delete-link:hover { color: #a64e43; }
+.comment-count { color: #849087; font-size: 10px; }
+.comments-section { display: grid; gap: 10px; margin-top: 10px; }
+.post-card--media .comments-section { padding: 0 16px 14px; }
+.comment { display: flex; align-items: flex-start; gap: 6px; margin: 0; }
+.comment-pic { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; object-fit: cover; }
+.comment p { margin: 0; color: #536159; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.comment p strong { margin-right: 4px; color: #2f4538; }
+.add-comment { display: flex; align-items: center; gap: 9px; margin-top: 3px; }
+.add-comment input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #e4e9e3; border-radius: 6px; background: #fafbf9; font-size: 11px; }
+.comment-btn { flex: 0 0 auto; padding: 8px 11px; border: 0; border-radius: 6px; color: #466348; background: #edf4e5; font-size: 10px; font-weight: 700; cursor: pointer; }
+.comment-btn:disabled { opacity: .55; cursor: default; }
+
+@media (max-width: 700px) {
+  .page-heading h1 { font-size: 25px; }
+  .composer { padding: 12px; }
+  .composer-pic { width: 36px; height: 36px; flex-basis: 36px; }
+  .post-card { padding: 13px; }
+  .post-card--media { padding: 0; }
+  .post-card--media .post-header { padding: 12px; }
+  .post-card--media .post-text { padding: 12px 12px 0; }
+  .post-card--media .post-actions { margin-inline: 12px; }
+  .post-card--media .comments-section { padding: 0 12px 12px; }
+  .post-image-wrapper, .post-card--media .post-image-wrapper, .post-image { max-height: 72svh; }
+  .add-comment { flex-wrap: wrap; }
+  .add-comment input { flex: 1 1 180px; }
+}
+</style>
