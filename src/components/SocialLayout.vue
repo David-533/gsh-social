@@ -16,6 +16,13 @@ const messageNotificationCount = ref(0);
 let stopMessageNotifications;
 let stopAuthWatch;
 const unverifiedEmail = ref("");
+const DISMISS_KEY = "sio:verify-banner-dismissed";
+const bannerDismissed = ref(false);
+try { bannerDismissed.value = sessionStorage.getItem(DISMISS_KEY) === "1"; } catch { /* stockage indisponible */ }
+const dismissBanner = () => {
+  bannerDismissed.value = true;
+  try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch { /* stockage indisponible */ }
+};
 const verificationSent = ref(false);
 const verificationBusy = ref(false);
 const verificationError = ref("");
@@ -135,11 +142,12 @@ const logout = async () => {
 
     <main class="social-workspace">
       <div class="workspace-inner">
-        <div v-if="unverifiedEmail" class="verify-banner" role="status">
+        <div v-if="unverifiedEmail && !bannerDismissed" class="verify-banner" role="status">
           <p>Confirme ton adresse e-mail (<strong>{{ unverifiedEmail }}</strong>) avec le lien que nous t’avons envoyé.<span v-if="verificationError"> {{ verificationError }}</span></p>
           <div class="verify-actions">
             <button type="button" :disabled="verificationBusy || verificationSent" @click="resendVerification">{{ verificationSent ? "E-mail envoyé" : "Renvoyer" }}</button>
             <button type="button" @click="refreshVerification">J’ai confirmé</button>
+            <button type="button" class="verify-close" aria-label="Masquer ce message" title="Masquer jusqu’à la prochaine session" @click="dismissBanner">×</button>
           </div>
         </div>
         <slot />
@@ -220,6 +228,7 @@ const logout = async () => {
 .verify-banner p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .verify-actions { display: flex; flex: 0 0 auto; gap: 6px; }
 .verify-actions button { padding: 7px 11px; border: 1px solid #dccd8e; border-radius: 4px; color: #5a4a12; background: #fff; font: 600 11px 'DM Sans', sans-serif; cursor: pointer; }
+.verify-actions .verify-close { padding: 7px 9px; font-size: 14px; line-height: 1; }
 .verify-actions button:disabled { opacity: .6; cursor: default; }
 :global(html[data-theme="dark"]) .verify-banner { border-color: #5a4f26; color: #f1e6b6; background: #2e2a16; }
 :global(html[data-theme="dark"]) .verify-actions button { border-color: #5a4f26; color: #f1e6b6; background: #3a3520; }

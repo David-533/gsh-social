@@ -41,6 +41,23 @@ affiché échappé, flux d'actualités limité à une liste de thèmes connus.
 - Coût et performance : le fil ouvre jusqu'à 200 écouteurs Firestore pour 100 publications ;
   les images en base64 alourdissent les documents.
 
+## Obligation de confirmer l'e-mail (à activer plus tard)
+Le bandeau de rappel existe, mais la confirmation n'est pas encore exigée : un compte non
+confirmé peut tout faire. Pour qu'elle protège vraiment, il faut l'exiger dans les règles
+Firestore, par exemple pour publier et pour écrire à quelqu'un qu'on ne suit pas :
+
+```
+function emailConfirmed() {
+  return request.auth.token.email_verified == true;
+}
+// à ajouter dans la règle « allow create » de posts, et de conversations (demandes)
+```
+
+Les comptes Google sont déjà confirmés. **Ne pas activer tant que les comptes existants
+n'ont pas confirmé leur adresse**, sinon ils ne pourraient plus publier. Une fois la
+règle publiée, un utilisateur qui vient de confirmer doit se reconnecter (ou attendre
+environ une heure) pour que Firebase mette son jeton à jour.
+
 ## Nettoyage
 - Point `/api/login` du serveur Express : inutile.
 - [mediaStorage.js](../src/utils/mediaStorage.js) : inutilisé.
