@@ -1,0 +1,697 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:media="http://search.yahoo.com/mrss/"
+	>
+
+<channel>
+	<title>01net.com</title>
+	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.01net.com/</link>
+	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
+	<lastBuildDate>Mon, 07 Dec 2026 11:28:11 +0000</lastBuildDate>
+	<language>fr-FR</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	
+	<image>
+		<title>01net.com</title>
+		<url>https://www.01net.com/app/uploads/2022/06/01net-336x224.jpg</url>
+		<link>https://www.01net.com</link>
+	</image>
+	<item>
+		<title>Apple aurait un plan pour adopter l’IA sur l&#8217;iPhone&#8230;sans le révolutionner</title>
+		<link>https://www.01net.com/actualites/apple-aurait-un-plan-pour-adopter-lia-sur-liphone-sans-le-revolutionner.html</link>
+					<comments>https://www.01net.com/actualites/apple-aurait-un-plan-pour-adopter-lia-sur-liphone-sans-le-revolutionner.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 11:00:34 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[ios]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387202</guid>
+
+					<description><![CDATA[Afin notamment de préserver le modèle économique de l’App Store, Apple n’envisagerait aucune refonte majeure d’iOS. À la place, l’entreprise à la pomme proposerait un magasin d’applications destiné à l’IA agentique.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-10-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-10-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-10-1344x896.jpg" type="image/jpeg" length="1460673" />
+	</item>
+		<item>
+		<title>Cyberattaque chez LG&#160;: l&#8217;ensemble des usines de batteries mondiales à l&#8217;arrêt</title>
+		<link>https://www.01net.com/actualites/cyberattaque-chez-lg-ensemble-usines-batteries-mondiales-arret.html</link>
+					<comments>https://www.01net.com/actualites/cyberattaque-chez-lg-ensemble-usines-batteries-mondiales-arret.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 10:28:51 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[batterie]]></category>
+		<category><![CDATA[LG]]></category>
+		<category><![CDATA[piratage]]></category>
+		<category><![CDATA[usines]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387235</guid>
+
+					<description><![CDATA[Victime d'une cyberattaque d'envergure, LG Energy Solution vient d'interrompre la production de batteries dans toutes ses usines à travers le monde. Le fournisseur phare de Tesla et General Motors est à l’arrêt, alors que des mesures d'urgence perturbent également LG Electronics.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/LG-logo-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/LG-logo-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/LG-logo-1344x896.jpg" type="image/jpeg" length="1692285" />
+	</item>
+		<item>
+		<title>YouTube dit stop à la musique par IA&#8230; seulement si vous payez</title>
+		<link>https://www.01net.com/actualites/youtube-dit-stop-a-la-musique-par-ia-seulement-si-vous-payez.html</link>
+					<comments>https://www.01net.com/actualites/youtube-dit-stop-a-la-musique-par-ia-seulement-si-vous-payez.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 10:28:15 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[YouTube Music]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387217</guid>
+
+					<description><![CDATA[Pris en étau entre les investissements massifs de Google dans l'intelligence artificielle et la grogne des créateurs, YouTube Music tente de ménager la chèvre et le chou face à l'essor des morceaux générés par IA. La plateforme dévoile ainsi un plan en trois étapes pour rassurer les artistes et réserver les revenus des abonnements payants à la création humaine.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/09/YouTube-Music-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/09/YouTube-Music-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/09/YouTube-Music-1344x896.jpg" type="image/jpeg" length="1320942" />
+	</item>
+		<item>
+		<title>Cyberattaque contre les frigos de supermarchés&#160;: la France a-t-elle «&#160;rendu la monnaie de leur pièce&#160;» aux pirates&#160;?</title>
+		<link>https://www.01net.com/actualites/cyberattaque-contre-frigos-supermarches-france-rendu-monnaie-piece-pirates.html</link>
+					<comments>https://www.01net.com/actualites/cyberattaque-contre-frigos-supermarches-france-rendu-monnaie-piece-pirates.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 10:00:51 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[Iran]]></category>
+		<category><![CDATA[objets connectés]]></category>
+		<category><![CDATA[Supermarché]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387193</guid>
+
+					<description><![CDATA[La France aurait réagi à la cyberattaque contre les frigos de supermarchés. À la suite de l'offensive, l'Hexagone aurait en effet mené une riposte secrète contre les hackers iraniens à l'origine de l'opération.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/cyberattaque-frigos-supermarches-iran-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/cyberattaque-frigos-supermarches-iran-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/cyberattaque-frigos-supermarches-iran-1344x756.jpg" type="image/jpeg" length="343891" />
+	</item>
+		<item>
+		<title>Windows 11&#160;: Microsoft va enfin corriger cette aberration de l’explorateur de fichiers</title>
+		<link>https://www.01net.com/actualites/windows-11-microsoft-va-enfin-corriger-cette-aberration-de-lexplorateur-de-fichiers.html</link>
+					<comments>https://www.01net.com/actualites/windows-11-microsoft-va-enfin-corriger-cette-aberration-de-lexplorateur-de-fichiers.html#respond</comments>
+		
+		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 09:40:59 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[explorateur de fichiers]]></category>
+		<category><![CDATA[windows 11]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387232</guid>
+
+					<description><![CDATA[Dans une prochaine mise à jour, Windows 11 pourrait enfin vous indiquer les applications qui empêchent la suppression d’un répertoire dans l’Explorateur de fichiers.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/12/Explorateur-fichiers-Windows-11_-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/12/Explorateur-fichiers-Windows-11_-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/12/Explorateur-fichiers-Windows-11_-1344x896.jpg" type="image/jpeg" length="494675" />
+	</item>
+		<item>
+		<title>Widgets, thème clair&#160;: Android Auto dévoile sa nouvelle interface en bêta</title>
+		<link>https://www.01net.com/actualites/widgets-theme-clair-android-auto-devoile-nouvelle-interface-beta.html</link>
+					<comments>https://www.01net.com/actualites/widgets-theme-clair-android-auto-devoile-nouvelle-interface-beta.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 09:37:12 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[android auto]]></category>
+		<category><![CDATA[Android automotive]]></category>
+		<category><![CDATA[widgets]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387190</guid>
+
+					<description><![CDATA[Grâce à sa version bêta 18.3, Android Auto dévoile sa future interface. Au programme : un thème clair étendu, des réglages rapides et des widgets personnalisables. Voilà à quoi cela ressemble.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/06/Android-Auto-smartphone-Android-1344x895.jpg" medium="image" type="image/jpeg" width="1344" height="895" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/06/Android-Auto-smartphone-Android-1344x895.jpg" width="1344" height="895" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/06/Android-Auto-smartphone-Android-1344x895.jpg" type="image/jpeg" length="413271" />
+	</item>
+		<item>
+		<title>La Pixo est un copier/coller de la Renault Twingo sans son plus gros défaut</title>
+		<link>https://www.01net.com/actualites/la-pixo-est-un-copier-coller-de-la-renault-twingo-avec-son-plus-gros-defaut.html</link>
+					<comments>https://www.01net.com/actualites/la-pixo-est-un-copier-coller-de-la-renault-twingo-avec-son-plus-gros-defaut.html#respond</comments>
+		
+		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 09:09:12 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386890</guid>
+
+					<description><![CDATA[Avec un prix de départ inférieur à 20 000 euros avant aides, la nouvelle Nissan Pixo entend s'imposer face à la Renault Twingo électrique. Cette petite citadine japonaise partage sa base technique avec la française, mais dispose de quelques équipements supplémentaires pour faire la différence.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/09/nissan-pixo-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/09/nissan-pixo-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/09/nissan-pixo-2-1344x896.jpg" type="image/jpeg" length="316790" />
+	</item>
+		<item>
+		<title>Si vous rêvez de la Switch 2 pour Noël, on a réussi à vous trouver un deal (ultra limité) 🔝</title>
+		<link>https://www.01net.com/bons-plans/si-vous-revez-de-la-switch-2-pour-noel-on-a-reussi-a-vous-trouver-un-deal-ultra-limite-%f0%9f%94%9d.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 08:40:23 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<category><![CDATA[aliexpress]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387188</guid>
+
+					<description><![CDATA[La Switch 2 est la console hybride la plus prisée de la gamme Nintendo. Avec ses améliorations techniques et ses modes de jeu, elle attire du monde. Pour l'événement "Promos de Noël", elle passe à moins de 410 euros chez AliExpress, une petite folie.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/Nintendo-Switch-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Nintendo-Switch-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/Nintendo-Switch-2-1344x896.jpg" type="image/jpeg" length="175857" />
+	</item>
+		<item>
+		<title>Apple envisagerait un nouvel App Store dédié aux assistants IA</title>
+		<link>https://www.01net.com/actualites/apple-envisagerait-un-nouvel-app-store-dedie-aux-assistants-ia.html</link>
+					<comments>https://www.01net.com/actualites/apple-envisagerait-un-nouvel-app-store-dedie-aux-assistants-ia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 08:24:52 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[App Store]]></category>
+		<category><![CDATA[Apple]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387192</guid>
+
+					<description><![CDATA[La firme de Cupertino réfléchirait à la création d’une nouvelle plate-forme dédiée aux assistants virtuels, pour permettre à Siri de se connecter à des services tiers sans cannibaliser son modèle économique habituel.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2023/11/App-Store-EU-DMA-1360x905.jpg" medium="image" type="image/jpeg" width="1344" height="894" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2023/11/App-Store-EU-DMA-1360x905.jpg" width="1344" height="894" />
+		<enclosure url="https://www.01net.com/app/uploads/2023/11/App-Store-EU-DMA-1360x905.jpg" type="image/jpeg" length="83726" />
+	</item>
+		<item>
+		<title>«&#160;Pas une menace immédiate&#160;» : OpenAI et Anthropic découvrent des failles cachées dans le chiffrement d&#8217;Internet</title>
+		<link>https://www.01net.com/actualites/pas-une-menace-immediate-openai-et-anthropic-decouvrent-des-failles-cachees-dans-le-chiffrement-dinternet.html</link>
+					<comments>https://www.01net.com/actualites/pas-une-menace-immediate-openai-et-anthropic-decouvrent-des-failles-cachees-dans-le-chiffrement-dinternet.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 08:18:55 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[chiffrement]]></category>
+		<category><![CDATA[cryptographie post-quantique]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[NSA]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387175</guid>
+
+					<description><![CDATA[OpenAI et Anthropic révèlent avoir fait des découvertes majeures concernant le chiffrement d'Internet. Les deux géants confirment que leurs IA ont permis de repérer des faiblesses dans le fonctionnement de la cryptographie. Ces découvertes clés ont poussé la NSA, et plusieurs autres agences fédérales, à émettre un avertissement à l'ensemble de l'industrie.. Les deux rois de l'IA assurent toutefois qu'il n'y a pas de « menace immédiate ».]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/09/IA-illustration-intelligence-artificielle--1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/09/IA-illustration-intelligence-artificielle--1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/09/IA-illustration-intelligence-artificielle--1344x896.jpg" type="image/jpeg" length="330615" />
+	</item>
+		<item>
+		<title>Oubliez GoPro, DJI casse les prix&#160;: économisez 100€ sur sa dernière action cam Osmo Action 6 ⚡️</title>
+		<link>https://www.01net.com/bons-plans/oubliez-gopro-dji-casse-les-prix-economisez-100e-sur-sa-derniere-action-cam-osmo-action-6-%e2%9a%a1%ef%b8%8f.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 08:06:06 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386636</guid>
+
+					<description><![CDATA[Avec cette remise exceptionnelle, cette caméra d'action 4K robuste et endurante ne coûte plus grand-chose. C'est parfait si vous souhaitiez vous en équiper ou l'offrir à Noël. La DJI Osmo Action 6 passe à moins de 340 euros grâce à cette vente flash.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/09/DJI-Osmo-Action-6-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/09/DJI-Osmo-Action-6-1344x896.jpeg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/09/DJI-Osmo-Action-6-1344x896.jpeg" type="image/jpeg" length="544370" />
+	</item>
+		<item>
+		<title>BYD débarque sur AliExpress, aubaine ou arnaque&#160;? Ce qu’il faut savoir avant d’acheter une voiture</title>
+		<link>https://www.01net.com/actualites/byd-debarque-aliexpress-aubaine-arnaque-que-savoir.html</link>
+					<comments>https://www.01net.com/actualites/byd-debarque-aliexpress-aubaine-arnaque-que-savoir.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 07:30:22 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[BYD]]></category>
+		<category><![CDATA[voiture hybride]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387140</guid>
+
+					<description><![CDATA[BYD est décidément sur tous les fronts. Pour élargir sa clientèle, la marque chinoise n’hésite plus à investir les plateformes de commerce en ligne. Il est maintenant possible d’acheter ses modèles sur AliExpress, même si deux conditions subsistent.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/byd-dolphin-g-dm-i-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/byd-dolphin-g-dm-i-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/byd-dolphin-g-dm-i-2-1344x896.jpg" type="image/jpeg" length="424015" />
+	</item>
+		<item>
+		<title>La Chine veut encadrer les relations amoureuses entre humains et robots humanoïdes</title>
+		<link>https://www.01net.com/actualites/la-chine-veut-encadrer-les-relations-amoureuses-entre-humains-et-robots-humanoides.html</link>
+					<comments>https://www.01net.com/actualites/la-chine-veut-encadrer-les-relations-amoureuses-entre-humains-et-robots-humanoides.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 07:01:53 +0000</pubDate>
+				<category><![CDATA[Robots]]></category>
+		<category><![CDATA[Chine]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387029</guid>
+
+					<description><![CDATA[Rappeler qu'ils ne sont pas humains, demander la permission avant un geste tendre : les humanoïdes chinois vont devoir apprendre les bonnes manières. Pékin redoute que ses machines, produites à plus de 100 000 exemplaires cette année, ne deviennent trop attachantes.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128014-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128014-1344x896.jpeg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128014-1344x896.jpeg" type="image/jpeg" length="142408" />
+	</item>
+		<item>
+		<title>Galaxy A57&#160;: Samsung veut déjà s&#8217;en débarrasser, il brade son smartphone à -49% avant Noël 🎄</title>
+		<link>https://www.01net.com/bons-plans/galaxy-a57-samsung-veut-deja-sen-debarrasser-il-brade-son-smartphone-a-42-avant-noel-%f0%9f%8e%84.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 07:00:31 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<category><![CDATA[aliexpress]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386830</guid>
+
+					<description><![CDATA[L'opération "Promos de Noël" commence chez AliExpress et il y a de quoi trouver des pépites. Le Galaxy A57 5G est l'une d'entre elles, ce smartphone de milieu de gamme sorti cette année par Samsung est visé par une vente flash de folie. C'est maintenant qu'il faut en profiter.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/06/galaxy-a57-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/galaxy-a57-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/06/galaxy-a57-1344x896.jpg" type="image/jpeg" length="140256" />
+	</item>
+		<item>
+		<title>Des neurones vivants pour faire fonctionner un ordinateur&#160;: une technologie qui pourrait révolutionner l&#8217;IA&#160;?</title>
+		<link>https://www.01net.com/actualites/neurones-vivants-ordinateur-ia.html</link>
+					<comments>https://www.01net.com/actualites/neurones-vivants-ordinateur-ia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Mehdi Smaini]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 06:30:44 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[IA]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386335</guid>
+
+					<description><![CDATA[Pour répondre aux besoins énergétiques grandissants de l'intelligence artificielle, des chercheurs explorent une piste pour le moins surprenante : s'inspirer directement du cerveau humain.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/09/IA-illustration-intelligence-artificielle--1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/09/IA-illustration-intelligence-artificielle--1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/09/IA-illustration-intelligence-artificielle--1344x896.jpg" type="image/jpeg" length="330615" />
+	</item>
+		<item>
+		<title>Rechargée en 15 minutes chrono&#160;: la future Peugeot 208 électrique va changer la donne</title>
+		<link>https://www.01net.com/actualites/rechargee-15-minutes-chrono-future-peugeot-208-electrique-va-changer-donne.html</link>
+					<comments>https://www.01net.com/actualites/rechargee-15-minutes-chrono-future-peugeot-208-electrique-va-changer-donne.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 06:00:37 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Peugeot]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386776</guid>
+
+					<description><![CDATA[Les prototypes camouflés de la future Peugeot 208 finalisent leur mise au point. La française compte repartir d’une feuille blanche avec la plateforme STLA One branchée en 800 V. De quoi assurer des temps de recharge records avec un 10 à 80 % en 15 minutes.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/10/peugeot-e-t16-2-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/peugeot-e-t16-2-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/10/peugeot-e-t16-2-1-1344x896.jpg" type="image/jpeg" length="295656" />
+	</item>
+		<item>
+		<title>Test du Motorola Edge 70 Plus&#160;: un milieu de gamme endurant et bien calibré, mais pris en étau dans sa propre gamme</title>
+		<link>https://www.01net.com/tests/test-du-motorola-edge-70-plus-un-milieu-de-gamme-endurant-et-bien-calibre-mais-pris-en-etau-dans-sa-propre-gamme.html</link>
+					<comments>https://www.01net.com/tests/test-du-motorola-edge-70-plus-un-milieu-de-gamme-endurant-et-bien-calibre-mais-pris-en-etau-dans-sa-propre-gamme.html#respond</comments>
+		
+		<dc:creator><![CDATA[William Zimmer]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 05:30:42 +0000</pubDate>
+				<category><![CDATA[Smartphones]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1384534</guid>
+
+					<description><![CDATA[Motorola concentre le budget du Edge 70 Plus sur un capteur photo de 200 Mpx, une dalle AMOLED de 6,78 pouces et une batterie de 6 500 mAh. En contrepartie, la marque retire l'ultra grand-angle, le téléobjectif, la charge sans fil et la résistance à l'immersion. Affiché à 699 euros au lancement avant de baisser en promotion, le smartphone peine à trouver sa place au sein de la gamme Edge 70.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/Motorola-Edge-70-Plus-3-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Motorola-Edge-70-Plus-3-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/Motorola-Edge-70-Plus-3-1344x896.jpg" type="image/jpeg" length="1283809" />
+	</item>
+		<item>
+		<title>Fini les turbulences en avion&#160;? L’IA s’invite dans le cockpit pour rendre les vols plus agréables</title>
+		<link>https://www.01net.com/actualites/fini-les-turbulences-en-avion-lia-sinvite-dans-le-cockpit-pour-rendre-les-vols-plus-agreables.html</link>
+					<comments>https://www.01net.com/actualites/fini-les-turbulences-en-avion-lia-sinvite-dans-le-cockpit-pour-rendre-les-vols-plus-agreables.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 16:01:00 +0000</pubDate>
+				<category><![CDATA[Technos]]></category>
+		<category><![CDATA[Avion]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387024</guid>
+
+					<description><![CDATA[L’intelligence artificielle pourrait permettre de mieux anticiper les turbulences aériennes en analysant les nombreuses données collectées pendant les vols. Si des technologies prometteuses existent déjà, prédire ces phénomènes complexes avec une grande précision reste encore un défi majeur.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/avion-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/avion-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/avion-1344x896.jpg" type="image/jpeg" length="179180" />
+	</item>
+		<item>
+		<title>Apple dévoile les 11 meilleures applications de 2026 sur iPhone, iPad, Mac, Apple TV et Vision Pro</title>
+		<link>https://www.01net.com/actualites/apple-devoile-11-meilleures-applications-de-2026-voici-les-11-gagnants.html</link>
+					<comments>https://www.01net.com/actualites/apple-devoile-11-meilleures-applications-de-2026-voici-les-11-gagnants.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 14:12:28 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[Applications]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387102</guid>
+
+					<description><![CDATA[Apple a dévoilé les 11 lauréats des App Store Awards 2026, récompensant les meilleures applications et les meilleurs jeux de l’année. Des expériences immersives grâce à l’Apple Vision Pro aux jeux addictifs, voici la liste des gagnants.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/08/App-Store-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/08/App-Store-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/08/App-Store-1344x896.jpg" type="image/jpeg" length="365004" />
+	</item>
+		<item>
+		<title>Google lance Android 18 par surprise, avec un nom de code tiré d&#8217;une douceur japonaise</title>
+		<link>https://www.01net.com/actualites/google-lance-android-18-par-surprise-avec-un-nom-de-code-tire-dune-douceur-japonaise.html</link>
+					<comments>https://www.01net.com/actualites/google-lance-android-18-par-surprise-avec-un-nom-de-code-tire-dune-douceur-japonaise.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 12:07:35 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Android]]></category>
+		<category><![CDATA[Android 18]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387143</guid>
+
+					<description><![CDATA[Les Pixel reçoivent déjà la première bêta d'Android 18, avec deux mois d'avance sur le calendrier habituel. Et dans les serveurs de Google, la future version du système répond au nom d'une pâtisserie japonaise.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva192012801-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva192012801-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva192012801-1344x896.jpg" type="image/jpeg" length="79644" />
+	</item>
+		<item>
+		<title>J’ai installé macOS dans Windows 11, et c’est étonnement facile</title>
+		<link>https://www.01net.com/astuces/jai-installe-macos-dans-windows-11-et-cest-etonnement-facile.html</link>
+					<comments>https://www.01net.com/astuces/jai-installe-macos-dans-windows-11-et-cest-etonnement-facile.html#respond</comments>
+		
+		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 11:00:01 +0000</pubDate>
+				<category><![CDATA[macOS]]></category>
+		<category><![CDATA[Windows]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[hackintosh]]></category>
+		<category><![CDATA[MacOS]]></category>
+		<category><![CDATA[reims-go]]></category>
+		<category><![CDATA[virtualisation]]></category>
+		<category><![CDATA[windows 11]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386234</guid>
+
+					<description><![CDATA[Utiliser le système d’exploitation d’Apple sans posséder un Mac et sans avoir de connaissances techniques particulières est désormais possible. Une nouvelle application permet d’installer une machine virtuelle de macOS dans Windows 11 en quelques clics. Voici comment procéder.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Windows-11-Apple-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Windows-11-Apple-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Windows-11-Apple-1344x896.jpg" type="image/jpeg" length="432864" />
+	</item>
+		<item>
+		<title>Permis B&#160;: vous pourrez bientôt conduire des véhicules bien plus lourds en France</title>
+		<link>https://www.01net.com/actualites/permis-b-vous-pourrez-bientot-conduire-des-vehicules-bien-plus-lourds-en-france.html</link>
+					<comments>https://www.01net.com/actualites/permis-b-vous-pourrez-bientot-conduire-des-vehicules-bien-plus-lourds-en-france.html#respond</comments>
+		
+		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 10:02:55 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[Permis de conduire]]></category>
+		<category><![CDATA[Voiture]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386843</guid>
+
+					<description><![CDATA[Le permis B pourrait bientôt autoriser les automobilistes à conduire des véhicules et des attelages plus lourds, avec une limite portée à 4,25 tonnes contre 3,5 tonnes actuellement. Une évolution décidée par l'Union européenne en 2025, mais que la France tarde encore à intégrer dans sa législation.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2024/05/voiture-electrique-remorque-caravane-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2024/05/voiture-electrique-remorque-caravane-1360x907.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2024/05/voiture-electrique-remorque-caravane-1360x907.jpg" type="image/jpeg" length="644311" />
+	</item>
+		<item>
+		<title>Le niveau d&#8217;un enfant de 4 ans&#160;: ce pionnier de l&#8217;IA tacle les modèles actuels</title>
+		<link>https://www.01net.com/actualites/le-niveau-dun-enfant-de-4-ans-ce-pionnier-de-lia-tacle-les-modeles-actuels.html</link>
+					<comments>https://www.01net.com/actualites/le-niveau-dun-enfant-de-4-ans-ce-pionnier-de-lia-tacle-les-modeles-actuels.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 09:01:36 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Yann LeCun]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1385920</guid>
+
+					<description><![CDATA[ChatGPT et ses rivaux ont déjà avalé tout le texte disponible sur Internet. Un enfant de 4 ans, lui, a absorbé le même volume de données rien qu'en ouvrant les yeux. Le pionnier de l'IA a fait le calcul.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/11/yann-lecun-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/yann-lecun-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/11/yann-lecun-1344x896.jpg" type="image/jpeg" length="3200533" />
+	</item>
+		<item>
+		<title>Des fausses flammes à l’échappement&#160;: l’idée complètement folle de Mercedes pour ses voitures électriques</title>
+		<link>https://www.01net.com/actualites/fausses-flammes-echappement-idee-completement-folle-mercedes-voitures-electriques.html</link>
+					<comments>https://www.01net.com/actualites/fausses-flammes-echappement-idee-completement-folle-mercedes-voitures-electriques.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 08:01:57 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Mercedes]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1385989</guid>
+
+					<description><![CDATA[Les rupteurs en voiture électrique ? C’est déjà une réalité depuis quelques années. Certains trouveront alors la suite encore plus ridicule : les fausses flammes à l’échappement, c’est un projet signé Mercedes. A voir si l’idée fera son chemin en série…]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/10/mercedes-amg-gt-suv-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/mercedes-amg-gt-suv-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/10/mercedes-amg-gt-suv-1-1344x896.jpg" type="image/jpeg" length="223269" />
+	</item>
+		<item>
+		<title>Adieu les drones&#160;? La Russie se tourne vers des pigeons dotés d&#8217;une puce cérébrale</title>
+		<link>https://www.01net.com/actualites/drones-la-russie-finance-des-pigeons-dotes-dimplants-cerebraux.html</link>
+					<comments>https://www.01net.com/actualites/drones-la-russie-finance-des-pigeons-dotes-dimplants-cerebraux.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 07:00:13 +0000</pubDate>
+				<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[drone]]></category>
+		<category><![CDATA[drones]]></category>
+		<category><![CDATA[implant cérébral]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1385760</guid>
+
+					<description><![CDATA[Des pigeons guidés par une puce dans le cerveau proposeraient déjà leurs services de photographie aérienne en Russie, au tarif d'un drone professionnel. L'idée a pourtant plus d'un siècle, et son financement intrigue autant que ses oiseaux.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/Canva1920_12801-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Canva1920_12801-1344x896.jpeg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/Canva1920_12801-1344x896.jpeg" type="image/jpeg" length="144926" />
+	</item>
+		<item>
+		<title>Voitures d’occasion&#160;: électriques ou thermiques, lesquelles tombent vraiment le plus en panne&#160;?</title>
+		<link>https://www.01net.com/actualites/voitures-occasion-electriques-thermiques-lesquelles-tombent-vraiment-en-panne.html</link>
+					<comments>https://www.01net.com/actualites/voitures-occasion-electriques-thermiques-lesquelles-tombent-vraiment-en-panne.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Sat, 05 Dec 2026 17:04:29 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Fiabilité]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387096</guid>
+
+					<description><![CDATA[Une étude commandée par l’association britannique Which? montre que les voitures d’occasion thermiques présentent plus de problèmes graves que les modèles électriques. De quoi réduire systématiquement les ennuis en seconde main ?]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-zoe-3-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-zoe-3-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-zoe-3-1344x896.jpg" type="image/jpeg" length="393311" />
+	</item>
+		<item>
+		<title>Android revient sur Windows 11 par la petite porte, avec un atout que Microsoft n’a jamais offert</title>
+		<link>https://www.01net.com/actualites/android-revient-sur-windows-11-par-la-petite-porte-avec-un-atout-que-microsoft-na-jamais-offert.html</link>
+					<comments>https://www.01net.com/actualites/android-revient-sur-windows-11-par-la-petite-porte-avec-un-atout-que-microsoft-na-jamais-offert.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sat, 05 Dec 2026 15:00:39 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Android]]></category>
+		<category><![CDATA[Android 15]]></category>
+		<category><![CDATA[windows 11]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1385833</guid>
+
+					<description><![CDATA[Microsoft a enterré son sous-système Android début 2025. Un développeur polonais le ressuscite aujourd’hui, seul, armé d’Android 15 et du Play Store, grand absent de la version officielle.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/Canva1920_12802-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Canva1920_12802-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/Canva1920_12802-1344x896.jpg" type="image/jpeg" length="69875" />
+	</item>
+		<item>
+		<title>Piraté par un logiciel espion&#160;? Changer de mot de passe ne suffit pas, voici le geste qui compte</title>
+		<link>https://www.01net.com/actualites/pirate-par-un-logiciel-espion-changer-de-mot-de-passe-ne-suffit-pas-voici-le-geste-qui-compte.html</link>
+					<comments>https://www.01net.com/actualites/pirate-par-un-logiciel-espion-changer-de-mot-de-passe-ne-suffit-pas-voici-le-geste-qui-compte.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Sat, 05 Dec 2026 14:32:23 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[cookies]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[logiciel espion]]></category>
+		<category><![CDATA[malware]]></category>
+		<category><![CDATA[mots de passe]]></category>
+		<category><![CDATA[Sécurité]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387035</guid>
+
+					<description><![CDATA[Les infostealers, ces logiciels malveillants qui vident un ordinateur de ses identifiants, ont dérobé quelque 844 000 identifiants en un an selon Outpost24, avec la France parmi les pays les plus touchés en Europe. Et lorsqu'ils frappent, une simple réinitialisation ne règle rien.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/ecran-connexion-mot-passe-instagram-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/ecran-connexion-mot-passe-instagram-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/ecran-connexion-mot-passe-instagram-1344x896.jpg" type="image/jpeg" length="208812" />
+	</item>
+		<item>
+		<title>Les IA chinoises ne sont déjà plus qu&#8217;à quelques mois des Américains, et DeepSeek lève le pied</title>
+		<link>https://www.01net.com/actualites/les-ia-chinoises-ne-sont-deja-plus-qua-quelques-mois-des-americains-et-deepseek-leve-le-pied.html</link>
+					<comments>https://www.01net.com/actualites/les-ia-chinoises-ne-sont-deja-plus-qua-quelques-mois-des-americains-et-deepseek-leve-le-pied.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sat, 05 Dec 2026 13:03:21 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Alibaba]]></category>
+		<category><![CDATA[Qwen]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386964</guid>
+
+					<description><![CDATA[Trois mois ont suffi à un modèle chinois pour égaler une IA d'Anthropic. Et au moment où l'écart se compte en mois, DeepSeek publie les conditions sous lesquelles il gardera ses prochaines IA sous clé.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128013-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128013-1344x896.jpeg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128013-1344x896.jpeg" type="image/jpeg" length="92571" />
+	</item>
+		<item>
+		<title>Amazon Leo&#160;: tout savoir sur le concurrent de Starlink en France</title>
+		<link>https://www.01net.com/dossiers/amazon-leo-france-prix-date-de-sortie-abonnement.html</link>
+					<comments>https://www.01net.com/dossiers/amazon-leo-france-prix-date-de-sortie-abonnement.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Sat, 05 Dec 2026 11:59:43 +0000</pubDate>
+				<category><![CDATA[Dossiers]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[Amazon Leo]]></category>
+		<category><![CDATA[connexion satellitaire]]></category>
+		<category><![CDATA[constellation de satellites]]></category>
+		<category><![CDATA[internet par satellite]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386217</guid>
+
+					<description><![CDATA[Amazon Leo, le réseau de satellites en orbite basse du géant américain, entend bien venir concurrencer Starlink sur le terrain. Voici tout ce que vous devez savoir sur le service d'accès à Internet par satellite qui arrive en France.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/amazon-leo-logo-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/amazon-leo-logo-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/amazon-leo-logo-1344x896.jpg" type="image/jpeg" length="522734" />
+	</item>
+	</channel>
+</rss>
