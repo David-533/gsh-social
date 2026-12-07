@@ -451,11 +451,14 @@ async function leave() {
 .group-warning { margin: 10px 0 0; padding: 9px 10px; border-radius: 5px; color: #8a2f25; background: #fdeceb; font-size: 12px; line-height: 1.5; }
 .delete-btn { margin-top: 8px; border: 1px solid rgba(176,68,55,.35); }
 .cancel-btn { width: 100%; margin-top: 6px; padding: 8px; border: 0; border-radius: 4px; color: #64736a; background: transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
+/* Tablette et petits écrans : le panneau « Infos » recouvre la discussion au lieu de l'écraser. */
+@media (max-width: 1100px) {
+  .group-info { position: absolute; inset: 0; z-index: 5; width: auto; flex: none; background: #fff; border-left: 0; }
+  .group-body { position: relative; }
+}
 @media (max-width: 760px) {
   .chat-panel { min-height: 380px; }
   .group-row { max-width: 92%; }
-  .group-info { position: absolute; inset: 0; z-index: 5; width: auto; flex: none; background: #fff; border-left: 0; }
-  .group-body { position: relative; }
 }
 
 /* Mode sombre */
