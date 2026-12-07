@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Mon, 07 Dec 2026 13:17:36 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 14:29:49 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,26 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>The Twin : bande-annonce pour le thriller psychologique Netflix attendu depuis longtemps</title>
+		<link>https://www.ecranlarge.com/series/news/the-twin-bande-annonce-serie-netflix-attendue-jamie-dornan</link>
+					<comments>https://www.ecranlarge.com/series/news/the-twin-bande-annonce-serie-netflix-attendue-jamie-dornan#respond</comments>
+		
+		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 14:30:00 +0000</pubDate>
+				<category><![CDATA[Netflix]]></category>
+		<category><![CDATA[Thriller]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/series/news/the-twin-bande-annonce-serie-netflix-attendue-jamie-dornan</guid>
+
+					<description><![CDATA[Après deux ans d&#8217;attente, la série The Twin avec Jamie Dornan, Mackenzie Davis et&#8230; Jamie Dornan se dévoile dans une bande-annonce. Découvert par beaucoup dans 50 Nuances de Grey, Jamie Dornan a actuellement une grosse pression sur les épaules. En effet, il a été choisi pour succéder au grand Viggo Mortensen dans le rôle d&#8217;Aragorn [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/series/news/the-twin-bande-annonce-serie-netflix-attendue-jamie-dornan/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/the-twin-une-bande-annonce-pour-la-serie-psychologique-netflix-attendue-depuis-longtemps.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/the-twin-une-bande-annonce-pour-la-serie-psychologique-netflix-attendue-depuis-longtemps.jpg" length="183191" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Séries]]></category>
+			</item>
+		<item>
 		<title>Gros bide pour Pedro Pascal : Behemoth! a-t-il été sacrifié par Disney ?</title>
 		<link>https://www.ecranlarge.com/films/news/gros-bide-pedro-pascal-behemoth-sacrifie-disney</link>
 					<comments>https://www.ecranlarge.com/films/news/gros-bide-pedro-pascal-behemoth-sacrifie-disney#respond</comments>
@@ -1253,29 +1273,6 @@
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/zendaya-alex-garland.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/zendaya-alex-garland.jpg" length="1483941" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Ramayana : le carton se confirme pour le blockbuster indien de tous les records</title>
-		<link>https://www.ecranlarge.com/films/news/ramayana-carton-confirme-blockbuster-indien-200-millions</link>
-					<comments>https://www.ecranlarge.com/films/news/ramayana-carton-confirme-blockbuster-indien-200-millions#comments</comments>
-		
-		<dc:creator><![CDATA[Antoine Desrues]]></dc:creator>
-		<pubDate>Thu, 03 Dec 2026 11:45:00 +0000</pubDate>
-				<category><![CDATA[Box-office]]></category>
-		<category><![CDATA[Action]]></category>
-		<category><![CDATA[Aventure]]></category>
-		<category><![CDATA[Contenu abonné]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/ramayana-carton-confirme-blockbuster-indien-200-millions</guid>
-
-					<description><![CDATA[Ramayana : L'Avènement d'une légende vient de franchir un cap au box-office, et s'impose comme l'un des plus gros films indiens de l'Histoire. Bien que Ramayana : L'Avènement d'une légende ne nous a pas vraiment convaincus, sa promesse de spectacle total (bien que boursouflé et moins ludique que prévu) rappelle que l'Inde aborde le blockbuster [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/ramayana-carton-confirme-blockbuster-indien-200-millions/feed</wfw:commentRss>
-			<slash:comments>12</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/ramayana-le-carton-se-confirme-pour-le-blockbuster-indien-de-tous-les-records.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/ramayana-le-carton-se-confirme-pour-le-blockbuster-indien-de-tous-les-records.jpg" length="1840502" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
-		<category><![CDATA[Contenu abonné]]></category>
 			</item>
 	</channel>
 </rss>
