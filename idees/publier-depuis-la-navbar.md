@@ -9,6 +9,8 @@
 - Tes publications ont un contour vert discret et « Supprimer » dans le menu ⋯ (« Signaler » pour les autres) ; message « Publié » après l'envoi.
 - Le bouton « Créer une publication » a quitté la barre ; l'accueil ne garde que Actualité et Divertissement.
 - Plus tard : onglet « Abonnements » pour filtrer sur les personnes suivies.
+- Plus tard, quand l'appli aura de vrais membres : une carte « Membres à suivre » dans l'espace libre à
+  droite de la page sur grand écran (inutile avec quelques comptes de test).
 - Les vidéos supprimées d'une publication restent sur Cloudinary (envoi non signé : suppression impossible depuis l'appli).
 
 ## Le constat
