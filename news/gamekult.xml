@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 07 Dec 2026 19:00:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 20:03:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/cassette-beasts-2022-le-pokemon-like-y2k-precise-sa-date-de-sortie-3050873358.html]]></guid>
+                                            <title><![CDATA[Communiqué de presse - Cassette Beasts 2022 : le Pokémon-like Y2K précise sa date de sortie]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/cassette-beasts-2022-le-pokemon-like-y2k-precise-sa-date-de-sortie-3050873358.html</link>
+                    <pubDate>Mon, 07 Dec 2026 20:03:00 +0100</pubDate>
+                    <description><![CDATA[Après le premier Cassette Beasts, solide RPG de capture de monstres à la personnalité affirmée qui mélange cassettes à l'ancienne, profondeur tactique et occultisme, la suite Cassette Beasts 2002 s'annonce encore plus juteux. Nous avons maintenant une date de sortie.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873358/f0aa6c6e__930_300__0-126-1920-746.png" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873358/f0aa6c6e__800_800__469-0-1549-1080.png" type="image/png" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/cairn-un-premier-dlc-gratuit-deja-bien-genereux-3050873356.html]]></guid>
                                             <title><![CDATA[Tournez manette - Cairn : Un premier DLC gratuit déjà bien généreux]]></title>
                                         <dc:creator><![CDATA[Kelma]]></dc:creator>
@@ -593,21 +605,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873316/burn-nor-blaze-kuro-games-wuthering-waves-annonce-son-premier-jeu-multijoueur-cooperatif-75a4f56b__930_300__0-176-2340-934.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873316/burn-nor-blaze-kuro-games-wuthering-waves-annonce-son-premier-jeu-multijoueur-cooperatif-75a4f56b__800_800__457-122-1415-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/dotemu-absorbe-le-label-the-arcade-crew-et-les-jeux-qui-vont-avec-3050873315.html]]></guid>
-                                            <title><![CDATA[Dotemu absorbe le label The Arcade Crew et les jeux qui vont avec]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/dotemu-absorbe-le-label-the-arcade-crew-et-les-jeux-qui-vont-avec-3050873315.html</link>
-                    <pubDate>Thu, 03 Dec 2026 15:45:00 +0100</pubDate>
-                    <description><![CDATA[Fondé en 2018 par Dotemu et spécialisé dans les trouvailles indépendantes, le label parisien The Arcade Crew, connu pour avoir accompagné des titres comme The Last Spell, Abyssus, Drop Duchy, Infernax et Blazing Chrome, va finalement être intégré au sein de Dotemu avec son catalogue.
-
-
-
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873315/dotemu-absorbe-le-label-the-arcade-crew-et-les-jeux-qui-vont-avec-dfade9b2__930_300__0-1381-5760-3240.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873315/dotemu-absorbe-le-label-the-arcade-crew-et-les-jeux-qui-vont-avec-dfade9b2__800_800__29-0-3269-3240.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
