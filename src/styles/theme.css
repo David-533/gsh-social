@@ -24,6 +24,12 @@ html[data-theme="dark"] .account-copy strong { color: var(--dark-text); }
 html[data-theme="dark"] .community-page .composer { border-color: var(--dark-border); background: var(--dark-surface); }
 html[data-theme="dark"] .community-page .composer textarea { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface-raised); }
 html[data-theme="dark"] .community-page .composer-tools { border-color: var(--dark-border); }
+html[data-theme="dark"] .community-page .menu-btn:hover,
+html[data-theme="dark"] .community-page .menu-btn[aria-expanded="true"] { color: var(--dark-text); background: var(--dark-surface-raised); }
+html[data-theme="dark"] .community-page .menu-popover { border-color: var(--dark-border); background: var(--dark-surface-raised); }
+html[data-theme="dark"] .community-page .menu-item { color: var(--dark-text); }
+html[data-theme="dark"] .community-page .menu-item:hover { background: var(--dark-surface); }
+html[data-theme="dark"] .community-page .menu-item--danger { color: #e79a8f; }
 html[data-theme="dark"] .community-page .publish-notice { color: #d6ecd9; background: #28402f; }
 html[data-theme="dark"] .community-page .post-card--mine { border-color: #4f7d5f; box-shadow: 0 0 0 3px #28402f; }
 html[data-theme="dark"] .nav-link:hover,

@@ -43,6 +43,15 @@
             <time :datetime="toIso(post.createdAt)">{{ formatPostDate(post.createdAt) }}</time>
           </div>
           <span v-if="isMine(post)" class="post-mine-label">Toi</span>
+          <div class="post-menu">
+            <button class="menu-btn" type="button" aria-label="Options de la publication" aria-haspopup="menu" :aria-expanded="openMenuId === post.id" @click.stop="toggleMenu(post.id)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+            </button>
+            <div v-if="openMenuId === post.id" class="menu-popover" role="menu">
+              <button v-if="isMine(post)" class="menu-item menu-item--danger" type="button" role="menuitem" @click="removePost(post)">Supprimer la publication</button>
+              <button v-else class="menu-item" type="button" role="menuitem" @click="openReport(post)">Signaler</button>
+            </div>
+          </div>
         </header>
 
         <div v-if="post.mediaUrl" class="post-image-wrapper">
@@ -56,8 +65,6 @@
             <span aria-hidden="true">{{ post.liked ? "♥" : "♡" }}</span>
             <span>{{ post.likeCount || 0 }} J’aime</span>
           </button>
-          <button v-if="isMine(post)" class="delete-link" type="button" @click="removePost(post)">Supprimer</button>
-          <button v-else class="report-link" type="button" @click="openReport(post)">Signaler</button>
           <span class="comment-count">{{ post.comments?.length || 0 }} commentaire{{ post.comments?.length === 1 ? '' : 's' }}</span>
         </div>
 
@@ -117,6 +124,7 @@ const hasMore = ref(true);
 const feedError = ref("");
 const sentinel = ref(null);
 const reportTarget = ref(null);
+const openMenuId = ref("");
 
 const postText = ref("");
 const selectedFile = ref(null);
@@ -134,7 +142,11 @@ let postViewObserver = null;
 let noticeTimer = null;
 
 const isMine = post => post.authorId === myUid;
+const toggleMenu = postId => { openMenuId.value = openMenuId.value === postId ? "" : postId; };
+const closeMenu = () => { openMenuId.value = ""; };
+const onEscape = event => { if (event.key === "Escape") closeMenu(); };
 const openReport = post => {
+  closeMenu();
   reportTarget.value = { type: "post", id: post.id, ownerId: post.authorId, label: `la publication de ${post.authorName || "ce membre"}` };
 };
 
@@ -209,6 +221,8 @@ const checkFill = async () => {
 };
 
 onMounted(() => {
+  document.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", onEscape);
   if ("IntersectionObserver" in window) {
     scrollObserver = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) loadMore();
@@ -231,6 +245,8 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  document.removeEventListener("click", closeMenu);
+  document.removeEventListener("keydown", onEscape);
   scrollObserver?.disconnect();
   postViewObserver?.disconnect();
   stopFeed?.();
@@ -293,6 +309,7 @@ const submitPost = async () => {
 };
 
 const removePost = async post => {
+  closeMenu();
   if (!window.confirm("Supprimer cette publication ?")) return;
   try {
     await deletePost(post);
@@ -384,8 +401,15 @@ const formatPostDate = value => {
 .like-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; border: 0; color: #64736a; background: none; font-size: 11px; cursor: pointer; }
 .like-btn span:first-child { font-size: 19px; line-height: 1; }
 .like-btn.liked { color: #bd5b54; }
-.report-link, .delete-link { padding: 5px 0; border: 0; color: #849087; background: none; font-size: 10px; text-decoration: underline; cursor: pointer; }
-.report-link:hover, .delete-link:hover { color: #a64e43; }
+.post-menu { position: relative; flex: 0 0 auto; }
+.menu-btn { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #849087; background: none; cursor: pointer; }
+.menu-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { color: #34423a; background: #f0f3ef; }
+.menu-popover { position: absolute; top: 36px; right: 0; z-index: 5; min-width: 200px; padding: 5px; border: 1px solid #e1e8df; border-radius: 8px; background: #fff; box-shadow: 0 10px 30px rgba(24,45,34,.16); }
+.menu-item { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 5px; color: #34423a; background: none; font: 500 13px 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
+.menu-item:hover { background: #f0f3ef; }
+.menu-item--danger { color: #a64e43; }
+.menu-item--danger:hover { background: #fdf0ed; }
 .comment-count { color: #849087; font-size: 10px; }
 .comments-section { display: grid; gap: 10px; margin-top: 10px; }
 .post-card--media .comments-section { padding: 0 16px 14px; }
