@@ -405,7 +405,7 @@ const formatPostDate = value => {
 .preview-remove { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(20,35,27,.7); font-size: 18px; cursor: pointer; }
 .composer-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid #edf0ec; }
 .composer-tools input[type="file"] { display: none; }
-.upload-label { color: #4f7658; font-size: 12px; font-weight: 600; cursor: pointer; }
+.upload-label { color: #111; font-size: 12px; font-weight: 600; cursor: pointer; }
 .publish-btn { padding: 10px 20px; border: 0; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 12px; font-weight: 700; cursor: pointer; }
 .publish-btn:disabled { opacity: .6; cursor: default; }
 .error-message { margin: 0; color: #a9463b; font-size: 12px; }

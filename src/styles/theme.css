@@ -24,6 +24,7 @@ html[data-theme="dark"] .account-copy strong { color: var(--dark-text); }
 html[data-theme="dark"] .community-page .composer { border-color: var(--dark-border); background: var(--dark-surface); }
 html[data-theme="dark"] .community-page .composer textarea { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface-raised); }
 html[data-theme="dark"] .community-page .composer-tools { border-color: var(--dark-border); }
+html[data-theme="dark"] .community-page .upload-label { color: #fff; }
 html[data-theme="dark"] .community-page .menu-btn:hover,
 html[data-theme="dark"] .community-page .menu-btn[aria-expanded="true"] { color: var(--dark-text); background: var(--dark-surface-raised); }
 html[data-theme="dark"] .community-page .menu-popover { border-color: var(--dark-border); background: var(--dark-surface-raised); }
