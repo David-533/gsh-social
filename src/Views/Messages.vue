@@ -39,7 +39,7 @@
           <template v-else-if="selectedConversation">
             <article class="message-bubble" :class="{ own: selectedConversation.senderId === currentUid }">{{ selectedConversation.initialText }}</article>
             <article v-for="message in conversationMessages" :key="message.id" class="message-bubble" :class="{ own: message.senderId === currentUid, 'has-image': message.image }">
-              <button v-if="message.image" class="bubble-image" type="button" aria-label="Agrandir la photo" @click="lightboxSrc = message.image"><img :src="message.image" alt="Photo envoyée" /></button>
+              <button v-if="message.image" class="bubble-image" type="button" aria-label="Agrandir la photo" @click="lightboxSrc = message.image"><img :src="photoThumbnail(message.image)" alt="Photo envoyée" /></button>
               <span v-if="message.text">{{ message.text }}</span>
             </article>
           </template>
@@ -80,6 +80,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { canRespondToRequest, canSendInConversation, conversationPreview, conversationSection } from "../utils/messagePolicy";
+import { photoThumbnail } from "../services/cloudinary";
 import { getMessageMember, markConversationRead, respondToMessageRequest, sendConversationMessage, sendMessageRequest, setActiveMessageConversation, setUserBlocked, subscribeBlockedUsers, subscribeConversationMessages, subscribeConversations, subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();

@@ -6,11 +6,12 @@ Deux idées liées, mais de taille très différente. Je les sépare.
 
 ## 1. Photos dans les messages
 
-**Statut : ✅ fait.** Photo (JPEG réduit à 1600 px, environ 300 Ko) stockée dans le message Firestore,
-donc lisible seulement par les deux participants. Réservée aux conversations acceptées (pas dans la
-première demande). Photo seule autorisée (aperçu « 📷 Photo »). Règles publiées et testées en réel
-(19 contrôles). Limite : le compteur de non lus lit 20 messages par conversation. Une conversation
-pleine de photos reste lourde à ouvrir : la vraie solution serait Firebase Storage (forfait Blaze).
+**Statut : ✅ fait.** La photo est envoyée à Cloudinary (jusqu'à 2000 px, qualité maximale) et le
+message garde son lien ; sans Cloudinary, repli sur une photo réduite stockée dans le message.
+Réservée aux conversations acceptées (pas dans la première demande). Photo seule autorisée (aperçu
+« 📷 Photo »). Règles testées en réel (24 contrôles) : seuls les liens du Cloudinary du projet sont
+acceptés. **Compromis assumé :** le lien d'une photo est long et impossible à deviner, mais quiconque
+le connaît peut la voir (dit dans la page de confidentialité). Les fichiers restent sur Cloudinary.
 
 **Avis :** utile et attendu, mais pas ce qui te démarquera. À faire en premier :
 c'est le plus simple et ça change beaucoup l'usage.

@@ -1,6 +1,6 @@
 import { collection, deleteDoc, doc, getDoc, limit, limitToLast, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } from "firebase/firestore";
 import { db } from "../firebase";
-import { compressImage } from "../utils/imageCompression";
+import { uploadPhoto } from "./cloudinary";
 import { conversationSection, messageNotificationCount, outgoingMessagePreview, unreadMessageCount } from "../utils/messagePolicy";
 
 export const subscribeConversations = (uid, callback, onError, { includeLegacyPreviews = false } = {}) => {
@@ -176,13 +176,13 @@ export const respondToMessageRequest = async (conversationId, uid, status) => {
   await batch.commit();
 };
 
-// Une photo est réduite puis stockée dans le message (privé : seuls les deux participants le lisent).
-// Les règles Firestore limitent l'image à 450 000 caractères ; on vise juste en dessous.
+// La photo est envoyée à Cloudinary et le message garde son lien. Sans Cloudinary, elle est réduite et
+// stockée dans le message (les règles Firestore limitent l'image à 450 000 caractères).
 export const sendConversationMessage = async (conversationId, uid, text, imageFile = null) => {
   const message = text.trim();
   if ((!message && !imageFile) || message.length > 2000) throw new Error("invalid-message");
   if (imageFile && !imageFile.type?.startsWith("image/")) throw new Error("invalid-image");
-  const image = imageFile ? await compressImage(imageFile, 1600, 420000, 0.86) : "";
+  const image = imageFile ? await uploadPhoto(imageFile, { maxSide: 1600, maxLength: 420000, quality: 0.86 }) : "";
   const batch = writeBatch(db);
   const messageRef = doc(collection(db, "conversations", conversationId, "messages"));
   batch.set(messageRef, {
