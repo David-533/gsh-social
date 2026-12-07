@@ -7,7 +7,7 @@
 // Liste vide = aucun bandeau.
 export const announcements = [
   {
-    id: "bienvenue",
+    id: "bienvenue-2",
     title: "Bienvenue sur cercle !",
     text: "Une plateforme de discussion et d’interaction, l’espace où tes idées prennent vie. Grandissons ensemble.",
   },
