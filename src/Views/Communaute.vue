@@ -352,7 +352,7 @@ const formatPostDate = value => {
 
 <style scoped>
 .social-page { width: 100%; color: #23332d; }
-.community-page { max-width: 700px; margin: 0 auto; }
+.community-page { max-width: 860px; margin: 0; }
 .page-heading { margin-bottom: 22px; }
 .page-eyebrow { margin: 0 0 7px; color: #66836f; font-size: 10px; font-weight: 700; }
 .page-heading h1 { margin: 0; color: #19382f; font: 600 30px/1.15 'Space Grotesk', sans-serif; }
