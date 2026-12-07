@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Mon, 07 Dec 2026 13:00:11 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 07 Dec 2026 13:28:25 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,32 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Coup de tonnerre pour Elon Musk&#160;: la plus grande fusion de l&#8217;histoire tombe à l&#8217;eau</title>
+		<link>https://www.journaldugeek.com/2026/12/07/coup-de-tonnerre-pour-elon-musk-la-plus-grande-fusion-de-lhistoire-tombe-a-leau/</link>
+					<comments>https://www.journaldugeek.com/2026/12/07/coup-de-tonnerre-pour-elon-musk-la-plus-grande-fusion-de-lhistoire-tombe-a-leau/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 13:46:05 +0000</pubDate>
+				<category><![CDATA[Business]]></category>
+		<category><![CDATA[bourse]]></category>
+		<category><![CDATA[Elon Musk]]></category>
+		<category><![CDATA[Fusion]]></category>
+		<category><![CDATA[SpaceX]]></category>
+		<category><![CDATA[tesla]]></category>
+		<category><![CDATA[XAI]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662126</guid>
+
+					<description><![CDATA[Tesla a annoncé lundi 7 décembre la fin de ses discussions avec SpaceX sur un rapprochement des deux entreprises d'Elon Musk. Les deux groupes, valorisés ensemble à plus de 3 400 milliards de dollars, n'ont pas réussi à s'entendre sur les conditions de l'opération.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/05/shutterstock_2686848505-1280x720.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/05/shutterstock_2686848505-1280x720.jpg" width="1280" height="720" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/05/shutterstock_2686848505-1280x720.jpg" type="image/jpeg" length="228928" />
+	</item>
+		<item>
 		<title>GTA 6&#160;: notre guide pour trouver les voitures rares, exclusives ou spéciales du jeu</title>
 		<link>https://www.journaldugeek.com/2026/12/07/gta-6-notre-guide-pour-trouver-les-voitures-rares-exclusives-ou-speciales-du-jeu/</link>
 		
@@ -688,27 +714,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/09/nvidia-IA-logo_1920x1280-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/09/nvidia-IA-logo_1920x1280-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/09/nvidia-IA-logo_1920x1280-1280x853.jpg" type="image/jpeg" length="408529" />
-	</item>
-		<item>
-		<title>Une voiture électrique ou un robot humanoïde&#160;? Chez Xpeng, ce sera à peu près le même prix</title>
-		<link>https://www.journaldugeek.com/2026/12/05/une-voiture-electrique-ou-un-robot-humanoide-chez-xpeng-ce-sera-a-peu-pres-le-meme-prix/</link>
-					<comments>https://www.journaldugeek.com/2026/12/05/une-voiture-electrique-ou-un-robot-humanoide-chez-xpeng-ce-sera-a-peu-pres-le-meme-prix/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 13:02:18 +0000</pubDate>
-				<category><![CDATA[Robots]]></category>
-		<category><![CDATA[xpeng]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50660695</guid>
-
-					<description><![CDATA[Pour le prix d’une voiture électrique, Xpeng compte vous vendre… un robot humanoïde. Baptisé Iron, il doit être produit en série dès janvier prochain. Il commencera par apprendre le métier de vendeur dans les boutiques chinoises du constructeur, avant sa commercialisation au printemps.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/xpeng-iron-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/xpeng-iron-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/xpeng-iron-1280x853.jpg" type="image/jpeg" length="1585196" />
 	</item>
 	</channel>
 </rss>
