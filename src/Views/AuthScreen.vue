@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 import { ensureUserProfile } from "../services/socialService";
@@ -76,6 +76,8 @@ const handleSubmit = async () => {
         await updateProfile(credential.user, { displayName: normalizedPseudo });
         const profile = await ensureUserProfile(credential.user, normalizedPseudo);
         userStore.setSession({ ...profile, provider: "password" });
+        // L'échec de l'envoi ne doit pas annuler l'inscription : le bandeau permet de le renvoyer.
+        await sendEmailVerification(credential.user).catch(() => {});
         await signOut(auth);
         userStore.logout();
       } catch (registrationError) {
@@ -176,7 +178,7 @@ const connectWithGoogle = async () => {
         </header>
 
         <p v-if="registrationComplete" class="form-message form-message--success" role="status">
-          Compte créé. Tu peux maintenant te connecter.
+          Compte créé. Un e-mail de confirmation t’a été envoyé : clique sur le lien, puis connecte-toi.
         </p>
 
         <form class="auth-form" @submit.prevent="handleSubmit">
