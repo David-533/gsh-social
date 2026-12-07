@@ -576,7 +576,8 @@ textarea {
 .primary-action { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 5px; color: #19382f; background: #c9ef74; font-size: 12px; font-weight: 700; cursor: pointer; }
 .primary-action:hover { background: #bce55e; }
 @media (min-width: 761px) {
-  .feed-scroll { max-height: calc(100svh - 190px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; }
+  .feed-scroll { max-height: calc(100svh - 190px); overflow-y: auto; scrollbar-width: none; }
+  .feed-scroll::-webkit-scrollbar { display: none; }
 }
 .feed-tabs { display: none; }
 .feed-columns { display: grid; width: min(100%, 1120px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; align-items: start; margin: 0 auto; }

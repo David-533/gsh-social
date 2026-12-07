@@ -26,7 +26,8 @@ const columns = [
 .preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; max-width: 1120px; margin: 0 auto; padding: 24px 20px; font-family: 'DM Sans', sans-serif; --paper: #f5f7f3; }
 .tabs { display: none; }
 .column { display: grid; align-content: start; gap: 10px; min-width: 0; }
-.scroll { max-height: calc(100svh - 120px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; }
+.scroll { max-height: calc(100svh - 120px); overflow-y: auto; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
 h1 { margin: 0; padding-bottom: 12px; border-bottom: 1px solid #dfe7df; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
 @media (max-width: 760px) {
   .preview { display: block; padding: 14px; }

@@ -327,7 +327,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   padding: 28px 32px;
   color: #f7f7ef;
   background-color: #143b31;
-  background-image: linear-gradient(180deg, rgba(12, 40, 33, .22) 0%, rgba(12, 40, 33, .05) 42%, rgba(12, 40, 33, .91) 100%), url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1400&q=85');
+  background-image: linear-gradient(180deg, rgba(12, 40, 33, .38) 0%, rgba(12, 40, 33, .5) 30%, rgba(12, 40, 33, .88) 62%, rgba(12, 40, 33, .96) 100%), url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1400&q=85');
   background-size: cover;
   background-position: 38% center;
   animation: panel-arrive .7s ease-out both;
@@ -386,11 +386,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .social-icon--chat i::after { left: 4px; }
 
 .brand-light { color: #c9ef74; }
-.visual-copy { max-width: 490px; margin: auto 0; padding: 46px 0 58px; }
+.visual-copy { max-width: 490px; margin: auto 0 0; padding: 46px 0 30px; text-shadow: 0 2px 18px rgba(8, 28, 22, .55); }
 .visual-kicker, .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
-.visual-kicker { color: #d3ef9a; }
+.visual-kicker { color: #e2f6b4; }
 .visual-copy h1 { max-width: 470px; margin: 20px 0 18px; font: 600 58px/1.03 'Space Grotesk', sans-serif; letter-spacing: 0; }
-.visual-copy p { max-width: 360px; margin: 0; color: rgba(247,247,239,.8); font-size: 16px; line-height: 1.7; }
+.visual-copy p { max-width: 360px; margin: 0; color: rgba(247,247,239,.94); font-size: 16px; line-height: 1.7; }
 .visual-footer { display: flex; align-items: center; gap: 14px; color: rgba(247,247,239,.82); font-size: 13px; }
 .visual-footer p { margin: 0; }
 .visual-index { margin-left: auto; color: #c9ef74; font: 600 12px 'Space Grotesk', sans-serif; }
