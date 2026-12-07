@@ -1,7 +1,7 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, getRedirectResult, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, updateProfile } from "firebase/auth";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 import { ensureUserProfile } from "../services/socialService";
@@ -116,14 +116,47 @@ const handleSubmit = async () => {
   await finishLogin();
 };
 
-const connectWithGoogle = async () => {
-  try {
-    const result = await signInWithPopup(auth, new GoogleAuthProvider());
-    const profile = await ensureUserProfile(result.user);
-    userStore.setSession({ ...profile, provider: "google" });
-    await finishLogin();
-  } catch {}
+const googleError = code => {
+  if (["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"].includes(code)) return "";
+  if (code === "auth/network-request-failed") return "Connexion impossible : vérifie ta connexion internet.";
+  if (code === "auth/unauthorized-domain") return "Ce site n’est pas autorisé pour la connexion Google.";
+  if (code === "auth/popup-blocked") return "Ton navigateur a bloqué la fenêtre Google. Autorise-la ou connecte-toi avec ton e-mail.";
+  return `Connexion Google impossible sur cet appareil. Utilise ton e-mail, ou ouvre le site dans Chrome ou Safari. (${code || "erreur"})`;
 };
+
+const finishGoogleLogin = async user => {
+  const profile = await ensureUserProfile(user);
+  userStore.setSession({ ...profile, provider: "google" });
+  await finishLogin();
+};
+
+// Sur certains téléphones, la fenêtre Google est bloquée : on bascule alors sur une redirection
+// vers Google, et le résultat est repris au retour (voir onMounted).
+const connectWithGoogle = async () => {
+  if (loading.value) return;
+  error.value = "";
+  const provider = new GoogleAuthProvider();
+  try {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      await finishGoogleLogin(result.user);
+    } catch (popupError) {
+      if (popupError.code !== "auth/popup-blocked" && popupError.code !== "auth/operation-not-supported-in-this-environment") throw popupError;
+      await signInWithRedirect(auth, provider);
+    }
+  } catch (googleLoginError) {
+    error.value = googleError(googleLoginError.code);
+  }
+};
+
+onMounted(async () => {
+  try {
+    const result = await getRedirectResult(auth);
+    if (result?.user) await finishGoogleLogin(result.user);
+  } catch (redirectError) {
+    error.value = googleError(redirectError.code);
+  }
+});
 </script>
 
 <template>
