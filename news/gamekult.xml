@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 18:00:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 18:30:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/porte-disparu-depuis-l-ete-2025-corpse-party-2-est-de-retour-avec-une-date-de-sortie-et-un-trailer-3050873375.html]]></guid>
+                                            <title><![CDATA[Porté disparu depuis l'été 2025, Corpse Party 2 est de retour avec une date de sortie et un trailer]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/porte-disparu-depuis-l-ete-2025-corpse-party-2-est-de-retour-avec-une-date-de-sortie-et-un-trailer-3050873375.html</link>
+                    <pubDate>Tue, 08 Dec 2026 18:30:00 +0100</pubDate>
+                    <description><![CDATA[On ne voudrait pas trop s'avancer, mais il semblerait que le développement de Corpse Party II : Darkness Distortion ait été un peu plus compliqué que prévu. Repoussé de 2024 à 2025, puis de 2025 à 2026 et finalement de 2026 à 2027, le jeu vient d'obtenir une date de sortie fixée au 22 juillet de l'année prochaine.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873375/corpse-party-2-a5206120__930_300__0-211-1800-794.png" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873375/corpse-party-2-a5206120__800_800__422-0-1435-1012.png" type="image/png" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/gamekult-awards-2026-venez-voter-pour-votre-jeu-de-l-annee-mais-aussi-votre-10-de-coeur-3050873374.html]]></guid>
                                             <title><![CDATA[Gamekult awards - Gamekult Awards 2026 : venez voter pour votre jeu de l'année, mais aussi votre 10 de cœur]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -585,17 +596,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873331/dans-thief-reign-of-ash-la-franchise-culte-d-infiltration-devient-un-jeu-de-cartes-roguelite-5d1b22b5__930_300__0-184-1920-804.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873331/dans-thief-reign-of-ash-la-franchise-culte-d-infiltration-devient-un-jeu-de-cartes-roguelite-5d1b22b5__800_800__397-0-1478-1080.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/geforce-now-rayman-legends-retold-et-dawn-of-war-iv-lancent-le-mois-de-decembre-3050873325.html]]></guid>
-                                            <title><![CDATA[Agenda - GeForce Now : Rayman Legends Retold et Dawn of War IV lancent le mois de décembre]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/geforce-now-rayman-legends-retold-et-dawn-of-war-iv-lancent-le-mois-de-decembre-3050873325.html</link>
-                    <pubDate>Fri, 04 Dec 2026 16:10:00 +0100</pubDate>
-                    <description><![CDATA[Qu'on se le dise, le mois de décembre ne sera pas si vide que ça en nouvelles sorties, malgré l'appel d'air créé par GTA 6. Preuve en est avec ce calendrier hebdomadaire des sorties compatibles GeForce Now communiqué par NVIDIA.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873325/geforce-now-rayman-legends-retold-et-dawn-of-war-iv-lancent-le-mois-de-decembre-d240cf6e__930_300__0-272-1920-894.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873325/geforce-now-rayman-legends-retold-et-dawn-of-war-iv-lancent-le-mois-de-decembre-d240cf6e__800_800__0-0-1080-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Tue, 08 Dec 2026 15:48:56 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 16:01:11 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,29 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Cet avion peut décoller presque tout seul, c&#8217;est une première</title>
+		<link>https://www.01net.com/actualites/cet-avion-peut-decoller-presque-tout-seul-cest-une-premiere.html</link>
+					<comments>https://www.01net.com/actualites/cet-avion-peut-decoller-presque-tout-seul-cest-une-premiere.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 17:30:36 +0000</pubDate>
+				<category><![CDATA[Technos]]></category>
+		<category><![CDATA[automatisation]]></category>
+		<category><![CDATA[Avion]]></category>
+		<category><![CDATA[compagnie aérienne]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387487</guid>
+
+					<description><![CDATA[Embraer a développé l’EATS, un système qui automatise une grande partie de la phase de décollage, tout en laissant certaines responsabilités au pilote. La technologie promet notamment un gain d’autonomie et une capacité d’emport accrue, mais son déploiement reste limité par les réglementations aériennes.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Avion-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Avion-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Avion-1-1344x896.jpg" type="image/jpeg" length="213030" />
+	</item>
+		<item>
 		<title>Jusqu&#8217;à 24 kWh et 12 kW de panneaux&#160;: OneHo veut faire passer la batterie solaire du balcon à toute la maison</title>
 		<link>https://www.01net.com/actualites/jusqua-24-kwh-et-12-kw-de-panneaux-oneho-veut-faire-passer-la-batterie-solaire-du-balcon-a-toute-la-maison.html</link>
 					<comments>https://www.01net.com/actualites/jusqua-24-kwh-et-12-kw-de-panneaux-oneho-veut-faire-passer-la-batterie-solaire-du-balcon-a-toute-la-maison.html#respond</comments>
@@ -655,23 +678,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Meta-Muse-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Meta-Muse-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Meta-Muse-1344x896.jpg" type="image/jpeg" length="174222" />
-	</item>
-		<item>
-		<title>Galaxy Watch Ultra 2&#160;: dispo depuis 4 mois, la dernière montre premium Samsung perd -40% 😯</title>
-		<link>https://www.01net.com/bons-plans/galaxy-watch-ultra-2-dispo-depuis-4-mois-la-derniere-montre-premium-samsung-secroule-a-40-%f0%9f%98%af.html</link>
-		
-		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 17:23:16 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387270</guid>
-
-					<description><![CDATA[La Galaxy Watch Ultra 2 est le top du top en matière de montre connectée pour les smartphones Android, et à ce prix-là, vous ne regretterez pas de ne pas avoir un iPhone.]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/11/samsung-galaxy-watch-ultra-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/samsung-galaxy-watch-ultra-2-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/11/samsung-galaxy-watch-ultra-2-1344x896.jpg" type="image/jpeg" length="412606" />
 	</item>
 	</channel>
 </rss>
