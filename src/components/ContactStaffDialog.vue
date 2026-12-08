@@ -23,6 +23,8 @@ const aboutPseudo = ref("");
 // Captures d'écran (facultatives) : aperçu local, envoyées seulement quand on clique sur « Envoyer ».
 const shots = ref([]);
 const shotError = ref("");
+// Une capture n'aide que pour un bug ou un souci avec quelqu'un.
+const canAttach = computed(() => category.value === "bug" || category.value === "report");
 const addShots = event => {
   shotError.value = "";
   for (const file of Array.from(event.target.files || [])) {
@@ -79,7 +81,7 @@ async function submit() {
   errorMessage.value = "";
   try {
     const screenshots = [];
-    for (const shot of shots.value) screenshots.push(await uploadScreenshot(shot.file));
+    if (canAttach.value) for (const shot of shots.value) screenshots.push(await uploadScreenshot(shot.file));
     await props.send({ category: category.value, message: message.value.trim(), aboutPseudo: category.value === "report" ? aboutPseudo.value.trim() : "", screenshots });
     sent.value = true;
   } catch (error) {
@@ -137,7 +139,7 @@ async function submit() {
             <textarea v-model="message" :maxlength="MESSAGE_MAX" rows="6" placeholder="Décris ce qui se passe, avec le plus de détails possible…" :disabled="busy"></textarea>
             <span class="contact-count" :class="{ low: remaining < 100 }">{{ remaining }} caractères restants</span>
           </label>
-          <div class="contact-shots">
+          <div v-if="canAttach" class="contact-shots">
             <span class="contact-shots-title">Ajouter une capture d’écran (si tu en as)</span>
             <p class="contact-who-note">Une capture nous aide à mieux comprendre et à t’aider plus vite. Ne montre que ce qui est nécessaire et cache les informations privées.</p>
             <ul v-if="shots.length" class="contact-shots-list">
