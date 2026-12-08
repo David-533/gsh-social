@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 12:16:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 12:51:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/valor-mortis-retour-au-front-avec-le-new-game-plus-3050873371.html]]></guid>
+                                            <title><![CDATA[Valor Mortis : retour au front avec le New Game Plus]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/valor-mortis-retour-au-front-avec-le-new-game-plus-3050873371.html</link>
+                    <pubDate>Tue, 08 Dec 2026 12:51:00 +0100</pubDate>
+                    <description><![CDATA[Développé par One More Level (Ghostrunner), Valor Mortis démarre le suivi et proposera très bientôt un mode New Game Plus pour redémarrer une partie avec toutes ses améliorations.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873371/valor-mortis-retour-au-front-avec-le-new-game-7df3f1ab__930_300__0-261-1920-881.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873371/valor-mortis-retour-au-front-avec-le-new-game-7df3f1ab__800_800__424-0-1505-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/circuits-a-200-000-dollars-et-tarifs-multiplies-par-40-les-jeux-de-simulation-automobile-sont-etrangles-par-le-prix-des-licences-3050873364.html]]></guid>
                                             <title><![CDATA[Circuits à 200 000 dollars et tarifs multipliés par 40 : les jeux de simulation automobile sont étranglés par le prix des licences]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -585,18 +597,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873329/mouse-p-i-for-hire-revisite-la-premiere-guerre-mondiale-dans-le-style-cartoon-avec-le-dlc-the-invincible-trio-ab0007da__930_300__0-132-1920-752.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873329/mouse-p-i-for-hire-revisite-la-premiere-guerre-mondiale-dans-le-style-cartoon-avec-le-dlc-the-invincible-trio-ab0007da__800_800__449-0-1530-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/dispatch-la-saison-2-est-en-chantier-et-aaron-paul-breaking-bad-reprend-du-service-3050873323.html]]></guid>
-                                            <title><![CDATA[Dispatch : la Saison 2 est en chantier et Aaron Paul (Breaking Bad) reprend du service]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/dispatch-la-saison-2-est-en-chantier-et-aaron-paul-breaking-bad-reprend-du-service-3050873323.html</link>
-                    <pubDate>Fri, 04 Dec 2026 11:37:00 +0100</pubDate>
-                    <description><![CDATA[Un peu plus d'un an après le coup d'envoi de sa comédie de bureau super-héroïque, AdHoc Studio vient d'officialiser la mise en chantier de Dispatch Season 2. L'annonce a pris la forme d'un court teaser publié sur les réseaux sociaux du studio (un simple zoom sur la page de garde d'un scénario sobrement intitulé « Dispatch Season 2 – Written and Developed by AdHoc Studio »).
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873323/dispatch-la-saison-2-est-en-chantier-et-aaron-paul-breaking-bad-reprend-du-service-b23df503__930_300__0-354-3840-1596.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873323/dispatch-la-saison-2-est-en-chantier-et-aaron-paul-breaking-bad-reprend-du-service-b23df503__800_800__736-0-2894-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

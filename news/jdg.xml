@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Tue, 08 Dec 2026 09:51:29 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 09:53:20 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,29 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Fable&#160;: on connait la durée de vie du jeu et c&#8217;est plutôt raisonnable</title>
+		<link>https://www.journaldugeek.com/2026/12/08/fable-on-connait-la-duree-de-vie-du-jeu-et-cest-plutot-raisonnable/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/fable-on-connait-la-duree-de-vie-du-jeu-et-cest-plutot-raisonnable/#respond</comments>
+		
+		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 11:30:40 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Fable]]></category>
+		<category><![CDATA[Xbox]]></category>
+		<category><![CDATA[Xbox Game Pass]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662393</guid>
+
+					<description><![CDATA[Microsoft dévoile la durée de vie de Fable, qui sera disponible sur consoles et PC d'ici deux mois à peine.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/04/fable-date-de-sortie-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/04/fable-date-de-sortie-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/04/fable-date-de-sortie-1280x853.jpg" type="image/jpeg" length="163808" />
+	</item>
+		<item>
 		<title>Un sujet tabou à Hollywood&#160;? Cette série a été refusée par l&#8217;intégralité des chaînes et plateformes de streaming&#160;!</title>
 		<link>https://www.journaldugeek.com/2026/12/08/un-sujet-tabou-a-hollywood-cette-serie-a-ete-refusee-par-lintegralite-des-chaines-et-plateformes-de-streaming/</link>
 					<comments>https://www.journaldugeek.com/2026/12/08/un-sujet-tabou-a-hollywood-cette-serie-a-ete-refusee-par-lintegralite-des-chaines-et-plateformes-de-streaming/#respond</comments>
@@ -693,28 +716,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/guide-voitures-gta-6-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/guide-voitures-gta-6-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/guide-voitures-gta-6-1280x853.jpg" type="image/jpeg" length="601932" />
-	</item>
-		<item>
-		<title>Le retour de Batman Arkham est imminent, mais le rachat de Warner Bros pourrait tout changer</title>
-		<link>https://www.journaldugeek.com/2026/12/07/le-retour-de-batman-arkham-est-imminent-mais-le-rachat-de-warner-bros-pourrait-tout-changer/</link>
-					<comments>https://www.journaldugeek.com/2026/12/07/le-retour-de-batman-arkham-est-imminent-mais-le-rachat-de-warner-bros-pourrait-tout-changer/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 12:00:11 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Batman]]></category>
-		<category><![CDATA[Warner Bros]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662037</guid>
-
-					<description><![CDATA[Warner Bros. ne semble pas avoir abandonné sa division jeux vidéo avec le retour de Batman Arkham et celui de Superman, mais tout pourrait encore être sur la sellette.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/10/rumeurs-batman-james-gunn-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/10/rumeurs-batman-james-gunn-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/10/rumeurs-batman-james-gunn-1280x853.jpg" type="image/jpeg" length="820959" />
 	</item>
 	</channel>
 </rss>
