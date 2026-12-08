@@ -51,7 +51,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Google Firebase</strong> (authentification et base de données) : héberge ton compte, ton profil, tes publications et tes messages.</li>
         <li><strong>Cloudinary</strong> : héberge les photos et les vidéos que tu publies.</li>
         <li><strong>GitHub Pages</strong> : héberge le site.</li>
-        <li><strong>Google Fonts et Unsplash</strong> : fournissent les polices et l’image de la page de connexion, ce qui leur permet de voir ton adresse IP.</li>
+        <li><strong>Google Fonts</strong> : fournit les polices de l’application, ce qui lui permet de voir ton adresse IP.</li>
         <li><strong>Sources d’actualités</strong> (France 24, Le Monde et autres médias) : les images des articles sont chargées depuis leurs serveurs, et ouvrir un article te mène sur leur site.</li>
       </ul>
       <p>Certains de ces prestataires peuvent traiter des données en dehors de l’Union européenne.</p>

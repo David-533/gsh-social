@@ -168,16 +168,16 @@ onMounted(async () => {
       </div>
 
       <div class="social-markers" aria-hidden="true">
-        <span class="social-marker social-marker--instagram">
-          <span class="social-icon social-icon--instagram"><i></i></span>
-          <span>Instagram</span>
+        <span class="social-marker social-marker--photos">
+          <span class="social-icon social-icon--photos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="11" r="2" /><path d="m4 18 5-5 4 4 3-3 4 4" /></svg></span>
+          <span>Photos</span>
         </span>
-        <span class="social-marker social-marker--facebook">
-          <span class="social-icon social-icon--facebook">f</span>
-          <span>Facebook</span>
+        <span class="social-marker social-marker--community">
+          <span class="social-icon social-icon--community"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><circle cx="17.5" cy="9" r="2.5" /><path d="M17 14.2a5 5 0 0 1 4.5 5.3" /></svg></span>
+          <span>Communauté</span>
         </span>
         <span class="social-marker social-marker--chat">
-          <span class="social-icon social-icon--chat"><i></i></span>
+          <span class="social-icon social-icon--chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" /></svg></span>
           <span>Discussions</span>
         </span>
       </div>
@@ -297,7 +297,7 @@ onMounted(async () => {
           type="button"
           @click="connectWithGoogle"
         >
-          <span class="google-mark" aria-hidden="true">G</span>
+          <svg class="google-mark" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
           <span>Continuer avec Google</span>
         </button>
 
@@ -351,7 +351,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   padding: 28px 32px;
   color: #f7f7ef;
   background-color: #143b31;
-  background-image: linear-gradient(180deg, rgba(12, 40, 33, .38) 0%, rgba(12, 40, 33, .5) 30%, rgba(12, 40, 33, .88) 62%, rgba(12, 40, 33, .96) 100%), url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1400&q=85');
+  background-image: linear-gradient(180deg, rgba(12, 40, 33, .38) 0%, rgba(12, 40, 33, .5) 30%, rgba(12, 40, 33, .88) 62%, rgba(12, 40, 33, .96) 100%), url('../assets/connexion.jpg');
   background-size: cover;
   background-position: 38% center;
   animation: panel-arrive .7s ease-out both;
@@ -391,23 +391,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .social-markers { position: absolute; inset: 0; pointer-events: none; }
 .social-marker { position: absolute; display: flex; align-items: center; gap: 9px; padding: 9px 13px 9px 9px; border: 1px solid rgba(255,255,255,.55); border-radius: 6px; color: #23332d; background: rgba(255,255,255,.94); box-shadow: 0 10px 32px rgba(8,28,22,.2); font-size: 11px; font-weight: 700; animation: marker-float 5s ease-in-out infinite; }
-.social-marker--instagram { top: 24%; right: 8%; }
-.social-marker--facebook { top: 16%; left: 7%; animation-delay: -1.7s; }
+.social-marker--photos { top: 24%; right: 8%; }
+.social-marker--community { top: 16%; left: 7%; animation-delay: -1.7s; }
 .social-marker--chat { right: 7%; bottom: 23%; animation-delay: -3.2s; }
-.social-icon { position: relative; display: grid; width: 29px; height: 29px; flex: 0 0 29px; place-items: center; border-radius: 7px; color: #fff; }
-.social-icon--instagram { background: linear-gradient(145deg, #f8b13f, #e74475 55%, #8045b5); }
-.social-icon--instagram::before { width: 15px; height: 15px; border: 2px solid currentColor; border-radius: 5px; content: ''; }
-.social-icon--instagram::after { position: absolute; top: 7px; right: 7px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; content: ''; }
-.social-icon--instagram i { position: absolute; width: 7px; height: 7px; border: 2px solid currentColor; border-radius: 50%; }
-.social-icon--facebook { background: #1877f2; font: 700 25px/1 Arial, sans-serif; padding-top: 5px; }
+.social-icon--photos { background: linear-gradient(145deg, #f0a26b, #e77b5d); }
+.social-icon--community { background: linear-gradient(145deg, #3d8a6b, #276b56); }
 .social-icon--chat { background: #276b56; }
-.social-icon--chat::before { width: 16px; height: 12px; border-radius: 5px; background: #fff; content: ''; }
-.social-icon--chat::after { position: absolute; bottom: 6px; left: 7px; width: 0; height: 0; border-top: 5px solid #fff; border-right: 5px solid transparent; content: ''; }
-.social-icon--chat i, .social-icon--chat i::before, .social-icon--chat i::after { position: absolute; z-index: 1; width: 2px; height: 2px; border-radius: 50%; background: #276b56; }
-.social-icon--chat i { left: 11px; top: 13px; }
-.social-icon--chat i::before, .social-icon--chat i::after { top: 0; content: ''; }
-.social-icon--chat i::before { left: -4px; }
-.social-icon--chat i::after { left: 4px; }
+.social-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9; }
+.social-icon { position: relative; display: grid; width: 29px; height: 29px; flex: 0 0 29px; place-items: center; border-radius: 7px; color: #fff; }
 
 .brand-light { color: #c9ef74; }
 .visual-copy { max-width: 490px; margin: auto 0 0; padding: 46px 0 30px; text-shadow: 0 2px 18px rgba(8, 28, 22, .55); }
@@ -470,9 +461,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: center;
   gap: 11px;
-  border: 1px solid #d5ddd5;
+  border: 1px solid #747775;
   border-radius: 5px;
-  color: #263a31;
+  color: #1f1f1f;
   background: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -487,13 +478,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .google-button:focus-visible { outline: 3px solid rgba(54, 91, 67, .4); outline-offset: 3px; }
 .google-button:disabled { opacity: .7; cursor: wait; }
-.google-mark {
-  background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%);
-  background-clip: text;
-  color: transparent;
-  font: 700 22px/1 Arial, sans-serif;
-  -webkit-background-clip: text;
-}
+.google-mark { flex: none; }
 .switch-mode { margin: 20px 0 0; color: #68756e; text-align: center; font-size: 12px; }
 .switch-mode a { margin-left: 4px; color: #285d49; font-weight: 700; text-decoration: none; }
 .switch-mode a:hover { text-decoration: underline; }
