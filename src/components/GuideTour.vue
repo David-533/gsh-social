@@ -32,6 +32,10 @@ const targetRect = id => {
   return element?.getBoundingClientRect() || null;
 };
 
+// La bulle reste invisible tant qu'elle n'est pas à sa place : sans ça, elle apparaissait d'abord
+// à l'ancienne position (le centre) puis « descendait » vers le menu.
+const ready = ref(false);
+
 const place = async () => {
   await nextTick();
   const rect = centered.value ? null : targetRect(step.value.id);
@@ -40,6 +44,7 @@ const place = async () => {
     tipStyle.value = { left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: "min(420px, calc(100vw - 32px))" };
     cursor.value = { x: window.innerWidth / 2 + 6, y: window.innerHeight / 2 + 80 };
     pulse.value++;
+    ready.value = true;
     return;
   }
   const pad = 6;
@@ -55,6 +60,7 @@ const place = async () => {
     tipStyle.value = { left: "12px", right: "12px", top: `${rect.bottom + 16}px` };
   }
   pulse.value++;
+  ready.value = true;
 };
 
 const go = delta => { index.value = Math.min(STEPS.length - 1, Math.max(0, index.value + delta)); };
@@ -65,7 +71,7 @@ const onKey = event => {
   else if (event.key === "Escape") finish();
 };
 
-watch(index, place);
+watch(index, () => { ready.value = false; place(); });
 onMounted(() => {
   place();
   setTimeout(place, 200);
@@ -81,14 +87,14 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <div class="gd" role="dialog" aria-modal="true" aria-label="Guide de l’application">
-      <div class="gd-spot" :class="{ 'gd-spot--none': centered }" :style="{ left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px', height: spot.h + 'px' }" />
+      <div class="gd-spot" :class="{ 'gd-spot--none': centered }" :style="{ width: spot.w + 'px', height: spot.h + 'px', transform: `translate(${spot.x}px, ${spot.y}px)` }" />
 
       <svg class="gd-cursor" :style="{ transform: `translate(${cursor.x}px, ${cursor.y}px)` }" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
         <path d="M5 3l14 7-6 2-2 6z" fill="#19382f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
       </svg>
       <span :key="pulse" class="gd-ripple" :class="{ 'gd-ripple--hide': centered }" :style="{ left: cursor.x - 4 + 'px', top: cursor.y - 4 + 'px' }" />
 
-      <section ref="tipEl" class="gd-tip" :class="{ 'gd-tip--center': centered }" :style="tipStyle">
+      <section ref="tipEl" :key="`tip-${index}`" class="gd-tip" :class="{ 'gd-tip--center': centered, 'gd-tip--wait': !ready }" :style="tipStyle">
         <p class="gd-count">Étape {{ index + 1 }} sur {{ STEPS.length }}</p>
         <h2>{{ step.title }}</h2>
 
@@ -120,21 +126,26 @@ onBeforeUnmount(() => {
 
 <style>
 .gd { position: fixed; inset: 0; z-index: 200; }
-.gd-spot { position: fixed; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(16, 32, 26, .66); outline: 2px solid #c9ef74; transition: left .6s cubic-bezier(.4,0,.2,1), top .6s cubic-bezier(.4,0,.2,1), width .6s cubic-bezier(.4,0,.2,1), height .6s cubic-bezier(.4,0,.2,1); pointer-events: none; }
+/* Le halo ne glisse que par « transform » (calculé par la carte graphique) : animer left/top/width/height
+   avec une ombre géante recalculait toute la page à chaque image et saccadait sur téléphone. */
+.gd-spot { position: fixed; left: 0; top: 0; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(16, 32, 26, .66); outline: 2px solid #c9ef74; transition: transform .6s cubic-bezier(.4,0,.2,1); will-change: transform; pointer-events: none; }
 .gd-spot--none { outline: none; border-radius: 0; }
-.gd-cursor { position: fixed; left: 0; top: 0; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); transition: transform .8s cubic-bezier(.45,0,.2,1); pointer-events: none; }
+.gd-cursor { position: fixed; left: 0; top: 0; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); transition: transform .8s cubic-bezier(.45,0,.2,1); will-change: transform; pointer-events: none; }
 .gd-ripple { position: fixed; z-index: 2; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(201, 239, 116, .9); opacity: 0; animation: gd-ripple 1s .75s ease-out; pointer-events: none; }
 .gd-ripple--hide { display: none; }
 @keyframes gd-ripple { 0% { opacity: .95; transform: scale(.6); } 100% { opacity: 0; transform: scale(4.2); } }
 
-.gd-tip { position: fixed; z-index: 4; box-sizing: border-box; padding: 18px 18px 14px; border-radius: 12px; color: #23332d; background: #fff; box-shadow: 0 18px 50px rgba(0,0,0,.35); font-family: 'DM Sans', sans-serif; transition: left .5s ease, top .5s ease, bottom .5s ease; }
+.gd-tip { position: fixed; z-index: 4; box-sizing: border-box; padding: 18px 18px 14px; border-radius: 12px; color: #23332d; background: #fff; box-shadow: 0 18px 50px rgba(0,0,0,.35); font-family: 'DM Sans', sans-serif; }
+.gd-tip--wait { visibility: hidden; }
+.gd-tip:not(.gd-tip--wait) { animation: gd-fade .3s ease-out; }
+@keyframes gd-fade { from { opacity: 0; } to { opacity: 1; } }
 .gd-tip--center { text-align: center; }
 .gd-count { margin: 0 0 4px; color: #7d8b81; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .gd-tip h2 { margin: 0 0 8px; color: #19382f; font: 600 19px 'Space Grotesk', sans-serif; }
 .gd-text { margin: 0; color: #4f5f56; font-size: 14px; line-height: 1.55; }
 .gd-dots { display: flex; gap: 6px; margin: 14px 0 12px; }
 .gd-tip--center .gd-dots { justify-content: center; }
-.gd-dots i { width: 7px; height: 7px; border-radius: 50%; background: #dfe6dc; transition: width .3s ease, background .3s ease; }
+.gd-dots i { width: 7px; height: 7px; border-radius: 50%; background: #dfe6dc; transition: background .3s ease; }
 .gd-dots i.done { background: #9fc58a; }
 .gd-dots i.on { width: 20px; border-radius: 4px; background: #3f9b5f; }
 .gd-actions { display: flex; align-items: center; gap: 8px; }
