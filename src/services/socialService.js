@@ -20,6 +20,7 @@ import { db } from "../firebase";
 import { compressImage } from "../utils/imageCompression";
 import { uploadPhoto, uploadVideo } from "./cloudinary";
 import { filterSearchableUsers } from "../utils/userSearch";
+import { notifyComment, notifyFollow, notifyLike, unnotifyFollow, unnotifyLike } from "./notificationService";
 
 const usernameKey = value => encodeURIComponent(value.trim().toLocaleLowerCase("fr-FR"));
 const userReference = uid => doc(db, "users", uid);
@@ -170,16 +171,19 @@ export const createPost = async ({ user, text, file, surface = "feed" }) => {
   });
 };
 
-export const togglePostLike = async (postId, uid) => {
+// `post` ({ id, authorId, surface }) et `actor` ({ uid, pseudo }) servent à prévenir l’auteur (cloche).
+export const togglePostLike = async (postId, uid, { post, actor } = {}) => {
   const likeRef = doc(db, "posts", postId, "likes", uid);
-  await runTransaction(db, async transaction => {
+  const liked = await runTransaction(db, async transaction => {
     const likeSnapshot = await transaction.get(likeRef);
-    if (likeSnapshot.exists()) transaction.delete(likeRef);
-    else transaction.set(likeRef, { uid, createdAt: serverTimestamp() });
+    if (likeSnapshot.exists()) { transaction.delete(likeRef); return false; }
+    transaction.set(likeRef, { uid, createdAt: serverTimestamp() });
+    return true;
   });
+  if (post && actor) await (liked ? notifyLike(post, actor) : unnotifyLike(post, actor));
 };
 
-export const addPostComment = async (postId, user, text) => {
+export const addPostComment = async (postId, user, text, post = null) => {
   const comment = text.trim();
   if (!comment) return;
   const commentRef = await addDoc(collection(db, "posts", postId, "comments"), {
@@ -189,6 +193,7 @@ export const addPostComment = async (postId, user, text) => {
     text: comment,
     createdAt: serverTimestamp(),
   });
+  if (post) await notifyComment(post, user, commentRef.id, comment);
   return commentRef.id;
 };
 
@@ -230,20 +235,22 @@ export const subscribeMembers = (callback, onError) => onSnapshot(
   onError,
 );
 
-export const toggleFollow = async (currentUid, targetUid) => {
+export const toggleFollow = async (currentUid, targetUid, actor = null) => {
   if (currentUid === targetUid) return;
   const followingRef = doc(db, "users", currentUid, "following", targetUid);
   const followerRef = doc(db, "users", targetUid, "followers", currentUid);
-  await runTransaction(db, async transaction => {
+  const followed = await runTransaction(db, async transaction => {
     const followingSnapshot = await transaction.get(followingRef);
     if (followingSnapshot.exists()) {
       transaction.delete(followingRef);
       transaction.delete(followerRef);
-    } else {
-      transaction.set(followingRef, { uid: targetUid, createdAt: serverTimestamp() });
-      transaction.set(followerRef, { uid: currentUid, createdAt: serverTimestamp() });
+      return false;
     }
+    transaction.set(followingRef, { uid: targetUid, createdAt: serverTimestamp() });
+    transaction.set(followerRef, { uid: currentUid, createdAt: serverTimestamp() });
+    return true;
   });
+  if (actor) await (followed ? notifyFollow(targetUid, actor) : unnotifyFollow(targetUid, actor));
 };
 
 export const subscribeFollowState = (currentUid, targetUid, callback, onError) => onSnapshot(

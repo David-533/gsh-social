@@ -94,7 +94,7 @@
 
 <script setup>
 import { computed, onUnmounted, ref, watch } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { canViewProfilePosts } from "../utils/profileVisibility";
 import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
@@ -117,6 +117,7 @@ import {
 
 const userStore = useUserStore();
 const route = useRoute();
+const router = useRouter();
 const currentUser = userStore.user;
 const currentUid = currentUser.uid;
 const defaultPhoto = DEFAULT_PROFILE_PHOTO;
@@ -313,6 +314,16 @@ const handleMediaUpload = async event => {
 
 const isMediaLiked = media => Boolean(media.liked);
 
+// Venu de la cloche (?post=…) : on ouvre directement la photo ou la vidéo concernée.
+const openRequestedPost = () => {
+  const postId = String(route.query.post || "");
+  if (!postId || mediaLoading.value) return;
+  const media = mediaItems.value.find(item => item.id === postId);
+  if (media && selectedMedia.value?.id !== postId) selectMedia(media);
+  router.replace({ path: route.path, query: { ...route.query, post: undefined } });
+};
+watch([mediaItems, () => route.query.post, mediaLoading], openRequestedPost);
+
 const selectMedia = media => {
   selectedLikesUnsubscribe?.();
   selectedCommentsUnsubscribe?.();
@@ -324,7 +335,10 @@ const selectMedia = media => {
 
 const toggleMediaLike = async media => {
   try {
-    await togglePostLike(media.id, currentUid);
+    await togglePostLike(media.id, currentUid, {
+      post: { id: media.id, authorId: media.authorId, surface: media.surface },
+      actor: { uid: currentUid, pseudo: userStore.getProfile().pseudo },
+    });
   } catch (error) {
     handleCloudError(error);
   }
@@ -335,7 +349,8 @@ const submitMediaComment = async () => {
   if (!text || !selectedMedia.value) return;
   newMediaComment.value = "";
   try {
-    await addPostComment(selectedMedia.value.id, { ...currentUser, ...userStore.getProfile() }, text);
+    const media = selectedMedia.value;
+    await addPostComment(media.id, { ...currentUser, ...userStore.getProfile() }, text, { id: media.id, authorId: media.authorId, surface: media.surface });
   } catch (error) {
     newMediaComment.value = text;
     handleCloudError(error);
@@ -346,7 +361,7 @@ const isFollowing = memberId => memberId === displayedAccountId.value && followi
 
 const toggleFollow = async memberId => {
   try {
-    await toggleRemoteFollow(currentUid, memberId);
+    await toggleRemoteFollow(currentUid, memberId, { uid: currentUid, pseudo: userStore.getProfile().pseudo });
   } catch (error) {
     handleCloudError(error);
   }

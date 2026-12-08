@@ -1,10 +1,11 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { DEFAULT_PROFILE_PHOTO } from "../stores/userStore";
+import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { GROUP_MAX_MEMBERS, GROUP_NAME_MAX, createGroup, getMutualFollowers } from "../services/groupService";
 
 const props = defineProps({ currentUid: { type: String, required: true } });
 const emit = defineEmits(["close", "created"]);
+const userStore = useUserStore();
 
 const name = ref("");
 const search = ref("");
@@ -58,7 +59,7 @@ async function submit() {
   busy.value = true;
   errorMessage.value = "";
   try {
-    const result = await createGroup(props.currentUid, name.value, selected.value.slice(0, GROUP_MAX_MEMBERS - 1), photoFile.value);
+    const result = await createGroup(props.currentUid, name.value, selected.value.slice(0, GROUP_MAX_MEMBERS - 1), photoFile.value, userStore.getProfile().pseudo);
     emit("created", result);
   } catch {
     errorMessage.value = "Impossible de créer le groupe. Réessaie.";

@@ -35,7 +35,7 @@
         <p>Sois le premier à partager quelque chose avec la communauté.</p>
       </div>
 
-      <article v-for="post in posts" :key="post.id" :ref="element => observePost(post, element)" class="post-card" :class="{ 'post-card--media': post.mediaUrl, 'post-card--mine': isMine(post) }">
+      <article v-for="post in posts" :key="post.id" :data-post="post.id" :ref="element => observePost(post, element)" class="post-card" :class="{ 'post-card--media': post.mediaUrl, 'post-card--mine': isMine(post), 'post-card--focus': focusedPostId === post.id }">
         <header class="post-header">
           <img :src="post.authorPhoto || defaultPhoto" :alt="`Photo de ${post.authorName}`" class="post-pic" />
           <div class="post-author">
@@ -115,6 +115,7 @@
 
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import ReportDialog from "../components/ReportDialog.vue";
 import { photoThumbnail } from "../services/cloudinary";
 import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
@@ -243,6 +244,34 @@ const startFeed = () => {
   }, handleFeedError);
 };
 
+// Venu de la cloche (?post=…) : on fait défiler jusqu'à la publication et on la met en avant quelques secondes.
+// Si elle est plus bas dans le fil, on charge la suite jusqu'à la trouver.
+const route = useRoute();
+const router = useRouter();
+const focusedPostId = ref("");
+let focusTimer;
+const clearPostQuery = () => {
+  if (route.query.post) router.replace({ path: route.path, query: { ...route.query, post: undefined } });
+};
+const focusRequestedPost = async () => {
+  const postId = String(route.query.post || "");
+  if (!postId || isLoading.value) return;
+  if (!posts.value.some(post => post.id === postId)) {
+    if (hasMore.value) loadMore();
+    else clearPostQuery();
+    return;
+  }
+  await nextTick();
+  const element = document.querySelector(`[data-post="${CSS.escape(postId)}"]`);
+  if (!element) return;
+  element.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  focusedPostId.value = postId;
+  clearTimeout(focusTimer);
+  focusTimer = setTimeout(() => { focusedPostId.value = ""; }, 3500);
+  clearPostQuery();
+};
+watch([posts, () => route.query.post, isLoading], focusRequestedPost);
+
 const loadMore = () => {
   if (!hasMore.value || loadingMore.value || isLoading.value || limitCount >= MAX_POSTS) return;
   loadingMore.value = true;
@@ -364,7 +393,10 @@ const removePost = async post => {
 
 const toggleLike = async post => {
   try {
-    await togglePostLike(post.id, myUid);
+    await togglePostLike(post.id, myUid, {
+      post: { id: post.id, authorId: post.authorId, surface: "feed" },
+      actor: { uid: myUid, pseudo: userStore.getProfile().pseudo },
+    });
   } catch (error) {
     console.error("Like Firebase error", error);
     feedError.value = "Impossible d’enregistrer le J’aime. Vérifie les règles Firestore.";
@@ -376,7 +408,7 @@ const addComment = async post => {
   if (!text) return;
   updatePost(post.id, { newComment: "" });
   try {
-    await addPostComment(post.id, { ...userStore.user, ...userStore.getProfile() }, text);
+    await addPostComment(post.id, { ...userStore.user, ...userStore.getProfile() }, text, { id: post.id, authorId: post.authorId, surface: "feed" });
   } catch (error) {
     console.error("Comment Firebase error", error);
     updatePost(post.id, { newComment: text });
@@ -426,6 +458,7 @@ const formatPostDate = value => {
 
 .post-card { width: 100%; padding: 17px; border: 1px solid #e4e9e3; border-radius: 7px; background: #fff; box-sizing: border-box; }
 .post-card--mine { border-color: #b7d3bf; }
+.post-card--focus { border-color: #3f9b5f; box-shadow: 0 0 0 3px rgba(63,155,95,.35); transition: box-shadow .3s ease; }
 .post-card--media { overflow: hidden; padding: 0; }
 .post-header { display: flex; align-items: center; gap: 11px; }
 .post-card--media .post-header { padding: 14px 16px; }

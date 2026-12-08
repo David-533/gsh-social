@@ -2,6 +2,7 @@ import { Timestamp, addDoc, arrayRemove, arrayUnion, collection, deleteDoc, dele
 import { db } from "../firebase";
 import { uploadPhoto } from "./cloudinary";
 import { getMessageMember } from "./messageService";
+import { notifyGroupInvite } from "./notificationService";
 import { outgoingMessagePreview } from "../utils/messagePolicy";
 
 export const GROUP_MAX_MEMBERS = 20;
@@ -82,13 +83,17 @@ export const getMutualFollowers = async uid => {
   return members.filter(Boolean).sort((left, right) => (left.pseudo || "").localeCompare(right.pseudo || "", "fr"));
 };
 
-export const inviteToGroup = (groupId, targetUid) => updateDoc(doc(db, "groups", groupId), {
-  invitedIds: arrayUnion(targetUid),
-  updatedAt: serverTimestamp(),
-});
+// `notify` ({ actor: { uid, pseudo }, group: { id, name } }) prévient la personne invitée (cloche).
+export const inviteToGroup = async (groupId, targetUid, notify = null) => {
+  await updateDoc(doc(db, "groups", groupId), {
+    invitedIds: arrayUnion(targetUid),
+    updatedAt: serverTimestamp(),
+  });
+  if (notify) await notifyGroupInvite(targetUid, notify.actor, notify.group);
+};
 
 // Crée le groupe puis invite une personne à la fois (chaque invitation est vérifiée par les règles).
-export const createGroup = async (uid, name, inviteeIds, photoFile = null) => {
+export const createGroup = async (uid, name, inviteeIds, photoFile = null, actorPseudo = "") => {
   const cleanName = name.trim();
   if (!cleanName || cleanName.length > GROUP_NAME_MAX || inviteeIds.length > GROUP_MAX_MEMBERS - 1) throw new Error("invalid-group");
   if (photoFile && !photoFile.type?.startsWith("image/")) throw new Error("invalid-image");
@@ -104,7 +109,9 @@ export const createGroup = async (uid, name, inviteeIds, photoFile = null) => {
   });
   let failed = 0;
   for (const targetUid of inviteeIds) {
-    try { await inviteToGroup(reference.id, targetUid); } catch { failed += 1; }
+    try {
+      await inviteToGroup(reference.id, targetUid, { actor: { uid, pseudo: actorPseudo }, group: { id: reference.id, name: cleanName } });
+    } catch { failed += 1; }
   }
   await markGroupRead(reference.id, uid).catch(() => {});
   return { id: reference.id, failed };

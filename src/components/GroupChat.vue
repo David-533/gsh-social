@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { DEFAULT_PROFILE_PHOTO } from "../stores/userStore";
+import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { photoThumbnail } from "../services/cloudinary";
 import DeletionCalendar from "./DeletionCalendar.vue";
 import { GROUP_MAX_MEMBERS, getMutualFollowers, inviteToGroup, GROUP_DELETE_MAX_DAYS, GROUP_DELETE_MIN_HOURS, GROUP_NAME_MAX, cancelGroupDeletion, deleteGroup, leaveGroup, markGroupRead, removeFromGroup, removeGroupPhoto, renameGroup, scheduleGroupDeletion, updateGroupPhoto, sendGroupMessage, subscribeGroupMessages } from "../services/groupService";
@@ -12,6 +12,7 @@ const props = defineProps({
   blockedIds: { type: Array, default: () => [] },
 });
 const emit = defineEmits(["close", "left", "zoom"]);
+const userStore = useUserStore();
 
 const messages = ref([]);
 const text = ref("");
@@ -130,7 +131,12 @@ async function openInfo() {
 async function invite(uid) {
   busy.value = true;
   errorMessage.value = "";
-  try { await inviteToGroup(props.group.id, uid); }
+  try {
+    await inviteToGroup(props.group.id, uid, {
+      actor: { uid: props.currentUid, pseudo: userStore.getProfile().pseudo },
+      group: { id: props.group.id, name: props.group.name },
+    });
+  }
   catch (error) { showError(error); }
   finally { busy.value = false; }
 }

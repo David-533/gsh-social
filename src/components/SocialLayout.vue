@@ -1,18 +1,24 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import AnnouncementBar from "./AnnouncementBar.vue";
 import EmailVerifyBanner from "./EmailVerifyBanner.vue";
+import NotificationBell from "./NotificationBell.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
+import { markAllNotificationsRead, markNotificationRead, subscribeNotifications } from "../services/notificationService";
 
 const route = useRoute();
+const router = useRouter();
 const userStore = useUserStore();
 const profile = computed(() => userStore.getProfile());
 const displayName = computed(() => profile.value.pseudo || "Utilisateur");
 const avatar = computed(() => profile.value.photo || DEFAULT_PROFILE_PHOTO);
 const messageNotificationCount = ref(0);
 let stopMessageNotifications;
+const bellItems = ref([]);
+const bellUnread = computed(() => bellItems.value.filter(item => !item.read).length);
+let stopBell;
 const links = [
   { to: "/home", label: "Accueil", icon: "home" },
   { to: "/communaute", label: "Communauté", icon: "community" },
@@ -29,18 +35,35 @@ onMounted(() => {
   stopMessageNotifications = subscribeMessageNotifications(userStore.user.uid, state => {
     messageNotificationCount.value = state.total;
   }, error => console.error("Message notifications error", error));
+  stopBell = subscribeNotifications(userStore.user.uid, items => { bellItems.value = items; },
+    error => console.error("Notifications error", error));
 });
 
-onUnmounted(() => { stopMessageNotifications?.(); });
+onUnmounted(() => { stopMessageNotifications?.(); stopBell?.(); });
+
+const readNotification = id => {
+  const item = bellItems.value.find(entry => entry.id === id);
+  if (item) item.read = true;
+  markNotificationRead(userStore.user.uid, id).catch(error => console.error("Notification read error", error));
+};
+
+const readAllNotifications = () => {
+  const ids = bellItems.value.filter(item => !item.read).map(item => item.id);
+  bellItems.value = bellItems.value.map(item => ({ ...item, read: true }));
+  markAllNotificationsRead(userStore.user.uid, ids).catch(error => console.error("Notifications read error", error));
+};
 
 </script>
 
 <template>
   <div class="social-shell">
     <aside class="desktop-sidebar">
-      <div class="sidebar-brand">
-        <span class="brand-symbol">s</span>
-        <span>cercle<span class="brand-dot">.</span></span>
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <span class="brand-symbol">s</span>
+          <span>cercle<span class="brand-dot">.</span></span>
+        </div>
+        <NotificationBell variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
       </div>
 
       <p class="sidebar-label">TON ESPACE</p>
@@ -80,6 +103,7 @@ onUnmounted(() => { stopMessageNotifications?.(); });
       </div>
       <div class="mobile-account">
         <span>{{ displayName }}</span>
+        <NotificationBell variant="mobile" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
       </div>
     </header>
 
@@ -138,6 +162,7 @@ onUnmounted(() => { stopMessageNotifications?.(); });
   background: #fff;
 }
 
+.sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sidebar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
 .brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; color: var(--ink); background: var(--accent); font-size: 24px; }
 .brand-dot { color: #e77b5d; }

@@ -14,7 +14,7 @@
         </div>
         <p v-if="loading">Chargement…</p>
         <template v-else-if="activeTab === 'groups'">
-          <div v-for="invite in groupInvites" :key="invite.id" class="group-invite">
+          <div v-for="invite in groupInvites" :key="invite.id" :data-invite="invite.id" class="group-invite" :class="{ 'group-invite--focus': focusedInviteId === invite.id }">
             <p><strong>{{ members[invite.ownerId]?.pseudo || 'Un membre' }}</strong> t’invite à rejoindre <strong>« {{ invite.name }} »</strong></p>
             <div>
               <button type="button" class="primary" :disabled="busy" @click="answerInvite(invite, true)">Accepter</button>
@@ -95,7 +95,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { canRespondToRequest, canSendInConversation, conversationPreview, conversationSection } from "../utils/messagePolicy";
@@ -201,6 +201,7 @@ onMounted(() => {
   stopGroups = subscribeGroups(currentUid, state => {
     groups.value = state.groups;
     groupInvites.value = state.invites;
+    groupsReady.value = true;
     [...state.groups, ...state.invites].forEach(group => [...(group.memberIds || []), ...(group.invitedIds || []), group.ownerId].forEach(uid => uid && loadMember(uid).catch(() => {})));
     if (selectedGroupId.value && !state.groups.some(group => group.id === selectedGroupId.value)) selectedGroupId.value = "";
   }, error => console.error("Groups error", error));
@@ -243,6 +244,26 @@ watch(selectedId, value => {
       markConversationRead(value, currentUid).catch(showError);
     }
   }, showError);
+});
+
+// Venu de la cloche (?group=…) : on ouvre l'onglet Groupes, puis le groupe, ou on met l'invitation en avant.
+const groupsReady = ref(false);
+const focusedInviteId = ref("");
+let focusTimer;
+watch([groupsReady, loading, () => route.query.group, groups, groupInvites], async () => {
+  const groupId = String(route.query.group || "");
+  if (!groupId || !groupsReady.value || loading.value) return;
+  activeTab.value = "groups";
+  const group = groups.value.find(item => item.id === groupId);
+  if (group) openGroup(group);
+  else if (groupInvites.value.some(invite => invite.id === groupId)) {
+    await nextTick();
+    document.querySelector(`[data-invite="${CSS.escape(groupId)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    focusedInviteId.value = groupId;
+    clearTimeout(focusTimer);
+    focusTimer = setTimeout(() => { focusedInviteId.value = ""; }, 3500);
+  }
+  router.replace({ path: route.path, query: { ...route.query, group: undefined } });
 });
 
 function openGroup(group) {
@@ -351,6 +372,7 @@ onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clea
 .conversation-item.is-selected { background: #edf4e5; }
 .group-invite { margin-top: 14px; padding: 11px; border: 1px solid #e2d9a8; border-radius: 6px; color: #5a4a12; background: #fff8dc; font-size: 11px; }
 .conversation-sidebar .group-invite p { margin: 0; line-height: 1.5; }
+.group-invite--focus { border-color: #3f9b5f; box-shadow: 0 0 0 3px rgba(63,155,95,.35); transition: box-shadow .3s ease; }
 .group-invite div { display: flex; gap: 6px; margin-top: 8px; }
 .group-invite button { padding: 6px 10px; border: 1px solid #dccd8e; border-radius: 4px; color: #5a4a12; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
 .group-invite button.primary { color: #fff; border-color: #19382f; background: #19382f; }

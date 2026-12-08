@@ -32,6 +32,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Relations :</strong> les membres que tu suis, qui te suivent, et ceux que tu bloques.</li>
         <li><strong>Groupes :</strong> le nom du groupe, la liste de ses membres et les messages échangés (textes et photos). Un groupe est privé : seuls ses membres peuvent le lire, et on n’y entre que sur invitation, acceptée, d’un abonné mutuel du créateur du groupe. Quand tu quittes un groupe, tes anciens messages y restent visibles pour ses membres.</li>
         <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres, textes et photos compris. Les textes ne sont lisibles que par les deux participants. Les photos sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir.</li>
+        <li><strong>Notifications :</strong> la cloche de l’application garde les dernières alertes te concernant (quelqu’un a aimé ou commenté ta publication, s’est abonné à toi ou t’a invité dans un groupe), avec le pseudo de la personne et un extrait du commentaire.</li>
         <li><strong>Messages au staff :</strong> quand tu utilises « Contacter le staff », ton message, le sujet choisi, ton pseudo, ton adresse e-mail et ton identifiant. Seul le staff peut les lire.</li>
         <li><strong>Signalements :</strong> si tu signales un contenu, ton identifiant, le contenu concerné, le motif et tes précisions.</li>
       </ul>
@@ -65,7 +66,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Combien de temps</h2>
-      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements et ton pseudo sont effacés. Les signalements et les messages au staff sont gardés 12 mois au maximum, le temps de les traiter.</p>
+      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements, tes notifications et ton pseudo sont effacés. Les signalements et les messages au staff sont gardés 12 mois au maximum, le temps de les traiter.</p>
       <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), ainsi que les commentaires et « J’aime » laissés sur les publications d’autres membres. Les photos et vidéos hébergées chez Cloudinary peuvent aussi y rester après la suppression d’une publication ou de ton compte : écris-nous pour demander leur retrait.</p>
     </section>
 
