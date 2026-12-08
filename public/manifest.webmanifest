@@ -1,0 +1,11 @@
+{
+  "name": "SIO Social",
+  "short_name": "SIO Social",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf1ec",
+  "theme_color": "#edf1ec",
+  "icons": [{ "src": "favicon.ico", "sizes": "48x48", "type": "image/x-icon" }]
+}
