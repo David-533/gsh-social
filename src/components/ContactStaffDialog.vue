@@ -1,0 +1,134 @@
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+
+// `send` : fonction asynchrone fournie par la page ({ category, message }) ; elle lève une erreur en cas d'échec.
+const props = defineProps({ send: { type: Function, required: true } });
+const emit = defineEmits(["close"]);
+
+const MESSAGE_MAX = 1000;
+const CATEGORIES = [
+  { id: "bug", label: "Bug", hint: "Quelque chose ne marche pas" },
+  { id: "question", label: "Question", hint: "Besoin d’aide" },
+  { id: "report", label: "Signalement", hint: "Un contenu ou un comportement" },
+  { id: "other", label: "Autre", hint: "Une idée, un message" },
+];
+
+const category = ref("question");
+const message = ref("");
+const busy = ref(false);
+const sent = ref(false);
+const errorMessage = ref("");
+
+const remaining = computed(() => MESSAGE_MAX - message.value.length);
+const canSend = computed(() => message.value.trim().length >= 10 && !busy.value);
+
+const onKey = event => { if (event.key === "Escape" && !busy.value) emit("close"); };
+onMounted(() => document.addEventListener("keydown", onKey));
+onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
+
+async function submit() {
+  if (!canSend.value) return;
+  busy.value = true;
+  errorMessage.value = "";
+  try {
+    await props.send({ category: category.value, message: message.value.trim() });
+    sent.value = true;
+  } catch (error) {
+    errorMessage.value = error?.message || "Impossible d’envoyer ton message. Réessaie dans un instant.";
+  } finally {
+    busy.value = false;
+  }
+}
+</script>
+
+<template>
+  <div class="contact-backdrop" @click.self="!busy && emit('close')">
+    <form class="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-title" @submit.prevent="submit">
+      <header>
+        <h2 id="contact-title">Contacter le staff</h2>
+        <button type="button" aria-label="Fermer" :disabled="busy" @click="emit('close')">×</button>
+      </header>
+
+      <div v-if="sent" class="contact-sent" role="status">
+        <span class="contact-sent-icon" aria-hidden="true">✓</span>
+        <strong>Message envoyé</strong>
+        <p>Merci ! Le staff lira ton message et te répondra dès que possible.</p>
+        <button type="button" class="contact-primary" @click="emit('close')">Fermer</button>
+      </div>
+
+      <template v-else>
+        <div class="contact-body">
+          <p class="contact-intro">Un souci, une question, un contenu à signaler ? Écris-nous, on te répond dès que possible.</p>
+          <fieldset class="contact-categories">
+            <legend>Sujet</legend>
+            <label v-for="item in CATEGORIES" :key="item.id" :class="{ active: category === item.id }">
+              <input v-model="category" type="radio" name="contact-category" :value="item.id" :disabled="busy" />
+              <strong>{{ item.label }}</strong>
+              <small>{{ item.hint }}</small>
+            </label>
+          </fieldset>
+          <label class="contact-field">Ton message
+            <textarea v-model="message" :maxlength="MESSAGE_MAX" rows="6" placeholder="Décris ce qui se passe, avec le plus de détails possible…" :disabled="busy"></textarea>
+            <span class="contact-count" :class="{ low: remaining < 100 }">{{ remaining }} caractères restants</span>
+          </label>
+          <p class="contact-hint">Ton pseudo et ton adresse e-mail sont joints au message pour qu’on puisse te répondre.</p>
+          <p v-if="errorMessage" class="contact-error" role="alert">{{ errorMessage }}</p>
+        </div>
+        <footer>
+          <button type="button" class="contact-ghost" :disabled="busy" @click="emit('close')">Annuler</button>
+          <button type="submit" class="contact-primary" :disabled="!canSend">{{ busy ? "Envoi…" : "Envoyer" }}</button>
+        </footer>
+      </template>
+    </form>
+  </div>
+</template>
+
+<style scoped>
+.contact-backdrop { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 16px; background: rgba(10,18,13,.55); }
+.contact-dialog { display: flex; width: min(100%, 460px); max-height: 92svh; flex-direction: column; overflow: hidden; border-radius: 8px; color: #23332d; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.25); font-family: 'DM Sans', sans-serif; }
+.contact-dialog header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #e6ebe5; }
+.contact-dialog h2 { margin: 0; color: #19382f; font: 600 17px 'Space Grotesk', sans-serif; }
+.contact-dialog header button { width: 30px; height: 30px; border: 0; border-radius: 50%; color: #68766f; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; }
+.contact-body { display: grid; gap: 14px; padding: 16px 18px; overflow-y: auto; }
+.contact-intro { margin: 0; color: #5d6d64; font-size: 13px; line-height: 1.5; }
+.contact-categories { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; }
+.contact-categories legend { margin-bottom: 6px; padding: 0; color: #66776c; font-size: 12px; font-weight: 700; }
+.contact-categories label { display: grid; gap: 1px; padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 6px; background: #f8faf7; cursor: pointer; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.contact-categories label:hover { border-color: #b7c9b3; }
+.contact-categories label.active { border-color: #7fae5a; background: #f1f9e4; box-shadow: 0 0 0 3px rgba(127,174,90,.16); }
+.contact-categories input { position: absolute; opacity: 0; pointer-events: none; }
+.contact-categories strong { color: #263c31; font-size: 13px; }
+.contact-categories small { color: #7d8b81; font-size: 11px; line-height: 1.35; }
+.contact-field { display: grid; gap: 6px; color: #66776c; font-size: 12px; font-weight: 700; }
+.contact-field textarea { width: 100%; min-height: 120px; box-sizing: border-box; padding: 11px 12px; border: 1px solid #dfe6dc; border-radius: 6px; color: #23332d; background: #f8faf7; font: 14px/1.5 'DM Sans', sans-serif; resize: vertical; }
+.contact-field textarea:focus { outline: none; border-color: #4b826d; background: #fff; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
+.contact-count { justify-self: end; color: #8a978e; font-size: 11px; font-weight: 500; }
+.contact-count.low { color: #a64e43; }
+.contact-hint { margin: 0; color: #7d8b81; font-size: 12px; line-height: 1.5; }
+.contact-error { margin: 0; color: #a64e43; font-size: 12px; }
+.contact-dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 18px; border-top: 1px solid #e6ebe5; }
+.contact-dialog footer button, .contact-sent button { padding: 10px 16px; border: 0; border-radius: 5px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.contact-ghost { color: #4f5f56; background: #edf1ec; }
+.contact-primary { color: #19382f; background: #c9ef74; }
+.contact-dialog button:disabled { opacity: .5; cursor: not-allowed; }
+.contact-sent { display: grid; justify-items: center; gap: 8px; padding: 30px 24px 26px; text-align: center; }
+.contact-sent-icon { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 50%; color: #19382f; background: #c9ef74; font-size: 26px; font-weight: 700; animation: contact-pop .4s ease-out; }
+.contact-sent strong { color: #19382f; font: 600 17px 'Space Grotesk', sans-serif; }
+.contact-sent p { max-width: 320px; margin: 0 0 8px; color: #5d6d64; font-size: 13px; line-height: 1.5; }
+@keyframes contact-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+@media (max-width: 480px) { .contact-categories { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<style>
+/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
+html[data-theme="dark"] .contact-dialog { color: #dfe8e1; background: #18211c; }
+html[data-theme="dark"] .contact-dialog h2, html[data-theme="dark"] .contact-sent strong, html[data-theme="dark"] .contact-categories strong { color: #e7eee8; }
+html[data-theme="dark"] .contact-dialog header, html[data-theme="dark"] .contact-dialog footer { border-color: #34423a; }
+html[data-theme="dark"] .contact-intro, html[data-theme="dark"] .contact-sent p { color: #a4b0a7; }
+html[data-theme="dark"] .contact-categories label { border-color: #34423a; background: #202b25; }
+html[data-theme="dark"] .contact-categories label.active { border-color: #6f9a4f; background: #28381f; }
+html[data-theme="dark"] .contact-field textarea { border-color: #34423a; color: #e7eee8; background: #202b25; }
+html[data-theme="dark"] .contact-ghost { color: #dfe8e1; background: #2a342e; }
+html[data-theme="dark"] .contact-primary { color: #e7eee8; background: #3a513c; }
+html[data-theme="dark"] .contact-sent-icon { color: #e7eee8; background: #3a513c; }
+</style>

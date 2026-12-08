@@ -11,5 +11,7 @@ Statut : 💡 idée · 🔧 en cours · ✅ fait
 | 4 | [Bandeau d'annonces](annonces-bandeau.md) | Fonctionnalité | Simple, utile, et te démarque | 💡 |
 | 5 | [Groupes de discussion](groupes-et-photos-messages.md) (partie 2) | Fonctionnalité | Gros chantier : demande de refaire la messagerie | 💡 |
 | 6 | [Accès restreint si e-mail non confirmé](acces-restreint-email-non-confirme.md) | Sécurité | Bloquer publier / écrire / créer un groupe tant que l'adresse n'est pas confirmée. À faire avant un lancement public | 💡 |
-| 7 | [Plan de lancement](lancement.md) | Organisation | Ouverture aux proches d'abord, finitions et sécurité avant l'ouverture publique | 💡 |
+| 7 | [Plan de lancement](lancement.md) | Organisation | Ouverture aux proches d'abord, finitions et sécurité avant l'ouverture publique | 💡 || 8 | [Espace admin](espace-admin.md) | Fonctionnalité | Lire et traiter messages du staff et signalements dans ta propre interface. À faire avant une ouverture publique | 💡 |
+| 8 | [Espace admin](espace-admin.md) | Fonctionnalité | Lire et traiter messages du staff et signalements dans ta propre interface. À faire avant une ouverture publique | 💡 |
+
 Les points 1 et 2 sont des corrections de l'existant. À partir du 3, ce sont des nouveautés.

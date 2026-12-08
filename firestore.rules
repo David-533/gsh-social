@@ -416,5 +416,34 @@ service cloud.firestore {
         allow update, delete: if false;
       }
     }
+
+    // Messages au staff : chacun peut écrire (jamais lire), un message par minute au maximum.
+    match /supportMeta/{uid} {
+      allow read, delete: if false;
+      allow create: if owns(uid)
+        && request.resource.data.keys().hasOnly(['lastAt'])
+        && request.resource.data.lastAt == request.time;
+      allow update: if owns(uid)
+        && request.resource.data.keys().hasOnly(['lastAt'])
+        && request.resource.data.lastAt == request.time
+        && resource.data.lastAt < request.time - duration.value(60, 's');
+    }
+
+    match /support/{messageId} {
+      allow read, update, delete: if false;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.category in ['bug', 'question', 'report', 'other']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.pseudo is string
+        && request.resource.data.pseudo.size() <= 40
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/supportMeta/$(request.auth.uid)).data.lastAt == request.time;
+    }
   }
 }

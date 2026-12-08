@@ -32,6 +32,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Relations :</strong> les membres que tu suis, qui te suivent, et ceux que tu bloques.</li>
         <li><strong>Groupes :</strong> le nom du groupe, la liste de ses membres et les messages échangés (textes et photos). Un groupe est privé : seuls ses membres peuvent le lire, et on n’y entre que sur invitation, acceptée, d’un abonné mutuel du créateur du groupe. Quand tu quittes un groupe, tes anciens messages y restent visibles pour ses membres.</li>
         <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres, textes et photos compris. Les textes ne sont lisibles que par les deux participants. Les photos sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir.</li>
+        <li><strong>Messages au staff :</strong> quand tu utilises « Contacter le staff », ton message, le sujet choisi, ton pseudo, ton adresse e-mail et ton identifiant. Seul le staff peut les lire.</li>
         <li><strong>Signalements :</strong> si tu signales un contenu, ton identifiant, le contenu concerné, le motif et tes précisions.</li>
       </ul>
       <p>Nous n’utilisons ni publicité, ni outil de mesure d’audience, ni cookie de suivi.</p>
@@ -59,12 +60,12 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Ce qui reste sur ton appareil</h2>
-      <p>L’application enregistre dans ton navigateur ta session, ton thème clair ou sombre et quelques réglages. Ce ne sont pas des cookies de suivi, et tu peux les effacer en te déconnectant ou en vidant les données du site.</p>
+      <p>L’application enregistre dans ton navigateur ta session (si tu laisses « Rester connecté » coché), ton adresse e-mail pour la préremplir à ta prochaine visite (jamais ton mot de passe), ton thème clair ou sombre et quelques réglages. Ce ne sont pas des cookies de suivi, et tu peux les effacer en te déconnectant ou en vidant les données du site.</p>
     </section>
 
     <section>
       <h2>Combien de temps</h2>
-      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements et ton pseudo sont effacés. Les signalements sont gardés 12 mois au maximum, le temps de les traiter.</p>
+      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements et ton pseudo sont effacés. Les signalements et les messages au staff sont gardés 12 mois au maximum, le temps de les traiter.</p>
       <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), ainsi que les commentaires et « J’aime » laissés sur les publications d’autres membres. Les photos et vidéos hébergées chez Cloudinary peuvent aussi y rester après la suppression d’une publication ou de ton compte : écris-nous pour demander leur retrait.</p>
     </section>
 

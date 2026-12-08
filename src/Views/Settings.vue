@@ -6,6 +6,8 @@ import { auth } from "../firebase";
 import { subscribeUserProfile, updateProfileVisibility } from "../services/socialService";
 import { useUserStore } from "../stores/userStore";
 import { setTheme, theme } from "../utils/theme";
+import ContactStaffDialog from "../components/ContactStaffDialog.vue";
+import { sendSupportMessage } from "../services/supportService";
 import { clearLocalAccountData, deleteAccount, downloadJson, exportUserData } from "../services/accountService";
 
 const router = useRouter();
@@ -16,6 +18,8 @@ const errorMessage = ref("");
 const successMessage = ref("");
 let unsubscribe;
 const exportBusy = ref(false);
+const contactOpen = ref(false);
+const sendToStaff = payload => sendSupportMessage({ ...payload, pseudo: userStore.user?.pseudo });
 const deleteOpen = ref(false);
 const deleteBusy = ref(false);
 const deletePassword = ref("");
@@ -181,6 +185,14 @@ async function logout() {
       </div>
     </section>
 
+    <section class="settings-section" aria-labelledby="help-heading">
+      <div class="section-heading"><h2 id="help-heading">Aide</h2></div>
+      <div class="setting-row">
+        <div class="setting-copy"><strong>Contacter le staff</strong><p>Un bug, une question ou un contenu à signaler ? Écris-nous, on te répond dès que possible.</p></div>
+        <button class="action-link" type="button" @click="contactOpen = true">Écrire</button>
+      </div>
+    </section>
+
     <section class="settings-section" aria-labelledby="account-heading">
       <div class="section-heading"><h2 id="account-heading">Compte</h2></div>
       <div class="setting-row">
@@ -195,6 +207,7 @@ async function logout() {
         <button class="logout-action" type="button" @click="logout">Se déconnecter</button>
       </div>
     </section>
+    <ContactStaffDialog v-if="contactOpen" :send="sendToStaff" @close="contactOpen = false" />
   </main>
 </template>
 
