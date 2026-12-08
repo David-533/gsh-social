@@ -1,15 +1,12 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { signOut } from "firebase/auth";
+import { useRoute } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
-import { auth } from "../firebase";
 import AnnouncementBar from "./AnnouncementBar.vue";
 import EmailVerifyBanner from "./EmailVerifyBanner.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();
-const router = useRouter();
 const userStore = useUserStore();
 const profile = computed(() => userStore.getProfile());
 const displayName = computed(() => profile.value.pseudo || "Utilisateur");
@@ -36,11 +33,6 @@ onMounted(() => {
 
 onUnmounted(() => { stopMessageNotifications?.(); });
 
-const logout = async () => {
-  await signOut(auth).catch(() => {});
-  userStore.logout();
-  await router.push("/login");
-};
 </script>
 
 <template>
@@ -78,9 +70,6 @@ const logout = async () => {
           <strong>{{ displayName }}</strong>
           <span>Mon compte</span>
         </div>
-        <button class="logout-button" type="button" title="Se déconnecter" aria-label="Se déconnecter" @click="logout">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-3H3v-4h7V7l5 5-5 5zM20 3h-8v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" /></svg>
-        </button>
       </div>
     </aside>
 
@@ -91,9 +80,6 @@ const logout = async () => {
       </div>
       <div class="mobile-account">
         <span>{{ displayName }}</span>
-        <button class="logout-button" type="button" title="Se déconnecter" aria-label="Se déconnecter" @click="logout">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v-3H3v-4h7V7l5 5-5 5zM20 3h-8v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" /></svg>
-        </button>
       </div>
     </header>
 
@@ -166,9 +152,6 @@ const logout = async () => {
 .account-copy { display: grid; min-width: 0; flex: 1; gap: 3px; }
 .account-copy strong { overflow: hidden; color: var(--ink); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .account-copy span { color: var(--muted); font-size: 10px; }
-.logout-button { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 0; border-radius: 5px; color: #68766f; background: transparent; cursor: pointer; }
-.logout-button:hover { color: #9f4437; background: #fff1ed; }
-.logout-button svg { width: 18px; height: 18px; fill: currentColor; }
 .notification-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; padding: 0 5px; border-radius: 9px; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 
 .social-workspace { min-height: 100svh; margin-left: 248px; padding: 36px 34px 60px; }
@@ -182,12 +165,12 @@ const logout = async () => {
   .mobile-header .brand-symbol { width: 30px; height: 30px; font-size: 21px; }
   .mobile-account { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
   .social-workspace { width: 100%; min-height: 100svh; margin: 0 !important; padding: 78px 14px 92px; }
-  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: 66px; padding: 6px 4px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
-  .mobile-nav-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 3px; overflow: hidden; color: #738078; font-size: 9px; font-weight: 600; text-decoration: none; }
+  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: flex; justify-content: space-between; gap: 6px; min-height: 66px; padding: 6px 10px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
+  .mobile-nav-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: #738078; font-size: 8.5px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
   .mobile-nav-link--active { color: var(--ink); }
   .mobile-nav-link--active svg { color: #5b7d44; }
   .mobile-nav-link { position: relative; }
-  .mobile-nav-link .notification-badge { position: absolute; top: 3px; right: calc(50% - 25px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
+  .mobile-nav-link .notification-badge { position: absolute; top: 3px; right: calc(50% - 18px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
 }
 </style>
 

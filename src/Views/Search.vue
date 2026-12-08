@@ -38,11 +38,10 @@
     <section v-else class="search-section suggestions-section">
       <header class="search-section-heading">
         <div><p class="page-eyebrow">À DÉCOUVRIR</p><h2>Suggestions pour toi</h2></div>
-        <span v-if="suggestions.length" class="result-count">{{ suggestions.length }}</span>
       </header>
 
       <div v-if="suggestionsLoading" class="suggestion-grid" aria-label="Chargement des suggestions">
-        <div v-for="item in 6" :key="item" class="suggestion-skeleton"></div>
+        <div v-for="item in 4" :key="item" class="suggestion-skeleton"></div>
       </div>
       <p v-else-if="suggestionsError" class="suggestion-error" role="alert">{{ suggestionsError }}</p>
       <div v-else-if="!suggestions.length" class="search-state"><span class="search-empty-mark" aria-hidden="true">✳</span><h3>Tu es parmi les premiers</h3><p>Les profils des nouveaux membres apparaîtront ici.</p></div>
@@ -55,6 +54,7 @@
           <RouterLink class="visit-profile" :to="`/profil/${encodeURIComponent(member.id)}`">Voir le profil</RouterLink>
         </article>
       </div>
+      <p v-if="suggestions.length" class="suggestion-hint">Tu cherches quelqu’un en particulier ? Écris son pseudo dans la barre de recherche.</p>
     </section>
   </main>
 </template>
@@ -78,9 +78,18 @@ let searchTimer = null;
 let stopMembers = null;
 let requestId = 0;
 
+// Quelques suggestions seulement (le reste se trouve avec la barre de recherche).
+// L'ordre change à chaque visite, mais reste stable pendant qu'on est sur la page.
+const SUGGESTION_COUNT = 4;
+const visitSeed = Math.random().toString(36).slice(2);
+const hash = text => { let h = 0; for (const char of text) h = (h * 31 + char.charCodeAt(0)) | 0; return h; };
+
 onMounted(() => {
   stopMembers = subscribeMembers(members => {
-    suggestions.value = members.filter(member => member.id !== userStore.user.uid).slice(0, 12);
+    suggestions.value = members
+      .filter(member => member.id !== userStore.user.uid)
+      .sort((first, second) => hash(first.id + visitSeed) - hash(second.id + visitSeed))
+      .slice(0, SUGGESTION_COUNT);
     suggestionsLoading.value = false;
     suggestionsError.value = "";
   }, error => {
@@ -148,6 +157,7 @@ function clearSearch() {
 .search-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
 .search-section-heading .page-eyebrow { margin-bottom: 5px; }
 .search-section-heading h2 { margin: 0; color: #253a30; font: 600 18px 'Space Grotesk', sans-serif; }
+.suggestion-hint { margin: 14px 0 0; color: #7d8b81; font-size: 12px; line-height: 1.5; text-align: center; }
 .result-count { display: grid; min-width: 25px; height: 25px; place-items: center; padding: 0 7px; border-radius: 50%; color: #5c7063; background: #e8eee7; font-size: 10px; }
 .search-member-list { width: min(100%, 700px); border-top: 1px solid #e6ebe5; }
 .search-member { display: flex; min-height: 77px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 4px; border-bottom: 1px solid #e6ebe5; }
@@ -174,7 +184,7 @@ function clearSearch() {
 .suggestion-error { color: #a64e43; font-size: 12px; }
 @keyframes search-spin { to { transform: rotate(360deg); } }
 @keyframes skeleton-shimmer { to { background-position: -200% 0; } }
-@media (max-width: 900px) { .suggestion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .suggestion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .page-heading h1 { font-size: 25px; }
   .page-description { max-width: 300px; font-size: 11px; line-height: 1.5; }

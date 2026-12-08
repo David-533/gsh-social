@@ -8,7 +8,7 @@ import { useUserStore } from "../stores/userStore";
 import { setTheme, theme } from "../utils/theme";
 import ContactStaffDialog from "../components/ContactStaffDialog.vue";
 import { sendSupportMessage } from "../services/supportService";
-import { clearLocalAccountData, deleteAccount, downloadJson, exportUserData } from "../services/accountService";
+import { clearLocalAccountData, deleteAccount } from "../services/accountService";
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -17,28 +17,12 @@ const isSaving = ref(false);
 const errorMessage = ref("");
 const successMessage = ref("");
 let unsubscribe;
-const exportBusy = ref(false);
 const contactOpen = ref(false);
 const sendToStaff = payload => sendSupportMessage({ ...payload, pseudo: userStore.user?.pseudo });
 const deleteOpen = ref(false);
 const deleteBusy = ref(false);
 const deletePassword = ref("");
 const hasPassword = computed(() => Boolean(auth.currentUser?.providerData.some(provider => provider.providerId === "password")));
-
-async function exportData() {
-  exportBusy.value = true;
-  errorMessage.value = "";
-  successMessage.value = "";
-  try {
-    downloadJson(await exportUserData(userStore.user.uid), "mes-donnees-sio-social.json");
-    successMessage.value = "Tes données ont été téléchargées.";
-  } catch (error) {
-    console.error("Export error", error);
-    errorMessage.value = "Impossible de préparer le téléchargement. Réessaie.";
-  } finally {
-    exportBusy.value = false;
-  }
-}
 
 function closeDelete() {
   deleteOpen.value = false;
@@ -163,8 +147,8 @@ async function logout() {
         <RouterLink class="action-link" to="/confidentialite">Lire</RouterLink>
       </div>
       <div class="setting-row">
-        <div class="setting-copy"><strong>Télécharger mes données</strong><p>Profil, publications, abonnements et messages, au format JSON.</p></div>
-        <button class="action-link" type="button" :disabled="exportBusy" @click="exportData">{{ exportBusy ? "Préparation…" : "Télécharger" }}</button>
+        <div class="setting-copy"><strong>Télécharger mes données</strong><p>Un résumé lisible de ton compte, à enregistrer en PDF. Le fichier complet (JSON) y est aussi disponible.</p></div>
+        <RouterLink class="action-link" to="/mes-donnees">Ouvrir</RouterLink>
       </div>
       <div class="setting-row">
         <div class="setting-copy">
