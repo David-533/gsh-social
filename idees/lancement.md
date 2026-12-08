@@ -21,6 +21,7 @@ Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus q
 - [ ] Retirer les pages d'aperçu de développement si besoin (dont `/apercu-cloche`, `/apercu-notifications` et `/apercu-guide`).
 - [ ] Décider du bandeau de lancement (liste vide dans `announcements.js` = pas de bandeau).
 - [x] Appli installable sur Android (portrait bloqué, plein écran) : fait. Chrome, menu ⋮, « Installer l'application ». Sur iPhone, Apple ne permet pas le blocage de la rotation pour un site.
+- [x] Photo de la page de connexion (`src/assets/connexion.jpg`) : remplacée par « Eiffel Tower sunset, 3 July 2015 » de Joe deSousa, **licence CC0 vérifiée sur Wikimedia Commons** (usage libre, même commercial, sans obligation de citer). Page : https://commons.wikimedia.org/wiki/File:Eiffel_Tower_sunset,_3_July_2015.jpg . L'ancienne photo (coucher de soleil sur la tour) n'avait pas de source certaine : retirée. Règle pour toute autre image : licence CC0 / Unsplash / Pexels / Pixabay, ou une photo à toi, avec la source notée ici. Jamais une image prise au hasard sur Google.
 - [ ] Mettre l'appli sur le **Play Store** (optionnel) : l'emballer en vraie appli Android à partir du site. Il faut un compte développeur Google (25 $ une seule fois), des captures d'écran, une politique de confidentialité en ligne (la page Confidentialité existe déjà) et la validation de Google. Pas nécessaire tant que les gens peuvent installer depuis Chrome.
 
 ## Après le lancement
