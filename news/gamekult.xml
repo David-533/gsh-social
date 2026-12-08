@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 17:05:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 18:00:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/gamekult-awards-2026-venez-voter-pour-votre-jeu-de-l-annee-mais-aussi-votre-10-de-coeur-3050873374.html]]></guid>
+                                            <title><![CDATA[Gamekult awards - Gamekult Awards 2026 : venez voter pour votre jeu de l'année, mais aussi votre 10 de cœur]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/gamekult-awards-2026-venez-voter-pour-votre-jeu-de-l-annee-mais-aussi-votre-10-de-coeur-3050873374.html</link>
+                    <pubDate>Tue, 08 Dec 2026 18:00:00 +0100</pubDate>
+                    <description><![CDATA[Comme annoncé il y a deux semaines, en même temps que nos projets pour la relance du contenu Gamekult Premium en 2027, les votes sont ouverts pour la nouvelle édition des traditionnels Gamekult Awards, qui récompensent vos jeux préférés de l'année.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873374/gk-awards-relance-204bc818__930_300__0-273-2000-919.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873374/gk-awards-relance-204bc818__800_800__168-426-492-750.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/helldivers-2-la-mise-a-jour-8-0-se-lance-aujourd-hui-sur-fond-de-grande-invasion-cybernetique-3050873372.html]]></guid>
                                             <title><![CDATA[Helldivers 2 : la mise à jour 8.0 se lance aujourd'hui sur fond de grande invasion cybernétique]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -585,17 +596,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873325/geforce-now-rayman-legends-retold-et-dawn-of-war-iv-lancent-le-mois-de-decembre-d240cf6e__930_300__0-272-1920-894.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873325/geforce-now-rayman-legends-retold-et-dawn-of-war-iv-lancent-le-mois-de-decembre-d240cf6e__800_800__0-0-1080-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/fate-extra-record-une-demo-le-18-decembre-pour-entrer-dans-la-guerre-du-saint-graal-3050873330.html]]></guid>
-                                            <title><![CDATA[Fate/EXTRA Record : une démo le 18 décembre pour entrer dans la Guerre du Saint Graal]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/fate-extra-record-une-demo-le-18-decembre-pour-entrer-dans-la-guerre-du-saint-graal-3050873330.html</link>
-                    <pubDate>Fri, 04 Dec 2026 15:16:00 +0100</pubDate>
-                    <description><![CDATA[Aniplex a diffusé hier une nouvelle bande-annonce de Fate/EXTRA Record, le remake du très sympathique RPG sorti à l'origine sur PSP en 2010. L'éditeur en a d'ailleurs profité pour dévoiler la date de mise en service de la démo, du jeu le 18 décembre, soit un peu plus d'un mois avant sa commercialisation mondiale (le 28 janvier).
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873330/fate-extra-record-une-demo-le-18-decembre-pour-entrer-dans-la-guerre-du-saint-graal-fea179d2__930_300__0-117-1920-737.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873330/fate-extra-record-une-demo-le-18-decembre-pour-entrer-dans-la-guerre-du-saint-graal-fea179d2__800_800__445-0-1526-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
