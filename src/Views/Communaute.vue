@@ -117,6 +117,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import ReportDialog from "../components/ReportDialog.vue";
 import { photoThumbnail } from "../services/cloudinary";
+import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import {
   addPostComment,
@@ -299,7 +300,7 @@ const clearMedia = () => {
   mediaPreview.value = "";
 };
 
-const handleMediaUpload = event => {
+const handleMediaUpload = async event => {
   const file = event.target.files?.[0];
   event.target.value = "";
   errorMessage.value = "";
@@ -311,6 +312,10 @@ const handleMediaUpload = event => {
   const maxSize = file.type.startsWith("video/") ? 25 : 10;
   if (file.size > maxSize * 1024 * 1024) {
     errorMessage.value = `Le fichier doit faire ${maxSize} Mo maximum.`;
+    return;
+  }
+  if (file.type.startsWith("video/") && !(await checkVideoFile(file))) {
+    errorMessage.value = VIDEO_TOO_LONG_MESSAGE;
     return;
   }
   clearMedia();

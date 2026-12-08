@@ -13,5 +13,6 @@ Statut : 💡 idée · 🔧 en cours · ✅ fait
 | 6 | [Accès restreint si e-mail non confirmé](acces-restreint-email-non-confirme.md) | Sécurité | Bloquer publier / écrire / créer un groupe tant que l'adresse n'est pas confirmée. À faire avant un lancement public | 💡 |
 | 7 | [Plan de lancement](lancement.md) | Organisation | Ouverture aux proches d'abord, finitions et sécurité avant l'ouverture publique | 💡 || 8 | [Espace admin](espace-admin.md) | Fonctionnalité | Lire et traiter messages du staff et signalements dans ta propre interface. À faire avant une ouverture publique | 💡 |
 | 8 | [Espace admin](espace-admin.md) | Fonctionnalité | Lire et traiter messages du staff et signalements dans ta propre interface. À faire avant une ouverture publique | 💡 |
+| 9 | [Photos privées et historique personnel](photos-privees-et-historique.md) | Sécurité / fonctionnalité | Rendre les photos de messages vraiment privées, et proposer un « Mon historique » local. Messages à faire avant l'ouverture publique | 💡 |
 
 Les points 1 et 2 sont des corrections de l'existant. À partir du 3, ce sont des nouveautés.

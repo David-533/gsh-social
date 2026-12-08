@@ -97,6 +97,7 @@ import { computed, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { canViewProfilePosts } from "../utils/profileVisibility";
+import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
 import ReportDialog from "../components/ReportDialog.vue";
 import {
   addPostComment,
@@ -294,6 +295,10 @@ const handleMediaUpload = async event => {
   }
   if (file.size > 25 * 1024 * 1024) {
     mediaError.value = "La photo ou vidéo doit faire 25 Mo maximum.";
+    return;
+  }
+  if (isVideo && !(await checkVideoFile(file))) {
+    mediaError.value = VIDEO_TOO_LONG_MESSAGE;
     return;
   }
   isUploading.value = true;

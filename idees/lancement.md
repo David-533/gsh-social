@@ -7,13 +7,15 @@ Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus q
 - [ ] Nettoyer les données de test avant d'inviter : comptes Auth de test, collections Firestore
       (en ciblant, jamais la collection `groups` entière : de vrais groupes peuvent y être),
       fichiers de test sur Cloudinary (`sio-social`).
-- [ ] Prévenir tes proches que c'est une version de départ (bandeau d'annonce possible).
+- [ ] Prévenir tes proches que c'est une version de départ (bandeau d'annonce possible), et que les photos de messages privés ne sont pas encore totalement privées.
+- [ ] Après la 1re semaine : regarder l'utilisation réelle (lectures Firestore par jour, quota Cloudinary) pour savoir combien de personnes l'app accepte.
 
 ## Étape 2 : avant une ouverture publique (mises à jour)
 - [ ] Accès restreint si l'e-mail n'est pas confirmé ([détail](acces-restreint-email-non-confirme.md)).
 - [ ] Activer App Check (reCAPTCHA v3, secret `VITE_RECAPTCHA_SITE_KEY`).
 - [ ] Acheter un nom de domaine et le brancher (liens d'e-mails propres).
-- [ ] Surveiller le quota Cloudinary et le plan Firebase (Spark).
+- [ ] Surveiller le quota Cloudinary et le plan Firebase (Spark). Vidéos déjà limitées à 1 minute et 25 Mo.
+- [ ] Photos de messages privés vraiment privées ([détail](photos-privees-et-historique.md)).
 - [ ] Retirer les pages d'aperçu de développement si besoin.
 - [ ] Décider du bandeau de lancement (liste vide dans `announcements.js` = pas de bandeau).
 
