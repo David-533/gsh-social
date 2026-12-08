@@ -89,3 +89,10 @@ test("les captures d'écran jointes sont reprises (3 au maximum, liens seulement
   assert.deepEqual(supportItem({ id: "b", category: "bug" }, now).screenshots, []);
   assert.deepEqual(supportItem({ id: "c", category: "bug", screenshots: [42, null] }, now).screenshots, []);
 });
+
+test("un signalement a les mêmes champs d'affichage qu'un message (pas de plantage à l'ouverture)", () => {
+  const item = reportItem({ id: "r", targetType: "post", targetId: "p", targetOwnerId: "u1", reporterId: "u2", reason: "spam" }, {}, now);
+  assert.deepEqual(item.screenshots, []);
+  assert.equal(item.aboutPseudo, "");
+  assert.equal(item.reply, "");
+});

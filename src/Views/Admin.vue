@@ -252,7 +252,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           </div>
           <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
           <p class="d-text">{{ selected.text }}</p>
-          <ul v-if="selected.screenshots.length" class="d-shots" aria-label="Captures d’écran jointes">
+          <ul v-if="selected.screenshots?.length" class="d-shots" aria-label="Captures d’écran jointes">
             <li v-for="(url, index) in selected.screenshots" :key="url"><button type="button" @click="zoomShot = url"><img :src="url" :alt="'Capture d’écran ' + (index + 1)" loading="lazy" /></button></li>
           </ul>
           <div class="d-links">
