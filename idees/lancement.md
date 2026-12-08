@@ -4,6 +4,7 @@
 Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus que ci-dessous.
 - [ ] Mettre le nom public « SIO Social » dans Firebase (Paramètres du projet, onglet Général).
 - [ ] Tester « Rester connecté », « Mot de passe oublié » et la confirmation d'e-mail sur le site en ligne.
+- [ ] Tester la cloche de notifications avec deux vrais comptes ([détail](notifications-et-accueil.md)).
 - [ ] Nettoyer les données de test avant d'inviter : comptes Auth de test, collections Firestore
       (en ciblant, jamais la collection `groups` entière : de vrais groupes peuvent y être),
       fichiers de test sur Cloudinary (`sio-social`).
@@ -16,7 +17,8 @@ Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus q
 - [ ] Acheter un nom de domaine et le brancher (liens d'e-mails propres).
 - [ ] Surveiller le quota Cloudinary et le plan Firebase (Spark). Vidéos déjà limitées à 1 minute et 25 Mo.
 - [ ] Photos de messages privés vraiment privées ([détail](photos-privees-et-historique.md)).
-- [ ] Retirer les pages d'aperçu de développement si besoin.
+- [ ] Accueil du premier lancement pour les nouveaux inscrits ([détail](notifications-et-accueil.md)).
+- [ ] Retirer les pages d'aperçu de développement si besoin (dont `/apercu-cloche` et `/apercu-notifications`).
 - [ ] Décider du bandeau de lancement (liste vide dans `announcements.js` = pas de bandeau).
 
 ## Après le lancement
