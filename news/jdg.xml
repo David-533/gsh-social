@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Tue, 08 Dec 2026 09:53:20 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 09:57:06 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,32 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>En 1976, il achète 1150 bandes de la NASA pour 217 dollars, trois d&#8217;entre elles valaient 1,82 million</title>
+		<link>https://www.journaldugeek.com/2026/12/08/en-1976-il-achete-1150-bandes-de-la-nasa-pour-217-dollars-trois-dentre-elles-valaient-182-million/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/en-1976-il-achete-1150-bandes-de-la-nasa-pour-217-dollars-trois-dentre-elles-valaient-182-million/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 12:02:34 +0000</pubDate>
+				<category><![CDATA[Espace]]></category>
+		<category><![CDATA[Apollo 11]]></category>
+		<category><![CDATA[conquête spatiale]]></category>
+		<category><![CDATA[Enchères]]></category>
+		<category><![CDATA[NASA]]></category>
+		<category><![CDATA[Neil Armstrong]]></category>
+		<category><![CDATA[Sotheby's]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662413</guid>
+
+					<description><![CDATA[En 1976, Gary George, un étudiant stagiaire à la NASA, a acheté 1 150 bobines de bandes magnétiques de l'agence lors d'une vente de surplus du gouvernement américain, pour 217,77 dollars. Trois d'entre elles contenaient les images originales de la marche sur la Lune d'Apollo 11, et elles ont été vendues 1,82 million de dollars chez Sotheby's en 2019 !]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/bandes-apollo-11-nasa-encheres-bobines-garage-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/bandes-apollo-11-nasa-encheres-bobines-garage-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/bandes-apollo-11-nasa-encheres-bobines-garage-1280x853.jpg" type="image/jpeg" length="603899" />
+	</item>
+		<item>
 		<title>Fable&#160;: on connait la durée de vie du jeu et c&#8217;est plutôt raisonnable</title>
 		<link>https://www.journaldugeek.com/2026/12/08/fable-on-connait-la-duree-de-vie-du-jeu-et-cest-plutot-raisonnable/</link>
 					<comments>https://www.journaldugeek.com/2026/12/08/fable-on-connait-la-duree-de-vie-du-jeu-et-cest-plutot-raisonnable/#respond</comments>
@@ -697,25 +723,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/05/shutterstock_2686848505-1280x720.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/05/shutterstock_2686848505-1280x720.jpg" width="1280" height="720" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/05/shutterstock_2686848505-1280x720.jpg" type="image/jpeg" length="228928" />
-	</item>
-		<item>
-		<title>GTA 6&#160;: notre guide pour trouver les voitures rares, exclusives ou spéciales du jeu</title>
-		<link>https://www.journaldugeek.com/2026/12/07/gta-6-notre-guide-pour-trouver-les-voitures-rares-exclusives-ou-speciales-du-jeu/</link>
-		
-		<dc:creator><![CDATA[Chris Klippel]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 12:32:03 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[GTA]]></category>
-		<category><![CDATA[GTA 6]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661472</guid>
-
-					<description><![CDATA[Voici où trouver des véhicules rares, exclusifs ou uniques dans GTA 6 pour les ajouter à votre collection ou les revendre !]]></description>
-		
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/guide-voitures-gta-6-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/guide-voitures-gta-6-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/guide-voitures-gta-6-1280x853.jpg" type="image/jpeg" length="601932" />
 	</item>
 	</channel>
 </rss>

@@ -27,6 +27,30 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Cyberattaques dopées à l’IA&#160;: le FBI appelle à riposter à «&#160;la vitesse des machines&#160;»</title>
+		<link>https://www.01net.com/actualites/cyberattaques-dopees-a-lia-le-fbi-appelle-a-riposter-a-la-vitesse-des-machines.html</link>
+					<comments>https://www.01net.com/actualites/cyberattaques-dopees-a-lia-le-fbi-appelle-a-riposter-a-la-vitesse-des-machines.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 12:00:35 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[États-Unis]]></category>
+		<category><![CDATA[FBI]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387421</guid>
+
+					<description><![CDATA[Le FBI a lancé une nouvelle alerte. La police fédérale américaine pointe du doigt les campagnes de cyberattaques assistées par l’intelligence artificielle. Ces attaques animées par l'IA se multiplient ces dernières semaines. Pour empêcher les pirates de faire des dégâts, la police fédérale recommande d’automatiser certaines mesures d’urgence. L'idée est de répondre au feu par le jeu.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/10/code-ia-php2shell-1344x1008.jpg" medium="image" type="image/jpeg" width="1344" height="1008" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/code-ia-php2shell-1344x1008.jpg" width="1344" height="1008" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/10/code-ia-php2shell-1344x1008.jpg" type="image/jpeg" length="260695" />
+	</item>
+		<item>
 		<title>WhatsApp&#160;: cette nouvelle option détecte les arnaques avant même que vous répondiez</title>
 		<link>https://www.01net.com/actualites/alerte-arnaque-whatsapp-lance-fonctionnalite-pour-detecter-messages-frauduleux.html</link>
 					<comments>https://www.01net.com/actualites/alerte-arnaque-whatsapp-lance-fonctionnalite-pour-detecter-messages-frauduleux.html#respond</comments>
@@ -661,29 +685,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2025/11/logo-gmail-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/logo-gmail-01net-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2025/11/logo-gmail-01net-1344x896.jpg" type="image/jpeg" length="570610" />
-	</item>
-		<item>
-		<title>Construit comme un navire, ce géant flottant de Samsung n&#8217;accueillera pas de passagers mais des serveurs d&#8217;IA</title>
-		<link>https://www.01net.com/actualites/construit-comme-un-navire-ce-geant-flottant-de-samsung-naccueillera-pas-de-passagers-mais-des-serveurs-dia.html</link>
-					<comments>https://www.01net.com/actualites/construit-comme-un-navire-ce-geant-flottant-de-samsung-naccueillera-pas-de-passagers-mais-des-serveurs-dia.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 11:33:00 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[data centers]]></category>
-		<category><![CDATA[énergie]]></category>
-		<category><![CDATA[Samsung]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387253</guid>
-
-					<description><![CDATA[Le chantier naval sud-coréen Samsung Heavy Industries espère décrocher la commande du premier grand centre de données flottant au monde. Deux unités de 50 mégawatts, refroidies par l'eau d'un fleuve texan, qui pourraient être livrées en un an environ.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Samsung-Heavy-Industries-centre-donnees-flottants-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Samsung-Heavy-Industries-centre-donnees-flottants-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Samsung-Heavy-Industries-centre-donnees-flottants-1344x896.jpg" type="image/jpeg" length="238686" />
 	</item>
 	</channel>
 </rss>
