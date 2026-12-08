@@ -4,7 +4,7 @@
 Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus que ci-dessous.
 - [ ] Mettre le nom public « SIO Social » dans Firebase (Paramètres du projet, onglet Général).
 - [ ] Tester « Rester connecté », « Mot de passe oublié » et la confirmation d'e-mail sur le site en ligne.
-- [ ] Tester la cloche de notifications avec deux vrais comptes ([détail](notifications-et-accueil.md)).
+- [x] Tester la cloche de notifications avec deux vrais comptes ([détail](notifications-et-accueil.md)) : fait.
 - [ ] Nettoyer les données de test avant d'inviter : comptes Auth de test, collections Firestore
       (en ciblant, jamais la collection `groups` entière : de vrais groupes peuvent y être),
       fichiers de test sur Cloudinary (`sio-social`).

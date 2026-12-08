@@ -280,7 +280,7 @@ onMounted(async () => {
       </div>
 
       <div class="visual-copy">
-        <span class="visual-kicker">TON CERCLE, TON ESPACE</span>
+        <span class="visual-kicker">UN RÉSEAU CALME · SANS PUB · À TON RYTHME</span>
         <h1>{{ pageTitle }}</h1>
         <p>{{ pageDescription }}</p>
       </div>
@@ -298,6 +298,7 @@ onMounted(async () => {
 
     <section class="auth-main">
       <div class="mobile-brand">SIO<span>/</span>SOCIAL</div>
+      <p class="mobile-tagline">Un réseau calme · sans pub · à ton rythme</p>
       <div class="auth-content">
         <header class="form-heading">
           <p class="eyebrow">{{ isRegister ? "BIENVENUE DANS LE CERCLE" : "HEUREUX DE TE REVOIR" }}</p>
@@ -622,7 +623,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .switch-mode a:hover { text-decoration: underline; }
 .legal-note a { color: inherit; text-decoration: underline; }
 .legal-note { margin: 24px 0 0; color: #9aa39c; text-align: center; font-size: 10px; }
-.mobile-brand { display: none; }
+.mobile-brand, .mobile-tagline { display: none; }
 
 @keyframes panel-arrive { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes content-arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
@@ -640,8 +641,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .auth-page { display: block; min-height: 100svh; padding: 0; background: #edf1ec; }
   .auth-visual { display: none; }
   .auth-main { display: block; min-height: 100svh; padding: 20px 22px 24px; }
-  .mobile-brand { display: inline-flex; margin-bottom: 28px; color: #183f33; font-size: 14px; }
+  .mobile-brand { display: inline-flex; margin-bottom: 6px; color: #183f33; font-size: 14px; }
   .mobile-brand span { color: #ed7457; }
+  .mobile-tagline { display: block; margin: 0 0 24px; text-align: left; color: #4f5f56; font-size: 13px; font-weight: 600; line-height: 1.4; }
   .auth-content { margin: 0 auto; }
   .form-heading { margin-bottom: 20px; }
   .form-heading h2 { font-size: 34px; }
@@ -675,7 +677,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (max-height: 740px) and (max-width: 700px) {
   .auth-main { padding: 10px 16px 12px; }
-  .mobile-brand { margin-bottom: 10px; }
+  .mobile-brand { margin-bottom: 4px; }
+  .mobile-tagline { margin-bottom: 10px; }
   .form-heading { margin-bottom: 10px; }
   .form-heading h2 { font-size: 28px; }
   .form-subtitle { margin-top: 4px; }
