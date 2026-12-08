@@ -132,11 +132,16 @@ dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; overflow-wr
 </style>
 
 <style>
-/* Impression / PDF : on ne garde que la feuille (sans menu ni bandeaux). */
+/* Impression / PDF : seulement la feuille (sans menu ni bandeaux), avec les couleurs, sans l'en-tête
+   ni le pied de page ajoutés par le navigateur (titre, adresse du site : marge de page à 0). */
+@page { size: A4; margin: 0; }
 @media print {
   .desktop-sidebar, .mobile-header, .mobile-nav, .no-print, .announce, .verify-banner { display: none !important; }
   .social-workspace { margin: 0 !important; padding: 0 !important; }
+  .workspace-inner { width: 100% !important; }
+  .export-page { max-width: none !important; padding: 18mm 16mm !important; }
   .export-page .sheet { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .export-page, .export-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff !important; }
 }
 </style>
