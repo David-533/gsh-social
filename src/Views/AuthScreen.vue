@@ -642,10 +642,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 700px) {
   .auth-page { display: block; min-height: 100svh; padding: 0; background: #edf1ec; }
   .auth-visual { display: none; }
-  .auth-main { display: block; min-height: 100svh; padding: 20px 22px 24px; }
-  .mobile-brand { display: inline-flex; margin-bottom: 6px; color: #183f33; font-size: 14px; }
+  .auth-main { display: block; min-height: 100svh; padding: 20px 22px 24px; place-items: stretch; }
+  .mobile-brand { display: flex; width: min(100%, 410px); margin: 0 auto 6px; color: #183f33; font-size: 14px; }
   .mobile-brand span { color: #ed7457; }
-  .mobile-tagline { display: block; margin: 0 0 24px; text-align: left; color: #4f5f56; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .mobile-tagline { display: block; width: min(100%, 410px); margin: 0 auto 24px; text-align: left; color: #4f5f56; font-size: 13px; font-weight: 600; line-height: 1.4; }
   .auth-content { margin: 0 auto; }
   .form-heading { margin-bottom: 20px; }
   .form-heading h2 { font-size: 34px; }

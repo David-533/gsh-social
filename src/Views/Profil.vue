@@ -329,7 +329,7 @@ const selectMedia = media => {
   selectedCommentsUnsubscribe?.();
   selectedMedia.value = media;
   recordPostView(media.id, currentUid, media.authorId).catch(handleCloudError);
-  selectedLikesUnsubscribe = subscribePostLikes(media.id, currentUid, state => updateMedia(media.id, state), handleCloudError);
+  selectedLikesUnsubscribe = subscribePostLikes(media.id, currentUid, ({ count, liked }) => updateMedia(media.id, { likeCount: count, liked }), handleCloudError);
   selectedCommentsUnsubscribe = subscribePostComments(media.id, comments => updateMedia(media.id, { comments }), handleCloudError);
 };
 
@@ -435,7 +435,9 @@ const removeMedia = async item => {
 .viewer-comment strong { margin-right: 3px; color: #2f4538; }
 .viewer-actions { padding: 11px 13px 13px; border-top: 1px solid #e8ede7; }
 .media-like { display: flex; align-items: center; gap: 7px; padding: 2px 0 11px; border: 0; color: #56655c; background: none; font-size: 11px; cursor: pointer; }
-.media-like span { font-size: 20px; }
+.media-like { gap: 9px; font-size: 13px; font-weight: 600; }
+.media-like span { font-size: 30px; line-height: 1; transition: transform .15s; }
+.media-like:active span { transform: scale(1.25); }
 .media-like.liked { color: #c05258; }
 .media-comment-form { display: flex; align-items: center; gap: 7px; }
 .media-comment-form input { width: 0; min-width: 0; height: 35px; flex: 1; padding: 0 9px; border: 1px solid #e1e8df; border-radius: 4px; outline: none; font: 10px 'DM Sans', sans-serif; }
