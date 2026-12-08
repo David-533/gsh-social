@@ -10,6 +10,9 @@ import ContactStaffDialog from "../components/ContactStaffDialog.vue";
 import { sendSupportMessage } from "../services/supportService";
 import { clearLocalAccountData, deleteAccount } from "../services/accountService";
 
+// Relance le guide du premier lancement (affiché par SocialLayout).
+const startGuide = () => window.dispatchEvent(new CustomEvent("guide:start"));
+
 const router = useRouter();
 const userStore = useUserStore();
 const profile = ref(null);
@@ -174,6 +177,10 @@ async function logout() {
       <div class="setting-row">
         <div class="setting-copy"><strong>Contacter le staff</strong><p>Un bug, une question ou un contenu à signaler ? Écris-nous, le staff te répond par e-mail.</p></div>
         <button class="action-link" type="button" @click="contactOpen = true">Écrire</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy"><strong>Revoir le guide</strong><p>Un petit tour de l’application pour retrouver où se trouve chaque chose.</p></div>
+        <button class="action-link" type="button" @click="startGuide">Revoir</button>
       </div>
     </section>
 

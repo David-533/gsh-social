@@ -17,8 +17,8 @@ Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus q
 - [ ] Acheter un nom de domaine et le brancher (liens d'e-mails propres).
 - [ ] Surveiller le quota Cloudinary et le plan Firebase (Spark). Vidéos déjà limitées à 1 minute et 25 Mo.
 - [ ] Photos de messages privés vraiment privées ([détail](photos-privees-et-historique.md)).
-- [ ] Accueil du premier lancement pour les nouveaux inscrits ([détail](notifications-et-accueil.md)).
-- [ ] Retirer les pages d'aperçu de développement si besoin (dont `/apercu-cloche` et `/apercu-notifications`).
+- [x] Guide du premier lancement pour les nouveaux inscrits ([détail](notifications-et-accueil.md)) : fait.
+- [ ] Retirer les pages d'aperçu de développement si besoin (dont `/apercu-cloche`, `/apercu-notifications` et `/apercu-guide`).
 - [ ] Décider du bandeau de lancement (liste vide dans `announcements.js` = pas de bandeau).
 
 ## Après le lancement

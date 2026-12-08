@@ -18,6 +18,7 @@ import MenuPreview from '../Views/MenuPreview.vue';
 import DataExportPreview from '../Views/DataExportPreview.vue';
 import NotificationsPreview from '../Views/NotificationsPreview.vue';
 import BellPreview from '../Views/BellPreview.vue';
+import GuidePreview from '../Views/GuidePreview.vue';
 import MyData from '../Views/MyData.vue';
 import MobilePreview from '../Views/MobilePreview.vue';
 import { useUserStore } from "../stores/userStore";
@@ -41,7 +42,7 @@ const routes = [
   { path: '/parametres', name: 'Parametres', component: Settings, meta: { social: true } },
   { path: '/modifier-profil', name: 'ModifierProfil', component: ModifierProfil, meta: { social: true } },
   { path: '/mes-donnees', name: 'MesDonnees', component: MyData, meta: { social: true } },
-  ...(import.meta.env.DEV ? [{ path: '/apercu-actualites', name: 'NewsPreview', component: NewsPreview }, { path: '/apercu-mobile', name: 'MobilePreview', component: MobilePreview }, { path: '/apercu-confirmation', name: 'VerifyPreview', component: VerifyPreview }, { path: '/apercu-contact', name: 'ContactPreview', component: ContactPreview }, { path: '/apercu-admin', name: 'AdminPreview', component: AdminPreview }, { path: '/apercu-menu', name: 'MenuPreview', component: MenuPreview }, { path: '/apercu-donnees', name: 'DataExportPreview', component: DataExportPreview }, { path: '/apercu-notifications', name: 'NotificationsPreview', component: NotificationsPreview }, { path: '/apercu-cloche', name: 'BellPreview', component: BellPreview }] : []),
+  ...(import.meta.env.DEV ? [{ path: '/apercu-actualites', name: 'NewsPreview', component: NewsPreview }, { path: '/apercu-mobile', name: 'MobilePreview', component: MobilePreview }, { path: '/apercu-confirmation', name: 'VerifyPreview', component: VerifyPreview }, { path: '/apercu-contact', name: 'ContactPreview', component: ContactPreview }, { path: '/apercu-admin', name: 'AdminPreview', component: AdminPreview }, { path: '/apercu-menu', name: 'MenuPreview', component: MenuPreview }, { path: '/apercu-donnees', name: 'DataExportPreview', component: DataExportPreview }, { path: '/apercu-notifications', name: 'NotificationsPreview', component: NotificationsPreview }, { path: '/apercu-cloche', name: 'BellPreview', component: BellPreview }, { path: '/apercu-guide', name: 'GuidePreview', component: GuidePreview }] : []),
   { path: '/:pathMatch(.*)*', redirect: '/' }               // Redirige vers la page de connexion si la route n'existe pas
 ];
 

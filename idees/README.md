@@ -15,7 +15,7 @@ Statut : 💡 idée · 🔧 en cours · ✅ fait
 | 8 | [Espace admin](espace-admin.md) | Fonctionnalité | Lire et traiter messages du staff et signalements dans ta propre interface. À faire avant une ouverture publique | 💡 |
 | 9 | [Photos privées et historique personnel](photos-privees-et-historique.md) | Sécurité / fonctionnalité | Rendre les photos de messages vraiment privées, et proposer un « Mon historique » local. Messages à faire avant l'ouverture publique | 💡 |
 | 10 | [Cloche de notifications](notifications-et-accueil.md) | Fonctionnalité | Une raison de revenir chaque jour. Faite, reste à tester avec deux vrais comptes | ✅ |
-| 11 | [Accueil du premier lancement](notifications-et-accueil.md) | Fonctionnalité | Éviter qu'un nouvel inscrit parte devant un fil vide. Avant d'inviter des inconnus | 💡 |
+| 11 | [Guide du premier lancement](notifications-et-accueil.md) | Fonctionnalité | Éviter qu'un nouvel inscrit parte devant un fil vide. Fait, à valider en usage réel | ✅ |
 | 12 | [Mon propre serveur](serveur-perso.md) | Projet d'apprentissage | Comprendre ce que Firebase et Cloudinary font à ma place. À part de l'appli, à tester avec de faux fichiers | 💡 |
 
 Les points 1 et 2 sont des corrections de l'existant. À partir du 3, ce sont des nouveautés.

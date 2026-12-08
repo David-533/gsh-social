@@ -5,6 +5,7 @@ import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import AnnouncementBar from "./AnnouncementBar.vue";
 import EmailVerifyBanner from "./EmailVerifyBanner.vue";
 import NotificationBell from "./NotificationBell.vue";
+import GuideTour from "./GuideTour.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
 import { markAllNotificationsRead, markNotificationRead, subscribeNotifications } from "../services/notificationService";
 
@@ -28,6 +29,17 @@ const links = [
   { to: "/parametres", label: "Paramètres", icon: "settings" },
 ];
 
+// Les éléments pointés par le guide du premier lancement.
+const GUIDE_TARGETS = { "/communaute": "community", "/recherche": "search", "/messages": "messages" };
+const guideKey = () => `sio:${userStore.user?.uid}:guide-done`;
+const guideOpen = ref(false);
+let guideTimer;
+const startGuide = () => { guideOpen.value = true; };
+const closeGuide = () => {
+  guideOpen.value = false;
+  try { localStorage.setItem(guideKey(), "1"); } catch { /* stockage indisponible */ }
+};
+
 const isActive = path => route.path === path || (path === "/profil" && route.path === "/modifier-profil");
 
 onMounted(() => {
@@ -35,11 +47,20 @@ onMounted(() => {
   stopMessageNotifications = subscribeMessageNotifications(userStore.user.uid, state => {
     messageNotificationCount.value = state.total;
   }, error => console.error("Message notifications error", error));
+  window.addEventListener("guide:start", startGuide);
+  let seen = true;
+  try { seen = Boolean(localStorage.getItem(guideKey())); } catch { /* ne pas gêner si le stockage est bloqué */ }
+  if (!seen) guideTimer = setTimeout(startGuide, 900);
   stopBell = subscribeNotifications(userStore.user.uid, items => { bellItems.value = items; },
     error => console.error("Notifications error", error));
 });
 
-onUnmounted(() => { stopMessageNotifications?.(); stopBell?.(); });
+onUnmounted(() => {
+  stopMessageNotifications?.();
+  stopBell?.();
+  clearTimeout(guideTimer);
+  window.removeEventListener("guide:start", startGuide);
+});
 
 const readNotification = id => {
   const item = bellItems.value.find(entry => entry.id === id);
@@ -63,7 +84,7 @@ const readAllNotifications = () => {
           <span class="brand-symbol">s</span>
           <span>cercle<span class="brand-dot">.</span></span>
         </div>
-        <NotificationBell variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
+        <NotificationBell data-guide="bell" variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
       </div>
 
       <p class="sidebar-label">TON ESPACE</p>
@@ -73,6 +94,7 @@ const readAllNotifications = () => {
           :key="link.to"
           :to="link.to"
           class="nav-link"
+          :data-guide="GUIDE_TARGETS[link.to]"
           :class="{ 'nav-link--active': isActive(link.to) }"
           :aria-current="isActive(link.to) ? 'page' : undefined"
         >
@@ -103,7 +125,7 @@ const readAllNotifications = () => {
       </div>
       <div class="mobile-account">
         <span>{{ displayName }}</span>
-        <NotificationBell variant="mobile" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
+        <NotificationBell data-guide="bell" variant="mobile" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
       </div>
     </header>
 
@@ -121,6 +143,7 @@ const readAllNotifications = () => {
         :key="link.to"
         :to="link.to"
         class="mobile-nav-link"
+        :data-guide="GUIDE_TARGETS[link.to]"
         :class="{ 'mobile-nav-link--active': isActive(link.to) }"
         :aria-current="isActive(link.to) ? 'page' : undefined"
       >
@@ -134,6 +157,8 @@ const readAllNotifications = () => {
         <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
       </RouterLink>
     </nav>
+
+    <GuideTour v-if="guideOpen" @close="closeGuide" />
   </div>
 </template>
 

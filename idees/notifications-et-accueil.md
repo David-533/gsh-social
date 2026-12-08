@@ -13,11 +13,14 @@ Une cloche en haut du menu (ordinateur) et en haut de l'écran (téléphone), av
 - [ ] **Tester de bout en bout avec deux vrais comptes** : aimer / commenter / s'abonner / inviter avec l'un, puis regarder la cloche de l'autre et cliquer. Seuls les règles et l'affichage ont été validés.
 - [ ] Les notifications **ne préviennent pas sur le téléphone** si l'appli est fermée. Suffisant pour un cercle de proches. Les notifications téléphone demanderaient un serveur ou une fonction Firebase : à voir seulement si le besoin se confirme.
 
-## 2. Accueil du premier lancement — 💡 idée
-Quelqu'un crée son compte et arrive sur un fil presque vide : il risque de repartir tout de suite.
-- Un petit guide affiché une seule fois : « ajoute un ami », « publie ta première photo », « complète ton profil ».
-- Disparaît dès que les étapes sont faites, ou avec un bouton « Plus tard ».
-- À faire avant d'inviter des gens qui ne te connaissent pas. Pour tes proches, ce n'est pas urgent.
+## 2. Guide du premier lancement — ✅ fait (à valider en usage réel)
+Quelqu'un crée son compte et arrive sur un fil presque vide : le guide lui montre où tout se trouve.
+- **Un curseur animé et une bulle** pointent les éléments, 6 étapes : Bienvenue, Communauté (photos et vidéos, avec une petite animation), Recherche, La cloche, Messages, C'est parti.
+- **Affiché une seule fois** à la première connexion (mémorisé sur l'appareil, par compte). « Passer » à tout moment, flèches du clavier acceptées.
+- **Revoir le guide :** bouton dans Paramètres > Aide.
+- **Téléphone et thème sombre** gérés. Aperçu de développement : `/apercu-guide`.
+- Idée plus tard : étapes « Profil » et « Paramètres », ou un guide qui évolue avec les nouveautés.
+- Note technique : une règle de la page de connexion coupait toutes les animations de l'appli pour les personnes qui ont « réduire les animations » activé sur leur appareil. Elle est maintenant limitée à la page de connexion.
 
 ## Ordre conseillé
 1. Tester la cloche avec deux vrais comptes.
