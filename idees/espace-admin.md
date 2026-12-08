@@ -37,3 +37,62 @@ Le visuel de test (`src/Views/AdminPreview.vue`, route de développement `/aperc
 - À droite : détail (pseudo, e-mail, message complet) et boutons En cours, Marquer comme traité, Supprimer.
 - Filtres en haut : Nouveau, En cours, Traité, Tous. Petite bulle de confirmation après chaque action.
 - Il reste à brancher sur les vrais messages (`support`) et à sécuriser avec les règles Firestore (voir Sécurité).
+
+## Décisions et précisions (à reprendre plus tard, quand on peaufinera)
+
+**Statut :** pour l'instant, on garde seulement le visuel de test. On construira la vraie page plus tard.
+D'ici là, les messages du staff se lisent dans la console Firebase (collection `support`).
+
+### Classement des messages
+- Le formulaire « Contacter le staff » enregistre déjà le sujet de chaque message
+  (Bug, Question, Signalement, Autre) : le classement sera donc **automatique**, sans rien trier à la main.
+- Dans l'espace admin, chaque sujet est une **section de la barre de gauche**, dans cet ordre :
+  Bug, Question, Signalements, Autre (avec compteur de messages à traiter).
+- La section **Signalements** regroupe deux choses : les signalements de membres ou de contenus
+  (bouton signaler de l'appli) et les messages du formulaire dont le sujet est « Signalement ».
+  Chaque fiche indique son origine (« via le formulaire » ou « signalement d'un membre »).
+- Dans chaque section, filtres de statut : Nouveau, En cours, Traité, Tous.
+
+### Agir sur un signalement (comme Discord)
+Dans la fiche d'un signalement de membre :
+- **Voir le profil** et **Voir la publication** (pour vérifier avant de décider).
+- Actions : classer sans suite, avertir, masquer la publication, **suspendre** (24 h / 7 j / 30 j), **bannir**.
+- **Motif obligatoire** pour chaque sanction, et **historique** de la personne (sanctions et signalements passés).
+- Technique : la suspension et le bannissement sont imposés par les **règles Firestore** (la personne
+  ne peut plus publier ni écrire, elle voit « Ton compte est suspendu jusqu'au… »). Désactiver vraiment
+  le compte à la connexion demanderait une fonction serveur (plan payant) : pas nécessaire au début.
+- Version simple pour commencer : Voir le profil, Voir la publication, Classer sans suite, Suspendre.
+  Avertir, bannir et l'historique complet ensuite.
+
+### Répondre aux utilisateurs (sections Question, Autre, Bug…)
+Le principe : l'utilisateur écrit, tu réponds depuis l'espace admin, il lit ta réponse dans l'appli.
+- Dans la fiche : champ « Répondre » + bouton « Envoyer la réponse » (et lien « Répondre par e-mail » en secours).
+- Côté utilisateur : Paramètres, puis **Aide**, puis **Mes demandes** : chaque demande avec son état
+  (En attente / Répondu), la conversation avec ta réponse, et une **pastille rouge** sur « Aide » tant
+  qu'une réponse n'est pas lue.
+- **Pas de notification appli fermée ni d'e-mail automatique** au début : il faudrait des Cloud Functions
+  (probablement le plan payant de Firebase). La pastille rouge ne s'affiche qu'à l'ouverture de l'appli.
+- Option la plus simple si besoin : seulement « Répondre par e-mail » (l'adresse est déjà enregistrée
+  avec le message), sans conversation dans l'appli.
+- Règles Firestore à prévoir : l'utilisateur peut lire seulement ses propres demandes et tes réponses ;
+  aujourd'hui il ne peut rien relire de ce qu'il envoie.
+
+### Visuels de test déjà faits (développement uniquement, données fictives)
+- `/apercu-admin` : espace admin complet (sections, fiche, réponse, actions sur signalement).
+- `/apercu-contact` : formulaire « Contacter le staff » + liste « Mes demandes » côté utilisateur.
+
+### Où se trouve l'espace admin, et qui est admin ?
+- **Pas de site à part** : l'espace admin est dans la **même application**, à l'adresse `/admin`.
+  Un seul site à maintenir, utilisable aussi depuis un téléphone, avec « Retour à l'appli ».
+- **Tu es à la fois utilisateur et admin avec le même compte** (c'est normal, comme sur Discord,
+  Instagram ou YouTube) : un compte normal + un **badge administrateur** donné à la main dans Firebase
+  (par exemple une entrée `admins/{ton uid}`, créée seulement depuis la console).
+- Un lien **« Admin »** n'apparaît que dans ton menu (par exemple dans les paramètres). Les autres
+  utilisateurs ne le voient jamais.
+- Ce sont les **règles Firestore** qui vérifient que tu es admin, pas seulement le menu : quelqu'un qui tape
+  `/admin` voit une page vide ou est renvoyé, et ne peut lire aucun message.
+- **Vigilance :** ton compte admin doit avoir un mot de passe solide, utilisé nulle part ailleurs
+  (s'il est piraté, l'espace admin l'est aussi). Plus tard : confirmation supplémentaire possible.
+- **Option plus tard :** un second compte réservé à l'administration (autre adresse e-mail), utile s'il y a
+  plusieurs admins ou modérateurs. Pas nécessaire pour toi seul : on commence avec un seul compte + badge.
+- Séparer l'espace admin sur un autre site : possible un jour (équipe de modérateurs), inutile pour l'instant.
