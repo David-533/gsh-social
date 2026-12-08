@@ -475,8 +475,9 @@ const formatPostDate = value => {
 video.post-image { width: 100%; }
 .post-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 11px 0 4px; border-top: 1px solid #edf0ec; }
 .post-card--media .post-actions { margin: 0 16px; padding-top: 8px; border-top: 0; }
-.like-btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; border: 0; color: #64736a; background: none; font-size: 11px; cursor: pointer; }
-.like-btn span:first-child { font-size: 19px; line-height: 1; }
+.like-btn { display: inline-flex; align-items: center; gap: 9px; padding: 5px 0; border: 0; color: #64736a; background: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+.like-btn span:first-child { font-size: 30px; line-height: 1; transition: transform .15s; }
+.like-btn:active span:first-child { transform: scale(1.25); }
 .like-btn.liked { color: #bd5b54; }
 .post-menu { position: relative; flex: 0 0 auto; }
 .menu-btn { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #849087; background: none; cursor: pointer; }
