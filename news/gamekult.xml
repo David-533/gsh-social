@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 15:15:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 17:05:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/helldivers-2-la-mise-a-jour-8-0-se-lance-aujourd-hui-sur-fond-de-grande-invasion-cybernetique-3050873372.html]]></guid>
+                                            <title><![CDATA[Helldivers 2 : la mise à jour 8.0 se lance aujourd'hui sur fond de grande invasion cybernétique]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/helldivers-2-la-mise-a-jour-8-0-se-lance-aujourd-hui-sur-fond-de-grande-invasion-cybernetique-3050873372.html</link>
+                    <pubDate>Tue, 08 Dec 2026 17:05:00 +0100</pubDate>
+                    <description><![CDATA[Si ce 8 décembre est une journée importante pour Marathon, qui accueille sa mise à jour Symbiose et donne le coup d'envoi d'une nouvelle semaine gratuite, un autre jeu en ligne de Sony sort du bois aujourd'hui avec une mise à jour majeure.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873372/helldivers-2-les-ailes-de-l-aneantissement-mise-a-jour-8-0-60631b25__930_300__0-558-2560-1383.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873372/helldivers-2-les-ailes-de-l-aneantissement-mise-a-jour-8-0-60631b25__800_800__836-541-1740-1445.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/ananta-le-gta-sauce-anime-se-remontre-avant-sa-sortie-le-15-janvier-sur-ps5-pc-et-mobile-3050873368.html]]></guid>
                                             <title><![CDATA[Ananta : le GTA sauce anime se remontre avant sa sortie le 15 janvier sur PS5, PC et mobile]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -585,19 +596,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873330/fate-extra-record-une-demo-le-18-decembre-pour-entrer-dans-la-guerre-du-saint-graal-fea179d2__930_300__0-117-1920-737.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873330/fate-extra-record-une-demo-le-18-decembre-pour-entrer-dans-la-guerre-du-saint-graal-fea179d2__800_800__445-0-1526-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/pour-divinity-larian-promet-un-bond-d-ambition-aussi-grand-que-celui-separant-original-sin-2-de-baldur-s-gate-3-3050873328.html]]></guid>
-                                            <title><![CDATA[Pour Divinity, Larian promet un bond d'ambition aussi grand que celui séparant Original Sin 2 de Baldur's Gate 3]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/pour-divinity-larian-promet-un-bond-d-ambition-aussi-grand-que-celui-separant-original-sin-2-de-baldur-s-gate-3-3050873328.html</link>
-                    <pubDate>Fri, 04 Dec 2026 14:33:00 +0100</pubDate>
-                    <description><![CDATA[Vous vous rappelez quand Larian disait que Baldur's Gate 3 était une anomalie, et qu'il serait bien difficile de produire quelque chose d'aussi ambitieux à l'avenir ? La cure d'humilité fut relativement rapide : peu après sa présentation aux Game Awards 2025, Larian annonçait déjà que Divinity, son nouveau projet, serait finalement plus ambitieux que Baldur's Gate 3. Et voilà que la firme surenchérit maintenant, un an après ces premières déclarations, dans le cadre d'un mini-documentaire pour PC Gamer.
-
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873328/pour-divinity-larian-promet-un-bond-d-ambition-aussi-grand-que-celui-separant-original-sin-2-de-baldur-s-gate-3-553c39a8__930_300__0-218-2446-1009.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873328/pour-divinity-larian-promet-un-bond-d-ambition-aussi-grand-que-celui-separant-original-sin-2-de-baldur-s-gate-3-553c39a8__800_800__476-0-1853-1376.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
