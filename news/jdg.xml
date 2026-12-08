@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Tue, 08 Dec 2026 17:15:32 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 18:14:16 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,56 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Dune&#160;: où en est l’univers de la saga de Denis Villeneuve avant le troisième film&#160;?</title>
+		<link>https://www.journaldugeek.com/2026/12/08/dune-ou-en-est-lunivers-de-la-saga-de-denis-villeneuve-avant-le-troisieme-film/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/dune-ou-en-est-lunivers-de-la-saga-de-denis-villeneuve-avant-le-troisieme-film/#respond</comments>
+		
+		<dc:creator><![CDATA[Alix Dulac]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 18:34:55 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[cinéma]]></category>
+		<category><![CDATA[Dune]]></category>
+		<category><![CDATA[Dune Troisième Partie]]></category>
+		<category><![CDATA[Dunesday]]></category>
+		<category><![CDATA[Jason Momoa]]></category>
+		<category><![CDATA[science-fiction]]></category>
+		<category><![CDATA[Timothée Chalamet]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662361</guid>
+
+					<description><![CDATA[Le 16 décembre, Dune : Troisième Partie sort dans les salles et conclura la trilogie cinématographique entamée en 2021 par le réalisateur franco-canadien. Pour comprendre l’enjeu de ce troisième film, on fait le point sur la situation de Paul Atréides, l’antagoniste principal de Dune, à l’issue du deuxième film et ce qui l’attend dans quelques semaines.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2025/06/Dune-3-tournage-imminent--1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/06/Dune-3-tournage-imminent--1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/06/Dune-3-tournage-imminent--1280x853.jpg" type="image/jpeg" length="360304" />
+	</item>
+		<item>
+		<title>Nano Banana 3 débarque gratuitement sur Gemini&#160;: modifier une image avec l&#8217;IA n&#8217;a jamais été aussi simple</title>
+		<link>https://www.journaldugeek.com/2026/12/08/nano-banana-3-debarque-gratuitement-sur-gemini-modifier-une-image-avec-lia-na-jamais-ete-aussi-simple/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/nano-banana-3-debarque-gratuitement-sur-gemini-modifier-une-image-avec-lia-na-jamais-ete-aussi-simple/#respond</comments>
+		
+		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 18:22:13 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Gemini]]></category>
+		<category><![CDATA[Google]]></category>
+		<category><![CDATA[nano banana]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662616</guid>
+
+					<description><![CDATA[Google vient de lancer Nano Banana 3 gratuitement sur l'application Gemini. Celle-ci permet de faire des modifications très précises sur les objets d'une image, sans affecter le reste. La nouvelle version de Nano Banana est aussi capable de créer des images avec un fond transparent, ce qui est idéal pour créer des logos, des icônes, etc.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/application-gemini-intelligence-artificielle-1280x851.jpg" medium="image" type="image/jpeg" width="1280" height="851" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/application-gemini-intelligence-artificielle-1280x851.jpg" width="1280" height="851" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/application-gemini-intelligence-artificielle-1280x851.jpg" type="image/jpeg" length="149234" />
+	</item>
+		<item>
 		<title>Jensen Huang reconnaît que des puces sont passées en Chine illégalement, le scandale NVIDIA s&#8217;aggrave, l&#8217;action perd 46&#160;%</title>
 		<link>https://www.journaldugeek.com/2026/12/08/jensen-huang-reconnait-que-des-puces-sont-passees-en-chine-illegalement-le-scandale-nvidia-saggrave-laction-perd-46/</link>
 					<comments>https://www.journaldugeek.com/2026/12/08/jensen-huang-reconnait-que-des-puces-sont-passees-en-chine-illegalement-le-scandale-nvidia-saggrave-laction-perd-46/#respond</comments>
@@ -673,47 +723,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/petite-planete-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/petite-planete-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/petite-planete-1280x853.jpg" type="image/jpeg" length="217543" />
-	</item>
-		<item>
-		<title>Plus de 220.000 appareils Android avec un malware préinstallé</title>
-		<link>https://www.journaldugeek.com/2026/12/08/plus-de-220-000-appareils-android-avec-un-malware-preinstalle/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/plus-de-220-000-appareils-android-avec-un-malware-preinstalle/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 06:32:59 +0000</pubDate>
-				<category><![CDATA[Sécurité]]></category>
-		<category><![CDATA[Malware]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662278</guid>
-
-					<description><![CDATA[Plusieurs grandes organisations ont découvert des milliers de logiciels malveillants sur des appareils Android à peine déballés. Chez Kaspersky, le nombre de détections mensuelles d’appareils infectés avant leur première utilisation a été multiplié par plus de 2,5 en un an !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/06/Android-Unsplash-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/06/Android-Unsplash-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/06/Android-Unsplash-1280x853.jpg" type="image/jpeg" length="218570" />
-	</item>
-		<item>
-		<title>223 kilomètres creusés sous les Alpes&#160;: l&#8217;Europe construit le plus long tunnel ferroviaire du monde</title>
-		<link>https://www.journaldugeek.com/2026/12/08/223-kilometres-creuses-sous-les-alpes-leurope-construit-le-plus-long-tunnel-ferroviaire-du-monde/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/223-kilometres-creuses-sous-les-alpes-leurope-construit-le-plus-long-tunnel-ferroviaire-du-monde/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 06:00:02 +0000</pubDate>
-				<category><![CDATA[Science]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662014</guid>
-
-					<description><![CDATA[Vos voyages vont drastiquement changer après la construction de cet immense tunnel sous les Alpes destiné aux trains, le plus long d'Europe.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/tunnel-train-sous-alpes-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/tunnel-train-sous-alpes-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/tunnel-train-sous-alpes-1280x853.jpg" type="image/jpeg" length="254626" />
 	</item>
 	</channel>
 </rss>
