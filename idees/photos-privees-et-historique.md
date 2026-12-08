@@ -35,3 +35,24 @@ appareil** (le propriétaire de l'app ne les voit jamais).
 ## Décision
 Garder Cloudinary pour tout ce qui est partagé. Messages privés : liens signés (ou chiffrement) avant l'ouverture
 publique. « Mon historique » local : fonctionnalité en plus, plus tard.
+
+## Alternatives à Cloudinary étudiées (décision : on garde Cloudinary pour l'instant)
+**Décision de David : on garde Cloudinary.** Les prix et quotas changent souvent : revérifier sur les sites officiels avant de migrer.
+
+| Option | À retenir |
+|---|---|
+| **Cloudinary** (en place) | Simple, miniatures et compression automatiques. Photos privées = liens signés, donc une petite fonction serveur. |
+| **Firebase Storage** | Photos privées **sans serveur** grâce aux règles de sécurité (même outil que Firestore). Demande le plan Blaze, pas de miniatures automatiques, pas de traitement vidéo. |
+| **Supabase Storage** | Règles par utilisateur et liens signés intégrés ; peu utile si on reste sur Firebase pour le reste. |
+| **Cloudflare R2 (+ Images)** | Stockage très économique, sans frais de trafic ; liens privés demandent un petit script (Worker). |
+| **ImageKit, Uploadthing** | Proches de Cloudinary, mêmes limites de confidentialité. |
+| **Backblaze B2, Amazon S3** | Beaucoup de fichiers à petit prix ; plus technique. |
+| **Bunny Stream, Mux, Cloudflare Stream** | Faits pour la vidéo, payants à l'usage. |
+| **Serveur perso (VPS, MinIO)** | Contrôle total, mais il faut le faire tourner : sécurité, sauvegardes, pannes. Déconseillé quand on est seul. |
+
+Quel que soit l'hébergeur, il peut techniquement voir les fichiers : seul le **chiffrement** avant l'envoi règle ça.
+
+### Pistes retenues pour plus tard
+- **Mixte possible :** Cloudinary pour les photos publiques (profils, publications), Firebase Storage seulement pour les photos de messages privés.
+- **Petite fonction serverless** (Cloud Functions ou Worker Cloudflare) pour fabriquer des liens signés, plutôt qu'un serveur perso.
+- À comparer vraiment avant l'ouverture publique, quand on verra l'usage réel (quota Cloudinary, nombre d'utilisateurs).
