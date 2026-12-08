@@ -34,6 +34,8 @@ const email = ref("");
 const emailPrefilled = ref(false);
 // Décochée après une inscription : le nouveau compte ne doit hériter d’aucun choix précédent.
 const rememberMe = ref(!justRegistered);
+// Âge minimum : 15 ans (déclaration à l’inscription, voir la politique de confidentialité).
+const ageAccepted = ref(false);
 const password = ref("");
 const confirmPassword = ref("");
 const showPassword = ref(false);
@@ -73,6 +75,10 @@ const handleSubmit = async () => {
   error.value = "";
 
   if (isRegister.value) {
+    if (!ageAccepted.value) {
+      error.value = "Coche la case pour confirmer que tu as 15 ans ou plus.";
+      return;
+    }
     const normalizedPseudo = pseudo.value.trim();
     const normalizedEmail = email.value.trim().toLowerCase();
 
@@ -204,6 +210,10 @@ const finishGoogleLogin = async user => {
 const connectWithGoogle = async () => {
   if (loading.value) return;
   error.value = "";
+  if (isRegister.value && !ageAccepted.value) {
+    error.value = "Coche d’abord la case « J’ai 15 ans ou plus » pour continuer avec Google.";
+    return;
+  }
   const provider = new GoogleAuthProvider();
   await setPersistence(auth, rememberMe.value ? browserLocalPersistence : browserSessionPersistence).catch(() => {});
   try {
@@ -378,6 +388,11 @@ onMounted(async () => {
             <span>Rester connecté</span>
           </label>
 
+          <label v-if="isRegister" class="age-row">
+            <input v-model="ageAccepted" type="checkbox" name="age" />
+            <span>J’ai 15 ans ou plus et j’accepte la <RouterLink to="/confidentialite" target="_blank">politique de confidentialité</RouterLink>.</span>
+          </label>
+
           <div v-if="resetSentTo" class="form-message form-message--success form-message--notice reset-notice" role="status">
             <strong>{{ resetResent ? "E-mail renvoyé" : "E-mail envoyé" }} à {{ resetSentTo }}</strong>
             <span>Si un compte existe avec cette adresse, ouvre ta boîte mail, clique sur le lien reçu, choisis un nouveau mot de passe, puis reviens te connecter.</span>
@@ -388,7 +403,7 @@ onMounted(async () => {
             </span>
           </div>
           <p v-if="error" class="form-message form-message--error" role="alert">{{ error }}</p>
-          <button class="submit-button" type="submit" :disabled="loading">
+          <button class="submit-button" type="submit" :disabled="loading || (isRegister && !ageAccepted)" :class="{ 'submit-button--locked': isRegister && !ageAccepted }">
             <span>{{ loading ? "Connexion en cours…" : (isRegister ? "Créer mon compte" : "Se connecter") }}</span>
             <span aria-hidden="true">↗</span>
           </button>
@@ -410,7 +425,7 @@ onMounted(async () => {
             {{ isRegister ? "Se connecter" : "Créer un compte" }}
           </RouterLink>
         </p>
-        <p class="legal-note">En continuant, tu acceptes de garder les échanges respectueux. <RouterLink to="/confidentialite">Confidentialité</RouterLink></p>
+        <p class="legal-note">En continuant, tu confirmes avoir 15 ans ou plus et tu acceptes de garder les échanges respectueux. <RouterLink to="/confidentialite">Confidentialité</RouterLink></p>
       </div>
     </section>
   </main>
@@ -597,6 +612,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .google-button:disabled { opacity: .7; cursor: wait; }
 .google-mark { flex: none; }
 .remember-row { display: flex; align-items: center; gap: 9px; margin: -2px 0 14px; color: #4f5f56; font-size: 13px; cursor: pointer; user-select: none; }
+.age-row { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 2px; color: #4f5f56; font-size: 12.5px; line-height: 1.5; cursor: pointer; }
+.age-row input { width: 17px; height: 17px; flex: none; margin: 2px 0 0; accent-color: #1a3d33; cursor: pointer; }
+.age-row a { color: #285d49; font-weight: 700; }
+.submit-button--locked:disabled { opacity: .5; cursor: not-allowed; }
 .remember-row input { width: 17px; height: 17px; margin: 0; accent-color: #1a3d33; cursor: pointer; }
 .switch-mode { margin: 20px 0 0; color: #68756e; text-align: center; font-size: 12px; }
 .switch-mode a { margin-left: 4px; color: #285d49; font-weight: 700; text-decoration: none; }

@@ -82,7 +82,8 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Âge minimum</h2>
-      <p>Le service est réservé aux personnes de 15 ans ou plus.</p>
+      <p>Le service est réservé aux personnes de 15 ans ou plus. À l’inscription, tu confirmes avoir cet âge en cochant une case. Nous ne vérifions pas ton âge avec un document d’identité.</p>
+      <p>Si tu penses qu’un compte appartient à une personne de moins de 15 ans, signale-le avec « Contacter le staff » (dans les Paramètres) : le compte sera fermé.</p>
     </section>
   </main>
 </template>
