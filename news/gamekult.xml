@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 12:51:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 13:31:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/clap-de-fin-pour-power-rangers-battle-for-the-grid-le-jeu-de-baston-a-ete-deliste-sans-preavis-3050873366.html]]></guid>
+                                            <title><![CDATA[Clap de fin pour Power Rangers : Battle for the Grid, le jeu de baston a été délisté sans préavis]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/clap-de-fin-pour-power-rangers-battle-for-the-grid-le-jeu-de-baston-a-ete-deliste-sans-preavis-3050873366.html</link>
+                    <pubDate>Tue, 08 Dec 2026 13:31:00 +0100</pubDate>
+                    <description><![CDATA[Voilà encore une belle publicité pour le tout-dématérialisé et la préservation du jeu vidéo. Vendredi 4 décembre, le studio nWay a annoncé sans crier gare le retrait imminent de Power Rangers : Battle for the Grid de l'ensemble des boutiques numériques, doublé d'une fermeture définitive de ses serveurs en ligne fixée au 31 décembre 2026. Une exécution sommaire pour un jeu de combat en équipe qui, malgré un budget modeste et une licence casse-gueule, avait réussi à se tailler une solide réputation auprès de la communauté versus fighting.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873366/clap-de-fin-pour-power-rangers-battle-for-the-grid-le-jeu-de-baston-a-ete-deliste-sans-preavis-613cbcc0__930_300__0-213-1920-834.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873366/clap-de-fin-pour-power-rangers-battle-for-the-grid-le-jeu-de-baston-a-ete-deliste-sans-preavis-613cbcc0__800_800__841-0-1920-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/valor-mortis-retour-au-front-avec-le-new-game-plus-3050873371.html]]></guid>
                                             <title><![CDATA[Valor Mortis : retour au front avec le New Game Plus]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -586,17 +598,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873324/gears-of-war-e-day-la-saison-2-joue-a-fond-la-carte-de-la-nostalgie-pour-les-20-ans-de-la-saga-25e1e68b__930_300__0-579-2400-1350.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873324/gears-of-war-e-day-la-saison-2-joue-a-fond-la-carte-de-la-nostalgie-pour-les-20-ans-de-la-saga-25e1e68b__800_800__272-0-1621-1350.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/mouse-p-i-for-hire-revisite-la-premiere-guerre-mondiale-dans-le-style-cartoon-avec-le-dlc-the-invincible-trio-3050873329.html]]></guid>
-                                            <title><![CDATA[Mouse : P.I. For Hire revisite la Première Guerre Mondiale dans le style cartoon avec le DLC The Invincible Trio]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/mouse-p-i-for-hire-revisite-la-premiere-guerre-mondiale-dans-le-style-cartoon-avec-le-dlc-the-invincible-trio-3050873329.html</link>
-                    <pubDate>Fri, 04 Dec 2026 12:21:00 +0100</pubDate>
-                    <description><![CDATA[Sensation de l'année 2026, le FPS cartoon Mouse : P.I. For Hire s'appuie sur son succès pour proposer un prologue. The Invincible Trio va plonger dans le passé torturé du héros Jack Pepper durant l'équivalent souricier de la Première Guerre Mondiale.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873329/mouse-p-i-for-hire-revisite-la-premiere-guerre-mondiale-dans-le-style-cartoon-avec-le-dlc-the-invincible-trio-ab0007da__930_300__0-132-1920-752.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873329/mouse-p-i-for-hire-revisite-la-premiere-guerre-mondiale-dans-le-style-cartoon-avec-le-dlc-the-invincible-trio-ab0007da__800_800__449-0-1530-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

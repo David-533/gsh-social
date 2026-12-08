@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Tue, 08 Dec 2026 12:05:00 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 12:31:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,33 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Faille Linux dans les ports TCP : ce raccourci de code cachait une brèche au cœur du noyau depuis neuf ans</title>
+		<link>https://www.numerama.com/cyberguerre/2395551-faille-linux-dans-les-ports-tcp-ce-raccourci-de-code-cachait-une-breche-au-coeur-du-noyau-depuis-neuf-ans.html</link>
+					<comments>https://www.numerama.com/cyberguerre/2395551-faille-linux-dans-les-ports-tcp-ce-raccourci-de-code-cachait-une-breche-au-coeur-du-noyau-depuis-neuf-ans.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 12:31:00 +0000</pubDate>
+				<category><![CDATA[Cyberguerre]]></category>
+		<category><![CDATA[Entreprise]]></category>
+		<category><![CDATA[Sécurité informatique B2B]]></category>
+		<category><![CDATA[faille]]></category>
+		<category><![CDATA[Linux]]></category>
+		<category><![CDATA[open-source]]></category>
+		<guid>https://www.numerama.com/cyberguerre/2395551-faille-linux-dans-les-ports-tcp-ce-raccourci-de-code-cachait-une-breche-au-coeur-du-noyau-depuis-neuf-ans.html</guid>
+
+					<description><![CDATA[
+Une faille vieille de neuf ans dans le noyau Linux permettait à n'importe quel utilisateur sans privilège de détourner le trafic réseau d'un service tournant sur la même machine.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/banque-populaire-11.png?resize=1200,675&key=ca5da912" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+Une faille vieille de neuf ans dans le noyau Linux permettait à n'importe quel utilisateur sans privilège de détourner le trafic réseau d'un service tournant sur la même machine.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/cyberguerre/2395551-faille-linux-dans-les-ports-tcp-ce-raccourci-de-code-cachait-une-breche-au-coeur-du-noyau-depuis-neuf-ans.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Superman : l’acteur David Coreswest évoque son avenir dans le rôle après la mort du DCU et le départ de James Gunn</title>
 		<link>https://www.numerama.com/pop-culture/2395559-superman-lacteur-david-coreswest-evoque-son-avenir-dans-le-role-apres-la-mort-du-dcu-et-le-depart-de-james-gunn.html</link>
 					<comments>https://www.numerama.com/pop-culture/2395559-superman-lacteur-david-coreswest-evoque-son-avenir-dans-le-role-apres-la-mort-du-dcu-et-le-depart-de-james-gunn.html#respond</comments>
@@ -40,7 +67,7 @@
 					<description><![CDATA[
 Alors que le rachat de Warner Bros. par Skydance vient de provoquer un tremblement de terre chez DC Studios avec le départ de James Gunn et Peter Safran de la direction, l’avenir de David Corenswet dans la cape de Superman soulève de sérieuses questions. Interrogé ce week-end à New York, l’acteur a joué la carte de la franchise… en avouant qu’il n’en savait strictement rien.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/06/capture-decran-2026-06-18-a-171914.jpg?resize=1200,675&key=8092e3ae" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/06/capture-decran-2026-06-18-a-171914.jpg?resize=1200,675&key=8092e3ae" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 Alors que le rachat de Warner Bros. par Skydance vient de provoquer un tremblement de terre chez DC Studios avec le départ de James Gunn et Peter Safran de la direction, l’avenir de David Corenswet dans la cape de Superman soulève de sérieuses questions. Interrogé ce week-end à New York, l’acteur a joué la carte de la franchise… en avouant qu’il n’en savait strictement rien.
 </p>]]></content:encoded>
 					
@@ -417,32 +444,6 @@ SpaceX a annoncé que le premier propulseur Super Heavy s'apprêtait à quitter 
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/sciences/2395261-la-nouvelle-ere-du-gigantesque-starship-demarre-spacex-envoie-le-super-heavy-en-floride.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>GTA 6 prépare peut-être une surprise pour Noël, et des joueurs ont déjà trouvé des indices</title>
-		<link>https://www.numerama.com/pop-culture/2395243-gta-6-prepare-peut-etre-une-surprise-pour-noel-et-des-joueurs-ont-deja-trouve-des-indices.html</link>
-					<comments>https://www.numerama.com/pop-culture/2395243-gta-6-prepare-peut-etre-une-surprise-pour-noel-et-des-joueurs-ont-deja-trouve-des-indices.html#respond</comments>
-		
-		<dc:creator><![CDATA[Matthieu Fabris]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 08:33:41 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[GTA 6]]></category>
-		<category><![CDATA[neige]]></category>
-		<category><![CDATA[Rockstar Games]]></category>
-		<guid>https://www.numerama.com/pop-culture/2395243-gta-6-prepare-peut-etre-une-surprise-pour-noel-et-des-joueurs-ont-deja-trouve-des-indices.html</guid>
-
-					<description><![CDATA[
-Alors que les fêtes de fin d’année approchent, plusieurs découvertes intriguent la communauté de GTA 6. Entre une publicité consacrée à Thanksgiving apparue sur les radios du jeu et des séquences montrant Vice City sous la neige, Rockstar pourrait bien préparer du contenu saisonnier pour son nouveau monde ouvert. 
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/gta-6-noel.png?resize=1200,675&key=f52c5265" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Alors que les fêtes de fin d’année approchent, plusieurs découvertes intriguent la communauté de GTA 6. Entre une publicité consacrée à Thanksgiving apparue sur les radios du jeu et des séquences montrant Vice City sous la neige, Rockstar pourrait bien préparer du contenu saisonnier pour son nouveau monde ouvert. 
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2395243-gta-6-prepare-peut-etre-une-surprise-pour-noel-et-des-joueurs-ont-deja-trouve-des-indices.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
