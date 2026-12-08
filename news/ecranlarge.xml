@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Tue, 08 Dec 2026 17:07:50 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 17:32:47 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -30,7 +30,6 @@
 	<item>
 		<title>Harry Potter à l&#8217;école des sorciers : bande-annonce finale pour la série HBO</title>
 		<link>https://www.ecranlarge.com/series/news/harry-potter-serie-bande-annonce-finale-hbo</link>
-					<comments>https://www.ecranlarge.com/series/news/harry-potter-serie-bande-annonce-finale-hbo#respond</comments>
 		
 		<dc:creator><![CDATA[Alexandre Janowiak]]></dc:creator>
 		<pubDate>Tue, 08 Dec 2026 17:05:00 +0000</pubDate>
@@ -40,8 +39,6 @@
 
 					<description><![CDATA[HBO rentre dans la dernière ligne droite promotionnelle de sa série Harry Potter avec une bande-annonce finale&#8230; très basique. Les (grands) enfants comptent les jours avant l&#8217;arrivée de Noël alors que chaque ouverture d&#8217;une case du calendrier de l&#8217;avent les rapproche inévitablement de précieux cadeaux. Pour les fans d&#8217;Harry Potter, les offrandes se trouveront à [&#8230;]]]></description>
 		
-					<wfw:commentRss>https://www.ecranlarge.com/series/news/harry-potter-serie-bande-annonce-finale-hbo/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/harry-potter-a-lecole-des-sorciers-bande-annonce-finale-pour-la-serie-hbo.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/harry-potter-a-lecole-des-sorciers-bande-annonce-finale-pour-la-serie-hbo.jpg" length="885424" type="image/jpeg" /><category><![CDATA[News]]></category>
