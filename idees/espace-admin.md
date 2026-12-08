@@ -98,6 +98,13 @@ Le principe : l'utilisateur écrit, tu réponds depuis l'espace admin, il lit ta
 - Séparer l'espace admin sur un autre site : possible un jour (équipe de modérateurs), inutile pour l'instant.
 
 ## État (V1 faite)
-- ✅ Page `/admin` : messages du staff + signalements, statuts Nouveau / En cours / Traité, suppression, « Répondre par e-mail », « Voir le profil ».
+- ✅ Page `/admin` : messages du staff + signalements, statuts Nouveau / En cours / Traité, suppression, « Voir le profil ».
 - ✅ Règles Firestore en ligne : admin = document `admins/{uid}` créé à la main dans la console.
-- ⏳ Plus tard : réponses dans l'appli (« Mes demandes »), sanctions (avertir / suspendre / bannir), « Voir la publication », gestion des annonces, liste des utilisateurs.
+- ✅ Réponses dans l'appli : l'admin répond, le membre voit la réponse dans « Mes demandes » (pastille rouge + notification dans la cloche).
+- ⏳ Plus tard : sanctions (avertir / suspendre / bannir), « Voir la publication », gestion des annonces, liste des utilisateurs.
+
+## Le membre peut-il répondre au staff ? (idée)
+Aujourd'hui non : il peut seulement écrire un nouveau message, séparé du premier.
+- **Décision : pas besoin au début.** Peu de membres, et la plupart des demandes se règlent en une réponse. Un vrai échange (fils de discussion, règles, prévenir l'admin, anti-spam) reviendrait à refaire une messagerie, et l'espace admin deviendrait un chat de support.
+- **Version simple, si le besoin se voit** : un bouton « Ça ne règle pas mon problème » sous la réponse. Un clic remet le message en « Nouveau » dans l'espace admin, avec une ligne de précision du membre. Un seul aller-retour de plus, sans chat.
+- **Signal pour le faire** : les gens renvoient souvent un message pour compléter le premier.
