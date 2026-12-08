@@ -28,4 +28,6 @@ if (recaptchaSiteKey) {
 }
 
 export const auth = getAuth(app);
+// E-mails envoyés par Firebase (mot de passe oublié, vérification) : en français.
+auth.languageCode = "fr";
 export const db = getFirestore(app);

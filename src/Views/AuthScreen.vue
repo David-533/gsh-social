@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, getRedirectResult, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, browserLocalPersistence, browserSessionPersistence, getRedirectResult, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, updateProfile } from "firebase/auth";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 import { ensureUserProfile } from "../services/socialService";
@@ -25,12 +25,24 @@ const pageDescription = computed(() => isRegister.value
   : "Les idées, les visages et les nouvelles de ton cercle, au même endroit.");
 
 const pseudo = ref("");
+const REMEMBERED_EMAIL_KEY = "sio:remembered-email";
+// Pas de préremplissage juste après une inscription : l’adresse mémorisée serait celle d’un autre compte.
+const justRegistered = route.query.registered === "1";
+if (justRegistered) localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+const rememberedEmail = props.mode === "login" && !justRegistered ? (localStorage.getItem(REMEMBERED_EMAIL_KEY) || "") : "";
 const email = ref("");
+const emailPrefilled = ref(false);
+// Décochée après une inscription : le nouveau compte ne doit hériter d’aucun choix précédent.
+const rememberMe = ref(!justRegistered);
 const password = ref("");
 const confirmPassword = ref("");
 const showPassword = ref(false);
 const error = ref("");
 const loading = ref(false);
+const resetSentTo = ref("");
+const resetCooldown = ref(0);
+let resetTimer = null;
+const resetResent = ref(false);
 const passwordScore = computed(() => {
   if (!password.value) return 0;
   return [
@@ -40,6 +52,17 @@ const passwordScore = computed(() => {
     /[^A-Za-z0-9]/.test(password.value),
   ].filter(Boolean).length;
 });
+
+// « Rester connecté » : session conservée après fermeture du navigateur, sinon seulement pour l’onglet.
+// Seule l’adresse e-mail est mémorisée, jamais le mot de passe.
+const applyRememberChoice = async () => {
+  await setPersistence(auth, rememberMe.value ? browserLocalPersistence : browserSessionPersistence).catch(() => {});
+};
+
+const rememberEmail = () => {
+  if (rememberMe.value) localStorage.setItem(REMEMBERED_EMAIL_KEY, email.value.trim().toLowerCase());
+  else localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+};
 
 const finishLogin = async () => {
   await router.push("/home");
@@ -72,6 +95,7 @@ const handleSubmit = async () => {
     loading.value = true;
       let credential;
       try {
+        localStorage.removeItem(REMEMBERED_EMAIL_KEY);
         credential = await createUserWithEmailAndPassword(auth, normalizedEmail, password.value);
         await updateProfile(credential.user, { displayName: normalizedPseudo });
         const profile = await ensureUserProfile(credential.user, normalizedPseudo);
@@ -101,7 +125,9 @@ const handleSubmit = async () => {
     }
     loading.value = true;
     try {
+      await applyRememberChoice();
       const credential = await signInWithEmailAndPassword(auth, email.value.trim().toLowerCase(), password.value);
+      rememberEmail();
       const profile = await ensureUserProfile(credential.user);
       userStore.setSession({ ...profile, provider: credential.user.providerData.some(provider => provider.providerId === "password") ? "password" : "google" });
     } catch (loginError) {
@@ -114,6 +140,49 @@ const handleSubmit = async () => {
   }
 
   await finishLogin();
+};
+
+// Réponse volontairement identique que le compte existe ou non, pour ne pas révéler qui est inscrit.
+const handleForgotPassword = async () => {
+  if (loading.value) return;
+  error.value = "";
+  const isResend = Boolean(resetSentTo.value);
+  resetSentTo.value = "";
+  resetResent.value = false;
+  const normalizedEmail = email.value.trim().toLowerCase();
+  if (!normalizedEmail) {
+    error.value = "Écris ton adresse e-mail dans le champ ci-dessus, puis clique à nouveau sur « Mot de passe oublié ».";
+    document.getElementById("email")?.focus();
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    error.value = "Cette adresse e-mail n’est pas valide.";
+    return;
+  }
+  loading.value = true;
+  try {
+    await sendPasswordResetEmail(auth, normalizedEmail);
+  } catch (resetError) {
+    if (resetError.code === "auth/invalid-email") {
+      error.value = "Cette adresse e-mail n’est pas valide.";
+      loading.value = false;
+      return;
+    }
+    if (resetError.code === "auth/network-request-failed" || resetError.code === "auth/too-many-requests") {
+      error.value = resetError.code === "auth/too-many-requests" ? "Trop de demandes. Réessaie dans quelques minutes." : "Connexion impossible : vérifie ta connexion internet.";
+      loading.value = false;
+      return;
+    }
+  }
+  loading.value = false;
+  resetSentTo.value = normalizedEmail;
+  resetResent.value = isResend;
+  resetCooldown.value = 30;
+  clearInterval(resetTimer);
+  resetTimer = setInterval(() => {
+    resetCooldown.value -= 1;
+    if (resetCooldown.value <= 0) clearInterval(resetTimer);
+  }, 1000);
 };
 
 const googleError = code => {
@@ -136,6 +205,7 @@ const connectWithGoogle = async () => {
   if (loading.value) return;
   error.value = "";
   const provider = new GoogleAuthProvider();
+  await setPersistence(auth, rememberMe.value ? browserLocalPersistence : browserSessionPersistence).catch(() => {});
   try {
     try {
       const result = await signInWithPopup(auth, provider);
@@ -149,7 +219,24 @@ const connectWithGoogle = async () => {
   }
 };
 
+// Petite animation : l’adresse mémorisée s’écrit toute seule, sauf si l’utilisateur tape déjà.
+const typeRememberedEmail = () => {
+  if (!rememberedEmail) return;
+  let index = 0;
+  const timer = setInterval(() => {
+    if (email.value !== rememberedEmail.slice(0, index)) { clearInterval(timer); return; }
+    index += 1;
+    email.value = rememberedEmail.slice(0, index);
+    if (index >= rememberedEmail.length) {
+      clearInterval(timer);
+      emailPrefilled.value = true;
+      setTimeout(() => { emailPrefilled.value = false; }, 1400);
+    }
+  }, 75);
+};
+
 onMounted(async () => {
+  setTimeout(typeRememberedEmail, 350);
   try {
     const result = await getRedirectResult(auth);
     if (result?.user) await finishGoogleLogin(result.user);
@@ -234,6 +321,7 @@ onMounted(async () => {
             <label for="email">Adresse e-mail</label>
             <input
               id="email"
+              :class="{ 'is-prefilled': emailPrefilled }"
               v-model="email"
               type="email"
               name="email"
@@ -247,6 +335,7 @@ onMounted(async () => {
             <div class="label-row">
               <label for="password">Mot de passe</label>
               <span v-if="isRegister" class="field-hint">8 caractères minimum</span>
+              <button v-else class="forgot-link" type="button" @click="handleForgotPassword">Mot de passe oublié ?</button>
             </div>
             <div class="password-wrap">
               <input
@@ -284,6 +373,20 @@ onMounted(async () => {
             />
           </div>
 
+          <label v-if="!isRegister" class="remember-row">
+            <input v-model="rememberMe" type="checkbox" name="remember" />
+            <span>Rester connecté</span>
+          </label>
+
+          <div v-if="resetSentTo" class="form-message form-message--success form-message--notice reset-notice" role="status">
+            <strong>{{ resetResent ? "E-mail renvoyé" : "E-mail envoyé" }} à {{ resetSentTo }}</strong>
+            <span>Si un compte existe avec cette adresse, ouvre ta boîte mail, clique sur le lien reçu, choisis un nouveau mot de passe, puis reviens te connecter.</span>
+            <span>Rien reçu ? Regarde dans les courriers indésirables.</span>
+            <span class="reset-resend">
+              <button v-if="resetCooldown <= 0" class="forgot-link" type="button" @click="handleForgotPassword">Renvoyer l’e-mail</button>
+              <em v-else>Renvoi possible dans {{ resetCooldown }} s</em>
+            </span>
+          </div>
           <p v-if="error" class="form-message form-message--error" role="alert">{{ error }}</p>
           <button class="submit-button" type="submit" :disabled="loading">
             <span>{{ loading ? "Connexion en cours…" : (isRegister ? "Créer mon compte" : "Se connecter") }}</span>
@@ -426,6 +529,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .field-group label { color: #263a31; font-size: 13px; font-weight: 700; }
 .label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .field-hint { color: #87918a; font-size: 11px; }
+.forgot-link { padding: 0; border: 0; color: #285d49; background: none; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.forgot-link:hover { text-decoration: underline; }
+.forgot-link:focus-visible { outline: 3px solid rgba(54, 91, 67, .4); outline-offset: 3px; border-radius: 3px; }
+.form-message--notice { margin: 0 0 14px; }
+.reset-notice { display: grid; gap: 4px; padding: 11px 13px; border: 1px solid #bcd8cb; border-radius: 6px; background: #eaf3ee; }
+.reset-notice strong { font-size: 12.5px; word-break: break-all; }
+.reset-resend { margin-top: 4px; padding-top: 8px; border-top: 1px solid #cfe2d8; }
+.reset-notice em { color: #6d7b73; font-style: normal; }
 .field-group input {
   width: 100%;
   height: 46px;
@@ -436,6 +547,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   color: #17241f;
   background: rgba(255,255,255,.68);
   transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.field-group input.is-prefilled { animation: prefill-glow 1.4s ease-out; }
+@keyframes prefill-glow {
+  0% { border-color: #4b826d; box-shadow: 0 0 0 0 rgba(75,130,109,.45); background: #eaf3ee; }
+  60% { box-shadow: 0 0 0 7px rgba(75,130,109,0); }
+  100% { box-shadow: 0 0 0 0 rgba(75,130,109,0); }
 }
 .field-group input::placeholder { color: #a0aaa2; }
 .field-group input:focus { border-color: #4b826d; background: #fff; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
@@ -479,6 +596,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .google-button:focus-visible { outline: 3px solid rgba(54, 91, 67, .4); outline-offset: 3px; }
 .google-button:disabled { opacity: .7; cursor: wait; }
 .google-mark { flex: none; }
+.remember-row { display: flex; align-items: center; gap: 9px; margin: -2px 0 14px; color: #4f5f56; font-size: 13px; cursor: pointer; user-select: none; }
+.remember-row input { width: 17px; height: 17px; margin: 0; accent-color: #1a3d33; cursor: pointer; }
 .switch-mode { margin: 20px 0 0; color: #68756e; text-align: center; font-size: 12px; }
 .switch-mode a { margin-left: 4px; color: #285d49; font-weight: 700; text-decoration: none; }
 .switch-mode a:hover { text-decoration: underline; }
@@ -553,5 +672,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .field-group input.is-prefilled { animation-duration: 1.4s !important; }
 }
 </style>
