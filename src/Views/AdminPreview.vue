@@ -123,7 +123,7 @@ function selectFilter(next) {
           <p class="d-text">{{ selected.text }}</p>
           <div v-if="selected.kind === 'staff'" class="d-reply">
             <div v-if="selected.reply" class="r-bubble">
-              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes demandes » de {{ selected.pseudo }}</small>
+              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes échanges avec le staff » de {{ selected.pseudo }}</small>
               <p>{{ selected.reply }}</p>
             </div>
             <template v-else>

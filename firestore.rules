@@ -203,7 +203,8 @@ service cloud.firestore {
       match /staffMessages/{messageId} {
         allow read, delete: if owns(uid);
         allow create: if isAdmin()
-          && request.resource.data.keys().hasOnly(['text', 'reportId', 'read', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['text', 'reportId', 'kind', 'read', 'createdAt'])
+          && request.resource.data.get('kind', 'warn') in ['warn', 'suspend', 'ban', 'lift']
           && request.resource.data.keys().hasAll(['text', 'read', 'createdAt'])
           && request.resource.data.text is string
           && request.resource.data.text.size() >= 3

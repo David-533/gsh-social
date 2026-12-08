@@ -8,6 +8,7 @@ import Profil from '../Views/Profil.vue';
 import Messages from '../Views/Messages.vue';
 import Search from '../Views/Search.vue';
 import Settings from '../Views/Settings.vue';
+import StaffInbox from '../Views/StaffInbox.vue';
 import ModifierProfil from '../Views/ModifierProfil.vue';
 import Privacy from '../Views/Privacy.vue';
 import NewsPreview from '../Views/NewsPreview.vue';
@@ -41,6 +42,7 @@ const routes = [
   { path: '/messages', name: 'Messages', component: Messages, meta: { social: true } },
   { path: '/recherche', name: 'Recherche', component: Search, meta: { social: true } },
   { path: '/parametres', name: 'Parametres', component: Settings, meta: { social: true } },
+  { path: '/staff', name: 'StaffInbox', component: StaffInbox, meta: { social: true } },
   { path: '/modifier-profil', name: 'ModifierProfil', component: ModifierProfil, meta: { social: true } },
   { path: '/mes-donnees', name: 'MesDonnees', component: MyData, meta: { social: true } },
   { path: '/admin', name: 'Admin', component: () => import('../Views/Admin.vue'), meta: { admin: true } },

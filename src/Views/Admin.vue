@@ -264,7 +264,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <div v-if="selected.kind === 'staff'" class="d-block">
             <h3 class="d-section">Répondre</h3>
             <div v-if="selected.reply" class="r-bubble">
-              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes demandes » de {{ selected.pseudo }}</small>
+              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes échanges avec le staff » de {{ selected.pseudo }}</small>
               <p>{{ selected.reply }}</p>
             </div>
             <template v-if="!selected.reply">
@@ -274,7 +274,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <div class="r-actions">
                 <button type="button" class="primary" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }}</button>
               </div>
-              <p class="m-note">Elle arrive dans « Mes demandes » de la personne, avec une notification dans la cloche. Le message passe en « Traité ».</p>
+              <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Le message passe en « Traité ».</p>
             </template>
             <template v-else-if="selected.userId">
               <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">+ Écrire un autre message à {{ selected.pseudo }}</button>
@@ -285,7 +285,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
                 <div class="r-actions">
                   <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra'" @click="sendMessage({ slot: 'extra', uid: selected.userId })">{{ sendingTo === "extra" ? "Envoi…" : "Envoyer" }}</button>
                 </div>
-                <p class="m-note">Il arrive dans « Messages du staff » de la personne, avec une notification dans la cloche.</p>
+                <p class="m-note">Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche.</p>
               </template>
             </template>
           </div>
@@ -303,7 +303,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
                 </div>
               </template>
             </div>
-            <p class="m-note">Ces messages arrivent dans « Messages du staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
+            <p class="m-note">Ces messages arrivent dans « Mes échanges avec le staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
           </div>
           <p v-if="selected.kind === 'staff' && selected.section === 'Signalements' && !selected.aboutPseudo" class="m-note">Aucune personne n’est indiquée dans ce message : pas de sanction possible depuis ici.</p>
           <p v-if="selected.aboutPseudo" class="m-note">Personne concernée, d’après le message : <strong>{{ selected.aboutPseudo }}</strong><template v-if="targetLookup === 'loading'"> · recherche…</template><template v-else-if="targetLookup === 'missing'"> · <em>aucun membre avec ce pseudo : vérifie l’orthographe.</em></template></p>

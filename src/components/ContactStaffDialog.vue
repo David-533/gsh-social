@@ -103,13 +103,13 @@ async function submit() {
       <div v-if="sent" class="contact-sent" role="status">
         <span class="contact-sent-icon" aria-hidden="true">✓</span>
         <strong>Message envoyé</strong>
-        <p>Merci ! Le staff lira ton message et te répondra dès que possible, dans « Mes demandes » (Paramètres, Aide).</p>
+        <p>Merci ! Le staff lira ton message et te répondra dès que possible, dans « Mes échanges avec le staff » (Paramètres, Aide).</p>
         <button type="button" class="contact-primary" @click="emit('close')">Fermer</button>
       </div>
 
       <template v-else>
         <div class="contact-body">
-          <p class="contact-intro">Un souci, une question, un contenu à signaler ? Écris-nous : le staff te répondra dans « Mes demandes » (Paramètres, Aide).</p>
+          <p class="contact-intro">Un souci, une question, un contenu à signaler ? Écris-nous : le staff te répondra dans « Mes échanges avec le staff » (Paramètres, Aide).</p>
           <fieldset class="contact-categories">
             <legend>Sujet</legend>
             <label v-for="item in CATEGORIES" :key="item.id" :class="{ active: category === item.id }">

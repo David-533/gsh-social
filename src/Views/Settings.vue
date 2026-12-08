@@ -1,14 +1,12 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { signOut } from "firebase/auth";
-import { useRoute, useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 import { auth } from "../firebase";
 import { subscribeUserProfile, updateProfileVisibility } from "../services/socialService";
 import { useUserStore } from "../stores/userStore";
 import { setTheme, theme } from "../utils/theme";
 import ContactStaffDialog from "../components/ContactStaffDialog.vue";
-import MyRequestsDialog from "../components/MyRequestsDialog.vue";
-import StaffMessagesDialog from "../components/StaffMessagesDialog.vue";
 import { sendSupportMessage, subscribeMyRequests, subscribeStaffMessages } from "../services/supportService";
 import { checkIsAdmin } from "../services/adminService";
 import { clearLocalAccountData, deleteAccount } from "../services/accountService";
@@ -30,19 +28,10 @@ let unsubscribe;
 let unsubscribeRequests;
 let unsubscribeStaff;
 const staffMessages = ref([]);
-const staffOpen = ref(false);
 const unreadStaff = computed(() => staffMessages.value.filter(item => item.read === false).length);
 const requests = ref([]);
-const requestsOpen = ref(false);
-// Venu de la cloche (?requests=1) : on ouvre directement « Mes demandes ».
-const route = useRoute();
-const openRequestsFromQuery = () => {
-  if (!route.query.requests && !route.query.staff) return;
-  if (route.query.requests) requestsOpen.value = true;
-  if (route.query.staff) staffOpen.value = true;
-  router.replace({ path: route.path, query: { ...route.query, requests: undefined, staff: undefined } });
-};
 const unseenReplies = computed(() => requests.value.filter(item => item.reply && item.replySeen === false).length);
+const unseenStaff = computed(() => unseenReplies.value + unreadStaff.value);
 const contactOpen = ref(false);
 const sendToStaff = payload => sendSupportMessage({ ...payload, pseudo: userStore.user?.pseudo });
 const deleteOpen = ref(false);
@@ -81,7 +70,6 @@ async function removeAccount() {
 }
 
 onMounted(() => {
-  openRequestsFromQuery();
   unsubscribeStaff = subscribeStaffMessages(userStore.user.uid, list => { staffMessages.value = list; }, () => {});
   unsubscribeRequests = subscribeMyRequests(userStore.user.uid, list => { requests.value = list; }, () => {});
   unsubscribe = subscribeUserProfile(userStore.user.uid, value => {
@@ -205,12 +193,8 @@ async function logout() {
         <button class="action-link" type="button" @click="contactOpen = true">Écrire</button>
       </div>
       <div class="setting-row">
-        <div class="setting-copy"><strong>Mes demandes <span v-if="unseenReplies" class="req-badge" :aria-label="`${unseenReplies} réponse(s) non lue(s)`">{{ unseenReplies }}</span></strong><p>Tes messages au staff et leurs réponses.</p></div>
-        <button class="action-link" type="button" @click="requestsOpen = true">Voir</button>
-      </div>
-      <div class="setting-row">
-        <div class="setting-copy"><strong>Messages du staff <span v-if="unreadStaff" class="req-badge" :aria-label="`${unreadStaff} message(s) non lu(s)`">{{ unreadStaff }}</span></strong><p>Les messages que le staff t’envoie, par exemple après un signalement.</p></div>
-        <button class="action-link" type="button" @click="staffOpen = true">Voir</button>
+        <div class="setting-copy"><strong>Mes échanges avec le staff <span v-if="unseenStaff" class="req-badge" :aria-label="`${unseenStaff} nouveau(x) message(s)`">{{ unseenStaff }}</span></strong><p>Tes demandes, les réponses du staff et les messages qu’il t’envoie, au même endroit.</p></div>
+        <button class="action-link" type="button" @click="router.push('/staff')">Ouvrir</button>
       </div>
       <div class="setting-row">
         <div class="setting-copy"><strong>Revoir le guide</strong><p>Un petit tour de l’application pour retrouver où se trouve chaque chose.</p></div>
@@ -237,8 +221,6 @@ async function logout() {
       </div>
     </section>
     <ContactStaffDialog v-if="contactOpen" :send="sendToStaff" @close="contactOpen = false" />
-    <MyRequestsDialog v-if="requestsOpen" :requests="requests" @close="requestsOpen = false" />
-    <StaffMessagesDialog v-if="staffOpen" :messages="staffMessages" :uid="userStore.user.uid" @close="staffOpen = false" />
   </main>
 </template>
 

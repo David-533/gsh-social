@@ -13,8 +13,8 @@ export const notificationText = notification => {
 };
 
 export const notificationRoute = notification => {
-  if (notification.type === "staffmsg") return "/parametres?staff=1";
-  if (notification.type === "staff") return "/parametres?requests=1";
+  if (notification.type === "staffmsg") return "/staff";
+  if (notification.type === "staff") return "/staff";
   if (notification.type === "follow") return `/profil/${notification.actorId}`;
   if (notification.type === "group") return notification.groupId ? `/messages?group=${encodeURIComponent(notification.groupId)}` : "/messages";
   const page = notification.surface === "feed" ? "/communaute" : "/profil";

@@ -64,8 +64,10 @@ export const sendReply = async (id, text, memberUid, adminUid) => {
 
 // Message du staff à un membre (visible dans « Messages du staff » + notification dans la cloche).
 // `reportId` relie le message au signalement concerné (facultatif).
-export const sendStaffMessage = async (memberUid, text, adminUid, reportId = "") => {
+// `kind` : "warn", "suspend", "ban" ou "lift" pour un message de sanction (classé dans l'onglet Sanctions du membre).
+export const sendStaffMessage = async (memberUid, text, adminUid, reportId = "", kind = "") => {
   const data = { text: String(text).trim().slice(0, 1000), read: false, createdAt: serverTimestamp() };
+  if (kind) data.kind = kind;
   if (reportId) data.reportId = String(reportId).slice(0, 200);
   const messageRef = await addDoc(collection(db, "users", memberUid, "staffMessages"), data);
   try {
@@ -145,11 +147,11 @@ export const applySanction = async ({ uid, kind, duration = "", reason, itemKey 
     await setDoc(doc(db, "sanctions", uid), data);
   }
   await logDecision(uid, kind, kind === "suspend" ? `${duration} — ${text}` : text, itemKey, adminId);
-  if (kind !== "dismiss") await sendStaffMessage(uid, sanctionMessage(kind, duration, text), adminId);
+  if (kind !== "dismiss") await sendStaffMessage(uid, sanctionMessage(kind, duration, text), adminId, "", kind);
 };
 
 export const liftSanction = async (uid, adminId, itemKey = "") => {
   await deleteDoc(doc(db, "sanctions", uid));
   await logDecision(uid, "lift", "Sanction levée", itemKey, adminId);
-  await sendStaffMessage(uid, "Le staff a levé ta sanction : tu peux de nouveau publier, commenter et écrire. Merci de ta compréhension.", adminId);
+  await sendStaffMessage(uid, "Le staff a levé ta sanction : tu peux de nouveau publier, commenter et écrire. Merci de ta compréhension.", adminId, "", "lift");
 };
