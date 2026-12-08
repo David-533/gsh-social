@@ -22,6 +22,28 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Ce message vocal piégé suffisait pour pirater les utilisateurs de Telegram&#160;: voici la seule façon de vous protéger</title>
+		<link>https://www.journaldugeek.com/2026/12/08/ce-message-vocal-piege-suffisait-pour-pirater-les-utilisateurs-de-telegram-voici-la-seule-facon-de-vous-proteger/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/ce-message-vocal-piege-suffisait-pour-pirater-les-utilisateurs-de-telegram-voici-la-seule-facon-de-vous-proteger/#respond</comments>
+		
+		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 15:00:12 +0000</pubDate>
+				<category><![CDATA[Sécurité]]></category>
+		<category><![CDATA[Messagerie instantanée]]></category>
+		<category><![CDATA[Telegram]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662495</guid>
+
+					<description><![CDATA[Des chercheurs ont trouvé un moyen de pirater les utilisateurs de Telegram en leur envoyant un message vocal piégé. Le problème a déjà été résolu, mais le patron de Telegram souligne l'importance des mises à jour, qui permettent d'obtenir les derniers correctifs de sécurité.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/08/Telegram-iPhone_1920x1280-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/08/Telegram-iPhone_1920x1280-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/08/Telegram-iPhone_1920x1280-1280x853.jpg" type="image/jpeg" length="361675" />
+	</item>
+		<item>
 		<title>Le Diable Noir s&#8217;offre une bande-annonce épique dans la lignée du Comte de Monte-Cristo</title>
 		<link>https://www.journaldugeek.com/2026/12/08/le-diable-noir-soffre-une-bande-annonce-epique-dans-la-lignee-du-comte-de-monte-cristo/</link>
 					<comments>https://www.journaldugeek.com/2026/12/08/le-diable-noir-soffre-une-bande-annonce-epique-dans-la-lignee-du-comte-de-monte-cristo/#respond</comments>
@@ -693,26 +715,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" type="image/jpeg" length="259359" />
-	</item>
-		<item>
-		<title>Brain Station&#160;: on a testé la salle de quiz qui s&#8217;inspire de 100% logique</title>
-		<link>https://www.journaldugeek.com/test/brain-station-on-a-teste-la-salle-de-quiz-qui-sinspire-de-100-logique/</link>
-					<comments>https://www.journaldugeek.com/test/brain-station-on-a-teste-la-salle-de-quiz-qui-sinspire-de-100-logique/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 16:30:30 +0000</pubDate>
-				<category><![CDATA[Culture Geek]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=test&#038;p=50661998</guid>
-
-					<description><![CDATA[Un quiz comme les autres ? Pas chez Brain Station qui, pour une fois, réussit à nous immerger complètement avec ses questions "pas logiques" (pour certains d'entre nous).]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/brain-station-3-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/brain-station-3-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/brain-station-3-1280x853.jpg" type="image/jpeg" length="332985" />
 	</item>
 	</channel>
 </rss>
