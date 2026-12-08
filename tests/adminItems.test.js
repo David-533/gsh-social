@@ -62,3 +62,18 @@ test("la réponse du staff est reprise dans le message", () => {
   assert.equal(item.replyDate, "Aujourd’hui, 09:05");
   assert.equal(supportItem({ id: "b", category: "bug" }, now).reply, "");
 });
+
+test("un signalement garde de quoi renvoyer vers le contenu et prévenir les deux personnes", () => {
+  const item = reportItem(
+    { id: "r", targetType: "post", targetId: "p1", targetOwnerId: "u1", reporterId: "u2", reason: "spam", reporterNotified: true },
+    { u1: "Karim", u2: "Inès" },
+    now,
+  );
+  assert.equal(item.targetType, "post");
+  assert.equal(item.targetId, "p1");
+  assert.equal(item.reporterId, "u2");
+  assert.equal(item.reporterName, "Inès");
+  assert.equal(item.targetName, "Karim");
+  assert.equal(item.reporterNotified, true);
+  assert.equal(item.targetNotified, false);
+});

@@ -5,6 +5,7 @@ export const notificationText = notification => {
     case "like": return "a aimé ta publication";
     case "comment": return notification.preview ? `a commenté : « ${notification.preview} »` : "a commenté ta publication";
     case "follow": return "s’est abonné à toi";
+    case "staffmsg": return "t’a envoyé un message";
     case "staff": return "a répondu à ta demande";
     case "group": return notification.groupName ? `t’a invité dans le groupe « ${notification.groupName} »` : "t’a invité dans un groupe";
     default: return "a une nouvelle activité";
@@ -12,6 +13,7 @@ export const notificationText = notification => {
 };
 
 export const notificationRoute = notification => {
+  if (notification.type === "staffmsg") return "/parametres?staff=1";
   if (notification.type === "staff") return "/parametres?requests=1";
   if (notification.type === "follow") return `/profil/${notification.actorId}`;
   if (notification.type === "group") return notification.groupId ? `/messages?group=${encodeURIComponent(notification.groupId)}` : "/messages";

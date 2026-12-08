@@ -1,4 +1,4 @@
-import { collection, doc, limit, onSnapshot, query, serverTimestamp, updateDoc, where, writeBatch } from "firebase/firestore";
+import { collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, updateDoc, where, writeBatch } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
 export const SUPPORT_MESSAGE_MIN = 10;
@@ -42,5 +42,14 @@ export const subscribeMyRequests = (uid, callback, onError) => onSnapshot(
   },
   onError,
 );
+
+// Messages envoyés par le staff au membre (merci après un signalement, avertissement…).
+export const subscribeStaffMessages = (uid, callback, onError) => onSnapshot(
+  query(collection(db, "users", uid, "staffMessages"), orderBy("createdAt", "desc"), limit(50)),
+  snapshot => callback(snapshot.docs.map(item => ({ id: item.id, ...item.data({ serverTimestamps: "estimate" }) }))),
+  onError,
+);
+
+export const markStaffMessageRead = (uid, id) => updateDoc(doc(db, "users", uid, "staffMessages", id), { read: true });
 
 export const markReplySeen = id => updateDoc(doc(db, "support", id), { replySeen: true });

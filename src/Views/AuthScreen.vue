@@ -19,7 +19,7 @@ const route = useRoute();
 const userStore = useUserStore();
 const isRegister = computed(() => props.mode === "register");
 const registrationComplete = computed(() => !isRegister.value && route.query.registered === "1");
-const pageTitle = computed(() => isRegister.value ? "Rejoins la conversation." : "Retrouve ta communauté.");
+const pageTitle = computed(() => "Bienvenue dans le cercle.");
 const pageDescription = computed(() => isRegister.value
   ? "Crée ton espace et partage ce qui compte pour toi."
   : "Les idées, les visages et les nouvelles de ton cercle, au même endroit.");

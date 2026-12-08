@@ -38,6 +38,15 @@ service cloud.firestore {
         && request.resource.data.statusAt == request.time;
     }
 
+    // Signalement : l'admin note qu'il a prévenu la personne qui signale et/ou la personne signalée.
+    function reportNotice() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt', 'reporterNotified', 'targetNotified'])
+        && request.resource.data.get('reporterNotified', false) is bool
+        && request.resource.data.get('targetNotified', false) is bool
+        && request.resource.data.status in ['new', 'progress', 'done']
+        && request.resource.data.statusAt == request.time;
+    }
+
     // Réponse de l'admin à un message du staff (le statut passe en même temps à « traité »).
     function validReply() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply', 'replyAt', 'replySeen', 'status', 'statusAt'])
@@ -161,6 +170,12 @@ service cloud.firestore {
               && notificationId == 'group_' + request.resource.data.groupId
               && get(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.ownerId == request.auth.uid
               && uid in get(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.invitedIds)
+            || (request.resource.data.type == 'staffmsg'
+              && isAdmin()
+              && request.resource.data.keys().hasOnly(['type', 'actorId', 'actorName', 'requestId', 'read', 'createdAt'])
+              && request.resource.data.requestId is string
+              && notificationId == 'staffmsg_' + request.resource.data.requestId
+              && exists(/databases/$(database)/documents/users/$(uid)/staffMessages/$(request.resource.data.requestId)))
             || (request.resource.data.type == 'staff'
               && isAdmin()
               && request.resource.data.keys().hasOnly(['type', 'actorId', 'actorName', 'requestId', 'read', 'createdAt'])
@@ -173,6 +188,24 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
           && request.resource.data.read is bool;
         allow delete: if owns(uid) || (signedIn() && resource.data.actorId == request.auth.uid);
+      }
+
+      // Messages du staff au membre (merci après un signalement, avertissement…) : écrits seulement par un admin.
+      match /staffMessages/{messageId} {
+        allow read, delete: if owns(uid);
+        allow create: if isAdmin()
+          && request.resource.data.keys().hasOnly(['text', 'reportId', 'read', 'createdAt'])
+          && request.resource.data.keys().hasAll(['text', 'read', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 3
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.get('reportId', '') is string
+          && request.resource.data.get('reportId', '').size() <= 200
+          && request.resource.data.read == false
+          && request.resource.data.createdAt == request.time;
+        allow update: if owns(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+          && request.resource.data.read == true;
       }
 
       match /blocked/{blockedUid} {
@@ -432,7 +465,7 @@ service cloud.firestore {
     // Lecture, statut et suppression réservés aux admins (espace /admin).
     match /reports/{reportId} {
       allow read, delete: if isAdmin();
-      allow update: if isAdmin() && onlyStatusChange();
+      allow update: if isAdmin() && (onlyStatusChange() || reportNotice());
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['reporterId', 'targetType', 'targetId', 'targetOwnerId', 'reason', 'details', 'createdAt'])
         && request.resource.data.reporterId == request.auth.uid

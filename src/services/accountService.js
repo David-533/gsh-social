@@ -63,12 +63,13 @@ export const deleteAccount = async ({ password } = {}) => {
 
   const uid = user.uid;
   const profileRef = doc(db, "users", uid);
-  const [profile, posts, following, blocked, notifications] = await Promise.all([
+  const [profile, posts, following, blocked, notifications, staffMessages] = await Promise.all([
     getDoc(profileRef),
     getDocs(query(collection(db, "posts"), where("authorId", "==", uid))),
     getDocs(collection(db, "users", uid, "following")),
     getDocs(collection(db, "users", uid, "blocked")),
     getDocs(collection(db, "users", uid, "notifications")),
+    getDocs(collection(db, "users", uid, "staffMessages")),
   ]);
 
   const refs = [
@@ -76,6 +77,7 @@ export const deleteAccount = async ({ password } = {}) => {
     ...following.docs.flatMap(item => [item.ref, doc(db, "users", item.id, "followers", uid)]),
     ...blocked.docs.map(item => item.ref),
     ...notifications.docs.map(item => item.ref),
+    ...staffMessages.docs.map(item => item.ref),
   ];
   if (profile.exists() && profile.data().pseudo) {
     const reservationRef = doc(db, "usernameReservations", usernameKey(profile.data().pseudo));

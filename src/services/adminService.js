@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
 
 // Admin = compte qui possède un document admins/{uid}, créé à la main dans la console Firebase.
@@ -60,4 +60,34 @@ export const sendReply = async (id, text, memberUid, adminUid) => {
       type: "staff", requestId: id, actorId: adminUid, actorName: "Le staff", read: false, createdAt: serverTimestamp(),
     });
   } catch { /* notification non envoyée */ }
+};
+
+// Message du staff à un membre (visible dans « Messages du staff » + notification dans la cloche).
+// `reportId` relie le message au signalement concerné (facultatif).
+export const sendStaffMessage = async (memberUid, text, adminUid, reportId = "") => {
+  const data = { text: String(text).trim().slice(0, 1000), read: false, createdAt: serverTimestamp() };
+  if (reportId) data.reportId = String(reportId).slice(0, 200);
+  const messageRef = await addDoc(collection(db, "users", memberUid, "staffMessages"), data);
+  try {
+    await setDoc(doc(db, "users", memberUid, "notifications", `staffmsg_${messageRef.id}`), {
+      type: "staffmsg", requestId: messageRef.id, actorId: adminUid, actorName: "Le staff", read: false, createdAt: serverTimestamp(),
+    });
+  } catch { /* notification non envoyée : le message reste lisible dans « Messages du staff » */ }
+};
+
+// Note sur le signalement qu'on a prévenu la personne qui signale (`reporter`) ou la personne signalée (`target`).
+export const markReportNotified = (reportId, who, status = "done") => updateDoc(doc(db, "reports", reportId), {
+  [who === "reporter" ? "reporterNotified" : "targetNotified"]: true,
+  status,
+  statusAt: serverTimestamp(),
+});
+
+// Où ouvrir une publication signalée : le fil de la communauté ou le profil de son auteur. `null` si elle n'existe plus.
+export const resolvePostLink = async (postId, ownerId) => {
+  try {
+    const snapshot = await getDoc(doc(db, "posts", postId));
+    if (!snapshot.exists()) return null;
+    const post = snapshot.data();
+    return post.surface === "feed" ? `/communaute?post=${encodeURIComponent(postId)}` : `/profil/${post.authorId || ownerId}?post=${encodeURIComponent(postId)}`;
+  } catch { return null; }
 };

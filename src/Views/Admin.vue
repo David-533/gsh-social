@@ -1,9 +1,11 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { deleteItem, getMemberPseudo, sendReply, setItemStatus, subscribeReports, subscribeSupportMessages } from "../services/adminService";
+import { deleteItem, getMemberPseudo, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
+const router = useRouter();
 const tab = ref("Bug");
 const filter = ref("new");
 const selectedKey = ref(null);
@@ -70,6 +72,50 @@ const reply = async () => {
     replyText.value = "";
     flash(`Réponse envoyée à ${item.pseudo}`);
   } catch { fail(); } finally { sending.value = false; }
+};
+
+// Messages du staff : un texte par destinataire (signalant, signalé, ou message libre), pré-rempli puis modifiable.
+const drafts = reactive({ reporter: "", target: "", extra: "" });
+const sendingTo = ref("");
+const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci pour ton signalement. Nous l’avons examiné et nous avons traité la situation. Merci de nous aider à garder le cercle agréable pour tout le monde.`;
+const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Après examen, nous te rappelons que le cercle doit rester un espace respectueux. Si tu as une question, écris-nous depuis Paramètres, Aide.`;
+watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.targetName], () => {
+  const item = selected.value;
+  drafts.extra = "";
+  drafts.reporter = item?.kind === "report" ? reporterTemplate(item) : "";
+  drafts.target = item?.kind === "report" ? targetTemplate(item) : "";
+}, { immediate: true });
+
+const recipients = computed(() => {
+  const item = selected.value;
+  if (!item) return [];
+  if (item.kind === "report") return [
+    { slot: "reporter", uid: item.reporterId, label: `Prévenir la personne qui a signalé${item.reporterName ? " (" + item.reporterName + ")" : ""}`, done: item.reporterNotified },
+    { slot: "target", uid: item.userId, label: `Prévenir la personne signalée${item.targetName ? " (" + item.targetName + ")" : ""}`, done: item.targetNotified },
+  ];
+  return item.userId ? [{ slot: "extra", uid: item.userId, label: `Écrire un autre message à ${item.pseudo}`, done: false }] : [];
+});
+
+const sendMessage = async recipient => {
+  const item = selected.value;
+  const text = drafts[recipient.slot].trim();
+  if (!item || !recipient.uid || text.length < 3 || sendingTo.value) return;
+  sendingTo.value = recipient.slot;
+  try {
+    await sendStaffMessage(recipient.uid, text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
+    if (item.kind === "report") {
+      const both = (recipient.slot === "reporter" ? true : item.reporterNotified) && (recipient.slot === "target" ? true : item.targetNotified);
+      await markReportNotified(item.id, recipient.slot, both ? "done" : "progress");
+    }
+    if (recipient.slot === "extra") drafts.extra = "";
+    flash("Message envoyé");
+  } catch { fail(); } finally { sendingTo.value = ""; }
+};
+
+// Renvoie vers la publication signalée (fil de la communauté ou profil de son auteur).
+const openPost = async item => {
+  const link = await resolvePostLink(item.targetId, item.userId);
+  if (link) router.push(link); else flash("Cette publication n’existe plus.");
 };
 
 const remove = async () => {
@@ -150,7 +196,19 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             </template>
           </div>
           <div class="d-links">
-            <router-link v-if="selected.userId" class="r-mail" :to="'/profil/' + selected.userId">Voir le profil</router-link>
+            <button v-if="selected.kind === 'report' && selected.targetType === 'post'" type="button" class="r-mail r-btn" @click="openPost(selected)">Voir la publication signalée</button>
+            <router-link v-if="selected.userId" class="r-mail" :to="'/profil/' + selected.userId">{{ selected.kind === "report" ? "Voir le profil du signalé" : "Voir le profil" }}</router-link>
+            <router-link v-if="selected.kind === 'report' && selected.reporterId" class="r-mail" :to="'/profil/' + selected.reporterId">Voir le profil du signalant</router-link>
+          </div>
+          <div v-for="recipient in recipients" :key="recipient.slot" class="d-reply">
+            <label class="m-field">{{ recipient.label }}
+              <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000" :placeholder="recipient.slot === 'extra' ? 'Écris ton message…' : ''"></textarea>
+            </label>
+            <div class="r-actions">
+              <span v-if="recipient.done" class="r-done">✓ Déjà prévenu</span>
+              <button type="button" class="primary" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : recipient.done ? "Renvoyer" : "Envoyer" }}</button>
+            </div>
+            <p class="m-note">Le message arrive dans « Messages du staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
           </div>
           <div class="d-actions">
             <button type="button" class="ghost" @click="setStatus('progress')">En cours</button>
@@ -215,7 +273,9 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .m-field { display: grid; gap: 6px; color: #66776c; font-size: 12px; font-weight: 700; }
 .m-field textarea { padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 6px; background: #f8faf7; font: 14px/1.5 'DM Sans', sans-serif; resize: vertical; }
 .m-note { margin: 0; color: #7d8b81; font-size: 12px; line-height: 1.5; }
-.r-actions { display: flex; justify-content: flex-end; }
+.r-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.r-done { margin-right: auto; color: #1f5a45; font-size: 12px; font-weight: 700; }
+.r-btn { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 .r-actions button { padding: 10px 14px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
 .r-actions button:disabled { opacity: .5; cursor: not-allowed; }
 .d-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }

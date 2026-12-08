@@ -29,7 +29,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
         <button type="button" aria-label="Fermer" @click="emit('close')">×</button>
       </header>
       <div class="mr-body">
-        <p v-if="!requests.length" class="mr-empty">Tu n’as encore écrit au staff. Tes messages et leurs réponses apparaîtront ici.</p>
+        <p v-if="!requests.length" class="mr-empty">Tu n’as pas encore écrit au staff. Tes messages et leurs réponses apparaîtront ici.</p>
         <article v-for="item in requests" :key="item.id" class="mr-item">
           <p class="mr-meta"><strong>{{ CATEGORIES[item.category] || "Autre" }}</strong> · {{ date(item.createdAt) }}</p>
           <p class="mr-text">{{ item.message }}</p>
