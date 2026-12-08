@@ -586,7 +586,7 @@ service cloud.firestore {
       }
     }
 
-    // Messages au staff : chacun peut écrire et relire les siens (jamais ceux des autres), un message par minute au maximum.
+    // Messages au staff : chacun peut écrire et relire les siens (jamais ceux des autres), un message toutes les 15 secondes au maximum.
     match /supportMeta/{uid} {
       allow read, delete: if false;
       allow create: if owns(uid)
@@ -595,7 +595,7 @@ service cloud.firestore {
       allow update: if owns(uid)
         && request.resource.data.keys().hasOnly(['lastAt'])
         && request.resource.data.lastAt == request.time
-        && resource.data.lastAt < request.time - duration.value(60, 's');
+        && resource.data.lastAt < request.time - duration.value(15, 's');
     }
 
     // Les admins lisent tout, répondent, changent le statut et suppriment ; chaque membre relit seulement ses propres messages.
