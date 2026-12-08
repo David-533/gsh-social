@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Tue, 08 Dec 2026 13:36:44 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 14:18:26 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,28 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Le Diable Noir s&#8217;offre une bande-annonce épique dans la lignée du Comte de Monte-Cristo</title>
+		<link>https://www.journaldugeek.com/2026/12/08/le-diable-noir-soffre-une-bande-annonce-epique-dans-la-lignee-du-comte-de-monte-cristo/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/le-diable-noir-soffre-une-bande-annonce-epique-dans-la-lignee-du-comte-de-monte-cristo/#respond</comments>
+		
+		<dc:creator><![CDATA[Allan Blanvillain]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 14:30:13 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Alexandre Dumas]]></category>
+		<category><![CDATA[Pathé]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662493</guid>
+
+					<description><![CDATA[Décidément, le cinéma français nourrit de grandes ambitions autour d'Alexandre Dumas, jusqu'à sa généalogie elle-même ! Le Diable Noir s'intéresse au père du romancier qui a servi sous les ordres de Napoléon et la bande-annonce ne cache pas son budget !]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Le-Diable-Noir-soffre-une-bande-annonce-epique-dans-la-lignee-du-Comte-de-Monte-Cristo-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Le-Diable-Noir-soffre-une-bande-annonce-epique-dans-la-lignee-du-Comte-de-Monte-Cristo-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Le-Diable-Noir-soffre-une-bande-annonce-epique-dans-la-lignee-du-Comte-de-Monte-Cristo-1280x853.jpg" type="image/jpeg" length="118876" />
+	</item>
+		<item>
 		<title>WhatsApp déploie une IA pour détecter les escrocs et vous prévenir avant que vous ne soyez piégé</title>
 		<link>https://www.journaldugeek.com/2026/12/08/whatsapp-deploie-une-ia-pour-detecter-les-escrocs-et-vous-prevenir-avant-que-vous-ne-soyez-piege/</link>
 					<comments>https://www.journaldugeek.com/2026/12/08/whatsapp-deploie-une-ia-pour-detecter-les-escrocs-et-vous-prevenir-avant-que-vous-ne-soyez-piege/#respond</comments>
@@ -691,29 +713,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/brain-station-3-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/brain-station-3-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/brain-station-3-1280x853.jpg" type="image/jpeg" length="332985" />
-	</item>
-		<item>
-		<title>GTA 6 &#8211; Une référence au clip Smooth Criminal de Michael Jackson, voici comme faire la tenue</title>
-		<link>https://www.journaldugeek.com/2026/12/07/gta-6-une-reference-au-clip-smooth-criminal-de-michael-jackson-voici-comme-faire-la-tenue/</link>
-					<comments>https://www.journaldugeek.com/2026/12/07/gta-6-une-reference-au-clip-smooth-criminal-de-michael-jackson-voici-comme-faire-la-tenue/#respond</comments>
-		
-		<dc:creator><![CDATA[Chris Klippel]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 16:02:11 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[GTA]]></category>
-		<category><![CDATA[GTA 6]]></category>
-		<category><![CDATA[Michael Jackson]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662137</guid>
-
-					<description><![CDATA[Il est possible de reproduire une version GTA de la tenue Smooth Criminal dans le clip de Michael Jackson !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/easter-egg-michael-jackson-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/easter-egg-michael-jackson-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/easter-egg-michael-jackson-1280x853.jpg" type="image/jpeg" length="576123" />
 	</item>
 	</channel>
 </rss>

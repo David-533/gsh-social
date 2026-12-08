@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 14:40:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 15:15:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/ananta-le-gta-sauce-anime-se-remontre-avant-sa-sortie-le-15-janvier-sur-ps5-pc-et-mobile-3050873368.html]]></guid>
+                                            <title><![CDATA[Ananta : le GTA sauce anime se remontre avant sa sortie le 15 janvier sur PS5, PC et mobile]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/ananta-le-gta-sauce-anime-se-remontre-avant-sa-sortie-le-15-janvier-sur-ps5-pc-et-mobile-3050873368.html</link>
+                    <pubDate>Tue, 08 Dec 2026 15:15:00 +0100</pubDate>
+                    <description><![CDATA[Les « gachanime » chinois ont beau s'être multipliés depuis cinq ou six ans, au point qu'il est parfois difficile de les distinguer les uns des autres, Ananta reste l'un des projets les plus attendus en la matière. Et alors que le jeu commençait à se faire étrangement discret, NetEase Games et son studio Naked Rain reviennent en force avec une énorme bande-annonce de 8 minutes ainsi que l'ouverture des précommandes sur PS5.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873368/ananta-le-gta-sauce-anime-se-remontre-avant-sa-sortie-le-15-janvier-sur-ps5-pc-et-mobile-a33c9495__930_300__0-264-3840-1499.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873368/ananta-le-gta-sauce-anime-se-remontre-avant-sa-sortie-le-15-janvier-sur-ps5-pc-et-mobile-a33c9495__800_800__740-152-1827-1239.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/le-playstation-portal-se-met-a-jour-avec-une-ergonomie-amelioree-et-des-options-de-controle-parental-pour-le-cloud-3050873365.html]]></guid>
                                             <title><![CDATA[Le PlayStation Portal se met à jour avec une ergonomie améliorée et des options de contrôle parental pour le cloud]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -587,17 +598,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873328/pour-divinity-larian-promet-un-bond-d-ambition-aussi-grand-que-celui-separant-original-sin-2-de-baldur-s-gate-3-553c39a8__930_300__0-218-2446-1009.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873328/pour-divinity-larian-promet-un-bond-d-ambition-aussi-grand-que-celui-separant-original-sin-2-de-baldur-s-gate-3-553c39a8__800_800__476-0-1853-1376.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/apres-sa-fusion-a-111-milliards-de-dollars-avec-warner-bros-skydance-prepare-jusqu-a-8000-licenciements-3050873326.html]]></guid>
-                                            <title><![CDATA[Après sa fusion à 111 milliards de dollars avec Warner Bros, Skydance prépare jusqu'à 8000 licenciements]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/apres-sa-fusion-a-111-milliards-de-dollars-avec-warner-bros-skydance-prepare-jusqu-a-8000-licenciements-3050873326.html</link>
-                    <pubDate>Fri, 04 Dec 2026 13:46:00 +0100</pubDate>
-                    <description><![CDATA[Selon le Los Angeles Times, Skydance s'apprêterait à supprimer des milliers de postes début 2027. L'entreprise aurait en effet indiqué à ses investisseurs que jusqu'à 8 000 emplois, soit la moitié des effectifs de Warner Bros. aux États-Unis et au Canada, pourraient disparaître dès l'année prochaine.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873326/apres-sa-fusion-a-111-milliards-de-dollars-avec-warner-bros-skydance-prepare-jusqu-a-8000-licenciements-654cf05e__930_300__0-164-1280-577.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873326/apres-sa-fusion-a-111-milliards-de-dollars-avec-warner-bros-skydance-prepare-jusqu-a-8000-licenciements-654cf05e__800_800__276-0-996-720.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

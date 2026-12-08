@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Tue, 08 Dec 2026 14:10:36 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 14:41:32 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,7 +20,34 @@
 	1	</sy:updateFrequency>
 	
 	<item>
-		<title>8 nouveaux EPR2 annoncés par Macron en France : où seront construits ces réacteurs ? (carte)</title>
+		<title>Une manœuvre quasi hors de portée humaine : l&#8217;Ukraine affirme avoir abattu un Geran-5 de front grâce à un drone dopé à l&#8217;IA</title>
+		<link>https://www.numerama.com/tech/2395747-une-manoeuvre-quasi-hors-de-portee-humaine-lukraine-affirme-avoir-abattu-un-geran-5-de-front-grace-a-un-drone-dope-a-lia.html</link>
+					<comments>https://www.numerama.com/tech/2395747-une-manoeuvre-quasi-hors-de-portee-humaine-lukraine-affirme-avoir-abattu-un-geran-5-de-front-grace-a-un-drone-dope-a-lia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 14:18:55 +0000</pubDate>
+				<category><![CDATA[Défense]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Drone]]></category>
+		<category><![CDATA[Drone de guerre]]></category>
+		<category><![CDATA[Guerre entre la Russie et l’Ukraine]]></category>
+		<category><![CDATA[Ukraine]]></category>
+		<guid>https://www.numerama.com/tech/2395747-une-manoeuvre-quasi-hors-de-portee-humaine-lukraine-affirme-avoir-abattu-un-geran-5-de-front-grace-a-un-drone-dope-a-lia.html</guid>
+
+					<description><![CDATA[
+Un intercepteur guidé par l'intelligence artificielle a détruit un Geran-5 russe en l'attaquant de front, une première en Ukraine. Face à ces drones à réaction, Kiev estime qu'un pilote humain ne pourrait quasiment pas réussir cette manœuvre.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/banque-populaire-12.png?resize=1200,675&key=89128656" class="attachment-full size-full" alt="" decoding="async" fetchpriority="high" /></p><p>
+Un intercepteur guidé par l'intelligence artificielle a détruit un Geran-5 russe en l'attaquant de front, une première en Ukraine. Face à ces drones à réaction, Kiev estime qu'un pilote humain ne pourrait quasiment pas réussir cette manœuvre.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2395747-une-manoeuvre-quasi-hors-de-portee-humaine-lukraine-affirme-avoir-abattu-un-geran-5-de-front-grace-a-un-drone-dope-a-lia.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>8 nouveaux EPR2 annoncés par Macron en France : où seront construits ces réacteurs ? (CARTE)</title>
 		<link>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html</link>
 					<comments>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html#respond</comments>
 		
@@ -42,10 +69,10 @@
 		<guid>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html</guid>
 
 					<description><![CDATA[
-Emmanuel Macron a dévoilé ce mardi 8 décembre 2026 les quatre centrales qui recevront chacune deux nouveaux réacteurs EPR2 : Chinon, Nogent-sur-Seine, le Blayais et Creys-Mépieu. Le programme nucléaire français passe ainsi de 6 à 14 réacteurs.
+Emmanuel Macron a annoncé ce mardi 8 décembre 2026 les 4 centrales qui recevront chacune 2 nouveaux réacteurs EPR2 : Chinon, Nogent-sur-Seine, le Blayais et Creys-Mépieu. Le programme nucléaire français passera ainsi de 6 à 14 réacteurs.
 ]]></description>
 										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/epr-flammanville.jpg?resize=1200,675&key=9833c233" class="attachment-full size-full" alt="" decoding="async" /></p><p>
-Emmanuel Macron a dévoilé ce mardi 8 décembre 2026 les quatre centrales qui recevront chacune deux nouveaux réacteurs EPR2 : Chinon, Nogent-sur-Seine, le Blayais et Creys-Mépieu. Le programme nucléaire français passe ainsi de 6 à 14 réacteurs.
+Emmanuel Macron a annoncé ce mardi 8 décembre 2026 les 4 centrales qui recevront chacune 2 nouveaux réacteurs EPR2 : Chinon, Nogent-sur-Seine, le Blayais et Creys-Mépieu. Le programme nucléaire français passera ainsi de 6 à 14 réacteurs.
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html/feed</wfw:commentRss>
@@ -417,36 +444,6 @@ Vingt ans après leur premier passage sur grand écran, Homer, Marge, Bart, Lisa
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2395349-les-simpson-2-de-quoi-parle-vraiment-le-film-qui-parodie-avengers-doomsday.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Des milliards de pixels : zoomez dans les premières images incroyables du télescope Roman de la Nasa</title>
-		<link>https://www.numerama.com/sciences/2395331-des-milliards-de-pixels-zoomez-dans-les-premieres-images-incroyables-du-telescope-roman-de-la-nasa.html</link>
-					<comments>https://www.numerama.com/sciences/2395331-des-milliards-de-pixels-zoomez-dans-les-premieres-images-incroyables-du-telescope-roman-de-la-nasa.html#respond</comments>
-		
-		<dc:creator><![CDATA[Hugo Ruher]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 09:37:49 +0000</pubDate>
-				<category><![CDATA[Astronomie]]></category>
-		<category><![CDATA[Espace]]></category>
-		<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[étoiles]]></category>
-		<category><![CDATA[galaxie]]></category>
-		<category><![CDATA[NASA]]></category>
-		<category><![CDATA[Télescope]]></category>
-		<category><![CDATA[Télescope Nancy Grace Roman]]></category>
-		<category><![CDATA[Voie Lactée]]></category>
-		<guid>https://www.numerama.com/sciences/2395331-des-milliards-de-pixels-zoomez-dans-les-premieres-images-incroyables-du-telescope-roman-de-la-nasa.html</guid>
-
-					<description><![CDATA[
-Les premiers résultats du télescope Nancy-Grace-Roman ont été publiés. Le nouveau télescope spatial de la Nasa a observé en détail la Nébuleuse de la Carène, mais aussi le cœur de notre Voie lactée, avec un niveau de précision jamais atteint auparavant. Il est possible d'explorer par vous-même ces nouvelles images spectaculaires.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/nebuleuse-carene.jpg?resize=1200,675&key=e056ddfb" class="attachment-full size-full" alt="Nébuleuse de la Carène" decoding="async" loading="lazy" /></p><p>
-Les premiers résultats du télescope Nancy-Grace-Roman ont été publiés. Le nouveau télescope spatial de la Nasa a observé en détail la Nébuleuse de la Carène, mais aussi le cœur de notre Voie lactée, avec un niveau de précision jamais atteint auparavant. Il est possible d'explorer par vous-même ces nouvelles images spectaculaires.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/sciences/2395331-des-milliards-de-pixels-zoomez-dans-les-premieres-images-incroyables-du-telescope-roman-de-la-nasa.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
