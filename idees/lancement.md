@@ -1,0 +1,21 @@
+# Plan de lancement en deux temps
+
+## Étape 1 : ouverture à des proches (maintenant)
+Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus que ci-dessous.
+- [ ] Mettre le nom public « SIO Social » dans Firebase (Paramètres du projet, onglet Général).
+- [ ] Tester « Rester connecté », « Mot de passe oublié » et la confirmation d'e-mail sur le site en ligne.
+- [ ] Nettoyer les données de test avant d'inviter : comptes Auth de test, collections Firestore
+      (en ciblant, jamais la collection `groups` entière : de vrais groupes peuvent y être),
+      fichiers de test sur Cloudinary (`sio-social`).
+- [ ] Prévenir tes proches que c'est une version de départ (bandeau d'annonce possible).
+
+## Étape 2 : avant une ouverture publique (mises à jour)
+- [ ] Accès restreint si l'e-mail n'est pas confirmé ([détail](acces-restreint-email-non-confirme.md)).
+- [ ] Activer App Check (reCAPTCHA v3, secret `VITE_RECAPTCHA_SITE_KEY`).
+- [ ] Acheter un nom de domaine et le brancher (liens d'e-mails propres).
+- [ ] Surveiller le quota Cloudinary et le plan Firebase (Spark).
+- [ ] Retirer les pages d'aperçu de développement si besoin.
+- [ ] Décider du bandeau de lancement (liste vide dans `announcements.js` = pas de bandeau).
+
+## Après le lancement
+Chaque amélioration est annoncée dans le bandeau (nouveauté, maintenance) via `src/data/announcements.js`.

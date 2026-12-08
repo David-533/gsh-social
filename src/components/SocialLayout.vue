@@ -1,10 +1,11 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { onAuthStateChanged, sendEmailVerification, signOut } from "firebase/auth";
+import { signOut } from "firebase/auth";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 import AnnouncementBar from "./AnnouncementBar.vue";
+import EmailVerifyBanner from "./EmailVerifyBanner.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();
@@ -15,47 +16,6 @@ const displayName = computed(() => profile.value.pseudo || "Utilisateur");
 const avatar = computed(() => profile.value.photo || DEFAULT_PROFILE_PHOTO);
 const messageNotificationCount = ref(0);
 let stopMessageNotifications;
-let stopAuthWatch;
-const unverifiedEmail = ref("");
-const DISMISS_KEY = "sio:verify-banner-dismissed";
-const bannerDismissed = ref(false);
-try { bannerDismissed.value = sessionStorage.getItem(DISMISS_KEY) === "1"; } catch { /* stockage indisponible */ }
-const dismissBanner = () => {
-  bannerDismissed.value = true;
-  try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch { /* stockage indisponible */ }
-};
-const verificationSent = ref(false);
-const verificationBusy = ref(false);
-const verificationError = ref("");
-
-// Seuls les comptes e-mail / mot de passe doivent confirmer leur adresse (Google la confirme déjà).
-const readVerification = user => {
-  const needsCheck = user && user.email && !user.emailVerified
-    && user.providerData.some(provider => provider.providerId === "password");
-  unverifiedEmail.value = needsCheck ? user.email : "";
-};
-
-const resendVerification = async () => {
-  if (!auth.currentUser || verificationBusy.value) return;
-  verificationBusy.value = true;
-  verificationError.value = "";
-  try {
-    await sendEmailVerification(auth.currentUser);
-    verificationSent.value = true;
-  } catch (error) {
-    verificationError.value = error.code === "auth/too-many-requests"
-      ? "Trop de demandes. Réessaie dans quelques minutes."
-      : "Impossible d’envoyer l’e-mail pour le moment.";
-  } finally {
-    verificationBusy.value = false;
-  }
-};
-
-const refreshVerification = async () => {
-  if (!auth.currentUser) return;
-  await auth.currentUser.reload().catch(() => {});
-  readVerification(auth.currentUser);
-};
 const links = [
   { to: "/home", label: "Accueil", icon: "home" },
   { to: "/communaute", label: "Communauté", icon: "community" },
@@ -68,14 +28,13 @@ const links = [
 const isActive = path => route.path === path || (path === "/profil" && route.path === "/modifier-profil");
 
 onMounted(() => {
-  stopAuthWatch = onAuthStateChanged(auth, readVerification);
   if (!userStore.user?.uid) return;
   stopMessageNotifications = subscribeMessageNotifications(userStore.user.uid, state => {
     messageNotificationCount.value = state.total;
   }, error => console.error("Message notifications error", error));
 });
 
-onUnmounted(() => { stopMessageNotifications?.(); stopAuthWatch?.(); });
+onUnmounted(() => { stopMessageNotifications?.(); });
 
 const logout = async () => {
   await signOut(auth).catch(() => {});
@@ -141,14 +100,7 @@ const logout = async () => {
     <main class="social-workspace">
       <AnnouncementBar />
       <div class="workspace-inner">
-        <div v-if="unverifiedEmail && !bannerDismissed" class="verify-banner" role="status">
-          <p>Confirme ton adresse e-mail (<strong>{{ unverifiedEmail }}</strong>) avec le lien que nous t’avons envoyé.<span v-if="verificationError"> {{ verificationError }}</span></p>
-          <div class="verify-actions">
-            <button type="button" :disabled="verificationBusy || verificationSent" @click="resendVerification">{{ verificationSent ? "E-mail envoyé" : "Renvoyer" }}</button>
-            <button type="button" @click="refreshVerification">J’ai confirmé</button>
-            <button type="button" class="verify-close" aria-label="Masquer ce message" title="Masquer jusqu’à la prochaine session" @click="dismissBanner">×</button>
-          </div>
-        </div>
+        <EmailVerifyBanner />
         <slot />
       </div>
     </main>
@@ -222,15 +174,8 @@ const logout = async () => {
 .social-workspace { min-height: 100svh; margin-left: 248px; padding: 36px 34px 60px; }
 .workspace-inner { width: min(100%, 1120px); margin: 0 auto; }
 .mobile-header, .mobile-nav { display: none; }
-.verify-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; padding: 11px 14px; border: 1px solid #e9dca8; border-radius: 6px; color: #5a4a12; background: #fff8dc; font-size: 12px; line-height: 1.5; }
-.verify-banner p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.verify-actions { display: flex; flex: 0 0 auto; gap: 6px; }
-.verify-actions button { padding: 7px 11px; border: 1px solid #dccd8e; border-radius: 4px; color: #5a4a12; background: #fff; font: 600 11px 'DM Sans', sans-serif; cursor: pointer; }
-.verify-actions .verify-close { padding: 7px 9px; font-size: 14px; line-height: 1; }
-.verify-actions button:disabled { opacity: .6; cursor: default; }
 
 @media (max-width: 760px) {
-  .verify-banner { flex-direction: column; align-items: flex-start; }
   .desktop-sidebar { display: none; }
   .mobile-header { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; height: 62px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); }
   .mobile-header .sidebar-brand { font-size: 18px; }
@@ -246,8 +191,3 @@ const logout = async () => {
 }
 </style>
 
-<style>
-/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .verify-banner { border-color: #5a4f26; color: #f1e6b6; background: #2e2a16; }
-html[data-theme="dark"] .verify-actions button { border-color: #5a4f26; color: #f1e6b6; background: #3a3520; }
-</style>
