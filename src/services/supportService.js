@@ -1,4 +1,4 @@
-import { collection, doc, serverTimestamp, writeBatch } from "firebase/firestore";
+import { collection, doc, limit, onSnapshot, query, serverTimestamp, updateDoc, where, writeBatch } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
 export const SUPPORT_MESSAGE_MIN = 10;
@@ -31,3 +31,16 @@ export const sendSupportMessage = async ({ category, message, pseudo }) => {
     throw new Error("Impossible d’envoyer ton message. Vérifie ta connexion et réessaie.");
   }
 };
+
+// Demandes du membre connecté et réponses du staff (« Mes demandes »).
+export const subscribeMyRequests = (uid, callback, onError) => onSnapshot(
+  query(collection(db, "support"), where("uid", "==", uid), limit(50)),
+  snapshot => {
+    const requests = snapshot.docs.map(item => ({ id: item.id, ...item.data({ serverTimestamps: "estimate" }) }));
+    const time = value => (value?.toMillis ? value.toMillis() : 0);
+    callback(requests.sort((a, b) => time(b.createdAt) - time(a.createdAt)));
+  },
+  onError,
+);
+
+export const markReplySeen = id => updateDoc(doc(db, "support", id), { replySeen: true });

@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, updateDoc } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
 
 // Admin = compte qui possède un document admins/{uid}, créé à la main dans la console Firebase.
@@ -42,4 +42,22 @@ export const getMemberPseudo = async uid => {
   try { pseudo = (await getDoc(doc(db, "users", uid))).data()?.pseudo || ""; } catch { pseudo = ""; }
   memberCache.set(uid, pseudo);
   return pseudo;
+};
+
+// Répond à un message du staff : la réponse apparaît dans « Mes demandes » du membre et le message passe en « traité ».
+export const sendReply = async (id, text, memberUid, adminUid) => {
+  await updateDoc(doc(db, "support", id), {
+    reply: String(text).trim().slice(0, 1000),
+    replyAt: serverTimestamp(),
+    replySeen: false,
+    status: "done",
+    statusAt: serverTimestamp(),
+  });
+  // Prévient le membre dans sa cloche. Un échec ne doit pas annuler la réponse déjà envoyée.
+  if (!memberUid || memberUid === adminUid) return;
+  try {
+    await setDoc(doc(db, "users", memberUid, "notifications", `staff_${id}`), {
+      type: "staff", requestId: id, actorId: adminUid, actorName: "Le staff", read: false, createdAt: serverTimestamp(),
+    });
+  } catch { /* notification non envoyée */ }
 };

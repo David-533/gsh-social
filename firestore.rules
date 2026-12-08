@@ -38,6 +38,27 @@ service cloud.firestore {
         && request.resource.data.statusAt == request.time;
     }
 
+    // Réponse de l'admin à un message du staff (le statut passe en même temps à « traité »).
+    function validReply() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply', 'replyAt', 'replySeen', 'status', 'statusAt'])
+        && request.resource.data.reply is string
+        && request.resource.data.reply.size() >= 1
+        && request.resource.data.reply.size() <= 1000
+        && request.resource.data.replyAt == request.time
+        && request.resource.data.replySeen == false
+        && request.resource.data.status in ['new', 'progress', 'done']
+        && request.resource.data.statusAt == request.time;
+    }
+
+    // L'auteur du message peut seulement marquer la réponse comme lue.
+    function ownerMarksReplySeen() {
+      return signedIn()
+        && resource.data.uid == request.auth.uid
+        && 'reply' in resource.data
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replySeen'])
+        && request.resource.data.replySeen == true;
+    }
+
     function notBlocked(firstUid, secondUid) {
       return !exists(/databases/$(database)/documents/users/$(firstUid)/blocked/$(secondUid))
         && !exists(/databases/$(database)/documents/users/$(secondUid)/blocked/$(firstUid));
@@ -103,7 +124,7 @@ service cloud.firestore {
       match /notifications/{notificationId} {
         allow read: if owns(uid);
         allow create: if signedIn() && request.auth.uid != uid
-          && request.resource.data.keys().hasOnly(['type', 'actorId', 'actorName', 'postId', 'commentId', 'surface', 'groupId', 'groupName', 'preview', 'read', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['type', 'actorId', 'actorName', 'postId', 'commentId', 'surface', 'groupId', 'groupName', 'preview', 'requestId', 'read', 'createdAt'])
           && request.resource.data.keys().hasAll(['type', 'actorId', 'actorName', 'read', 'createdAt'])
           && request.resource.data.actorId == request.auth.uid
           && request.resource.data.actorName is string
@@ -139,7 +160,14 @@ service cloud.firestore {
               && request.resource.data.groupName.size() <= 40
               && notificationId == 'group_' + request.resource.data.groupId
               && get(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.ownerId == request.auth.uid
-              && uid in get(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.invitedIds));
+              && uid in get(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.invitedIds)
+            || (request.resource.data.type == 'staff'
+              && isAdmin()
+              && request.resource.data.keys().hasOnly(['type', 'actorId', 'actorName', 'requestId', 'read', 'createdAt'])
+              && request.resource.data.requestId is string
+              && notificationId == 'staff_' + request.resource.data.requestId
+              && getAfter(/databases/$(database)/documents/support/$(request.resource.data.requestId)).data.uid == uid
+              && 'reply' in getAfter(/databases/$(database)/documents/support/$(request.resource.data.requestId)).data));
         // Le destinataire marque comme lu ; l'auteur peut retirer sa notification (j'aime annulé, désabonnement).
         allow update: if owns(uid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
@@ -486,7 +514,7 @@ service cloud.firestore {
       }
     }
 
-    // Messages au staff : chacun peut écrire (jamais lire), un message par minute au maximum.
+    // Messages au staff : chacun peut écrire et relire les siens (jamais ceux des autres), un message par minute au maximum.
     match /supportMeta/{uid} {
       allow read, delete: if false;
       allow create: if owns(uid)
@@ -498,10 +526,11 @@ service cloud.firestore {
         && resource.data.lastAt < request.time - duration.value(60, 's');
     }
 
-    // Lecture, statut et suppression réservés aux admins ; personne d'autre ne peut relire ses messages.
+    // Les admins lisent tout, répondent, changent le statut et suppriment ; chaque membre relit seulement ses propres messages.
     match /support/{messageId} {
-      allow read, delete: if isAdmin();
-      allow update: if isAdmin() && onlyStatusChange();
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if isAdmin();
+      allow update: if (isAdmin() && (onlyStatusChange() || validReply())) || ownerMarksReplySeen();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'createdAt'])
         && request.resource.data.uid == request.auth.uid

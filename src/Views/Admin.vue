@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import { deleteItem, getMemberPseudo, setItemStatus, subscribeReports, subscribeSupportMessages } from "../services/adminService";
+import { auth } from "../firebase";
+import { deleteItem, getMemberPseudo, sendReply, setItemStatus, subscribeReports, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const tab = ref("Bug");
@@ -13,6 +14,8 @@ const loading = ref(true);
 const error = ref("");
 const toast = ref("");
 const confirming = ref(false);
+const replyText = ref("");
+const sending = ref(false);
 let unsubscribers = [];
 let toastTimer = 0;
 
@@ -32,10 +35,10 @@ const flash = text => {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.value = ""; }, 2400);
 };
-const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; confirming.value = false; };
+const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; confirming.value = false; replyText.value = ""; };
 const selectTab = next => { tab.value = next; selectFirst(); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
-const pick = item => { selectedKey.value = item.key; confirming.value = false; };
+const pick = item => { selectedKey.value = item.key; confirming.value = false; replyText.value = ""; };
 
 const loadNames = docs => {
   docs.forEach(data => [data.targetOwnerId, data.reporterId].forEach(async uid => {
@@ -55,6 +58,18 @@ const setStatus = async status => {
     await setItemStatus(item.kind, item.id, status);
     flash(status === "done" ? "Marqué comme traité" : "Marqué comme en cours");
   } catch { fail(); }
+};
+
+const reply = async () => {
+  const item = selected.value;
+  const text = replyText.value.trim();
+  if (!item || item.kind !== "staff" || !text || sending.value) return;
+  sending.value = true;
+  try {
+    await sendReply(item.id, text, item.userId, auth.currentUser?.uid);
+    replyText.value = "";
+    flash(`Réponse envoyée à ${item.pseudo}`);
+  } catch { fail(); } finally { sending.value = false; }
 };
 
 const remove = async () => {
@@ -83,10 +98,10 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
   <div class="adm">
     <aside class="adm-side">
       <div class="adm-brand"><span>S</span> SIO/SOCIAL <em>Admin</em></div>
+      <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
       <nav>
         <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ section }} <b v-if="count(section)">{{ count(section) }}</b></button>
       </nav>
-      <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
     </aside>
 
     <main class="adm-main">
@@ -119,8 +134,22 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           </div>
           <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
           <p class="d-text">{{ selected.text }}</p>
+          <div v-if="selected.kind === 'staff'" class="d-reply">
+            <div v-if="selected.reply" class="r-bubble">
+              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes demandes » de {{ selected.pseudo }}</small>
+              <p>{{ selected.reply }}</p>
+            </div>
+            <template v-else>
+              <label class="m-field">Répondre à {{ selected.pseudo }}
+                <textarea v-model="replyText" rows="3" maxlength="1000" placeholder="Écris ta réponse… elle apparaîtra dans l’appli de la personne."></textarea>
+              </label>
+              <div class="r-actions">
+                <button type="button" class="primary" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }}</button>
+              </div>
+              <p class="m-note">La personne verra une pastille rouge sur « Mes demandes » dans ses paramètres. Le message passe en « Traité ».</p>
+            </template>
+          </div>
           <div class="d-links">
-            <a v-if="selected.kind === 'staff' && selected.email" class="r-mail" :href="'mailto:' + selected.email">Répondre par e-mail</a>
             <router-link v-if="selected.userId" class="r-mail" :to="'/profil/' + selected.userId">Voir le profil</router-link>
           </div>
           <div class="d-actions">
@@ -129,7 +158,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <button type="button" class="danger" @click="remove">{{ confirming ? "Confirmer la suppression" : "Supprimer" }}</button>
           </div>
         </section>
-        <section v-else class="adm-detail adm-empty">Sélectionne un message à gauche.</section>
+        <section v-else class="adm-detail adm-empty">Sélectionne un message dans la liste.</section>
       </div>
     </main>
     <div v-if="toast" class="adm-toast" role="status">{{ toast }}</div>
@@ -151,7 +180,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 .adm-side nav .sec-Question .dot { background: #6fa3e0; }
 .adm-side nav .sec-Signalements .dot { background: #f0bd4f; }
 .adm-side nav .sec-Autre .dot { background: #9fd07a; }
-.adm-back { margin-top: auto; color: #9fb8a8; font-size: 12px; text-decoration: none; }
+.adm-back { order: 3; margin-top: auto; color: #9fb8a8; font-size: 12px; text-decoration: none; }
 .adm-main { padding: 26px 30px; }
 .adm-main header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
@@ -179,6 +208,16 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .d-meta { margin: 14px 0 0; color: #7d8b81; font-size: 12px; }
 .d-meta i { color: #4f7a5a; font-style: normal; font-weight: 700; }
 .d-text { margin: 10px 0 0; padding: 14px; border-radius: 6px; background: #f6f9f3; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.d-reply { display: grid; gap: 10px; margin-top: 16px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
+.r-bubble { padding: 12px 14px; border-radius: 8px; background: #eaf5dc; }
+.r-bubble small { color: #5d7a56; font-size: 11px; }
+.r-bubble p { margin: 6px 0 0; color: #23332d; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.m-field { display: grid; gap: 6px; color: #66776c; font-size: 12px; font-weight: 700; }
+.m-field textarea { padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 6px; background: #f8faf7; font: 14px/1.5 'DM Sans', sans-serif; resize: vertical; }
+.m-note { margin: 0; color: #7d8b81; font-size: 12px; line-height: 1.5; }
+.r-actions { display: flex; justify-content: flex-end; }
+.r-actions button { padding: 10px 14px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
+.r-actions button:disabled { opacity: .5; cursor: not-allowed; }
 .d-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
 .r-mail { color: #2f6b4a; font-size: 12px; font-weight: 700; text-decoration: none; }
 .r-mail:hover { text-decoration: underline; }
@@ -189,5 +228,14 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .danger { margin-left: auto; color: #a64e43; background: #fdeeea; }
 .adm-empty { padding: 28px; color: #7d8b81; font-size: 13px; text-align: center; }
 .adm-toast { position: fixed; right: 22px; bottom: 22px; padding: 12px 16px; border-radius: 6px; color: #fff; background: #19382f; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-@media (max-width: 860px) { .adm { grid-template-columns: 1fr; } .adm-grid { grid-template-columns: 1fr; } .adm-side { flex-direction: row; flex-wrap: wrap; align-items: center; } .adm-back { margin: 0 0 0 auto; } .adm-main { padding: 18px 14px; } }
+@media (max-width: 860px) {
+  .adm { grid-template-columns: 1fr; align-content: start; }
+  .adm-grid { grid-template-columns: 1fr; }
+  .adm-side { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; gap: 12px 10px; padding: 14px; }
+  .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; border: 1px solid #3b5b4e; border-radius: 6px; color: #dfe8e1; font-size: 12px; white-space: nowrap; }
+  .adm-side nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .adm-side nav::-webkit-scrollbar { display: none; }
+  .adm-side nav button { flex: 0 0 auto; white-space: nowrap; }
+  .adm-main { padding: 18px 14px; }
+}
 </style>

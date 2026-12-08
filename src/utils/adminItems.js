@@ -41,6 +41,8 @@ export const supportItem = (data, now) => ({
   sortTime: toDate(data.createdAt)?.getTime() || Date.now(),
   status: statusOf(data),
   text: data.message || "",
+  reply: data.reply || "",
+  replyDate: data.reply ? formatAdminDate(data.replyAt, now) : "",
 });
 
 // `names` : pseudos déjà connus ({ [uid]: pseudo }) du signalé et de la personne qui signale.

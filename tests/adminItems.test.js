@@ -55,3 +55,10 @@ test("le compteur ne compte que les nouveaux d'une section", () => {
   assert.equal(countNew(items, "Autre"), 1);
   assert.equal(countNew(items, "Question"), 0);
 });
+
+test("la réponse du staff est reprise dans le message", () => {
+  const item = supportItem({ id: "a", category: "question", reply: "Voilà la réponse.", replyAt: new Date(2026, 5, 10, 9, 5) }, now);
+  assert.equal(item.reply, "Voilà la réponse.");
+  assert.equal(item.replyDate, "Aujourd’hui, 09:05");
+  assert.equal(supportItem({ id: "b", category: "bug" }, now).reply, "");
+});

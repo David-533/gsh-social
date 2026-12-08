@@ -16,7 +16,7 @@ const open = ref(false);
 const now = ref(Date.now());
 let timer;
 
-const ICONS = { like: "♥", comment: "💬", follow: "＋", group: "◎" };
+const ICONS = { like: "♥", comment: "💬", follow: "＋", group: "◎", staff: "✉" };
 const fresh = computed(() => props.items.filter(item => !item.read));
 const older = computed(() => props.items.filter(item => item.read));
 const badgeLabel = computed(() => (props.unreadCount > 99 ? "99+" : String(props.unreadCount)));
@@ -118,6 +118,7 @@ watch(() => route.fullPath, close);
 .notif-ico[data-t="comment"] { background: #e3eefb; }
 .notif-ico[data-t="follow"] { color: #1f5a45; background: #dff1e7; font-size: 18px; }
 .notif-ico[data-t="group"] { color: #8a5a00; background: #fbefd2; }
+.notif-ico[data-t="staff"] { color: #19382f; background: #c9ef74; }
 .notif-txt { display: grid; min-width: 0; flex: 1; gap: 3px; }
 .notif-line { font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .notif-txt small { color: #7d8b81; font-size: 11.5px; }

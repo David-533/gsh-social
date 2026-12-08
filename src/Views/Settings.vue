@@ -1,13 +1,14 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { signOut } from "firebase/auth";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { auth } from "../firebase";
 import { subscribeUserProfile, updateProfileVisibility } from "../services/socialService";
 import { useUserStore } from "../stores/userStore";
 import { setTheme, theme } from "../utils/theme";
 import ContactStaffDialog from "../components/ContactStaffDialog.vue";
-import { sendSupportMessage } from "../services/supportService";
+import MyRequestsDialog from "../components/MyRequestsDialog.vue";
+import { sendSupportMessage, subscribeMyRequests } from "../services/supportService";
 import { checkIsAdmin } from "../services/adminService";
 import { clearLocalAccountData, deleteAccount } from "../services/accountService";
 
@@ -25,6 +26,17 @@ const isSaving = ref(false);
 const errorMessage = ref("");
 const successMessage = ref("");
 let unsubscribe;
+let unsubscribeRequests;
+const requests = ref([]);
+const requestsOpen = ref(false);
+// Venu de la cloche (?requests=1) : on ouvre directement « Mes demandes ».
+const route = useRoute();
+const openRequestsFromQuery = () => {
+  if (!route.query.requests) return;
+  requestsOpen.value = true;
+  router.replace({ path: route.path, query: { ...route.query, requests: undefined } });
+};
+const unseenReplies = computed(() => requests.value.filter(item => item.reply && item.replySeen === false).length);
 const contactOpen = ref(false);
 const sendToStaff = payload => sendSupportMessage({ ...payload, pseudo: userStore.user?.pseudo });
 const deleteOpen = ref(false);
@@ -63,6 +75,8 @@ async function removeAccount() {
 }
 
 onMounted(() => {
+  openRequestsFromQuery();
+  unsubscribeRequests = subscribeMyRequests(userStore.user.uid, list => { requests.value = list; }, () => {});
   unsubscribe = subscribeUserProfile(userStore.user.uid, value => {
     profile.value = value;
     if (!value) errorMessage.value = "Profil introuvable.";
@@ -72,7 +86,7 @@ onMounted(() => {
   });
 });
 
-onUnmounted(() => unsubscribe?.());
+onUnmounted(() => { unsubscribe?.(); unsubscribeRequests?.(); });
 
 async function changeVisibility(event) {
   const nextPublic = !event.target.checked;
@@ -180,8 +194,12 @@ async function logout() {
     <section class="settings-section" aria-labelledby="help-heading">
       <div class="section-heading"><h2 id="help-heading">Aide</h2></div>
       <div class="setting-row">
-        <div class="setting-copy"><strong>Contacter le staff</strong><p>Un bug, une question ou un contenu à signaler ? Écris-nous, le staff te répond par e-mail.</p></div>
+        <div class="setting-copy"><strong>Contacter le staff</strong><p>Un bug, une question ou un contenu à signaler ? Écris-nous, le staff te répond ici ou par e-mail.</p></div>
         <button class="action-link" type="button" @click="contactOpen = true">Écrire</button>
+      </div>
+      <div v-if="requests.length" class="setting-row">
+        <div class="setting-copy"><strong>Mes demandes <span v-if="unseenReplies" class="req-badge" :aria-label="`${unseenReplies} réponse(s) non lue(s)`">{{ unseenReplies }}</span></strong><p>Tes messages au staff et leurs réponses.</p></div>
+        <button class="action-link" type="button" @click="requestsOpen = true">Voir</button>
       </div>
       <div class="setting-row">
         <div class="setting-copy"><strong>Revoir le guide</strong><p>Un petit tour de l’application pour retrouver où se trouve chaque chose.</p></div>
@@ -208,6 +226,7 @@ async function logout() {
       </div>
     </section>
     <ContactStaffDialog v-if="contactOpen" :send="sendToStaff" @close="contactOpen = false" />
+    <MyRequestsDialog v-if="requestsOpen" :requests="requests" @close="requestsOpen = false" />
   </main>
 </template>
 
@@ -238,6 +257,7 @@ async function logout() {
 .delete-form input { height: 38px; padding: 0 10px; border: 1px solid #dfe6dc; border-radius: 4px; font: 13px 'DM Sans', sans-serif; box-sizing: border-box; }
 .delete-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .action-link:disabled, .logout-action:disabled { opacity: .55; cursor: wait; }
+.req-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 6px; border-radius: 10px; color: #fff; background: #d0594a; font-size: 11px; font-weight: 700; line-height: 1.4; text-align: center; vertical-align: 1px; }
 .notice { margin: 0; padding: 12px; border-radius: 4px; font-size: 12px; line-height: 1.5; }
 .notice-error { color: #9c4037; background: #fff1ed; }
 .notice-success { color: #315d49; background: #edf4e5; }
