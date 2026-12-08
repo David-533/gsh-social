@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Tue, 08 Dec 2026 14:18:26 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 15:01:47 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,27 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Le film Pokémon Wild Card montre une bande annonce étonnante</title>
+		<link>https://www.journaldugeek.com/2026/12/08/le-film-pokemon-wild-card-montre-une-bande-annonce-etonnante/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/le-film-pokemon-wild-card-montre-une-bande-annonce-etonnante/#respond</comments>
+		
+		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 15:30:33 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Pokémon]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662443</guid>
+
+					<description><![CDATA[Les fans du jeu de cartes Pokémon auront bientôt droit à leur propre film, dès l'été 2027 au Japon.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" type="image/jpeg" length="226167" />
+	</item>
+		<item>
 		<title>Ce message vocal piégé suffisait pour pirater les utilisateurs de Telegram&#160;: voici la seule façon de vous protéger</title>
 		<link>https://www.journaldugeek.com/2026/12/08/ce-message-vocal-piege-suffisait-pour-pirater-les-utilisateurs-de-telegram-voici-la-seule-facon-de-vous-proteger/</link>
 					<comments>https://www.journaldugeek.com/2026/12/08/ce-message-vocal-piege-suffisait-pour-pirater-les-utilisateurs-de-telegram-voici-la-seule-facon-de-vous-proteger/#respond</comments>
@@ -689,32 +710,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/cricut-maker-5-15-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/cricut-maker-5-15-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/cricut-maker-5-15-1280x853.jpg" type="image/jpeg" length="947360" />
-	</item>
-		<item>
-		<title>Comment ces caisses reconnaissent vos articles sans scanner le code-barres&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/07/comment-ces-caisses-reconnaissent-vos-articles-sans-scanner-le-code-barres/</link>
-					<comments>https://www.journaldugeek.com/2026/12/07/comment-ces-caisses-reconnaissent-vos-articles-sans-scanner-le-code-barres/#respond</comments>
-		
-		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 17:08:59 +0000</pubDate>
-				<category><![CDATA[Conso]]></category>
-		<category><![CDATA[caisse automatique]]></category>
-		<category><![CDATA[commerce]]></category>
-		<category><![CDATA[Inditex]]></category>
-		<category><![CDATA[RFID]]></category>
-		<category><![CDATA[technologie]]></category>
-		<category><![CDATA[Zara]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50661688</guid>
-
-					<description><![CDATA[Chez Zara comme d'autres (Decathlon, Uniqlo, etc.), il suffit de déposer ses vêtements dans un bac pour que la caisse automatique les reconnaisse tous en même temps, sans scanner un seul code-barres. Cette technologie s'appelle la RFID, et le groupe Inditex l'a déployée dans ses magasins il y a déjà dix ans.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/zara-caisse-automatique-rfid-sans-code-barres-1280x853.jpg" type="image/jpeg" length="259359" />
 	</item>
 	</channel>
 </rss>
