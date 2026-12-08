@@ -6,7 +6,7 @@ import { markReplySeen } from "../services/supportService";
 const props = defineProps({ requests: { type: Array, required: true } });
 const emit = defineEmits(["close"]);
 
-const CATEGORIES = { bug: "Bug", question: "Question", report: "Signalement", other: "Autre" };
+const CATEGORIES = { bug: "Bug", question: "Question", report: "Souci avec quelqu’un", other: "Autre" };
 const date = value => {
   const d = value?.toDate ? value.toDate() : null;
   return d ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "À l’instant";
