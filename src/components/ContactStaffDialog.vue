@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { auth } from "../firebase";
 import { searchUsers } from "../services/socialService";
+import { SUPPORT_SCREENSHOTS_MAX, uploadScreenshot } from "../services/supportService";
 import { DEFAULT_PROFILE_PHOTO } from "../stores/userStore";
 
 // `send` : fonction asynchrone fournie par la page ({ category, message }) ; elle lève une erreur en cas d'échec.
@@ -19,6 +20,20 @@ const CATEGORIES = [
 const category = ref("question");
 const message = ref("");
 const aboutPseudo = ref("");
+// Captures d'écran (facultatives) : aperçu local, envoyées seulement quand on clique sur « Envoyer ».
+const shots = ref([]);
+const shotError = ref("");
+const addShots = event => {
+  shotError.value = "";
+  for (const file of Array.from(event.target.files || [])) {
+    if (shots.value.length >= SUPPORT_SCREENSHOTS_MAX) { shotError.value = `${SUPPORT_SCREENSHOTS_MAX} captures au maximum.`; break; }
+    if (!file.type.startsWith("image/")) { shotError.value = "Choisis une image."; continue; }
+    if (file.size > 15 * 1024 * 1024) { shotError.value = "Cette image est trop lourde (15 Mo maximum)."; continue; }
+    shots.value.push({ file, preview: URL.createObjectURL(file) });
+  }
+  event.target.value = "";
+};
+const removeShot = index => { URL.revokeObjectURL(shots.value[index].preview); shots.value.splice(index, 1); shotError.value = ""; };
 // Personne concernée : on tape les premières lettres, on voit les pseudos correspondants, on choisit le bon.
 const picked = ref(null);
 const suggestions = ref([]);
@@ -56,14 +71,16 @@ const canSend = computed(() => message.value.trim().length >= 10 && !busy.value 
 
 const onKey = event => { if (event.key === "Escape" && !busy.value) emit("close"); };
 onMounted(() => document.addEventListener("keydown", onKey));
-onBeforeUnmount(() => { document.removeEventListener("keydown", onKey); clearTimeout(searchTimer); });
+onBeforeUnmount(() => { document.removeEventListener("keydown", onKey); clearTimeout(searchTimer); shots.value.forEach(shot => URL.revokeObjectURL(shot.preview)); });
 
 async function submit() {
   if (!canSend.value) return;
   busy.value = true;
   errorMessage.value = "";
   try {
-    await props.send({ category: category.value, message: message.value.trim(), aboutPseudo: category.value === "report" ? aboutPseudo.value.trim() : "" });
+    const screenshots = [];
+    for (const shot of shots.value) screenshots.push(await uploadScreenshot(shot.file));
+    await props.send({ category: category.value, message: message.value.trim(), aboutPseudo: category.value === "report" ? aboutPseudo.value.trim() : "", screenshots });
     sent.value = true;
   } catch (error) {
     errorMessage.value = error?.message || "Impossible d’envoyer ton message. Réessaie dans un instant.";
@@ -99,7 +116,7 @@ async function submit() {
               <small>{{ item.hint }}</small>
             </label>
           </fieldset>
-          <p v-if="category === 'report'" class="contact-tip" role="note">Pour signaler une <strong>publication</strong> ou un <strong>profil</strong>, utilise le bouton « Signaler » directement dessus : le staff voit alors exactement le contenu. Ici, explique-nous ce qui s’est passé (qui, où, quand).</p>
+          <p v-if="category === 'report'" class="contact-tip" role="note">Tu n’as rien à prouver : raconte-nous ce qui s’est passé (qui, où, quand), on est là pour t’écouter. Pour signaler une <strong>publication</strong> ou un <strong>profil</strong>, tu peux aussi utiliser le bouton « Signaler » directement dessus : le staff voit alors exactement le contenu.</p>
           <div v-if="category === 'report'" class="contact-field contact-who">
             <label for="contact-about">Pseudo de la personne concernée</label>
             <input id="contact-about" v-model="aboutPseudo" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tape les premières lettres de son pseudo" :disabled="busy" />
@@ -120,6 +137,21 @@ async function submit() {
             <textarea v-model="message" :maxlength="MESSAGE_MAX" rows="6" placeholder="Décris ce qui se passe, avec le plus de détails possible…" :disabled="busy"></textarea>
             <span class="contact-count" :class="{ low: remaining < 100 }">{{ remaining }} caractères restants</span>
           </label>
+          <div class="contact-shots">
+            <span class="contact-shots-title">Ajouter une capture d’écran (si tu en as)</span>
+            <p class="contact-who-note">Une capture nous aide à mieux comprendre et à t’aider plus vite. Ne montre que ce qui est nécessaire et cache les informations privées.</p>
+            <ul v-if="shots.length" class="contact-shots-list">
+              <li v-for="(shot, index) in shots" :key="shot.preview">
+                <img :src="shot.preview" alt="Capture d’écran ajoutée" />
+                <button type="button" aria-label="Retirer cette capture" :disabled="busy" @click="removeShot(index)">×</button>
+              </li>
+            </ul>
+            <label v-if="shots.length < SUPPORT_SCREENSHOTS_MAX" class="contact-shots-add" :class="{ disabled: busy }">
+              <input type="file" accept="image/*" multiple :disabled="busy" @change="addShots" />
+              + Ajouter une capture ({{ shots.length }}/{{ SUPPORT_SCREENSHOTS_MAX }})
+            </label>
+            <p v-if="shotError" class="contact-error" role="alert">{{ shotError }}</p>
+          </div>
           <p class="contact-hint">Ton pseudo et ton adresse e-mail sont joints au message pour qu’on puisse te répondre.</p>
           <p v-if="errorMessage" class="contact-error" role="alert">{{ errorMessage }}</p>
         </div>
@@ -151,6 +183,15 @@ async function submit() {
 .contact-field { display: grid; gap: 6px; color: #66776c; font-size: 12px; font-weight: 700; }
 .contact-field input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #dfe6dc; border-radius: 6px; color: #23332d; background: #f8faf7; font: 14px 'DM Sans', sans-serif; }
 .contact-field input:focus { outline: none; border-color: #4b826d; background: #fff; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
+.contact-shots { display: grid; gap: 8px; }
+.contact-shots-title { color: #66776c; font-size: 12px; font-weight: 700; }
+.contact-shots-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.contact-shots-list li { position: relative; width: 84px; height: 84px; }
+.contact-shots-list img { width: 100%; height: 100%; border: 1px solid #dfe6dc; border-radius: 6px; object-fit: cover; }
+.contact-shots-list button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border: 0; border-radius: 50%; color: #fff; background: #4f5f56; font-size: 15px; line-height: 1; cursor: pointer; }
+.contact-shots-add { justify-self: start; padding: 9px 12px; border: 1px dashed #b7c9b3; border-radius: 6px; color: #2f6b4a; background: #f8faf7; font-size: 12px; font-weight: 700; cursor: pointer; }
+.contact-shots-add.disabled { opacity: .5; cursor: not-allowed; }
+.contact-shots-add input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .contact-who { position: relative; }
 .contact-who label { color: #66776c; font-size: 12px; font-weight: 700; }
 .contact-who-note { margin: 0; color: #7d8b81; font-size: 12px; font-weight: 500; }

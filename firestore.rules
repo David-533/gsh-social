@@ -604,7 +604,12 @@ service cloud.firestore {
       allow delete: if isAdmin();
       allow update: if (isAdmin() && (onlyStatusChange() || validReply())) || ownerMarksReplySeen();
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'aboutPseudo', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'aboutPseudo', 'screenshots', 'createdAt'])
+        && request.resource.data.get('screenshots', []) is list
+        && request.resource.data.get('screenshots', []).size() <= 3
+        && (request.resource.data.get('screenshots', []).size() < 1 || (request.resource.data.screenshots[0] is string && request.resource.data.screenshots[0].size() <= 400 && request.resource.data.screenshots[0].matches('https://res[.]cloudinary[.]com/g1ofn5yt/image/upload/.*')))
+        && (request.resource.data.get('screenshots', []).size() < 2 || (request.resource.data.screenshots[1] is string && request.resource.data.screenshots[1].size() <= 400 && request.resource.data.screenshots[1].matches('https://res[.]cloudinary[.]com/g1ofn5yt/image/upload/.*')))
+        && (request.resource.data.get('screenshots', []).size() < 3 || (request.resource.data.screenshots[2] is string && request.resource.data.screenshots[2].size() <= 400 && request.resource.data.screenshots[2].matches('https://res[.]cloudinary[.]com/g1ofn5yt/image/upload/.*')))
         && request.resource.data.get('aboutPseudo', '') is string
         && request.resource.data.get('aboutPseudo', '').size() <= 40
         && request.resource.data.uid == request.auth.uid

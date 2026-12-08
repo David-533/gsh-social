@@ -1,5 +1,7 @@
 import { collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, updateDoc, where, writeBatch } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import { compressImage } from "../utils/imageCompression";
+import { uploadToCloudinary } from "./cloudinary";
 
 export const SUPPORT_MESSAGE_MIN = 10;
 export const SUPPORT_MESSAGE_MAX = 1000;
@@ -7,7 +9,19 @@ export const SUPPORT_CATEGORIES = ["bug", "question", "report", "other"];
 
 // Envoie un message au staff. Le délai minimum entre deux messages (15 s) est imposé par les règles
 // Firestore via le document `supportMeta/{uid}`, écrit dans le même lot que le message.
-export const sendSupportMessage = async ({ category, message, pseudo, aboutPseudo = "" }) => {
+export const SUPPORT_SCREENSHOTS_MAX = 3;
+
+// Capture d'écran envoyée à Cloudinary (jamais enregistrée dans Firestore : seul le lien https l'est).
+export const uploadScreenshot = async file => {
+  try {
+    const image = await compressImage(file, 1600, 1500000, 0.85);
+    return await uploadToCloudinary(image, "image");
+  } catch {
+    throw new Error("Impossible d’envoyer une capture d’écran. Vérifie ta connexion ou retire-la.");
+  }
+};
+
+export const sendSupportMessage = async ({ category, message, pseudo, aboutPseudo = "", screenshots = [] }) => {
   const user = auth.currentUser;
   if (!user) throw new Error("Reconnecte-toi pour contacter le staff.");
   const text = String(message || "").trim();
@@ -22,6 +36,7 @@ export const sendSupportMessage = async ({ category, message, pseudo, aboutPseud
     email: String(user.email || "").slice(0, 254),
     category,
     message: text,
+    ...(screenshots.length ? { screenshots: screenshots.slice(0, SUPPORT_SCREENSHOTS_MAX) } : {}),
     ...(String(aboutPseudo || "").trim() ? { aboutPseudo: String(aboutPseudo).trim().slice(0, 40) } : {}),
     createdAt: serverTimestamp(),
   });

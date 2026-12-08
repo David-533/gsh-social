@@ -42,6 +42,7 @@ export const supportItem = (data, now) => ({
   status: statusOf(data),
   text: data.message || "",
   aboutPseudo: data.aboutPseudo || "",
+  screenshots: Array.isArray(data.screenshots) ? data.screenshots.filter(url => typeof url === "string").slice(0, 3) : [],
   reply: data.reply || "",
   replyDate: data.reply ? formatAdminDate(data.replyAt, now) : "",
 });

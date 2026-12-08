@@ -128,12 +128,12 @@ const logDecision = (uid, kind, reason, itemKey, adminId) => addDoc(collection(d
 });
 
 const sanctionMessage = (kind, duration, reason) => {
-  if (kind === "warn") return `Avertissement du staff : ${reason}
-Merci de respecter les règles du cercle pour que chacun s’y sente bien.`;
-  if (kind === "suspend") return `Ton compte est suspendu pendant ${duration}. Motif : ${reason}
-Pendant ce temps, tu peux lire l’appli mais pas publier, commenter ni écrire. Tu peux écrire au staff depuis Paramètres, Aide.`;
-  return `Ton compte a été banni. Motif : ${reason}
-Tu peux lire l’appli mais plus publier, commenter ni écrire. Si tu penses qu’il y a une erreur, écris au staff depuis Paramètres, Aide.`;
+  if (kind === "warn") return `Le staff t’écrit au sujet d’un comportement qui nous a été signalé : ${reason}
+Nous comptons sur toi pour que le cercle reste agréable pour chacun. Si tu penses qu’il y a un malentendu ou si tu veux en parler, écris-nous depuis Paramètres, Aide : nous t’écouterons.`;
+  if (kind === "suspend") return `Nous avons dû suspendre ton compte pendant ${duration}. Motif : ${reason}
+Pendant ce temps, tu peux lire l’appli mais pas publier, commenter ni écrire. Tu peux nous écrire depuis Paramètres, Aide si tu veux en parler : nous t’écouterons.`;
+  return `Nous avons dû bannir ton compte. Motif : ${reason}
+Tu peux lire l’appli mais plus publier, commenter ni écrire. Si tu penses qu’il y a une erreur, écris-nous depuis Paramètres, Aide : nous réexaminerons ta situation.`;
 };
 
 // kind : "dismiss" (classer sans suite), "warn" (avertir), "suspend" (suspendre, avec `duration`), "ban" (bannir).

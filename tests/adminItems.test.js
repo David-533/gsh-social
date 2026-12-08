@@ -82,3 +82,10 @@ test("le pseudo de la personne concernée est repris dans le message", () => {
   assert.equal(supportItem({ id: "a", category: "report", aboutPseudo: "Karim" }, now).aboutPseudo, "Karim");
   assert.equal(supportItem({ id: "b", category: "report" }, now).aboutPseudo, "");
 });
+
+test("les captures d'écran jointes sont reprises (3 au maximum, liens seulement)", () => {
+  const urls = ["https://res.cloudinary.com/x/a.jpg", "https://res.cloudinary.com/x/b.jpg", "https://res.cloudinary.com/x/c.jpg", "https://res.cloudinary.com/x/d.jpg"];
+  assert.equal(supportItem({ id: "a", category: "bug", screenshots: urls }, now).screenshots.length, 3);
+  assert.deepEqual(supportItem({ id: "b", category: "bug" }, now).screenshots, []);
+  assert.deepEqual(supportItem({ id: "c", category: "bug", screenshots: [42, null] }, now).screenshots, []);
+});

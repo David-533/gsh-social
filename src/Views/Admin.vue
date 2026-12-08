@@ -78,8 +78,9 @@ const reply = async () => {
 const drafts = reactive({ reporter: "", target: "", extra: "" });
 const sendingTo = ref("");
 const showExtra = ref(false);
-const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci pour ton signalement. Nous l’avons examiné et nous avons traité la situation. Merci de nous aider à garder le cercle agréable pour tout le monde.`;
-const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Après examen, nous te rappelons que le cercle doit rester un espace respectueux. Si tu as une question, écris-nous depuis Paramètres, Aide.`;
+const zoomShot = ref("");
+const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci d’avoir pris le temps de nous écrire : ça nous aide à garder le cercle agréable pour tout le monde. Nous avons regardé la situation et nous avons agi. Si ça continue, ou si tu as besoin d’en parler, écris-nous, on est là pour t’écouter.`;
+const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, nous t’écrivons car un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Nous voulons que le cercle reste un endroit agréable pour tout le monde, et nous comptons sur toi pour ça. Si tu penses qu’il y a un malentendu ou si tu veux en parler, écris-nous depuis Paramètres, Aide : nous t’écouterons.`;
 watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.targetName], () => {
   const item = selected.value;
   drafts.extra = "";
@@ -251,6 +252,9 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           </div>
           <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
           <p class="d-text">{{ selected.text }}</p>
+          <ul v-if="selected.screenshots.length" class="d-shots" aria-label="Captures d’écran jointes">
+            <li v-for="(url, index) in selected.screenshots" :key="url"><button type="button" @click="zoomShot = url"><img :src="url" :alt="'Capture d’écran ' + (index + 1)" loading="lazy" /></button></li>
+          </ul>
           <div class="d-links">
             <button v-if="selected.kind === 'report' && selected.targetType === 'post'" type="button" class="r-mail r-btn" @click="openPost(selected)">Voir la publication signalée</button>
             <router-link v-if="selected.userId" class="r-mail" :to="'/profil/' + selected.userId">{{ selected.kind === "report" ? "Voir le profil du signalé" : "Voir le profil" }}</router-link>
@@ -342,6 +346,10 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         <div class="m-actions"><button type="button" class="ghost" @click="modal = null">Annuler</button><button type="submit" :class="modal === 'ban' ? 'danger-solid' : 'primary'" :disabled="reason.trim().length < 5 || busyModal">{{ busyModal ? "Envoi…" : "Confirmer" }}</button></div>
       </form>
     </div>
+    <div v-if="zoomShot" class="adm-backdrop adm-zoom" @click="zoomShot = ''">
+      <img :src="zoomShot" alt="Capture d’écran en grand" />
+      <a :href="zoomShot" target="_blank" rel="noopener noreferrer" @click.stop>Ouvrir dans un nouvel onglet</a>
+    </div>
     <div v-if="toast" class="adm-toast" role="status">{{ toast }}</div>
   </div>
 </template>
@@ -389,6 +397,12 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .d-meta { margin: 14px 0 0; color: #7d8b81; font-size: 12px; }
 .d-meta i { color: #4f7a5a; font-style: normal; font-weight: 700; }
 .d-text { margin: 10px 0 0; padding: 14px; border-radius: 6px; background: #f6f9f3; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.d-shots { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.d-shots button { display: block; width: 96px; height: 96px; padding: 0; border: 1px solid #dfe6dc; border-radius: 6px; overflow: hidden; background: #f3f6f1; cursor: zoom-in; }
+.d-shots img { width: 100%; height: 100%; object-fit: cover; }
+.adm-zoom { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: zoom-out; }
+.adm-zoom img { max-width: min(96vw, 900px); max-height: 82svh; border-radius: 8px; object-fit: contain; background: #fff; }
+.adm-zoom a { color: #dfe8e1; font-size: 13px; }
 .d-block { display: grid; gap: 10px; margin-top: 18px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
 .d-section { margin: 0; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; }
 .d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
