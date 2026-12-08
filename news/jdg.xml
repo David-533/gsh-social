@@ -22,6 +22,33 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Jensen Huang reconnaît que des puces sont passées en Chine illégalement, le scandale NVIDIA s&#8217;aggrave, l&#8217;action perd 46&#160;%</title>
+		<link>https://www.journaldugeek.com/2026/12/08/jensen-huang-reconnait-que-des-puces-sont-passees-en-chine-illegalement-le-scandale-nvidia-saggrave-laction-perd-46/</link>
+					<comments>https://www.journaldugeek.com/2026/12/08/jensen-huang-reconnait-que-des-puces-sont-passees-en-chine-illegalement-le-scandale-nvidia-saggrave-laction-perd-46/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 18:16:07 +0000</pubDate>
+				<category><![CDATA[Business]]></category>
+		<category><![CDATA[Hardware]]></category>
+		<category><![CDATA[bourse]]></category>
+		<category><![CDATA[Chine]]></category>
+		<category><![CDATA[Congrès américain]]></category>
+		<category><![CDATA[Jensen Huang]]></category>
+		<category><![CDATA[Nvidia]]></category>
+		<category><![CDATA[puces IA]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662540</guid>
+
+					<description><![CDATA[Six semaines après les premières révélations du New York Times, l'affaire Jensen Huang pèse de plus en plus sur Nvidia. Le PDG a reconnu devant le Sénat américain que des puces Nvidia passaient en Chine en contrebande. Le groupe n'a pas pu publier son rapport trimestriel à temps, et un actionnaire attaque son conseil d'administration en justice !]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/affaire-nvidia-jensen-huang-audition-congres-puce-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/affaire-nvidia-jensen-huang-audition-congres-puce-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/affaire-nvidia-jensen-huang-audition-congres-puce-1280x853.jpg" type="image/jpeg" length="592039" />
+	</item>
+		<item>
 		<title>Canva officialise Cora, son IA gratuite, et encore plus intelligente</title>
 		<link>https://www.journaldugeek.com/2026/12/08/canva-officialise-cora-son-ia-gratuite-et-encore-plus-intelligente/</link>
 					<comments>https://www.journaldugeek.com/2026/12/08/canva-officialise-cora-son-ia-gratuite-et-encore-plus-intelligente/#respond</comments>
@@ -687,29 +714,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/tunnel-train-sous-alpes-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/tunnel-train-sous-alpes-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/tunnel-train-sous-alpes-1280x853.jpg" type="image/jpeg" length="254626" />
-	</item>
-		<item>
-		<title>Voici comment Google Chrome va forcer tous les sites web à renforcer leur sécurité</title>
-		<link>https://www.journaldugeek.com/2026/12/07/voici-comment-google-chrome-va-forcer-tous-les-sites-web-a-renforcer-leur-securite/</link>
-					<comments>https://www.journaldugeek.com/2026/12/07/voici-comment-google-chrome-va-forcer-tous-les-sites-web-a-renforcer-leur-securite/#respond</comments>
-		
-		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 20:01:59 +0000</pubDate>
-				<category><![CDATA[Sécurité]]></category>
-		<category><![CDATA[chiffrement]]></category>
-		<category><![CDATA[Google Chrome]]></category>
-		<category><![CDATA[HTTPS]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662347</guid>
-
-					<description><![CDATA[Google Chrome va prendre une mesure radicale après l'annonce de la NSA sur le chiffrement.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/03/google-chrome-extension-vpn-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/03/google-chrome-extension-vpn-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/03/google-chrome-extension-vpn-1280x853.jpg" type="image/jpeg" length="387698" />
 	</item>
 	</channel>
 </rss>
