@@ -8,10 +8,15 @@ import { useUserStore } from "../stores/userStore";
 import { setTheme, theme } from "../utils/theme";
 import ContactStaffDialog from "../components/ContactStaffDialog.vue";
 import { sendSupportMessage } from "../services/supportService";
+import { checkIsAdmin } from "../services/adminService";
 import { clearLocalAccountData, deleteAccount } from "../services/accountService";
 
 // Relance le guide du premier lancement (affiché par SocialLayout).
 const startGuide = () => window.dispatchEvent(new CustomEvent("guide:start"));
+
+// Le lien n'apparaît que pour les admins ; les règles Firestore restent la vraie protection.
+const isAdmin = ref(false);
+onMounted(async () => { isAdmin.value = await checkIsAdmin(auth.currentUser?.uid); });
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -181,6 +186,10 @@ async function logout() {
       <div class="setting-row">
         <div class="setting-copy"><strong>Revoir le guide</strong><p>Un petit tour de l’application pour retrouver où se trouve chaque chose.</p></div>
         <button class="action-link" type="button" @click="startGuide">Revoir</button>
+      </div>
+      <div v-if="isAdmin" class="setting-row">
+        <div class="setting-copy"><strong>Espace admin</strong><p>Messages du staff et signalements des membres.</p></div>
+        <button class="action-link" type="button" @click="router.push('/admin')">Ouvrir</button>
       </div>
     </section>
 

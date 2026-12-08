@@ -1,0 +1,68 @@
+// Mise en forme des messages du staff et des signalements pour l'espace admin.
+
+export const SECTIONS = ["Bug", "Question", "Signalements", "Autre"];
+export const STATUS_LABELS = { new: "Nouveau", progress: "En cours", done: "Traité" };
+
+const CATEGORY_SECTIONS = { bug: "Bug", question: "Question", report: "Signalements", other: "Autre" };
+const CATEGORY_LABELS = { bug: "Bug", question: "Question", report: "Signalement", other: "Autre" };
+const REASON_LABELS = {
+  spam: "spam",
+  harcelement: "harcèlement",
+  inapproprie: "contenu inapproprié",
+  usurpation: "usurpation d’identité",
+  autre: "autre",
+};
+
+// Un document sans statut est « nouveau » (les messages sont créés sans statut, l'admin l'ajoute).
+const statusOf = data => (STATUS_LABELS[data.status] ? data.status : "new");
+const toDate = value => (value?.toDate ? value.toDate() : value instanceof Date ? value : null);
+
+export const formatAdminDate = (value, now = new Date()) => {
+  const date = toDate(value);
+  if (!date) return "À l’instant";
+  const time = date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const startOfDay = day => new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+  const diffDays = Math.round((startOfDay(now) - startOfDay(date)) / 86400000);
+  if (diffDays === 0) return `Aujourd’hui, ${time}`;
+  if (diffDays === 1) return `Hier, ${time}`;
+  return `${date.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}, ${time}`;
+};
+
+export const supportItem = (data, now) => ({
+  key: `staff:${data.id}`,
+  kind: "staff",
+  id: data.id,
+  section: CATEGORY_SECTIONS[data.category] || "Autre",
+  category: CATEGORY_LABELS[data.category] || "Autre",
+  pseudo: data.pseudo || "Membre",
+  email: data.email || "",
+  userId: data.uid || "",
+  date: formatAdminDate(data.createdAt, now),
+  sortTime: toDate(data.createdAt)?.getTime() || Date.now(),
+  status: statusOf(data),
+  text: data.message || "",
+});
+
+// `names` : pseudos déjà connus ({ [uid]: pseudo }) du signalé et de la personne qui signale.
+export const reportItem = (data, names = {}, now) => {
+  const target = names[data.targetOwnerId] || "un membre";
+  const reporter = names[data.reporterId] || "un membre";
+  const reason = REASON_LABELS[data.reason] || "autre";
+  const details = (data.details || "").trim();
+  return {
+    key: `report:${data.id}`,
+    kind: "report",
+    id: data.id,
+    section: "Signalements",
+    category: data.targetType === "post" ? "Publication" : "Profil",
+    pseudo: `Signalé : ${target}`,
+    email: `Signalé par ${reporter}`,
+    userId: data.targetOwnerId || "",
+    date: formatAdminDate(data.createdAt, now),
+    sortTime: toDate(data.createdAt)?.getTime() || Date.now(),
+    status: statusOf(data),
+    text: `Motif : ${reason}.${details ? ` Précisions : « ${details} »` : ""}`,
+  };
+};
+
+export const countNew = (items, section) => items.filter(item => item.section === section && item.status === "new").length;

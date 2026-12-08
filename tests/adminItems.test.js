@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { countNew, formatAdminDate, reportItem, supportItem } from "../src/utils/adminItems.js";
+
+const now = new Date(2026, 5, 10, 15, 0);
+
+test("un message du staff est classé selon son sujet", () => {
+  assert.equal(supportItem({ id: "a", category: "bug", message: "x" }, now).section, "Bug");
+  assert.equal(supportItem({ id: "a", category: "question" }, now).section, "Question");
+  assert.equal(supportItem({ id: "a", category: "report" }, now).section, "Signalements");
+  assert.equal(supportItem({ id: "a", category: "other" }, now).section, "Autre");
+  assert.equal(supportItem({ id: "a", category: "inconnu" }, now).section, "Autre");
+});
+
+test("un document sans statut est nouveau", () => {
+  assert.equal(supportItem({ id: "a", category: "bug" }, now).status, "new");
+  assert.equal(supportItem({ id: "a", category: "bug", status: "done" }, now).status, "done");
+  assert.equal(supportItem({ id: "a", category: "bug", status: "n'importe quoi" }, now).status, "new");
+});
+
+test("un signalement montre le signalé, qui signale et le motif", () => {
+  const item = reportItem(
+    { id: "r", targetType: "post", targetOwnerId: "u1", reporterId: "u2", reason: "inapproprie", details: "Insultes" },
+    { u1: "Karim", u2: "Inès" },
+    now,
+  );
+  assert.equal(item.section, "Signalements");
+  assert.equal(item.category, "Publication");
+  assert.equal(item.pseudo, "Signalé : Karim");
+  assert.equal(item.email, "Signalé par Inès");
+  assert.equal(item.text, "Motif : contenu inapproprié. Précisions : « Insultes »");
+  assert.equal(item.userId, "u1");
+});
+
+test("un signalement sans pseudo connu ni précisions reste lisible", () => {
+  const item = reportItem({ id: "r", targetType: "profile", targetOwnerId: "u1", reporterId: "u2", reason: "spam", details: "" }, {}, now);
+  assert.equal(item.pseudo, "Signalé : un membre");
+  assert.equal(item.text, "Motif : spam.");
+  assert.equal(item.category, "Profil");
+});
+
+test("les dates sont lisibles", () => {
+  assert.match(formatAdminDate(new Date(2026, 5, 10, 9, 5), now), /^Aujourd’hui, 09:05$/);
+  assert.match(formatAdminDate(new Date(2026, 5, 9, 21, 40), now), /^Hier, 21:40$/);
+  assert.match(formatAdminDate(new Date(2026, 5, 1, 8, 0), now), /^1 juin/);
+  assert.equal(formatAdminDate(undefined, now), "À l’instant");
+});
+
+test("le compteur ne compte que les nouveaux d'une section", () => {
+  const items = [
+    { section: "Bug", status: "new" }, { section: "Bug", status: "done" },
+    { section: "Bug", status: "progress" }, { section: "Autre", status: "new" },
+  ];
+  assert.equal(countNew(items, "Bug"), 1);
+  assert.equal(countNew(items, "Autre"), 1);
+  assert.equal(countNew(items, "Question"), 0);
+});

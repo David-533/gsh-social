@@ -25,6 +25,19 @@ service cloud.firestore {
         || get(/databases/$(database)/documents/users/$(post.authorId)).data.get('profilePublic', true) == true);
     }
 
+    // Admin : un compte qui possède un document admins/{uid}. Ce document ne peut être créé que depuis
+    // la console Firebase (aucune règle d'écriture ci-dessous), jamais depuis l'appli.
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // L'admin ne peut modifier que le statut d'un message ou d'un signalement.
+    function onlyStatusChange() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt'])
+        && request.resource.data.status in ['new', 'progress', 'done']
+        && request.resource.data.statusAt == request.time;
+    }
+
     function notBlocked(firstUid, secondUid) {
       return !exists(/databases/$(database)/documents/users/$(firstUid)/blocked/$(secondUid))
         && !exists(/databases/$(database)/documents/users/$(secondUid)/blocked/$(firstUid));
@@ -381,9 +394,17 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
-    // Signalements : un par personne et par contenu (identifiant déterministe, pas de mise à jour).
-    // Illisibles depuis l'appli : l'administrateur les consulte dans la console Firebase.
+    // Chacun peut seulement lire son propre document admins/{uid} (pour savoir s'il voit le lien « Admin »).
+    match /admins/{uid} {
+      allow read: if owns(uid);
+      allow write: if false;
+    }
+
+    // Signalements : un par personne et par contenu (identifiant déterministe).
+    // Lecture, statut et suppression réservés aux admins (espace /admin).
     match /reports/{reportId} {
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && onlyStatusChange();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['reporterId', 'targetType', 'targetId', 'targetOwnerId', 'reason', 'details', 'createdAt'])
         && request.resource.data.reporterId == request.auth.uid
@@ -398,7 +419,6 @@ service cloud.firestore {
         && request.resource.data.details.size() <= 500
         && request.resource.data.createdAt == request.time
         && reportId == request.auth.uid + '_' + request.resource.data.targetType + '_' + request.resource.data.targetId;
-      allow read, update, delete: if false;
     }
 
     match /posts/{postId} {
@@ -478,8 +498,10 @@ service cloud.firestore {
         && resource.data.lastAt < request.time - duration.value(60, 's');
     }
 
+    // Lecture, statut et suppression réservés aux admins ; personne d'autre ne peut relire ses messages.
     match /support/{messageId} {
-      allow read, update, delete: if false;
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && onlyStatusChange();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'createdAt'])
         && request.resource.data.uid == request.auth.uid

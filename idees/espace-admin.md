@@ -96,3 +96,8 @@ Le principe : l'utilisateur écrit, tu réponds depuis l'espace admin, il lit ta
 - **Option plus tard :** un second compte réservé à l'administration (autre adresse e-mail), utile s'il y a
   plusieurs admins ou modérateurs. Pas nécessaire pour toi seul : on commence avec un seul compte + badge.
 - Séparer l'espace admin sur un autre site : possible un jour (équipe de modérateurs), inutile pour l'instant.
+
+## État (V1 faite)
+- ✅ Page `/admin` : messages du staff + signalements, statuts Nouveau / En cours / Traité, suppression, « Répondre par e-mail », « Voir le profil ».
+- ✅ Règles Firestore en ligne : admin = document `admins/{uid}` créé à la main dans la console.
+- ⏳ Plus tard : réponses dans l'appli (« Mes demandes »), sanctions (avertir / suspendre / bannir), « Voir la publication », gestion des annonces, liste des utilisateurs.

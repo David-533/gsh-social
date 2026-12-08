@@ -17,7 +17,7 @@ const items = ref([
   { id: 5, kind: "report", category: "Profil", pseudo: "Signalé : Bot_4521", email: "Signalé par Yanis", date: "Mardi, 14:20", status: "progress", text: "Motif : spam. Précisions : « Ce compte envoie le même lien à tout le monde. »", target: "bot", post: "" },
 ]);
 const people = ref({
-  karim: { pseudo: "Karim", bio: "Étudiant en BTS SIO. Fan de foot.", since: "Membre depuis 3 mois", posts: 14, followers: 22, state: "", history: [{ date: "Il y a 2 mois", text: "Signalement classé sans suite (motif : spam)" }] },
+  karim: { pseudo: "Karim", bio: "Fan de foot et de cinéma.", since: "Membre depuis 3 mois", posts: 14, followers: 22, state: "", history: [{ date: "Il y a 2 mois", text: "Signalement classé sans suite (motif : spam)" }] },
   bot: { pseudo: "Bot_4521", bio: "Gagne de l’argent vite : clique ici !", since: "Membre depuis 2 jours", posts: 0, followers: 0, state: "", history: [] },
 });
 const replyText = ref("");

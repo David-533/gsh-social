@@ -23,6 +23,7 @@ import MyData from '../Views/MyData.vue';
 import MobilePreview from '../Views/MobilePreview.vue';
 import { useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
+import { checkIsAdmin } from "../services/adminService";
 
 /**
  * Définit les routes de l'application
@@ -42,6 +43,7 @@ const routes = [
   { path: '/parametres', name: 'Parametres', component: Settings, meta: { social: true } },
   { path: '/modifier-profil', name: 'ModifierProfil', component: ModifierProfil, meta: { social: true } },
   { path: '/mes-donnees', name: 'MesDonnees', component: MyData, meta: { social: true } },
+  { path: '/admin', name: 'Admin', component: () => import('../Views/Admin.vue'), meta: { admin: true } },
   ...(import.meta.env.DEV ? [{ path: '/apercu-actualites', name: 'NewsPreview', component: NewsPreview }, { path: '/apercu-mobile', name: 'MobilePreview', component: MobilePreview }, { path: '/apercu-confirmation', name: 'VerifyPreview', component: VerifyPreview }, { path: '/apercu-contact', name: 'ContactPreview', component: ContactPreview }, { path: '/apercu-admin', name: 'AdminPreview', component: AdminPreview }, { path: '/apercu-menu', name: 'MenuPreview', component: MenuPreview }, { path: '/apercu-donnees', name: 'DataExportPreview', component: DataExportPreview }, { path: '/apercu-notifications', name: 'NotificationsPreview', component: NotificationsPreview }, { path: '/apercu-cloche', name: 'BellPreview', component: BellPreview }, { path: '/apercu-guide', name: 'GuidePreview', component: GuidePreview }] : []),
   { path: '/:pathMatch(.*)*', redirect: '/' }               // Redirige vers la page de connexion si la route n'existe pas
 ];
@@ -69,7 +71,8 @@ router.beforeEach(async to => {
   const hasSession = userStore.isLoggedIn && Boolean(userStore.user?.uid) && auth.currentUser?.uid === userStore.user.uid;
 
   if (!hasSession && userStore.isLoggedIn) userStore.logout();
-  if (to.meta.social && !hasSession) return { name: "login" };
+  if ((to.meta.social || to.meta.admin) && !hasSession) return { name: "login" };
+  if (to.meta.admin && !(await checkIsAdmin(auth.currentUser.uid))) return { name: "Home" };
   if (isPublicRoute && hasSession) return { name: "Home" };
 });
 
