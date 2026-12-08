@@ -77,11 +77,13 @@ const reply = async () => {
 // Messages du staff : un texte par destinataire (signalant, signalé, ou message libre), pré-rempli puis modifiable.
 const drafts = reactive({ reporter: "", target: "", extra: "" });
 const sendingTo = ref("");
+const showExtra = ref(false);
 const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci pour ton signalement. Nous l’avons examiné et nous avons traité la situation. Merci de nous aider à garder le cercle agréable pour tout le monde.`;
 const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Après examen, nous te rappelons que le cercle doit rester un espace respectueux. Si tu as une question, écris-nous depuis Paramètres, Aide.`;
 watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.targetName], () => {
   const item = selected.value;
   drafts.extra = "";
+  showExtra.value = false;
   drafts.reporter = item?.kind === "report" ? reporterTemplate(item) : "";
   drafts.target = item?.kind === "report" ? targetTemplate(item) : "";
 }, { immediate: true });
@@ -93,7 +95,7 @@ const recipients = computed(() => {
     { slot: "reporter", uid: item.reporterId, label: `Prévenir la personne qui a signalé${item.reporterName ? " (" + item.reporterName + ")" : ""}`, done: item.reporterNotified },
     { slot: "target", uid: item.userId, label: `Prévenir la personne signalée${item.targetName ? " (" + item.targetName + ")" : ""}`, done: item.targetNotified },
   ];
-  return item.userId ? [{ slot: "extra", uid: item.userId, label: `Écrire un autre message à ${item.pseudo}`, done: false }] : [];
+  return [];
 });
 
 const sendMessage = async recipient => {
@@ -249,36 +251,55 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           </div>
           <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
           <p class="d-text">{{ selected.text }}</p>
-          <div v-if="selected.kind === 'staff'" class="d-reply">
-            <div v-if="selected.reply" class="r-bubble">
-              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes demandes » de {{ selected.pseudo }}</small>
-              <p>{{ selected.reply }}</p>
-            </div>
-            <template v-else>
-              <label class="m-field">Répondre à {{ selected.pseudo }}
-                <textarea v-model="replyText" rows="3" maxlength="1000" placeholder="Écris ta réponse… elle apparaîtra dans l’appli de la personne."></textarea>
-              </label>
-              <div class="r-actions">
-                <button type="button" class="primary" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }}</button>
-              </div>
-              <p class="m-note">La personne verra une pastille rouge sur « Mes demandes » dans ses paramètres. Le message passe en « Traité ».</p>
-            </template>
-          </div>
           <div class="d-links">
             <button v-if="selected.kind === 'report' && selected.targetType === 'post'" type="button" class="r-mail r-btn" @click="openPost(selected)">Voir la publication signalée</button>
             <router-link v-if="selected.userId" class="r-mail" :to="'/profil/' + selected.userId">{{ selected.kind === "report" ? "Voir le profil du signalé" : "Voir le profil" }}</router-link>
             <router-link v-if="selected.kind === 'report' && selected.reporterId" class="r-mail" :to="'/profil/' + selected.reporterId">Voir le profil du signalant</router-link>
           </div>
-          <div v-for="recipient in recipients" :key="recipient.slot" class="d-reply">
-            <label class="m-field">{{ recipient.label }}
-              <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000" :placeholder="recipient.slot === 'extra' ? 'Écris ton message…' : ''"></textarea>
-            </label>
-            <div class="r-actions">
-              <span v-if="recipient.done" class="r-done">✓ Déjà prévenu</span>
-              <button type="button" class="primary" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : recipient.done ? "Renvoyer" : "Envoyer" }}</button>
+
+          <div v-if="selected.kind === 'staff'" class="d-block">
+            <h3 class="d-section">Répondre</h3>
+            <div v-if="selected.reply" class="r-bubble">
+              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes demandes » de {{ selected.pseudo }}</small>
+              <p>{{ selected.reply }}</p>
             </div>
-            <p class="m-note">Le message arrive dans « Messages du staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
+            <template v-if="!selected.reply">
+              <label class="m-field">Message pour {{ selected.pseudo }}
+                <textarea v-model="replyText" rows="3" maxlength="1000" placeholder="Écris ta réponse… elle apparaîtra dans l’appli de la personne."></textarea>
+              </label>
+              <div class="r-actions">
+                <button type="button" class="primary" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }}</button>
+              </div>
+              <p class="m-note">Elle arrive dans « Mes demandes » de la personne, avec une notification dans la cloche. Le message passe en « Traité ».</p>
+            </template>
+            <template v-else-if="selected.userId">
+              <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">+ Écrire un autre message à {{ selected.pseudo }}</button>
+              <template v-else>
+                <label class="m-field">Autre message pour {{ selected.pseudo }}
+                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" placeholder="Écris ton message…"></textarea>
+                </label>
+                <div class="r-actions">
+                  <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra'" @click="sendMessage({ slot: 'extra', uid: selected.userId })">{{ sendingTo === "extra" ? "Envoi…" : "Envoyer" }}</button>
+                </div>
+                <p class="m-note">Il arrive dans « Messages du staff » de la personne, avec une notification dans la cloche.</p>
+              </template>
+            </template>
           </div>
+
+          <div v-if="recipients.length" class="d-block">
+            <h3 class="d-section">Prévenir les personnes</h3>
+            <div v-for="recipient in recipients" :key="recipient.slot" class="d-sub">
+              <label class="m-field">{{ recipient.label }}
+                <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000"></textarea>
+              </label>
+              <div class="r-actions">
+                <span v-if="recipient.done" class="r-done">✓ Déjà prévenu</span>
+                <button type="button" class="primary" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : recipient.done ? "Renvoyer" : "Envoyer" }}</button>
+              </div>
+            </div>
+            <p class="m-note">Ces messages arrivent dans « Messages du staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
+          </div>
+          <p v-if="selected.kind === 'staff' && selected.section === 'Signalements' && !selected.aboutPseudo" class="m-note">Aucune personne n’est indiquée dans ce message : pas de sanction possible depuis ici.</p>
           <p v-if="selected.aboutPseudo" class="m-note">Personne concernée, d’après le message : <strong>{{ selected.aboutPseudo }}</strong><template v-if="targetLookup === 'loading'"> · recherche…</template><template v-else-if="targetLookup === 'missing'"> · <em>aucun membre avec ce pseudo : vérifie l’orthographe.</em></template></p>
           <div v-if="target" class="d-target">
             <div class="t-head">
@@ -368,6 +389,11 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .d-meta { margin: 14px 0 0; color: #7d8b81; font-size: 12px; }
 .d-meta i { color: #4f7a5a; font-style: normal; font-weight: 700; }
 .d-text { margin: 10px 0 0; padding: 14px; border-radius: 6px; background: #f6f9f3; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.d-block { display: grid; gap: 10px; margin-top: 18px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
+.d-section { margin: 0; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; }
+.d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
+.d-sub:first-of-type { padding-top: 0; border-top: 0; }
+.r-more { justify-self: start; padding: 0; border: 0; background: none; color: #2f6b4a; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
 .d-reply { display: grid; gap: 10px; margin-top: 16px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
 .r-bubble { padding: 12px 14px; border-radius: 8px; background: #eaf5dc; }
 .r-bubble small { color: #5d7a56; font-size: 11px; }
