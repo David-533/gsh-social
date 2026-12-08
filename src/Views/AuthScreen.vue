@@ -337,7 +337,9 @@ onMounted(async () => {
               type="email"
               name="email"
               placeholder="toi@exemple.fr"
-              autocomplete="email"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
               required
             />
           </div>
