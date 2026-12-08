@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Tue, 08 Dec 2026 15:37:00 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 17:07:50 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,26 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Harry Potter à l&#8217;école des sorciers : bande-annonce finale pour la série HBO</title>
+		<link>https://www.ecranlarge.com/series/news/harry-potter-serie-bande-annonce-finale-hbo</link>
+					<comments>https://www.ecranlarge.com/series/news/harry-potter-serie-bande-annonce-finale-hbo#respond</comments>
+		
+		<dc:creator><![CDATA[Alexandre Janowiak]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 17:05:00 +0000</pubDate>
+				<category><![CDATA[Harry Potter]]></category>
+		<category><![CDATA[HBO (HBO Max)]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/series/news/harry-potter-serie-bande-annonce-finale-hbo</guid>
+
+					<description><![CDATA[HBO rentre dans la dernière ligne droite promotionnelle de sa série Harry Potter avec une bande-annonce finale&#8230; très basique. Les (grands) enfants comptent les jours avant l&#8217;arrivée de Noël alors que chaque ouverture d&#8217;une case du calendrier de l&#8217;avent les rapproche inévitablement de précieux cadeaux. Pour les fans d&#8217;Harry Potter, les offrandes se trouveront à [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/series/news/harry-potter-serie-bande-annonce-finale-hbo/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/harry-potter-a-lecole-des-sorciers-bande-annonce-finale-pour-la-serie-hbo.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/harry-potter-a-lecole-des-sorciers-bande-annonce-finale-pour-la-serie-hbo.jpg" length="885424" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Séries]]></category>
+			</item>
+		<item>
 		<title>Facile à déplacer d&#8217;une pièce à l&#8217;autre, le XGIMI Elfin Flip 4K voit son prix s&#8217;effondrer</title>
 		<link>https://www.ecranlarge.com/high-tech/bons-plan/xgimi-elfin-flip-4k-122026</link>
 					<comments>https://www.ecranlarge.com/high-tech/bons-plan/xgimi-elfin-flip-4k-122026#respond</comments>
@@ -193,7 +213,7 @@
 		<item>
 		<title>The White Lotus : la fin de la série se prépare, avec un gros indice sur ce qui nous attend</title>
 		<link>https://www.ecranlarge.com/series/news/white-lotus-fin-saison-5-6-fin-indice</link>
-					<comments>https://www.ecranlarge.com/series/news/white-lotus-fin-saison-5-6-fin-indice#respond</comments>
+					<comments>https://www.ecranlarge.com/series/news/white-lotus-fin-saison-5-6-fin-indice#comments</comments>
 		
 		<dc:creator><![CDATA[Geoffrey Crété]]></dc:creator>
 		<pubDate>Tue, 08 Dec 2026 10:15:00 +0000</pubDate>
@@ -204,7 +224,7 @@
 					<description><![CDATA[L&#8217;un des chefs de HBO affirme que la fin de The White Lotus est à l&#8217;horizon, et donne un gros indice sur ce qui pourrait nous attendre. On l&#8217;oublierait presque vu les débats et surprises autour de cette opération monstrueuse à quasiment 111 milliards de dollars, mais en rachetant Warner Bros. en 2025, Skydance a [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/series/news/white-lotus-fin-saison-5-6-fin-indice/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
+			<slash:comments>1</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/the-white-lotus-la-fin-de-la-serie-deja-annoncee-avec-un-gros-indice-sur-ce-qui-nous-attend.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/the-white-lotus-la-fin-de-la-serie-deja-annoncee-avec-un-gros-indice-sur-ce-qui-nous-attend.png" length="2391674" type="image/png" /><category><![CDATA[News]]></category>
@@ -234,7 +254,7 @@
 		<item>
 		<title>Il n&#8217;y a pas d&#8217;IA dans les films Marvel selon Kevin Feige, mais il compte bien l&#8217;utiliser</title>
 		<link>https://www.ecranlarge.com/films/news/pas-ia-films-marvel-kevin-feige-avengers</link>
-					<comments>https://www.ecranlarge.com/films/news/pas-ia-films-marvel-kevin-feige-avengers#respond</comments>
+					<comments>https://www.ecranlarge.com/films/news/pas-ia-films-marvel-kevin-feige-avengers#comments</comments>
 		
 		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
 		<pubDate>Tue, 08 Dec 2026 06:30:00 +0000</pubDate>
@@ -249,7 +269,7 @@
 					<description><![CDATA[Les films Marvel ont-ils recours à l'IA ? Pas pour l'instant, selon Kevin Feige. Notez le "pour l'instant". Le 16 décembre, Marvel studios sort l'artillerie lourde : Avengers Doomsday. Tous les médias spécialisés prédisent un véritable séisme au box-office, quelques mois seulement après celui de Spider-Man : Brand New Day, actuellement troisième au classement historique [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/pas-ia-films-marvel-kevin-feige-avengers/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
+			<slash:comments>1</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/il-ny-a-pas-dia-dans-les-films-marvel-selon-kevin-feige-mais-il-compte-bien-lutiliser.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/il-ny-a-pas-dia-dans-les-films-marvel-selon-kevin-feige-mais-il-compte-bien-lutiliser.jpg" length="219763" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -424,7 +444,7 @@
 					<description><![CDATA[Avant l&#8217;arrivée de Dune 3 et Doomsday, le sympathique Hunger Games : Lever de soleil sur la moisson mène la danse au box-office. Voilà trois semaines que Hunger Games : Lever de soleil sur la moisson a investi les cinémas du monde, et voilà trois semaines qu&#8217;il domine facilement le box-office. Lors de son premier [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/box-office/us/2026-12-04-au-2026-12-06-box-office-us-hunger-games-6-conserve-tete-500-millions/feed</wfw:commentRss>
-			<slash:comments>4</slash:comments>
+			<slash:comments>5</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/box-office-us-hunger-games-6-conserve-la-tete-et-passe-un-enorme-cap-dans-le-monde.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/box-office-us-hunger-games-6-conserve-la-tete-et-passe-un-enorme-cap-dans-le-monde.jpg" length="1819066" type="image/jpeg" /><category><![CDATA[Box-Office]]></category>
@@ -444,7 +464,7 @@
 					<description><![CDATA[La saison 2 de Dexter : Resurrection a enfin commencé en France. Que valent les deux premiers épisodes diffusés sur Canal+ ? En 2025, Dexter est revenu d&#8217;entre les morts dans Dexter : Resurrection qui se déroule après le revival Dexter : New Blood de 2021 à la fin duquel Harrison (Jack Alcott) abattait son [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/series/news/dexter-resurrection-saison-2-premiers-episodes-canal/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
+			<slash:comments>2</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre-1-1.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre-1-1.jpg" length="1318818" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -760,7 +780,7 @@
 					<description><![CDATA[Billie, à la croisée des mondes, le dernier film d&#8217;animation Disney avec la voix de Hailee Steinfeld et Jodie Foster, aurait été un bordel en coulisses. Sorti il y a quelques jours seulement, Billie, à la croisée des mondes, le nouveau film d&#8217;animation Disney, promet déjà d&#8217;être un bide au box-office. Produit pour 200 millions [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/bordel-billie-disney-film-risque-coulisses/feed</wfw:commentRss>
-			<slash:comments>7</slash:comments>
+			<slash:comments>8</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre-3.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/design-sans-titre-3.jpg" length="261435" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -1261,25 +1281,6 @@
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/i-am-the-river-le-casting-se-devoile-pour-ce-thriller-psychologique-en-pleine-guerre-du-vietnam.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/i-am-the-river-le-casting-se-devoile-pour-ce-thriller-psychologique-en-pleine-guerre-du-vietnam.jpg" length="1329334" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Triple laser 4K, Dolby Vision : le XGIMI Horizon 20 voit son prix fondre chez Son-Video</title>
-		<link>https://www.ecranlarge.com/high-tech/bons-plan/xgimi-horizon-20-122026</link>
-					<comments>https://www.ecranlarge.com/high-tech/bons-plan/xgimi-horizon-20-122026#respond</comments>
-		
-		<dc:creator><![CDATA[Clément Goubil]]></dc:creator>
-		<pubDate>Fri, 04 Dec 2026 15:30:00 +0000</pubDate>
-				<category><![CDATA[Home Cinéma]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/high-tech/bons-plan/xgimi-horizon-20-122026</guid>
-
-					<description><![CDATA[Habituellement vendu à 1 699 €, le XGIMI Horizon 20 chute à 1 290 € chez Son-Video en ce moment. Les vidéoprojecteurs compacts séduisent de plus en plus de cinéphiles et sont devenus des alternatives très intéressantes aux TV. Avec leur installation facile, leur discrétion une fois éteints, leur interface de Smart TV incluse et leur qualité [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/high-tech/bons-plan/xgimi-horizon-20-122026/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/bon-plan-xgimi-horizon-20.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/bon-plan-xgimi-horizon-20.jpg" length="204408" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[High-tech]]></category>
 			</item>
 	</channel>
 </rss>
