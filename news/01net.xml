@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Tue, 08 Dec 2026 11:12:39 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 13:24:07 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,74 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Pour répondre au pari d&#8217;un Youtuber, Elon Musk accélère le lancement du Cybercab</title>
+		<link>https://www.01net.com/actualites/pour-repondre-au-pari-dun-youtuber-elon-musk-accelere-le-lancement-du-cybercab.html</link>
+					<comments>https://www.01net.com/actualites/pour-repondre-au-pari-dun-youtuber-elon-musk-accelere-le-lancement-du-cybercab.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 14:02:48 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[Cybercab]]></category>
+		<category><![CDATA[Tesla]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387479</guid>
+
+					<description><![CDATA[Les premiers Cybercab sortent en partie pour tenir un pari entre Elon Musk et un vidéaste américain. Le contrat de vente laisse l'assurance, et tout le reste, à la charge de l'acheteur.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/tesla-cybercab-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/tesla-cybercab-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/tesla-cybercab-2-1344x896.jpg" type="image/jpeg" length="146865" />
+	</item>
+		<item>
+		<title>Le scandale Nvidia prend un nouveau tournant&#160;: derrière l’affaire Jensen Huang, un accord secret avec la Chine</title>
+		<link>https://www.01net.com/actualites/le-scandale-nvidia-prend-un-nouveau-tournant-derriere-laffaire-jensen-huang-un-accord-secret-avec-la-chine.html</link>
+					<comments>https://www.01net.com/actualites/le-scandale-nvidia-prend-un-nouveau-tournant-derriere-laffaire-jensen-huang-un-accord-secret-avec-la-chine.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 13:03:31 +0000</pubDate>
+				<category><![CDATA[Politique & Droits]]></category>
+		<category><![CDATA[Nvidia]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387420</guid>
+
+					<description><![CDATA[D’après une enquête de CBS News, Nvidia aurait signé un accord confidentiel avec Pékin en marge d’un rachat stratégique, offrant par ricochet à la Chine une parade inattendue face aux sanctions américaines. Une révélation explosive qui embarrasse fortement le géant des puces à Washington, alors que les soupçons de contournement d’embargo se multiplient.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/10/Nvidia-Jensen-Huang--1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/10/Nvidia-Jensen-Huang--1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/10/Nvidia-Jensen-Huang--1344x896.jpg" type="image/jpeg" length="114086" />
+	</item>
+		<item>
+		<title>One UI 9.5&#160;: cette vidéo dévoile une interface inédite très (trop) inspirée d&#8217;Apple</title>
+		<link>https://www.01net.com/actualites/one-ui-9-5-video-devoile-interface-inedite-trop-inspiree-apple.html</link>
+					<comments>https://www.01net.com/actualites/one-ui-9-5-video-devoile-interface-inedite-trop-inspiree-apple.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 12:52:24 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[mise à jour logicielle]]></category>
+		<category><![CDATA[Samsung Galaxy S27]]></category>
+		<category><![CDATA[Samsung Galaxy S27 Pro]]></category>
+		<category><![CDATA[Samsung Galaxy S27 Ultra]]></category>
+		<category><![CDATA[Samsung One UI 9]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387483</guid>
+
+					<description><![CDATA[Samsung préparerait une nouvelle façon d’afficher ses notifications en direct avec One UI 9.5, qui n’est pas sans rappeler la Dynamic Island d'Apple. Repérée dans une version bêta de l’application, cette nouveauté pourrait équiper les futurs Galaxy S27.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" type="image/jpeg" length="1411562" />
+	</item>
+		<item>
 		<title>Cyberattaques dopées à l’IA&#160;: le FBI appelle à riposter à «&#160;la vitesse des machines&#160;»</title>
 		<link>https://www.01net.com/actualites/cyberattaques-dopees-a-lia-le-fbi-appelle-a-riposter-a-la-vitesse-des-machines.html</link>
 					<comments>https://www.01net.com/actualites/cyberattaques-dopees-a-lia-le-fbi-appelle-a-riposter-a-la-vitesse-des-machines.html#respond</comments>
@@ -615,76 +683,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128016-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128016-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128016-1344x896.jpg" type="image/jpeg" length="154035" />
-	</item>
-		<item>
-		<title>Des jeux vidéo créés en quelques phrases&#160;: Unity et Epic misent tout sur les agents IA</title>
-		<link>https://www.01net.com/actualites/des-jeux-video-crees-en-quelques-phrases-unity-et-epic-misent-tout-sur-les-agents-ia.html</link>
-					<comments>https://www.01net.com/actualites/des-jeux-video-crees-en-quelques-phrases-unity-et-epic-misent-tout-sur-les-agents-ia.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 13:08:22 +0000</pubDate>
-				<category><![CDATA[Gaming]]></category>
-		<category><![CDATA[gaming]]></category>
-		<category><![CDATA[unity]]></category>
-		<category><![CDATA[unreal engine]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387146</guid>
-
-					<description><![CDATA[Les moteurs de jeu promettent des titres conçus sans toucher à leurs éditeurs, agents à la manœuvre et récompenses à la clé. En face, Valve annule son grand rendez-vous des démos, débordé par le flot des nouveautés.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/06/steam-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/steam-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/06/steam-1344x896.jpg" type="image/jpeg" length="1006810" />
-	</item>
-		<item>
-		<title>Fuite de données&#160;: la France arrête les 4 hackers derrière le moteur pirate Brixhub</title>
-		<link>https://www.01net.com/actualites/fuite-donnees-france-arrete-4-pirates-derriere-moteur-recherche-pirate-brixhub.html</link>
-					<comments>https://www.01net.com/actualites/fuite-donnees-france-arrete-4-pirates-derriere-moteur-recherche-pirate-brixhub.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 12:01:44 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[arnaque bancaire]]></category>
-		<category><![CDATA[cybercriminalité]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[Fuite de donnees personnelles]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387233</guid>
-
-					<description><![CDATA[La France vient de s'attaquer à Brixhub, le moteur de recherche qui fiche des millions de Français grâce à des données volées. La justice vient de mettre la main sur un quatuor de pirates, suspectés d'avoir lancé le site. Trois d'entre eux ont été mis en examen, dont un placé en détention provisoire. Le parquet de Paris veut démanteler la plateforme au plus vite.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/01/Algorithme-data-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/01/Algorithme-data-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/01/Algorithme-data-1344x896.jpg" type="image/jpeg" length="163130" />
-	</item>
-		<item>
-		<title>Gmail&#160;: plus que quelques semaines avant la suppression de cette option très pratique</title>
-		<link>https://www.01net.com/actualites/gmail-bientot-bloquer-envoi-emails-avec-autre-adresse.html</link>
-					<comments>https://www.01net.com/actualites/gmail-bientot-bloquer-envoi-emails-avec-autre-adresse.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 11:36:04 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[email]]></category>
-		<category><![CDATA[Gmail]]></category>
-		<category><![CDATA[Google]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387277</guid>
-
-					<description><![CDATA[Dès le 1er janvier 2027, Google supprimera la possibilité d'envoyer des e-mails depuis une adresse tierce dans l'interface de Gmail. C’est donc la fin de la fonction « Envoyer en tant que » pour les domaines personnalisés et les comptes de messagerie externes.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/11/logo-gmail-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/logo-gmail-01net-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/11/logo-gmail-01net-1344x896.jpg" type="image/jpeg" length="570610" />
 	</item>
 	</channel>
 </rss>

@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 13:31:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 14:40:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/le-playstation-portal-se-met-a-jour-avec-une-ergonomie-amelioree-et-des-options-de-controle-parental-pour-le-cloud-3050873365.html]]></guid>
+                                            <title><![CDATA[Le PlayStation Portal se met à jour avec une ergonomie améliorée et des options de contrôle parental pour le cloud]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/le-playstation-portal-se-met-a-jour-avec-une-ergonomie-amelioree-et-des-options-de-controle-parental-pour-le-cloud-3050873365.html</link>
+                    <pubDate>Tue, 08 Dec 2026 14:40:00 +0100</pubDate>
+                    <description><![CDATA[Trois ans après sa sortie, le PlayStation Portal continue d'être amélioré par le biais de mises à jour. Il faut dire que contrairement aux consoles PS5, l'appareil portable a l'avantage de ne pas être frappé par une pénurie mondiale.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873365/ps-portal-49f63ea0__930_300__0-306-1600-822.png" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873365/ps-portal-49f63ea0__800_800__486-0-1386-900.png" type="image/png" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/clap-de-fin-pour-power-rangers-battle-for-the-grid-le-jeu-de-baston-a-ete-deliste-sans-preavis-3050873366.html]]></guid>
                                             <title><![CDATA[Clap de fin pour Power Rangers : Battle for the Grid, le jeu de baston a été délisté sans préavis]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -587,17 +598,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873326/apres-sa-fusion-a-111-milliards-de-dollars-avec-warner-bros-skydance-prepare-jusqu-a-8000-licenciements-654cf05e__930_300__0-164-1280-577.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873326/apres-sa-fusion-a-111-milliards-de-dollars-avec-warner-bros-skydance-prepare-jusqu-a-8000-licenciements-654cf05e__800_800__276-0-996-720.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/gears-of-war-e-day-la-saison-2-joue-a-fond-la-carte-de-la-nostalgie-pour-les-20-ans-de-la-saga-3050873324.html]]></guid>
-                                            <title><![CDATA[Gears of War E-Day : la Saison 2 joue à fond la carte de la nostalgie pour les 20 ans de la saga]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/gears-of-war-e-day-la-saison-2-joue-a-fond-la-carte-de-la-nostalgie-pour-les-20-ans-de-la-saga-3050873324.html</link>
-                    <pubDate>Fri, 04 Dec 2026 12:59:00 +0100</pubDate>
-                    <description><![CDATA[Quand une franchise souffle ses vingt bougies, la tentation de sortir les vieux albums de famille est trop forte pour y résister. Et c'est exactement ce qui se passe chez Gears of War : E-Day, avec l'annonce de sa Saison 2 qui ne fait pas dans la subtilité et affiche clairement la couleur. Sobrement baptisée Legacy, cette nouvelle saison célèbre « deux décennies de Gears » en rameutant plusieurs figures incontournables de la série, deux champs de bataille classiques, un mode Versus très réclamé et de quoi consolider le mode Horde Siege.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873324/gears-of-war-e-day-la-saison-2-joue-a-fond-la-carte-de-la-nostalgie-pour-les-20-ans-de-la-saga-25e1e68b__930_300__0-579-2400-1350.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873324/gears-of-war-e-day-la-saison-2-joue-a-fond-la-carte-de-la-nostalgie-pour-les-20-ans-de-la-saga-25e1e68b__800_800__272-0-1621-1350.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
