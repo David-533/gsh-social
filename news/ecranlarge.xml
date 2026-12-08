@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Tue, 08 Dec 2026 10:12:58 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 10:20:28 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,26 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Godzilla X Kong : Supernova &#8211; premier teaser révélateur avant la bande-annonce</title>
+		<link>https://www.ecranlarge.com/films/news/godzilla-x-kong-supernova-premier-teaser-bande-annonce</link>
+					<comments>https://www.ecranlarge.com/films/news/godzilla-x-kong-supernova-premier-teaser-bande-annonce#respond</comments>
+		
+		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 11:00:00 +0000</pubDate>
+				<category><![CDATA[Godzilla]]></category>
+		<category><![CDATA[Science-fiction]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/godzilla-x-kong-supernova-premier-teaser-bande-annonce</guid>
+
+					<description><![CDATA[Godzilla x Kong : Supernova se dévoile dans un premier teaser qui balaie les quelques doutes qu&#8217;il restait à propos de son antagoniste. Qu&#8217;il est bon d&#8217;aimer les monstres géants en ce moment ! Tandis que la Toho réaffirme la dimension symbolique de Godzilla avec Minus One et Minus Zero, Legendary et Warner emmènent son cousin [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/godzilla-x-kong-supernova-premier-teaser-bande-annonce/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/godzilla-x-kong-supernova-un-premier-teaser-revelateur-avant-la-bande-annonce.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/godzilla-x-kong-supernova-un-premier-teaser-revelateur-avant-la-bande-annonce.jpg" length="261694" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
 		<title>The White Lotus : la fin de la série se prépare, avec un gros indice sur ce qui nous attend</title>
 		<link>https://www.ecranlarge.com/series/news/white-lotus-fin-saison-5-6-fin-indice</link>
 					<comments>https://www.ecranlarge.com/series/news/white-lotus-fin-saison-5-6-fin-indice#respond</comments>
@@ -1262,25 +1282,6 @@
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/bonne-nouvelle-wild-horse-nine-est-encore-un-joli-succes-pour-le-realisateur.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/bonne-nouvelle-wild-horse-nine-est-encore-un-joli-succes-pour-le-realisateur.png" length="3025409" type="image/png" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
 		<category><![CDATA[Contenu abonné]]></category>
-			</item>
-		<item>
-		<title>Violent Night 2 : premiers avis pour la suite du Die Hard de Noël avec David Harbour</title>
-		<link>https://www.ecranlarge.com/films/news/violent-night-2-premiers-avis-suite-die-hard-david-harbour</link>
-					<comments>https://www.ecranlarge.com/films/news/violent-night-2-premiers-avis-suite-die-hard-david-harbour#comments</comments>
-		
-		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
-		<pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
-				<category><![CDATA[Action]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/violent-night-2-premiers-avis-suite-die-hard-david-harbour</guid>
-
-					<description><![CDATA[David Harbour reprend son rôle de Père Noël ultra-violent dans Violent Night 2, cette fois avec Kristen Bell. Les critiques américaines sont sorties. David Harbour en Père Noël violent qui se fritte contre une petite armée de mercenaires : c&#8217;était l&#8217;argument de Violent Night premier du nom, sorti en 2022. C&#8217;était même son seul argument. [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/violent-night-2-premiers-avis-suite-die-hard-david-harbour/feed</wfw:commentRss>
-			<slash:comments>2</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/violent-night-2-premiers-avis-pour-la-suite-du-die-hard-de-noel-avec-david-harbour.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/violent-night-2-premiers-avis-pour-la-suite-du-die-hard-de-noel-avec-david-harbour.jpg" length="227890" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
 			</item>
 	</channel>
 </rss>

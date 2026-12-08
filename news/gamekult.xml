@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 08 Dec 2026 11:32:00 +0100</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 12:16:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/circuits-a-200-000-dollars-et-tarifs-multiplies-par-40-les-jeux-de-simulation-automobile-sont-etrangles-par-le-prix-des-licences-3050873364.html]]></guid>
+                                            <title><![CDATA[Circuits à 200 000 dollars et tarifs multipliés par 40 : les jeux de simulation automobile sont étranglés par le prix des licences]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/circuits-a-200-000-dollars-et-tarifs-multiplies-par-40-les-jeux-de-simulation-automobile-sont-etrangles-par-le-prix-des-licences-3050873364.html</link>
+                    <pubDate>Tue, 08 Dec 2026 12:16:00 +0100</pubDate>
+                    <description><![CDATA[Visiblement, dans le domaine de la simulation automobile, l'adversaire le plus redoutable n'est plus vraiment celui qui plonge à la corde dans une chicane, mais les contrats de licence. D'après les révélations de Tim Wheatley (fondateur de RaceSimCentral) ainsi que d'un développeur anonyme, la facture exigée par les propriétaires de circuits réels flambe au point de devenir intenable pour les studios. Un virage tarifaire brutal qui risque fort de vider le contenu des jeux de courses à moyen budget ou d'alourdir encore la note des joueurs.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873364/jeux-de-courses-pourquoi-les-vrais-circuits-risquent-de-disparaitre-ou-de-devenir-payants-en-jeu-04a39002__930_300__0-249-1600-767.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873364/jeux-de-courses-pourquoi-les-vrais-circuits-risquent-de-disparaitre-ou-de-devenir-payants-en-jeu-04a39002__800_800__293-0-1200-900.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/de-l-ia-generative-a-peut-etre-ete-utilisee-dans-marvel-s-iron-man-electronic-arts-s-emmele-les-pinceaux-3050873370.html]]></guid>
                                             <title><![CDATA[De l'IA générative a « peut-être » été utilisée dans Marvel's Iron Man : Electronic Arts s'emmêle les pinceaux]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -586,17 +597,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873323/dispatch-la-saison-2-est-en-chantier-et-aaron-paul-breaking-bad-reprend-du-service-b23df503__930_300__0-354-3840-1596.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873323/dispatch-la-saison-2-est-en-chantier-et-aaron-paul-breaking-bad-reprend-du-service-b23df503__800_800__736-0-2894-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/pour-relancer-halo-xbox-et-activision-font-le-pari-surprenant-d-un-studio-qui-n-a-jamais-sorti-de-jeu-3050873321.html]]></guid>
-                                            <title><![CDATA[Pour relancer Halo, Xbox et Activision font le pari surprenant d'un studio qui n'a jamais sorti de jeu]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/pour-relancer-halo-xbox-et-activision-font-le-pari-surprenant-d-un-studio-qui-n-a-jamais-sorti-de-jeu-3050873321.html</link>
-                    <pubDate>Fri, 04 Dec 2026 10:30:00 +0100</pubDate>
-                    <description><![CDATA[Comme annoncé en septembre 2026 dans le cadre de la grande restructuration de Xbox, le futur de la franchise Halo dépend désormais d'Activision et non plus de Halo Studios. Quelques mois après cette annonce choc, Activision annonce avoir trouvé qui aura la charge de produire le prochain épisode de ce qui était autrefois la franchise phare de la marque Xbox.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873321/pour-relancer-halo-xbox-et-activision-font-le-pari-surprenant-d-un-studio-qui-n-a-jamais-sorti-de-jeu-abb7b244__930_300__0-230-1920-852.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873321/pour-relancer-halo-xbox-et-activision-font-le-pari-surprenant-d-un-studio-qui-n-a-jamais-sorti-de-jeu-abb7b244__800_800__411-0-1491-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

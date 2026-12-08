@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Tue, 08 Dec 2026 10:49:15 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 11:12:39 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,54 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>WhatsApp&#160;: cette nouvelle option détecte les arnaques avant même que vous répondiez</title>
+		<link>https://www.01net.com/actualites/alerte-arnaque-whatsapp-lance-fonctionnalite-pour-detecter-messages-frauduleux.html</link>
+					<comments>https://www.01net.com/actualites/alerte-arnaque-whatsapp-lance-fonctionnalite-pour-detecter-messages-frauduleux.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 11:12:39 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[WhatsApp]]></category>
+		<category><![CDATA[WhatsApp Plus]]></category>
+		<category><![CDATA[WhatsApp Web]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387437</guid>
+
+					<description><![CDATA[WhatsApp déploie « Alerte arnaque », une fonctionnalité qui détecte les messages frauduleux directement sur votre smartphone. Cette protection vient bloquer temporairement les conversations suspectes avant même que vous ne répondiez.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/05/whatsapp-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/05/whatsapp-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/05/whatsapp-1344x896.jpg" type="image/jpeg" length="447305" />
+	</item>
+		<item>
+		<title>Pas de fibre&#160;? Free installe un modem 5G sur votre façade et vous propose une vraie Freebox au prix de la fibre</title>
+		<link>https://www.01net.com/actualites/pas-de-fibre-free-installe-un-modem-5g-sur-votre-facade-et-vous-propose-une-vraie-freebox-au-prix-de-la-fibre.html</link>
+					<comments>https://www.01net.com/actualites/pas-de-fibre-free-installe-un-modem-5g-sur-votre-facade-et-vous-propose-une-vraie-freebox-au-prix-de-la-fibre.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 11:02:23 +0000</pubDate>
+				<category><![CDATA[Télécoms]]></category>
+		<category><![CDATA[5G]]></category>
+		<category><![CDATA[box internet]]></category>
+		<category><![CDATA[fibre]]></category>
+		<category><![CDATA[Free]]></category>
+		<category><![CDATA[freebox]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387431</guid>
+
+					<description><![CDATA[Free lance le Kit 5G, un modem installé à l'extérieur du logement qui relie une Freebox classique à son réseau mobile. Les foyers sans fibre ni ADSL accèdent ainsi aux offres Freebox, au même prix qu'en fibre.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/free-kit-5G-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/free-kit-5G-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/free-kit-5G-1344x896.jpg" type="image/jpeg" length="120605" />
+	</item>
+		<item>
 		<title>Anker doit rappeler et détruire des milliers de chargeurs en Europe</title>
 		<link>https://www.01net.com/actualites/anker-doit-rappeler-et-detruire-des-milliers-de-chargeurs-en-europe.html</link>
 					<comments>https://www.01net.com/actualites/anker-doit-rappeler-et-detruire-des-milliers-de-chargeurs-en-europe.html#respond</comments>
@@ -636,52 +684,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Samsung-Heavy-Industries-centre-donnees-flottants-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Samsung-Heavy-Industries-centre-donnees-flottants-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Samsung-Heavy-Industries-centre-donnees-flottants-1344x896.jpg" type="image/jpeg" length="238686" />
-	</item>
-		<item>
-		<title>Apple aurait un plan pour adopter l’IA sur l&#8217;iPhone&#8230;sans le révolutionner</title>
-		<link>https://www.01net.com/actualites/apple-aurait-un-plan-pour-adopter-lia-sur-liphone-sans-le-revolutionner.html</link>
-					<comments>https://www.01net.com/actualites/apple-aurait-un-plan-pour-adopter-lia-sur-liphone-sans-le-revolutionner.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 11:00:34 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[ios]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387202</guid>
-
-					<description><![CDATA[Afin notamment de préserver le modèle économique de l’App Store, Apple n’envisagerait aucune refonte majeure d’iOS. À la place, l’entreprise à la pomme proposerait un magasin d’applications destiné à l’IA agentique.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-10-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-10-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-10-1344x896.jpg" type="image/jpeg" length="1460673" />
-	</item>
-		<item>
-		<title>Cyberattaque chez LG&#160;: l&#8217;ensemble des usines de batteries mondiales à l&#8217;arrêt</title>
-		<link>https://www.01net.com/actualites/cyberattaque-chez-lg-ensemble-usines-batteries-mondiales-arret.html</link>
-					<comments>https://www.01net.com/actualites/cyberattaque-chez-lg-ensemble-usines-batteries-mondiales-arret.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 10:28:51 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[batterie]]></category>
-		<category><![CDATA[LG]]></category>
-		<category><![CDATA[piratage]]></category>
-		<category><![CDATA[usines]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387235</guid>
-
-					<description><![CDATA[Victime d'une cyberattaque d'envergure, LG Energy Solution vient d'interrompre la production de batteries dans toutes ses usines à travers le monde. Le fournisseur phare de Tesla et General Motors est à l’arrêt, alors que des mesures d'urgence perturbent également LG Electronics.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/LG-logo-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/LG-logo-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/LG-logo-1344x896.jpg" type="image/jpeg" length="1692285" />
 	</item>
 	</channel>
 </rss>
