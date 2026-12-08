@@ -4,6 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import AnnouncementBar from "./AnnouncementBar.vue";
 import EmailVerifyBanner from "./EmailVerifyBanner.vue";
+import SanctionBanner from "./SanctionBanner.vue";
 import NotificationBell from "./NotificationBell.vue";
 import GuideTour from "./GuideTour.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
@@ -133,6 +134,7 @@ const readAllNotifications = () => {
       <AnnouncementBar />
       <div class="workspace-inner">
         <EmailVerifyBanner />
+        <SanctionBanner />
         <slot />
       </div>
     </main>

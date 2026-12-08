@@ -7,7 +7,7 @@ export const SUPPORT_CATEGORIES = ["bug", "question", "report", "other"];
 
 // Envoie un message au staff. Le délai minimum entre deux messages (60 s) est imposé par les règles
 // Firestore via le document `supportMeta/{uid}`, écrit dans le même lot que le message.
-export const sendSupportMessage = async ({ category, message, pseudo }) => {
+export const sendSupportMessage = async ({ category, message, pseudo, aboutPseudo = "" }) => {
   const user = auth.currentUser;
   if (!user) throw new Error("Reconnecte-toi pour contacter le staff.");
   const text = String(message || "").trim();
@@ -22,6 +22,7 @@ export const sendSupportMessage = async ({ category, message, pseudo }) => {
     email: String(user.email || "").slice(0, 254),
     category,
     message: text,
+    ...(String(aboutPseudo || "").trim() ? { aboutPseudo: String(aboutPseudo).trim().slice(0, 40) } : {}),
     createdAt: serverTimestamp(),
   });
   try {
@@ -53,3 +54,10 @@ export const subscribeStaffMessages = (uid, callback, onError) => onSnapshot(
 export const markStaffMessageRead = (uid, id) => updateDoc(doc(db, "users", uid, "staffMessages", id), { read: true });
 
 export const markReplySeen = id => updateDoc(doc(db, "support", id), { replySeen: true });
+
+// Sanction en cours sur le compte connecté (suspension ou bannissement), ou `null`.
+export const subscribeMySanction = (uid, callback) => onSnapshot(
+  doc(db, "sanctions", uid),
+  snapshot => callback(snapshot.exists() ? snapshot.data() : null),
+  () => callback(null),
+);

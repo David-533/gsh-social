@@ -15,6 +15,7 @@ const CATEGORIES = [
 
 const category = ref("question");
 const message = ref("");
+const aboutPseudo = ref("");
 const busy = ref(false);
 const sent = ref(false);
 const errorMessage = ref("");
@@ -31,7 +32,7 @@ async function submit() {
   busy.value = true;
   errorMessage.value = "";
   try {
-    await props.send({ category: category.value, message: message.value.trim() });
+    await props.send({ category: category.value, message: message.value.trim(), aboutPseudo: category.value === "report" ? aboutPseudo.value.trim() : "" });
     sent.value = true;
   } catch (error) {
     errorMessage.value = error?.message || "Impossible d’envoyer ton message. Réessaie dans un instant.";
@@ -68,6 +69,9 @@ async function submit() {
             </label>
           </fieldset>
           <p v-if="category === 'report'" class="contact-tip" role="note">Pour signaler une <strong>publication</strong> ou un <strong>profil</strong>, utilise le bouton « Signaler » directement dessus : le staff voit alors exactement le contenu. Ici, explique-nous ce qui s’est passé (qui, où, quand).</p>
+          <label v-if="category === 'report'" class="contact-field">Pseudo de la personne concernée (facultatif)
+            <input v-model="aboutPseudo" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Son pseudo exact, visible sur son profil" :disabled="busy" />
+          </label>
           <label class="contact-field">Ton message
             <textarea v-model="message" :maxlength="MESSAGE_MAX" rows="6" placeholder="Décris ce qui se passe, avec le plus de détails possible…" :disabled="busy"></textarea>
             <span class="contact-count" :class="{ low: remaining < 100 }">{{ remaining }} caractères restants</span>
@@ -101,6 +105,8 @@ async function submit() {
 .contact-categories strong { color: #263c31; font-size: 13px; }
 .contact-categories small { color: #7d8b81; font-size: 11px; line-height: 1.35; }
 .contact-field { display: grid; gap: 6px; color: #66776c; font-size: 12px; font-weight: 700; }
+.contact-field input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #dfe6dc; border-radius: 6px; color: #23332d; background: #f8faf7; font: 14px 'DM Sans', sans-serif; }
+.contact-field input:focus { outline: none; border-color: #4b826d; background: #fff; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
 .contact-field textarea { width: 100%; min-height: 120px; box-sizing: border-box; padding: 11px 12px; border: 1px solid #dfe6dc; border-radius: 6px; color: #23332d; background: #f8faf7; font: 14px/1.5 'DM Sans', sans-serif; resize: vertical; }
 .contact-field textarea:focus { outline: none; border-color: #4b826d; background: #fff; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
 .contact-count { justify-self: end; color: #8a978e; font-size: 11px; font-weight: 500; }
@@ -129,7 +135,7 @@ html[data-theme="dark"] .contact-dialog header, html[data-theme="dark"] .contact
 html[data-theme="dark"] .contact-intro, html[data-theme="dark"] .contact-sent p { color: #a4b0a7; }
 html[data-theme="dark"] .contact-categories label { border-color: #34423a; background: #202b25; }
 html[data-theme="dark"] .contact-categories label.active { border-color: #6f9a4f; background: #28381f; }
-html[data-theme="dark"] .contact-field textarea { border-color: #34423a; color: #e7eee8; background: #202b25; }
+html[data-theme="dark"] .contact-field input, html[data-theme="dark"] .contact-field textarea { border-color: #34423a; color: #e7eee8; background: #202b25; }
 html[data-theme="dark"] .contact-tip { color: #f0dfa0; background: #3b3416; }
 html[data-theme="dark"] .contact-ghost { color: #dfe8e1; background: #2a342e; }
 html[data-theme="dark"] .contact-primary { color: #e7eee8; background: #3a513c; }

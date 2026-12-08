@@ -77,3 +77,8 @@ test("un signalement garde de quoi renvoyer vers le contenu et prévenir les deu
   assert.equal(item.reporterNotified, true);
   assert.equal(item.targetNotified, false);
 });
+
+test("le pseudo de la personne concernée est repris dans le message", () => {
+  assert.equal(supportItem({ id: "a", category: "report", aboutPseudo: "Karim" }, now).aboutPseudo, "Karim");
+  assert.equal(supportItem({ id: "b", category: "report" }, now).aboutPseudo, "");
+});

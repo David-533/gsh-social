@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { deleteItem, getMemberPseudo, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSupportMessages } from "../services/adminService";
+import { applySanction, deleteItem, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
@@ -118,6 +118,75 @@ const openPost = async item => {
   if (link) router.push(link); else flash("Cette publication n’existe plus.");
 };
 
+// ---- Sanctionner la personne concernée (signalée, ou nommée dans un message « souci avec quelqu'un ») ----
+const targetLookup = ref("none"); // none | loading | found | missing
+const target = ref(null);
+const sanction = ref(null);
+const history = ref([]);
+const modal = ref(null);
+const duration = ref("7 jours");
+const reason = ref("");
+const busyModal = ref(false);
+let stopSanction = null;
+const SANCTION_LABELS = { dismiss: "Classer sans suite", warn: "Avertir", suspend: "Suspendre", ban: "Bannir" };
+const LOG_LABELS = { dismiss: "Classé sans suite", warn: "Avertissement", suspend: "Suspension", ban: "Bannissement", lift: "Sanction levée" };
+const activeSanction = computed(() => {
+  const value = sanction.value;
+  if (!value) return null;
+  if (value.kind === "banned") return "Banni";
+  const until = value.until?.toMillis ? value.until.toMillis() : 0;
+  return until > Date.now() ? `Suspendu jusqu’au ${new Date(until).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : null;
+});
+const logDate = value => (value?.toDate ? value.toDate().toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "À l’instant");
+const loadHistory = async () => { history.value = target.value ? await getModerationHistory(target.value.uid) : []; };
+
+watch(() => selected.value?.key, async () => {
+  const item = selected.value;
+  stopSanction?.(); stopSanction = null;
+  target.value = null; sanction.value = null; history.value = []; targetLookup.value = "none";
+  if (!item) return;
+  if (item.kind === "report" && item.userId) {
+    target.value = { uid: item.userId, pseudo: item.targetName || "ce membre" };
+    targetLookup.value = "found";
+  } else if (item.aboutPseudo) {
+    targetLookup.value = "loading";
+    const key = item.key;
+    const member = await findMemberByPseudo(item.aboutPseudo);
+    if (selected.value?.key !== key) return;
+    target.value = member;
+    targetLookup.value = member ? "found" : "missing";
+  }
+  if (target.value) {
+    const uid = target.value.uid;
+    stopSanction = subscribeSanction(uid, value => { sanction.value = value; });
+    loadHistory();
+  }
+}, { immediate: true });
+onBeforeUnmount(() => stopSanction?.());
+
+const openModal = kind => { modal.value = kind; reason.value = ""; };
+const confirmSanction = async () => {
+  const item = selected.value;
+  if (!item || !target.value || busyModal.value || reason.value.trim().length < 5) return;
+  busyModal.value = true;
+  try {
+    await applySanction({ uid: target.value.uid, kind: modal.value, duration: duration.value, reason: reason.value, itemKey: item.key, adminId: auth.currentUser?.uid });
+    try { await setItemStatus(item.kind, item.id, "done"); } catch { /* le statut peut rester inchangé */ }
+    flash(modal.value === "suspend" ? `Suspendu ${duration.value}` : modal.value === "ban" ? "Banni définitivement" : modal.value === "warn" ? "Avertissement envoyé" : "Classé sans suite");
+    modal.value = null;
+    loadHistory();
+  } catch { fail(); } finally { busyModal.value = false; }
+};
+const lift = async () => {
+  if (!target.value || busyModal.value) return;
+  busyModal.value = true;
+  try {
+    await liftSanction(target.value.uid, auth.currentUser?.uid, selected.value?.key);
+    flash("Sanction levée");
+    loadHistory();
+  } catch { fail(); } finally { busyModal.value = false; }
+};
+
 const remove = async () => {
   const item = selected.value;
   if (!item) return;
@@ -210,6 +279,26 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             </div>
             <p class="m-note">Le message arrive dans « Messages du staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
           </div>
+          <p v-if="selected.aboutPseudo" class="m-note">Personne concernée, d’après le message : <strong>{{ selected.aboutPseudo }}</strong><template v-if="targetLookup === 'loading'"> · recherche…</template><template v-else-if="targetLookup === 'missing'"> · <em>aucun membre avec ce pseudo : vérifie l’orthographe.</em></template></p>
+          <div v-if="target" class="d-target">
+            <div class="t-head">
+              <span class="t-avatar">{{ (target.pseudo || "?")[0].toUpperCase() }}</span>
+              <div><strong>{{ target.pseudo }}</strong><small>Personne concernée</small></div>
+              <span v-if="activeSanction" class="chip banned">{{ activeSanction }}</span>
+            </div>
+            <div v-if="activeSanction && sanction" class="m-note t-reason">Motif : {{ sanction.reason }}</div>
+            <div v-if="history.length" class="t-history">
+              <h3>Historique</h3>
+              <ul><li v-for="entry in history" :key="entry.id"><span>{{ logDate(entry.createdAt) }}</span>{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></li></ul>
+            </div>
+            <div class="t-actions">
+              <button type="button" class="ghost" @click="openModal('dismiss')">Classer sans suite</button>
+              <button type="button" class="ghost" @click="openModal('warn')">Avertir</button>
+              <button type="button" class="warn" @click="openModal('suspend')">Suspendre</button>
+              <button type="button" class="danger-btn" @click="openModal('ban')">Bannir</button>
+              <button v-if="activeSanction" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
+            </div>
+          </div>
           <div class="d-actions">
             <button type="button" class="ghost" @click="setStatus('progress')">En cours</button>
             <button type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
@@ -219,6 +308,19 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         <section v-else class="adm-detail adm-empty">Sélectionne un message dans la liste.</section>
       </div>
     </main>
+    <div v-if="modal && target" class="adm-backdrop" @click.self="modal = null">
+      <form class="adm-modal" @submit.prevent="confirmSanction">
+        <header><h2>{{ SANCTION_LABELS[modal] }} {{ target.pseudo }}</h2><button type="button" aria-label="Fermer" @click="modal = null">×</button></header>
+        <div v-if="modal === 'suspend'" class="m-durations"><button v-for="d in ['24 heures', '7 jours', '30 jours']" :key="d" type="button" :class="{ on: duration === d }" @click="duration = d">{{ d }}</button></div>
+        <p v-if="modal === 'ban'" class="m-alert">Le bannissement est sans date de fin : la personne ne pourra plus publier, commenter ni écrire (tu pourras lever la sanction).</p>
+        <p v-if="modal === 'suspend'" class="m-note">Pendant la suspension, la personne peut lire l’appli mais ne peut plus publier, commenter ni écrire. Elle voit un bandeau avec le motif.</p>
+        <p v-if="modal === 'dismiss'" class="m-note">Rien n’est envoyé à la personne. La décision est seulement ajoutée à l’historique.</p>
+        <label class="m-field">{{ modal === "warn" ? "Message envoyé à la personne" : modal === "dismiss" ? "Note pour l’historique" : "Motif (envoyé à la personne)" }}
+          <textarea v-model="reason" rows="3" maxlength="500" placeholder="Ex. : propos insultants envers un autre membre"></textarea>
+        </label>
+        <div class="m-actions"><button type="button" class="ghost" @click="modal = null">Annuler</button><button type="submit" :class="modal === 'ban' ? 'danger-solid' : 'primary'" :disabled="reason.trim().length < 5 || busyModal">{{ busyModal ? "Envoi…" : "Confirmer" }}</button></div>
+      </form>
+    </div>
     <div v-if="toast" class="adm-toast" role="status">{{ toast }}</div>
   </div>
 </template>
@@ -287,6 +389,35 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .primary { color: #19382f; background: #c9ef74; }
 .danger { margin-left: auto; color: #a64e43; background: #fdeeea; }
 .adm-empty { padding: 28px; color: #7d8b81; font-size: 13px; text-align: center; }
+.d-target { margin-top: 16px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
+.t-head { display: flex; align-items: center; gap: 12px; }
+.t-head div { display: grid; flex: 1; }
+.t-head small { color: #7d8b81; font-size: 11px; }
+.t-avatar { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; color: #19382f; background: #c9ef74; font: 700 16px 'Space Grotesk', sans-serif; }
+.chip.banned { color: #8a3a2e; background: #fde7e2; }
+.t-reason { margin-top: 8px; }
+.t-history { margin-top: 14px; }
+.t-history h3 { margin: 0 0 6px; color: #66776c; font-size: 12px; }
+.t-history ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; color: #4f5f56; font-size: 12px; }
+.t-history li span { margin-right: 8px; color: #8a978e; }
+.t-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e6ebe5; }
+.t-actions button { padding: 9px 13px; border: 0; border-radius: 5px; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
+.t-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.warn { color: #7a5a12; background: #fff1c9; }
+.danger-btn { color: #a64e43; background: #fdeeea; }
+.adm-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(10,18,13,.55); }
+.adm-modal { display: grid; gap: 14px; width: min(100%, 440px); padding: 18px; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.adm-modal header { display: flex; align-items: center; justify-content: space-between; margin: 0; }
+.adm-modal h2 { margin: 0; color: #19382f; font: 600 17px 'Space Grotesk', sans-serif; }
+.adm-modal header button { border: 0; background: none; color: #68766f; font-size: 22px; cursor: pointer; }
+.m-alert { margin: 0; padding: 10px 12px; border-radius: 6px; color: #8a3a2e; background: #fde7e2; font-size: 12px; line-height: 1.5; }
+.m-durations { display: flex; gap: 8px; }
+.m-durations button { flex: 1; padding: 10px; border: 1px solid #dfe6dc; border-radius: 6px; color: #4f5f56; background: #f8faf7; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
+.m-durations button.on { border-color: #7fae5a; color: #19382f; background: #f1f9e4; box-shadow: 0 0 0 3px rgba(127,174,90,.16); }
+.m-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.m-actions button { padding: 10px 16px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
+.m-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.danger-solid { color: #fff; background: #c0493a; }
 .adm-toast { position: fixed; right: 22px; bottom: 22px; padding: 12px 16px; border-radius: 6px; color: #fff; background: #19382f; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 @media (max-width: 860px) {
   .adm { grid-template-columns: 1fr; align-content: start; }

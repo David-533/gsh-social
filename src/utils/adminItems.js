@@ -41,6 +41,7 @@ export const supportItem = (data, now) => ({
   sortTime: toDate(data.createdAt)?.getTime() || Date.now(),
   status: statusOf(data),
   text: data.message || "",
+  aboutPseudo: data.aboutPseudo || "",
   reply: data.reply || "",
   replyDate: data.reply ? formatAdminDate(data.replyAt, now) : "",
 });

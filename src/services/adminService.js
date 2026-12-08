@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, limit, Timestamp, where, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
 
 // Admin = compte qui possède un document admins/{uid}, créé à la main dans la console Firebase.
@@ -90,4 +90,66 @@ export const resolvePostLink = async (postId, ownerId) => {
     const post = snapshot.data();
     return post.surface === "feed" ? `/communaute?post=${encodeURIComponent(postId)}` : `/profil/${post.authorId || ownerId}?post=${encodeURIComponent(postId)}`;
   } catch { return null; }
+};
+
+// ---- Sanctions -------------------------------------------------------------------------
+export const SANCTION_DURATIONS = { "24 heures": 24 * 3600 * 1000, "7 jours": 7 * 24 * 3600 * 1000, "30 jours": 30 * 24 * 3600 * 1000 };
+const usernameKey = value => encodeURIComponent(value.trim().toLocaleLowerCase("fr-FR"));
+
+// Retrouve un membre à partir de son pseudo (le pseudo est réservé dans usernameReservations). `null` si introuvable.
+export const findMemberByPseudo = async pseudo => {
+  const value = String(pseudo || "").trim();
+  if (value.length < 3) return null;
+  try {
+    const reservation = await getDoc(doc(db, "usernameReservations", usernameKey(value)));
+    const uid = reservation.data()?.uid;
+    if (!uid) return null;
+    const member = await getDoc(doc(db, "users", uid));
+    return member.exists() ? { uid, pseudo: member.data().pseudo || value } : null;
+  } catch { return null; }
+};
+
+export const subscribeSanction = (uid, callback) => onSnapshot(
+  doc(db, "sanctions", uid),
+  snapshot => callback(snapshot.exists() ? snapshot.data() : null),
+  () => callback(null),
+);
+
+export const getModerationHistory = async uid => {
+  try {
+    const snapshot = await getDocs(query(collection(db, "moderationLog"), where("uid", "==", uid), limit(30)));
+    const time = value => (value?.toMillis ? value.toMillis() : 0);
+    return snapshot.docs.map(item => ({ id: item.id, ...item.data() })).sort((a, b) => time(b.createdAt) - time(a.createdAt));
+  } catch { return []; }
+};
+
+const logDecision = (uid, kind, reason, itemKey, adminId) => addDoc(collection(db, "moderationLog"), {
+  uid, kind, reason: String(reason || "").slice(0, 500), itemKey: String(itemKey || "").slice(0, 200), adminId, createdAt: serverTimestamp(),
+});
+
+const sanctionMessage = (kind, duration, reason) => {
+  if (kind === "warn") return `Avertissement du staff : ${reason}
+Merci de respecter les règles du cercle pour que chacun s’y sente bien.`;
+  if (kind === "suspend") return `Ton compte est suspendu pendant ${duration}. Motif : ${reason}
+Pendant ce temps, tu peux lire l’appli mais pas publier, commenter ni écrire. Tu peux écrire au staff depuis Paramètres, Aide.`;
+  return `Ton compte a été banni. Motif : ${reason}
+Tu peux lire l’appli mais plus publier, commenter ni écrire. Si tu penses qu’il y a une erreur, écris au staff depuis Paramètres, Aide.`;
+};
+
+// kind : "dismiss" (classer sans suite), "warn" (avertir), "suspend" (suspendre, avec `duration`), "ban" (bannir).
+export const applySanction = async ({ uid, kind, duration = "", reason, itemKey = "", adminId }) => {
+  const text = String(reason || "").trim();
+  if (kind === "suspend" || kind === "ban") {
+    const data = { kind: kind === "ban" ? "banned" : "suspended", reason: text.slice(0, 500), createdAt: serverTimestamp() };
+    if (kind === "suspend") data.until = Timestamp.fromMillis(Date.now() + (SANCTION_DURATIONS[duration] || SANCTION_DURATIONS["7 jours"]));
+    await setDoc(doc(db, "sanctions", uid), data);
+  }
+  await logDecision(uid, kind, kind === "suspend" ? `${duration} — ${text}` : text, itemKey, adminId);
+  if (kind !== "dismiss") await sendStaffMessage(uid, sanctionMessage(kind, duration, text), adminId);
+};
+
+export const liftSanction = async (uid, adminId, itemKey = "") => {
+  await deleteDoc(doc(db, "sanctions", uid));
+  await logDecision(uid, "lift", "Sanction levée", itemKey, adminId);
+  await sendStaffMessage(uid, "Le staff a levé ta sanction : tu peux de nouveau publier, commenter et écrire. Merci de ta compréhension.", adminId);
 };

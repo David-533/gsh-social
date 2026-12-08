@@ -31,6 +31,15 @@ service cloud.firestore {
       return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
+    // Sanction en cours : suspension (jusqu'à une date) ou bannissement. Posée par un admin dans sanctions/{uid}.
+    // Une personne sanctionnée peut lire l'appli mais ne peut plus publier, commenter ni écrire (groupes, messages).
+    function sanctioned() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/sanctions/$(request.auth.uid))
+        && (get(/databases/$(database)/documents/sanctions/$(request.auth.uid)).data.kind == 'banned'
+          || get(/databases/$(database)/documents/sanctions/$(request.auth.uid)).data.get('until', request.time) > request.time);
+    }
+
     // L'admin ne peut modifier que le statut d'un message ou d'un signalement.
     function onlyStatusChange() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt'])
@@ -224,7 +233,7 @@ service cloud.firestore {
     match /groups/{groupId} {
       allow read: if signedIn()
         && (request.auth.uid in resource.data.memberIds || request.auth.uid in resource.data.invitedIds);
-      allow create: if signedIn()
+      allow create: if signedIn() && !sanctioned()
         && request.resource.data.keys().hasOnly(['name', 'photo', 'ownerId', 'memberIds', 'invitedIds', 'createdAt', 'updatedAt'])
         && (!('photo' in request.resource.data)
           || (request.resource.data.photo is string
@@ -325,7 +334,7 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow read: if signedIn()
           && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds;
-        allow create: if signedIn()
+        allow create: if signedIn() && !sanctioned()
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'image', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
@@ -358,7 +367,7 @@ service cloud.firestore {
 
     match /conversations/{conversationId} {
       allow read: if signedIn() && request.auth.uid in resource.data.participants;
-      allow create: if signedIn()
+      allow create: if signedIn() && !sanctioned()
         && request.resource.data.keys().hasOnly(['senderId', 'recipientId', 'participants', 'status', 'initialText', 'lastMessage', 'lastMessageAt', 'createdAt', 'updatedAt'])
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.recipientId is string
@@ -399,7 +408,7 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow read: if signedIn()
           && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants;
-        allow create: if signedIn()
+        allow create: if signedIn() && !sanctioned()
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'image', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
@@ -455,6 +464,36 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
+    // Sanctions : lues par la personne concernée (pour lui expliquer) et par les admins ; posées et levées par les admins seulement.
+    match /sanctions/{uid} {
+      allow read: if owns(uid) || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['kind', 'until', 'reason', 'createdAt'])
+        && request.resource.data.keys().hasAll(['kind', 'reason', 'createdAt'])
+        && request.resource.data.kind in ['suspended', 'banned']
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 5
+        && request.resource.data.reason.size() <= 500
+        && request.resource.data.createdAt == request.time
+        && (request.resource.data.kind == 'banned'
+          || (request.resource.data.get('until', null) is timestamp && request.resource.data.until > request.time));
+      allow delete: if isAdmin();
+    }
+
+    // Journal de modération : historique des décisions, lisible et écrit par les admins seulement, jamais modifié.
+    match /moderationLog/{entryId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['uid', 'kind', 'reason', 'itemKey', 'adminId', 'createdAt'])
+        && request.resource.data.uid is string
+        && request.resource.data.kind in ['dismiss', 'warn', 'suspend', 'ban', 'lift']
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() <= 500
+        && request.resource.data.adminId == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
     // Chacun peut seulement lire son propre document admins/{uid} (pour savoir s'il voit le lien « Admin »).
     match /admins/{uid} {
       allow read: if owns(uid);
@@ -484,7 +523,7 @@ service cloud.firestore {
 
     match /posts/{postId} {
       allow read: if canReadPostData(resource.data);
-      allow create: if signedIn()
+      allow create: if signedIn() && !sanctioned()
         && request.resource.data.authorId == request.auth.uid
         && request.resource.data.authorName is string
         && request.resource.data.text is string
@@ -519,7 +558,7 @@ service cloud.firestore {
 
       match /comments/{commentId} {
         allow read: if canReadPost(postId);
-        allow create: if canReadPost(postId)
+        allow create: if canReadPost(postId) && !sanctioned()
           && request.resource.data.keys().hasOnly(['authorId', 'authorName', 'authorPhoto', 'text', 'createdAt'])
           && request.resource.data.authorId == request.auth.uid
           && request.resource.data.authorName is string
@@ -565,7 +604,9 @@ service cloud.firestore {
       allow delete: if isAdmin();
       allow update: if (isAdmin() && (onlyStatusChange() || validReply())) || ownerMarksReplySeen();
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'aboutPseudo', 'createdAt'])
+        && request.resource.data.get('aboutPseudo', '') is string
+        && request.resource.data.get('aboutPseudo', '').size() <= 40
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.category in ['bug', 'question', 'report', 'other']
         && request.resource.data.message is string
