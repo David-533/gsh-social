@@ -194,7 +194,7 @@ async function logout() {
     <section class="settings-section" aria-labelledby="help-heading">
       <div class="section-heading"><h2 id="help-heading">Aide</h2></div>
       <div class="setting-row">
-        <div class="setting-copy"><strong>Contacter le staff</strong><p>Un bug, une question ou un contenu à signaler ? Écris-nous, le staff te répond ici ou par e-mail.</p></div>
+        <div class="setting-copy"><strong>Contacter le staff</strong><p>Un bug, une question ou un contenu à signaler ? Écris-nous, le staff te répondra le plus vite possible.</p></div>
         <button class="action-link" type="button" @click="contactOpen = true">Écrire</button>
       </div>
       <div v-if="requests.length" class="setting-row">
