@@ -1,5 +1,8 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { auth } from "../firebase";
+import { searchUsers } from "../services/socialService";
+import { DEFAULT_PROFILE_PHOTO } from "../stores/userStore";
 
 // `send` : fonction asynchrone fournie par la page ({ category, message }) ; elle lève une erreur en cas d'échec.
 const props = defineProps({ send: { type: Function, required: true } });
@@ -16,16 +19,44 @@ const CATEGORIES = [
 const category = ref("question");
 const message = ref("");
 const aboutPseudo = ref("");
+// Personne concernée : on tape les premières lettres, on voit les pseudos correspondants, on choisit le bon.
+const picked = ref(null);
+const suggestions = ref([]);
+const searching = ref(false);
+const searched = ref(false);
+let searchTimer = 0;
+let searchId = 0;
+const defaultPhoto = DEFAULT_PROFILE_PHOTO;
+
+watch(aboutPseudo, value => {
+  clearTimeout(searchTimer);
+  if (picked.value && picked.value.pseudo !== value) picked.value = null;
+  const term = value.trim();
+  if (picked.value || term.length < 2) { suggestions.value = []; searching.value = false; searched.value = false; return; }
+  const current = ++searchId;
+  searching.value = true;
+  searchTimer = setTimeout(async () => {
+    try {
+      const found = await searchUsers(term, auth.currentUser?.uid);
+      if (current === searchId) { suggestions.value = found.slice(0, 5); searched.value = true; }
+    } catch {
+      if (current === searchId) { suggestions.value = []; searched.value = true; }
+    } finally {
+      if (current === searchId) searching.value = false;
+    }
+  }, 250);
+});
+const pick = member => { picked.value = member; aboutPseudo.value = member.pseudo; suggestions.value = []; searched.value = false; };
 const busy = ref(false);
 const sent = ref(false);
 const errorMessage = ref("");
 
 const remaining = computed(() => MESSAGE_MAX - message.value.length);
-const canSend = computed(() => message.value.trim().length >= 10 && !busy.value);
+const canSend = computed(() => message.value.trim().length >= 10 && !busy.value && (category.value !== "report" || Boolean(picked.value)));
 
 const onKey = event => { if (event.key === "Escape" && !busy.value) emit("close"); };
 onMounted(() => document.addEventListener("keydown", onKey));
-onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
+onBeforeUnmount(() => { document.removeEventListener("keydown", onKey); clearTimeout(searchTimer); });
 
 async function submit() {
   if (!canSend.value) return;
@@ -69,9 +100,22 @@ async function submit() {
             </label>
           </fieldset>
           <p v-if="category === 'report'" class="contact-tip" role="note">Pour signaler une <strong>publication</strong> ou un <strong>profil</strong>, utilise le bouton « Signaler » directement dessus : le staff voit alors exactement le contenu. Ici, explique-nous ce qui s’est passé (qui, où, quand).</p>
-          <label v-if="category === 'report'" class="contact-field">Pseudo de la personne concernée (facultatif)
-            <input v-model="aboutPseudo" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Son pseudo exact, visible sur son profil" :disabled="busy" />
-          </label>
+          <div v-if="category === 'report'" class="contact-field contact-who">
+            <label for="contact-about">Pseudo de la personne concernée</label>
+            <input id="contact-about" v-model="aboutPseudo" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tape les premières lettres de son pseudo" :disabled="busy" />
+            <ul v-if="suggestions.length" class="contact-suggest" role="listbox" aria-label="Membres correspondants">
+              <li v-for="member in suggestions" :key="member.id">
+                <button type="button" role="option" @click="pick(member)">
+                  <img :src="member.photo || defaultPhoto" :alt="'Photo de ' + member.pseudo" />
+                  <span><strong>{{ member.pseudo }}</strong><small>{{ member.bio || "Membre de la communauté" }}</small></span>
+                </button>
+              </li>
+            </ul>
+            <p v-if="picked" class="contact-who-ok" role="status">✓ {{ picked.pseudo }} sera indiqué au staff</p>
+            <p v-else-if="searching" class="contact-who-note">Recherche…</p>
+            <p v-else-if="searched && !suggestions.length" class="contact-who-note">Aucun membre avec ce pseudo. Vérifie l’orthographe.</p>
+            <p v-else class="contact-who-note">Choisis son pseudo dans la liste pour être sûr que c’est la bonne personne.</p>
+          </div>
           <label class="contact-field">Ton message
             <textarea v-model="message" :maxlength="MESSAGE_MAX" rows="6" placeholder="Décris ce qui se passe, avec le plus de détails possible…" :disabled="busy"></textarea>
             <span class="contact-count" :class="{ low: remaining < 100 }">{{ remaining }} caractères restants</span>
@@ -107,6 +151,17 @@ async function submit() {
 .contact-field { display: grid; gap: 6px; color: #66776c; font-size: 12px; font-weight: 700; }
 .contact-field input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #dfe6dc; border-radius: 6px; color: #23332d; background: #f8faf7; font: 14px 'DM Sans', sans-serif; }
 .contact-field input:focus { outline: none; border-color: #4b826d; background: #fff; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
+.contact-who { position: relative; }
+.contact-who label { color: #66776c; font-size: 12px; font-weight: 700; }
+.contact-who-note { margin: 0; color: #7d8b81; font-size: 12px; font-weight: 500; }
+.contact-who-ok { margin: 0; color: #1f5a45; font-size: 12px; font-weight: 700; }
+.contact-suggest { display: grid; gap: 2px; margin: 0; padding: 4px; border: 1px solid #dfe6dc; border-radius: 6px; list-style: none; background: #fff; }
+.contact-suggest button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 7px 8px; border: 0; border-radius: 5px; background: transparent; text-align: left; cursor: pointer; }
+.contact-suggest button:hover, .contact-suggest button:focus-visible { background: #f1f9e4; outline: none; }
+.contact-suggest img { width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; }
+.contact-suggest span { display: grid; min-width: 0; }
+.contact-suggest strong { color: #263c31; font-size: 13px; }
+.contact-suggest small { overflow: hidden; color: #7d8b81; font-size: 11px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .contact-field textarea { width: 100%; min-height: 120px; box-sizing: border-box; padding: 11px 12px; border: 1px solid #dfe6dc; border-radius: 6px; color: #23332d; background: #f8faf7; font: 14px/1.5 'DM Sans', sans-serif; resize: vertical; }
 .contact-field textarea:focus { outline: none; border-color: #4b826d; background: #fff; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
 .contact-count { justify-self: end; color: #8a978e; font-size: 11px; font-weight: 500; }
@@ -135,6 +190,10 @@ html[data-theme="dark"] .contact-dialog header, html[data-theme="dark"] .contact
 html[data-theme="dark"] .contact-intro, html[data-theme="dark"] .contact-sent p { color: #a4b0a7; }
 html[data-theme="dark"] .contact-categories label { border-color: #34423a; background: #202b25; }
 html[data-theme="dark"] .contact-categories label.active { border-color: #6f9a4f; background: #28381f; }
+html[data-theme="dark"] .contact-suggest { border-color: #34423a; background: #202b25; }
+html[data-theme="dark"] .contact-suggest button:hover { background: #28381f; }
+html[data-theme="dark"] .contact-suggest strong { color: #e7eee8; }
+html[data-theme="dark"] .contact-who-ok { color: #a9c98f; }
 html[data-theme="dark"] .contact-field input, html[data-theme="dark"] .contact-field textarea { border-color: #34423a; color: #e7eee8; background: #202b25; }
 html[data-theme="dark"] .contact-tip { color: #f0dfa0; background: #3b3416; }
 html[data-theme="dark"] .contact-ghost { color: #dfe8e1; background: #2a342e; }
