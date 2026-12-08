@@ -93,8 +93,8 @@ const recipients = computed(() => {
   const item = selected.value;
   if (!item) return [];
   if (item.kind === "report") return [
-    { slot: "reporter", uid: item.reporterId, label: `Prévenir la personne qui a signalé${item.reporterName ? " (" + item.reporterName + ")" : ""}`, done: item.reporterNotified },
-    { slot: "target", uid: item.userId, label: `Prévenir la personne signalée${item.targetName ? " (" + item.targetName + ")" : ""}`, done: item.targetNotified },
+    { slot: "reporter", uid: item.reporterId, label: `Prévenir la personne qui a signalé${item.reporterName ? " (" + item.reporterName + ")" : ""}`, done: item.reporterNotified, doneLabel: `Message envoyé à la personne qui a signalé${item.reporterName ? " (" + item.reporterName + ")" : ""}` },
+    { slot: "target", uid: item.userId, label: `Prévenir la personne signalée${item.targetName ? " (" + item.targetName + ")" : ""}`, done: item.targetNotified, doneLabel: `Message envoyé à la personne signalée${item.targetName ? " (" + item.targetName + ")" : ""}` },
   ];
   return [];
 });
@@ -293,13 +293,15 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <div v-if="recipients.length" class="d-block">
             <h3 class="d-section">Prévenir les personnes</h3>
             <div v-for="recipient in recipients" :key="recipient.slot" class="d-sub">
-              <label class="m-field">{{ recipient.label }}
-                <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000"></textarea>
-              </label>
-              <div class="r-actions">
-                <span v-if="recipient.done" class="r-done">✓ Déjà prévenu</span>
-                <button type="button" class="primary" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : recipient.done ? "Renvoyer" : "Envoyer" }}</button>
-              </div>
+              <p v-if="recipient.done" class="r-done r-done--line">✓ {{ recipient.doneLabel }}</p>
+              <template v-else>
+                <label class="m-field">{{ recipient.label }}
+                  <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000"></textarea>
+                </label>
+                <div class="r-actions">
+                  <button type="button" class="primary" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : "Envoyer" }}</button>
+                </div>
+              </template>
             </div>
             <p class="m-note">Ces messages arrivent dans « Messages du staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
           </div>
@@ -416,6 +418,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .m-field textarea { padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 6px; background: #f8faf7; font: 14px/1.5 'DM Sans', sans-serif; resize: vertical; }
 .m-note { margin: 0; color: #7d8b81; font-size: 12px; line-height: 1.5; }
 .r-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.r-done--line { margin: 0; font-size: 13px; }
 .r-done { margin-right: auto; color: #1f5a45; font-size: 12px; font-weight: 700; }
 .r-btn { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 .r-actions button { padding: 10px 14px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
