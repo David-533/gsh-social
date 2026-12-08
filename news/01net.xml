@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Tue, 08 Dec 2026 14:42:30 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 15:48:56 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,32 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Votre vieille GeForce pourrait revivre grâce à ce pilote open source</title>
+		<link>https://www.01net.com/actualites/votre-vieille-geforce-pourrait-un-jour-revivre-grace-a-ce-pilote-open-source.html</link>
+					<comments>https://www.01net.com/actualites/votre-vieille-geforce-pourrait-un-jour-revivre-grace-a-ce-pilote-open-source.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 15:48:38 +0000</pubDate>
+				<category><![CDATA[PC et périphériques]]></category>
+		<category><![CDATA[Carte graphique]]></category>
+		<category><![CDATA[carte graphique Nvidia]]></category>
+		<category><![CDATA[Linux]]></category>
+		<category><![CDATA[Nvidia]]></category>
+		<category><![CDATA[opensource]]></category>
+		<category><![CDATA[windows]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387542</guid>
+
+					<description><![CDATA[Après une première version pour Linux, les créateurs de nvdriver préparent un pilote open source pour les cartes graphiques Nvidia sous Windows, sans les restrictions logicielles du constructeur. Le projet n'en est toutefois qu'à ses débuts.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/12/test-MSI-GeForce-RTX5070Ti-Ventus-3X-OC-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/12/test-MSI-GeForce-RTX5070Ti-Ventus-3X-OC-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/12/test-MSI-GeForce-RTX5070Ti-Ventus-3X-OC-1344x896.jpg" type="image/jpeg" length="238154" />
+	</item>
+		<item>
 		<title>«&#160;Plus confortablement sûre&#160;» : le cofondateur d&#8217;Ethereum s&#8217;inquiète pour sa crypto à cause de l&#8217;IA</title>
 		<link>https://www.01net.com/actualites/plus-confortablement-sure-le-cofondateur-dethereum-sinquiete-pour-sa-crypto-a-cause-de-lia.html</link>
 					<comments>https://www.01net.com/actualites/plus-confortablement-sure-le-cofondateur-dethereum-sinquiete-pour-sa-crypto-a-cause-de-lia.html#respond</comments>
@@ -651,32 +677,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/04/Meta-quest-3S-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/04/Meta-quest-3S-1344x896.jpeg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/04/Meta-quest-3S-1344x896.jpeg" type="image/jpeg" length="413208" />
-	</item>
-		<item>
-		<title>Ce moteur de recherche français veut vous faire oublier Google</title>
-		<link>https://www.01net.com/actualites/ce-moteur-de-recherche-francais-veut-vous-faire-oublier-google.html</link>
-					<comments>https://www.01net.com/actualites/ce-moteur-de-recherche-francais-veut-vous-faire-oublier-google.html#respond</comments>
-		
-		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
-		<pubDate>Mon, 07 Dec 2026 15:33:42 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Google]]></category>
-		<category><![CDATA[ibou]]></category>
-		<category><![CDATA[indexation]]></category>
-		<category><![CDATA[souveraineté]]></category>
-		<category><![CDATA[souveraineté européenne]]></category>
-		<category><![CDATA[souveraineté numérique]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387342</guid>
-
-					<description><![CDATA[Un nouveau moteur de recherche vient d’être mis en ligne ce matin. ibou, c’est son nom, est un moteur de recherche 100 % français qui dispose de son propre index de recherche « construit et hébergé en France ».]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/ibou-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/ibou-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/ibou-1344x896.jpg" type="image/jpeg" length="1482397" />
 	</item>
 	</channel>
 </rss>

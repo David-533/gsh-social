@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Tue, 08 Dec 2026 15:24:56 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 08 Dec 2026 15:47:28 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,38 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Pas de fusée européenne pour faire le job : le réseau satellitaire OneWeb doit encore se reposer sur SpaceX</title>
+		<link>https://www.numerama.com/tech/2395695-pas-de-fusee-europeenne-pour-faire-le-job-le-reseau-satellitaire-oneweb-doit-encore-se-reposer-sur-spacex.html</link>
+					<comments>https://www.numerama.com/tech/2395695-pas-de-fusee-europeenne-pour-faire-le-job-le-reseau-satellitaire-oneweb-doit-encore-se-reposer-sur-spacex.html#respond</comments>
+		
+		<dc:creator><![CDATA[Julien Lausson]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 15:47:26 +0000</pubDate>
+				<category><![CDATA[Aérospatiale]]></category>
+		<category><![CDATA[Conquête spatiale]]></category>
+		<category><![CDATA[Espace]]></category>
+		<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Télécoms]]></category>
+		<category><![CDATA[Europe]]></category>
+		<category><![CDATA[Fusée]]></category>
+		<category><![CDATA[Satellite]]></category>
+		<category><![CDATA[SpaceX]]></category>
+		<category><![CDATA[Starlink]]></category>
+		<guid>https://www.numerama.com/tech/2395695-pas-de-fusee-europeenne-pour-faire-le-job-le-reseau-satellitaire-oneweb-doit-encore-se-reposer-sur-spacex.html</guid>
+
+					<description><![CDATA[
+Une Falcon 9 de SpaceX a placé en orbite basse 32 satellites OneWeb construits par Airbus à Toulouse pour l'opérateur Eutelsat. C'est le premier lot d'un programme qui doit remplacer et agrandir la flotte vieillissante du principal concurrent de Starlink. Une croissance qui, pour l'instant, passe par les fusées de son rival.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/01/falcon-9.jpg?resize=1200,675&key=8318076b" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+Une Falcon 9 de SpaceX a placé en orbite basse 32 satellites OneWeb construits par Airbus à Toulouse pour l'opérateur Eutelsat. C'est le premier lot d'un programme qui doit remplacer et agrandir la flotte vieillissante du principal concurrent de Starlink. Une croissance qui, pour l'instant, passe par les fusées de son rival.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2395695-pas-de-fusee-europeenne-pour-faire-le-job-le-reseau-satellitaire-oneweb-doit-encore-se-reposer-sur-spacex.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Jusqu&#8217;à 20 réacteurs EPR2 : Emmanuel Macron actionne déjà une 3e phase de nucléarisation de la France</title>
 		<link>https://www.numerama.com/sciences/2395725-jusqua-20-reacteurs-epr2-emmanuel-macron-actionne-deja-une-3e-phase-de-nuclearisation-de-la-france.html</link>
 					<comments>https://www.numerama.com/sciences/2395725-jusqua-20-reacteurs-epr2-emmanuel-macron-actionne-deja-une-3e-phase-de-nuclearisation-de-la-france.html#respond</comments>
@@ -43,7 +75,7 @@
 					<description><![CDATA[
 Emmanuel Macron a désigné les 4 centrales qui accueilleront en tout 8 nouveaux EPR2. Il est allé plus loin que prévu en demandant à EDF de préparer une troisième vague sur 3 autres sites, avec une décision attendue « à horizon 2030 au plus tard ». Le plan de 2022 ne prévoyait pas cette phase, et c'est son successeur qui devra la trancher.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/macon-centrale-nucleaire.jpg?resize=1200,675&key=4d1f4cf7" class="attachment-full size-full" alt="macon centrale nucléaire" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/macon-centrale-nucleaire.jpg?resize=1200,675&key=4d1f4cf7" class="attachment-full size-full" alt="macon centrale nucléaire" decoding="async" loading="lazy" /></p><p>
 Emmanuel Macron a désigné les 4 centrales qui accueilleront en tout 8 nouveaux EPR2. Il est allé plus loin que prévu en demandant à EDF de préparer une troisième vague sur 3 autres sites, avec une décision attendue « à horizon 2030 au plus tard ». Le plan de 2022 ne prévoyait pas cette phase, et c'est son successeur qui devra la trancher.
 </p>]]></content:encoded>
 					
@@ -70,7 +102,7 @@ Emmanuel Macron a désigné les 4 centrales qui accueilleront en tout 8 nouveaux
 					<description><![CDATA[
 Un intercepteur guidé par l'intelligence artificielle a détruit un Geran-5 russe en l'attaquant de front, une première en Ukraine. Face à ces drones à réaction, Kiev estime qu'un pilote humain ne pourrait quasiment pas réussir cette manœuvre.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/banque-populaire-12.png?resize=1200,675&key=89128656" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/banque-populaire-12.png?resize=1200,675&key=89128656" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 Un intercepteur guidé par l'intelligence artificielle a détruit un Geran-5 russe en l'attaquant de front, une première en Ukraine. Face à ces drones à réaction, Kiev estime qu'un pilote humain ne pourrait quasiment pas réussir cette manœuvre.
 </p>]]></content:encoded>
 					
@@ -420,32 +452,6 @@ Joe Russo a annoncé qu'on ne connaissait pas l'intégralité du casting d'Aveng
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2395287-tous-les-personnages-davengers-doomsday-nont-pas-ete-devoiles.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« On s&#8217;est trompé » : le patron de Ferrari admet avoir fait une erreur sur la couleur de la Luce</title>
-		<link>https://www.numerama.com/vroom/2395355-on-sest-trompe-le-patron-de-ferrari-admet-avoir-fait-une-erreur-sur-la-couleur-de-la-luce.html</link>
-					<comments>https://www.numerama.com/vroom/2395355-on-sest-trompe-le-patron-de-ferrari-admet-avoir-fait-une-erreur-sur-la-couleur-de-la-luce.html#respond</comments>
-		
-		<dc:creator><![CDATA[Robin San Vicente]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 09:44:24 +0000</pubDate>
-				<category><![CDATA[Voiture]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<category><![CDATA[Vroom]]></category>
-		<category><![CDATA[Ferrari]]></category>
-		<category><![CDATA[Ferrari Luce]]></category>
-		<guid>https://www.numerama.com/vroom/2395355-on-sest-trompe-le-patron-de-ferrari-admet-avoir-fait-une-erreur-sur-la-couleur-de-la-luce.html</guid>
-
-					<description><![CDATA[
-Benedetto Vigna, patron de Ferrari, reconnaît que la Luce a été présentée dans la mauvaise couleur. Il défend en revanche tout le reste du modèle, très critiqué depuis son lancement en mai.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/05/6a146abba355800022913e10-ferrari-luce-dead-rear-16x9-rgb-web-socials.jpeg?resize=1200,675&key=d8959e88" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Benedetto Vigna, patron de Ferrari, reconnaît que la Luce a été présentée dans la mauvaise couleur. Il défend en revanche tout le reste du modèle, très critiqué depuis son lancement en mai.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/vroom/2395355-on-sest-trompe-le-patron-de-ferrari-admet-avoir-fait-une-erreur-sur-la-couleur-de-la-luce.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
