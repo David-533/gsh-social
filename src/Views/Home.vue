@@ -1,5 +1,5 @@
 <template>
-  <main class="social-page feed-page" :style="{ '--announce-extra': announcementVisible ? '36px' : '0px' }">
+  <main ref="page" class="social-page feed-page" :style="{ '--announce-extra': announcementVisible ? '36px' : '0px', '--feed-max': feedMax }">
     <header class="page-heading">
       <div>
         <p class="page-eyebrow">TON CERCLE, EN DIRECT</p>
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { announcementVisible } from "../data/announcementState";
 import NewsStream from "../components/NewsStream.vue";
 import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
@@ -34,8 +34,39 @@ import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
 const activeFeed = ref("news");
 
 // Sur ordinateur, seule la liste des actualités défile : la page elle-même reste en place.
-onMounted(() => document.documentElement.classList.add("feed-locked"));
-onBeforeUnmount(() => document.documentElement.classList.remove("feed-locked"));
+// La hauteur de la liste est calculée d'après sa position réelle : un bandeau au-dessus
+// (confirmation d'e-mail, annonce) ne doit jamais faire déborder la page, qui est bloquée.
+const page = ref(null);
+const feedMax = ref("");
+let resizeObserver;
+
+const fit = async () => {
+  await nextTick();
+  const columns = page.value?.querySelector(".feed-columns");
+  if (!columns || window.innerWidth <= 760) { feedMax.value = ""; return; }
+  // On garde la marge du bas de la page : sinon la page dépasse l'écran et ne peut plus être remise en place.
+  const workspace = page.value.closest(".social-workspace");
+  const bottomSpace = workspace ? parseFloat(getComputedStyle(workspace).paddingBottom) || 0 : 60;
+  feedMax.value = `${Math.max(240, Math.floor(window.innerHeight - columns.getBoundingClientRect().top - bottomSpace - 4))}px`;
+};
+
+onMounted(() => {
+  document.documentElement.classList.add("feed-locked");
+  // La page étant bloquée, on repart du haut : sinon un défilement hérité d'une autre page cache le haut du fil.
+  window.scrollTo(0, 0);
+  fit();
+  window.addEventListener("resize", fit);
+  if ("ResizeObserver" in window && page.value?.parentElement) {
+    resizeObserver = new ResizeObserver(fit);
+    resizeObserver.observe(page.value.parentElement);
+  }
+});
+watch(announcementVisible, fit);
+onBeforeUnmount(() => {
+  document.documentElement.classList.remove("feed-locked");
+  window.removeEventListener("resize", fit);
+  resizeObserver?.disconnect();
+});
 </script>
 
 <style scoped>
@@ -44,7 +75,7 @@ onBeforeUnmount(() => document.documentElement.classList.remove("feed-locked"));
 .page-eyebrow { margin: 0 0 7px; color: #66836f; font-size: 10px; font-weight: 700; }
 .page-heading h1 { margin: 0; color: #19382f; font: 600 30px/1.15 'Space Grotesk', sans-serif; }
 @media (min-width: 761px) {
-  .feed-scroll { max-height: calc(100svh - 190px - var(--announce-extra, 0px)); overflow-y: auto; scrollbar-width: none; }
+  .feed-scroll { max-height: var(--feed-max, calc(100svh - 190px - var(--announce-extra, 0px))); overflow-y: auto; scrollbar-width: none; }
   :global(html.feed-locked) { overflow: hidden; }
   .feed-scroll::-webkit-scrollbar { display: none; }
 }

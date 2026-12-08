@@ -54,6 +54,12 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  // Chaque page s'ouvre en haut (sauf retour arrière) ; un simple changement de paramètre (?post=…) ne fait pas remonter.
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.path === from.path) return false;
+    return { top: 0 };
+  },
 });
 
 router.beforeEach(async to => {
