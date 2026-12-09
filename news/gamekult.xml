@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 13:30:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 14:19:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/malgre-la-purge-des-studios-de-vr-chez-meta-camouflaj-batman-arkham-shadow-renait-de-ses-cendres-3050873387.html]]></guid>
+                                            <title><![CDATA[Malgré la purge des studios de VR chez Meta, Camouflaj (Batman : Arkham Shadow) renaît de ses cendres]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/malgre-la-purge-des-studios-de-vr-chez-meta-camouflaj-batman-arkham-shadow-renait-de-ses-cendres-3050873387.html</link>
+                    <pubDate>Wed, 09 Dec 2026 14:19:00 +0100</pubDate>
+                    <description><![CDATA[Pour la réalité virtuelle, 2026 a été une véritable année noire, ponctuée par le fermeture de nombreux studios, dont l'écurie interne de Meta. Cependant, le studio Camouflaj (Batman : Arkham Shadow) a réussi à survivre et revient aujourd'hui en indépendant.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873387/b4a993a4__930_300__0-114-1920-734.png" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873387/b4a993a4__800_800__423-0-1504-1080.png" type="image/png" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/fin-des-jeux-playstation-sur-disque-sony-fixe-une-date-limite-aux-editeurs-3050873386.html]]></guid>
                                             <title><![CDATA[Fin des jeux PlayStation sur disque : Sony fixe une date limite aux éditeurs]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -582,18 +593,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873267/retour-sur-e-t-le-terrible-jeu-d-atari-enterre-dans-un-desert-americain-puis-transforme-en-legende-59baeac7__930_300__0-307-1280-720.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873267/retour-sur-e-t-le-terrible-jeu-d-atari-enterre-dans-un-desert-americain-puis-transforme-en-legende-59baeac7__800_800__320-0-1041-720.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/comment-warcraft-ii-a-donne-le-coup-d-envoi-de-l-age-d-or-du-rts-3050867237.html]]></guid>
-                                            <title><![CDATA[Mémoire cash - Comment Warcraft II a donné le coup d'envoi de l'âge d'or du RTS]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/comment-warcraft-ii-a-donne-le-coup-d-envoi-de-l-age-d-or-du-rts-3050867237.html</link>
-                    <pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate>
-                    <description><![CDATA[31 ans après, Warcraft 2, le chef-d'œuvre de Blizzard, conserve son aura de leçon d'élégance ludique. Retour sur l'instant précis où la stratégie temps réel a troqué l'austérité pour le grand spectacle.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867237/30-ans-apres-pourquoi-warcraft-ii-merite-votre-respect-eternel-fb88fcac__930_300__0-235-1920-857.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867237/30-ans-apres-pourquoi-warcraft-ii-merite-votre-respect-eternel-fb88fcac__800_800__0-0-1079-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
