@@ -7,6 +7,7 @@ import { subscribeUserProfile, updateProfileVisibility } from "../services/socia
 import { useUserStore } from "../stores/userStore";
 import { setTheme, theme } from "../utils/theme";
 import ContactStaffDialog from "../components/ContactStaffDialog.vue";
+import { applyUpdate, updateAvailable } from "../services/appUpdate";
 import { sendSupportMessage, subscribeMyRequests, subscribeStaffMessages } from "../services/supportService";
 import { checkIsAdmin } from "../services/adminService";
 import { clearLocalAccountData, deleteAccount } from "../services/accountService";
@@ -124,6 +125,14 @@ async function logout() {
     <p class="test-pill">Version de test : l’application évolue encore.</p>
     <p v-if="errorMessage" class="notice notice-error" role="alert">{{ errorMessage }}</p>
     <p v-if="successMessage" class="notice notice-success" role="status">{{ successMessage }}</p>
+
+    <section v-if="updateAvailable" class="settings-section" aria-labelledby="update-heading">
+      <div class="section-heading"><h2 id="update-heading">Application</h2></div>
+      <div class="setting-row">
+        <div class="setting-copy"><strong>Mise à jour disponible</strong><p>Envoie d’abord ce que tu es en train d’écrire, puis recharge.</p></div>
+        <button class="action-link" type="button" @click="applyUpdate">Mettre à jour</button>
+      </div>
+    </section>
 
     <section class="settings-section" aria-labelledby="privacy-heading">
       <div class="section-heading"><h2 id="privacy-heading">Confidentialité</h2></div>
