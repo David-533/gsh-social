@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Wed, 09 Dec 2026 09:44:48 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 11:02:40 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,9 +28,32 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Ghost of Tsushima : bande-annonce sanglante pour la série tirée du jeu vidéo de samouraï</title>
+		<link>https://www.ecranlarge.com/series/news/ghost-of-tsushima-legends-bande-annonce-serie-animee</link>
+					<comments>https://www.ecranlarge.com/series/news/ghost-of-tsushima-legends-bande-annonce-serie-animee#respond</comments>
+		
+		<dc:creator><![CDATA[Jacques Laurent Techer]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 11:00:00 +0000</pubDate>
+				<category><![CDATA[Animation]]></category>
+		<category><![CDATA[Anime]]></category>
+		<category><![CDATA[Crunchyroll]]></category>
+		<category><![CDATA[Fantastique]]></category>
+		<category><![CDATA[Sony Pictures]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/series/news/ghost-of-tsushima-legends-bande-annonce-serie-animee</guid>
+
+					<description><![CDATA[PlayStation et Crunchyroll viennent de livrer un premier aperçu de Ghost of Tsushima : Legends, l&#8217;adaptation animée du jeu culte de Sucker Punch. Hollywood n&#8217;en finit plus de piller les catalogues de jeux vidéo pour alimenter les salles obscures et les plateformes de streaming. Entre les projets de films The Legend of Zelda, Elden Ring [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/series/news/ghost-of-tsushima-legends-bande-annonce-serie-animee/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/ghost-of-tsushima-bande-annonce-pour-la-serie-tiree-du-jeu-video-de-samourai.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/ghost-of-tsushima-bande-annonce-pour-la-serie-tiree-du-jeu-video-de-samourai.jpg" length="332990" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Séries]]></category>
+			</item>
+		<item>
 		<title>Scream 8 : des réalisateurs et une actrice officiellement annoncés, et il y a un peu d&#8217;espoir</title>
 		<link>https://www.ecranlarge.com/films/news/scream-8-realisateurs-actrice-espoir-winter-isabel-may</link>
-					<comments>https://www.ecranlarge.com/films/news/scream-8-realisateurs-actrice-espoir-winter-isabel-may#respond</comments>
+					<comments>https://www.ecranlarge.com/films/news/scream-8-realisateurs-actrice-espoir-winter-isabel-may#comments</comments>
 		
 		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
 		<pubDate>Wed, 09 Dec 2026 09:45:00 +0000</pubDate>
@@ -41,7 +64,7 @@
 					<description><![CDATA[Qui pourrait bien sauver la saga Scream après Scream 7 ? On a envie de croire que ce sera le nouveau duo de cinéastes recrutés pour Scream 8. On pensait autrefois que le succès de la saga Scream dépendait de son créateur Wes Craven, mais les films récents ont prouvé qu&#8217;elle n&#8217;avait pas besoin du [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/scream-8-realisateurs-actrice-espoir-winter-isabel-may/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
+			<slash:comments>1</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/scream-8-des-realisateurs-et-une-actrice-officiellement-annonces-et-il-y-a-un-peu-despoir.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/scream-8-des-realisateurs-et-une-actrice-officiellement-annonces-et-il-y-a-un-peu-despoir.jpg" length="228789" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -862,7 +885,7 @@
 					<description><![CDATA[L'ambitieux film Behemoth! avec Pedro Pascal a très, très mal démarré au box-office. La faute à Disney ? Ça n'aura échappé à personne : depuis quelques années, Pedro Pascal est omniprésent. Le héros sans visage de The Mandalorian a eu The Last of Us en 2023, Gladiator 2 en 2024, puis Materialists, Eddington, Les 4 [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/gros-bide-pedro-pascal-behemoth-sacrifie-disney/feed</wfw:commentRss>
-			<slash:comments>3</slash:comments>
+			<slash:comments>4</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/gros-bide-pour-pedro-pascal-behemoth-a-t-il-ete-sacrifie-par-disney-.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/gros-bide-pour-pedro-pascal-behemoth-a-t-il-ete-sacrifie-par-disney-.png" length="3042048" type="image/png" /><category><![CDATA[News]]></category>
@@ -1267,28 +1290,6 @@
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/wes-anderson-a-trouve-lacteur-de-son-prochain-film-et-cest-un-peu-intrigant.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/wes-anderson-a-trouve-lacteur-de-son-prochain-film-et-cest-un-peu-intrigant.jpg" length="227156" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Spider-Man : Beyond the Spider-Verse – enfin un teaser, avant l&#8217;arrivée de la bande-annonce</title>
-		<link>https://www.ecranlarge.com/films/news/spider-man-beyond-the-spider-verse-teaser</link>
-					<comments>https://www.ecranlarge.com/films/news/spider-man-beyond-the-spider-verse-teaser#comments</comments>
-		
-		<dc:creator><![CDATA[Mathieu Victor-Pujebet]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
-				<category><![CDATA[Spider Man]]></category>
-		<category><![CDATA[Marvel]]></category>
-		<category><![CDATA[Sony Pictures]]></category>
-		<category><![CDATA[Super heros]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/spider-man-beyond-the-spider-verse-teaser</guid>
-
-					<description><![CDATA[Ça y est, Spider-Man: Beyond The Spider-Verse, le nouveau Marvel par Phil Lord et Christopher Miller, se dévoile enfin dans un premier teaser. Rangez votre Dunesday : le vrai événement blockbusteresque à venir est la sortie de Spider-Man: Beyond The Spider-Verse. Près de dix après Into the Spider-Verse, presque quatre depuis Across the Spider-Verse et [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/spider-man-beyond-the-spider-verse-teaser/feed</wfw:commentRss>
-			<slash:comments>3</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/spider-man-beyond-the-spider-verse--enfin-un-teaser-avant-larrivee-de-la-bande-annonce.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/spider-man-beyond-the-spider-verse--enfin-un-teaser-avant-larrivee-de-la-bande-annonce.jpg" length="213729" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
 			</item>
 	</channel>

@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 09 Dec 2026 10:18:12 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 10:29:25 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,38 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Les anciens jeux de Valve sur Steam sont en train de devenir de véritables dangers pour votre PC</title>
+		<link>https://www.journaldugeek.com/2026/12/09/jeux-valve-faille-source-1-steam/</link>
+					<comments>https://www.journaldugeek.com/2026/12/09/jeux-valve-faille-source-1-steam/#respond</comments>
+		
+		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 11:01:32 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Sécurité]]></category>
+		<category><![CDATA[Counter Strike]]></category>
+		<category><![CDATA[Faille de sécurité]]></category>
+		<category><![CDATA[Garry's Mod]]></category>
+		<category><![CDATA[hack]]></category>
+		<category><![CDATA[Hacking]]></category>
+		<category><![CDATA[Left 4 Dead 2]]></category>
+		<category><![CDATA[Portal 2]]></category>
+		<category><![CDATA[Steam]]></category>
+		<category><![CDATA[Team Fortress 2]]></category>
+		<category><![CDATA[Valve]]></category>
+		<category><![CDATA[Vol de données]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662704</guid>
+
+					<description><![CDATA[Depuis ce week-end, une alerte circule dans la communauté des vieux jeux Valve. Mieux vaut l’écouter avant de relancer une partie en ligne.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/09/leak-steam--1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/09/leak-steam--1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/09/leak-steam--1280x853.jpg" type="image/jpeg" length="255947" />
+	</item>
+		<item>
 		<title>Microsoft tire la sonnette d&#8217;alarme&#160;: l&#8217;intelligence artificielle va bientôt échapper au contrôle humain</title>
 		<link>https://www.journaldugeek.com/2026/12/09/microsoft-tire-la-sonnette-dalarme-lintelligence-artificielle-va-bientot-echapper-au-controle-humain/</link>
 					<comments>https://www.journaldugeek.com/2026/12/09/microsoft-tire-la-sonnette-dalarme-lintelligence-artificielle-va-bientot-echapper-au-controle-humain/#respond</comments>
@@ -694,30 +726,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Le-jeu-Marvels-Iron-Man-a-t-il-utilise-lIA-_-EA-dans-la-sauce-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Le-jeu-Marvels-Iron-Man-a-t-il-utilise-lIA-_-EA-dans-la-sauce-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Le-jeu-Marvels-Iron-Man-a-t-il-utilise-lIA-_-EA-dans-la-sauce-1280x853.jpg" type="image/jpeg" length="261706" />
-	</item>
-		<item>
-		<title>Le PS Portal devient beaucoup plus pratique depuis cette nouvelle mise à jour</title>
-		<link>https://www.journaldugeek.com/2026/12/08/le-ps-portal-devient-beaucoup-plus-pratique-depuis-cette-nouvelle-mise-a-jour/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/le-ps-portal-devient-beaucoup-plus-pratique-depuis-cette-nouvelle-mise-a-jour/#respond</comments>
-		
-		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 13:02:59 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Playstation Plus]]></category>
-		<category><![CDATA[PlayStation Portal]]></category>
-		<category><![CDATA[PS Portal]]></category>
-		<category><![CDATA[Sony]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662441</guid>
-
-					<description><![CDATA[Nouvelle mise à jour pour le PlayStation Portal, voici les changements que Sony a effectués.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/PS-Portal-GTA-6-1280x959.jpg" medium="image" type="image/jpeg" width="1280" height="959" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/PS-Portal-GTA-6-1280x959.jpg" width="1280" height="959" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/PS-Portal-GTA-6-1280x959.jpg" type="image/jpeg" length="631122" />
 	</item>
 	</channel>
 </rss>
