@@ -139,6 +139,8 @@ const sendingTo = ref("");
 // Zone d'écriture ouverte sous la conversation : "ask" (demander plus d'infos, le cas reste en cours) ou "close" (dernier message, ferme le cas).
 const showExtra = ref("");
 const zoomShot = ref("");
+// Message tout prêt pour dire à la personne qu'on s'occupe de son problème (le cas reste « En cours »).
+const openWork = () => { drafts.extra = `Bonjour ${selected.value?.pseudo || ""}, merci pour ta réponse. Nous sommes bien en train de nous occuper de ton problème, nous te tenons au courant dès que c’est réglé.`; showExtra.value = "work"; };
 const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci d’avoir pris le temps de nous écrire : ça nous aide à garder le cercle agréable pour tout le monde. Nous avons regardé la situation et nous avons agi. Si ça continue, ou si tu as besoin d’en parler, écris-nous, on est là pour t’écouter.`;
 const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, nous t’écrivons car un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Nous voulons que le cercle reste un endroit agréable pour tout le monde, et nous comptons sur toi pour ça. Si tu penses qu’il y a un malentendu ou si tu veux en parler, écris-nous depuis Paramètres, Aide : nous t’écouterons.`;
 watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.targetName], () => {
@@ -179,7 +181,7 @@ const sendMessage = async recipient => {
       await sendAskMore(item.id, text, item.userId, auth.currentUser?.uid, item.more);
       drafts.extra = "";
       showExtra.value = "";
-      flash(`Message envoyé à ${item.pseudo} : le cas reste « En cours » jusqu'à sa réponse`);
+      flash(`Message envoyé à ${item.pseudo} : le cas reste « En cours »`);
       return;
     }
     await sendStaffMessage(recipient.uid, text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
@@ -456,17 +458,18 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <p v-if="selected.waitingMember" class="m-note">En attente de la réponse de {{ selected.pseudo }}. Le cas reste « En cours ».</p>
               <div v-if="!showExtra" class="r-choice">
                 <button v-if="selected.memberReply && !selected.waitingMember" type="button" class="r-more" @click="showExtra = 'ask'">+ Demander plus d’infos à {{ selected.pseudo }}</button>
+                <button v-if="selected.memberReply && !selected.waitingMember" type="button" class="r-more" @click="openWork">+ Prévenir qu’on s’en occupe</button>
                 <button type="button" class="r-more" @click="showExtra = 'close'">{{ selected.memberReply ? "+ Répondre et clore le cas" : "+ Prévenir " + selected.pseudo + " que c’est corrigé" }}</button>
               </div>
               <template v-else>
-                <label class="m-field">{{ showExtra === "ask" ? "Ta demande d’infos pour " + selected.pseudo : selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
+                <label class="m-field">{{ showExtra === "work" ? "Ton message pour " + selected.pseudo : showExtra === "ask" ? "Ta demande d’infos pour " + selected.pseudo : selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
                   <textarea v-model="drafts.extra" rows="3" maxlength="1000" :placeholder="showExtra === 'ask' ? 'Ex. : Peux-tu préciser sur quel écran ça arrive ?' : selected.memberReply ? 'Écris ta réponse…' : 'Ex. : Le bug est corrigé, tu peux réessayer. Merci !'"></textarea>
                 </label>
                 <div class="r-actions">
-                  <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra' || sendingTo === 'ask'" @click="sendMessage({ slot: showExtra === 'ask' ? 'ask' : 'extra', uid: selected.userId })">{{ sendingTo === "extra" || sendingTo === "ask" ? "Envoi…" : "Envoyer" }}</button>
+                  <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra' || sendingTo === 'ask'" @click="sendMessage({ slot: showExtra === 'close' ? 'extra' : 'ask', uid: selected.userId })">{{ sendingTo === "extra" || sendingTo === "ask" ? "Envoi…" : "Envoyer" }}</button>
                   <button type="button" class="ghost" @click="showExtra = ''">Annuler</button>
                 </div>
-                <p class="m-note">{{ showExtra === "ask" ? "Il arrive dans la même conversation, avec une notification. Le cas reste « En cours » : " + selected.pseudo + " peut répondre une fois, puis tu pourras reposer une question ou clore." : "Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Il apparaît dans la même conversation que sa demande. Le cas passe en « Traité »." }}</p>
+                <p class="m-note">{{ showExtra !== "close" ? "Il arrive dans la même conversation, avec une notification. Le cas reste « En cours » : " + selected.pseudo + " peut répondre une fois, puis tu pourras reposer une question ou clore." : "Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Il apparaît dans la même conversation que sa demande. Le cas passe en « Traité »." }}</p>
               </template>
             </template>
           </div>
