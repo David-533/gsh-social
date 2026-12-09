@@ -109,7 +109,7 @@ service cloud.firestore {
       return request.resource.data.more is list
         && request.resource.data.more.size() == moreOld().size() + 1
         && request.resource.data.more.size() <= 20
-        && request.resource.data.more[0:moreOld().size()] == moreOld()
+        && (moreOld().size() == 0 || request.resource.data.more[0:moreOld().size()] == moreOld())
         && request.resource.data.more[moreOld().size()].keys().hasOnly(['from', 'text', 'at'])
         && request.resource.data.more[moreOld().size()].from == author
         && request.resource.data.more[moreOld().size()].text is string
