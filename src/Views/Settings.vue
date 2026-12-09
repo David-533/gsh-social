@@ -188,11 +188,11 @@ async function logout() {
 
     <section class="settings-section" aria-labelledby="help-heading">
       <div class="section-heading"><h2 id="help-heading">Aide</h2></div>
-      <div class="setting-row">
+      <div v-if="!isAdmin" class="setting-row">
         <div class="setting-copy"><strong>Contacter le staff</strong><p>Un bug, une question ou un contenu à signaler ? Écris-nous, le staff te répondra le plus vite possible.</p></div>
         <button class="action-link" type="button" @click="contactOpen = true">Écrire</button>
       </div>
-      <div class="setting-row">
+      <div v-if="!isAdmin" class="setting-row">
         <div class="setting-copy"><strong>Mes échanges avec le staff <span v-if="unseenStaff" class="req-badge" :aria-label="`${unseenStaff} nouveau(x) message(s)`">{{ unseenStaff }}</span></strong><p>Tes demandes, les réponses du staff et les messages qu’il t’envoie, au même endroit.</p></div>
         <button class="action-link" type="button" @click="router.push('/staff')">Ouvrir</button>
       </div>
