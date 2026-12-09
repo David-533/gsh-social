@@ -163,6 +163,10 @@ html[data-theme="dark"] .profile-empty-action,
 html[data-theme="dark"] .visit-profile { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface-raised); }
 html[data-theme="dark"] .following.add-media-action,
 html[data-theme="dark"] .add-media-action.following { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface-raised); }
+/* Au survol ou après un toucher, le bouton ne doit pas redevenir blanc (le texte clair devenait invisible). */
+html[data-theme="dark"] .edit-profile-action:hover,
+html[data-theme="dark"] .profile-empty-action:hover,
+html[data-theme="dark"] .edit-profile-action:focus-visible { border-color: #4a6a4d; color: var(--dark-text); background: #2d4034; }
 html[data-theme="dark"] .profile-avatar { border-color: var(--dark-surface); }
 html[data-theme="dark"] .profile-cover,
 html[data-theme="dark"] .profile-media-grid,
