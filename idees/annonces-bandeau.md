@@ -1,6 +1,6 @@
 # Bandeau d'annonces (maintenance et nouveautés)
 
-**Statut :** 💡 idée, gardée de côté
+**Statut :** ✅ fait : géré depuis l’espace admin, section « Annonces » (cinq couleurs, date de fin facultative, message de bienvenue gardé). Les pistes ci-dessous sont celles d’origine
 
 ## Le principe
 Un bandeau discret en haut de l'appli pour prévenir les utilisateurs : maintenance
