@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Wed, 09 Dec 2026 16:35:39 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 17:00:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,39 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>En attendant Avengers: Doomsday, on vous résume Spider-Man No Way Home</title>
+		<link>https://www.numerama.com/pop-culture/2395959-en-attendant-avengers-doomsday-on-vous-resume-spider-man-no-way-home.html</link>
+					<comments>https://www.numerama.com/pop-culture/2395959-en-attendant-avengers-doomsday-on-vous-resume-spider-man-no-way-home.html#respond</comments>
+		
+		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 17:00:00 +0000</pubDate>
+				<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Science-fiction]]></category>
+		<category><![CDATA[Séries et cinéma]]></category>
+		<category><![CDATA[Avengers]]></category>
+		<category><![CDATA[Avengers : Doomsday]]></category>
+		<category><![CDATA[cinéma]]></category>
+		<category><![CDATA[Disney]]></category>
+		<category><![CDATA[Disney Plus]]></category>
+		<category><![CDATA[Film]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<category><![CDATA[Spider-Man : No Way Home]]></category>
+		<category><![CDATA[super-héros]]></category>
+		<guid>https://www.numerama.com/pop-culture/2395959-en-attendant-avengers-doomsday-on-vous-resume-spider-man-no-way-home.html</guid>
+
+					<description><![CDATA[
+À l’occasion de la sortie en salle, le 16 décembre 2026, d’Avengers: Doomsday, on vous résume les films et séries à voir absolument pour se préparer, dans notre calendrier de l’Avent dédié. Jour 8, place à Spider-Man: No Way Home, le film qui a ouvert grand les vannes du multivers.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2021/12/spiderman-nowayhome.jpg?resize=1200,675&key=7e2c061a" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+À l’occasion de la sortie en salle, le 16 décembre 2026, d’Avengers: Doomsday, on vous résume les films et séries à voir absolument pour se préparer, dans notre calendrier de l’Avent dédié. Jour 8, place à Spider-Man: No Way Home, le film qui a ouvert grand les vannes du multivers.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2395959-en-attendant-avengers-doomsday-on-vous-resume-spider-man-no-way-home.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Tesla Holiday Update 2026 : FSD v15, Grok sur les vieilles Model 3 et Model Y et l&#8217;écran arrière enfin éteignable</title>
 		<link>https://www.numerama.com/vroom/2396747-tesla-holiday-update-2026-fsd-v15-grok-sur-les-vieilles-model-3-et-model-y-et-lecran-arriere-enfin-eteignable.html</link>
 					<comments>https://www.numerama.com/vroom/2396747-tesla-holiday-update-2026-fsd-v15-grok-sur-les-vieilles-model-3-et-model-y-et-lecran-arriere-enfin-eteignable.html#respond</comments>
@@ -452,35 +485,6 @@ Portée par le succès de la Renault 5, mais pas seulement, l’usine de Douai v
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/vroom/2396335-renault-franchit-le-cap-des-500-000-voitures-electriques-produites-a-douai.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Un doctorant utilise Claude pour chercher la Planète 9, il trouve une planète naine cachée dans des données astronomiques</title>
-		<link>https://www.numerama.com/sciences/2396283-un-doctorant-utilise-claude-pour-chercher-la-planete-9-il-trouve-une-planete-naine-cachee-dans-des-donnees-astronomiques.html</link>
-					<comments>https://www.numerama.com/sciences/2396283-un-doctorant-utilise-claude-pour-chercher-la-planete-9-il-trouve-une-planete-naine-cachee-dans-des-donnees-astronomiques.html#respond</comments>
-		
-		<dc:creator><![CDATA[Hugo Ruher]]></dc:creator>
-		<pubDate>Wed, 09 Dec 2026 10:16:11 +0000</pubDate>
-				<category><![CDATA[Astronomie]]></category>
-		<category><![CDATA[Espace]]></category>
-		<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[Anthropic]]></category>
-		<category><![CDATA[Claude]]></category>
-		<category><![CDATA[Planète]]></category>
-		<category><![CDATA[Planète Neuf]]></category>
-		<category><![CDATA[Télescope]]></category>
-		<guid>https://www.numerama.com/sciences/2396283-un-doctorant-utilise-claude-pour-chercher-la-planete-9-il-trouve-une-planete-naine-cachee-dans-des-donnees-astronomiques.html</guid>
-
-					<description><![CDATA[
-Avec l’aide de Claude, un doctorant en astronomie a pu repérer ce qui ressemble à une planète naine, longtemps cachée dans les archives des télescopes. Une équipe du MIT a repéré le même objet en parallèle, chacun ignorant les travaux de l’autre.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/tess-tno.jpg?resize=1200,675&key=62a21311" class="attachment-full size-full" alt="L&#039;objet TESS TNO-2 vu par le télescope Tess." decoding="async" loading="lazy" /></p><p>
-Avec l’aide de Claude, un doctorant en astronomie a pu repérer ce qui ressemble à une planète naine, longtemps cachée dans les archives des télescopes. Une équipe du MIT a repéré le même objet en parallèle, chacun ignorant les travaux de l’autre.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/sciences/2396283-un-doctorant-utilise-claude-pour-chercher-la-planete-9-il-trouve-une-planete-naine-cachee-dans-des-donnees-astronomiques.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
