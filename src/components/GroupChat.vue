@@ -56,7 +56,8 @@ const showAuthor = index => visibleMessages.value[index].senderId !== props.curr
 
 function showError(error) {
   console.error("Group error", error);
-  errorMessage.value = error.code === "permission-denied"
+  errorMessage.value = error.code === "email-not-confirmed" ? error.message
+    : error.code === "permission-denied"
     ? "Action refusée. Tu n’es peut-être plus membre de ce groupe."
     : error.message === "image-too-large" || error.message === "image-invalid" ? "Cette photo ne peut pas être envoyée. Essaie une autre image."
       : "Impossible de charger ou d’envoyer le message. Réessaie.";

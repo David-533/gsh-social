@@ -17,6 +17,7 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "../firebase";
+import { ensureEmailVerified } from "./emailVerification";
 import { compressImage } from "../utils/imageCompression";
 import { uploadPhoto, uploadVideo } from "./cloudinary";
 import { filterSearchableUsers } from "../utils/userSearch";
@@ -143,6 +144,7 @@ export const subscribeCommunity = (limitCount, callback, onError) => {
 };
 
 export const createPost = async ({ user, text, file, surface = "feed" }) => {
+  await ensureEmailVerified();
   const postRef = doc(collection(db, "posts"));
   let mediaUrl = "";
   let mediaType = "";
@@ -184,6 +186,7 @@ export const togglePostLike = async (postId, uid, { post, actor } = {}) => {
 };
 
 export const addPostComment = async (postId, user, text, post = null) => {
+  await ensureEmailVerified();
   const comment = text.trim();
   if (!comment) return;
   const commentRef = await addDoc(collection(db, "posts", postId, "comments"), {

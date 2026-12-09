@@ -370,7 +370,7 @@ const submitPost = async () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (error) {
     console.error("Publish Firebase error", error);
-    errorMessage.value = error.message === "cloudinary-not-configured"
+    errorMessage.value = error.code === "email-not-confirmed" ? error.message : error.message === "cloudinary-not-configured"
       ? "Les vidéos demandent Cloudinary (voir .env.local). Les photos fonctionnent sans."
       : error.code === "permission-denied"
         ? "Publie les règles de firestore.rules dans Firebase."
@@ -412,7 +412,7 @@ const addComment = async post => {
   } catch (error) {
     console.error("Comment Firebase error", error);
     updatePost(post.id, { newComment: text });
-    feedError.value = "Impossible d’ajouter le commentaire. Vérifie les règles Firestore.";
+    feedError.value = error.code === "email-not-confirmed" ? error.message : "Impossible d’ajouter le commentaire. Vérifie les règles Firestore.";
   }
 };
 

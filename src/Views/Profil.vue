@@ -156,7 +156,7 @@ const stopViewSubscriptions = () => {
 
 function handleCloudError(error) {
   console.error("Firebase profil error", error);
-  mediaError.value = error.message === "cloudinary-not-configured"
+  mediaError.value = error.code === "email-not-confirmed" ? error.message : error.message === "cloudinary-not-configured"
     ? "Les vidéos demandent Cloudinary (voir .env.local). Les photos fonctionnent sans."
     : error.code === "permission-denied"
     ? "Accès refusé par Firestore. Vérifie ta connexion et les règles de sécurité."

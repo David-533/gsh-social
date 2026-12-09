@@ -1,5 +1,6 @@
 import { collection, deleteDoc, doc, getDoc, limit, limitToLast, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } from "firebase/firestore";
 import { db } from "../firebase";
+import { ensureEmailVerified } from "./emailVerification";
 import { uploadPhoto } from "./cloudinary";
 import { conversationSection, messageNotificationCount, outgoingMessagePreview, unreadMessageCount } from "../utils/messagePolicy";
 
@@ -145,6 +146,7 @@ export const getMessageMember = async uid => {
 };
 
 export const sendMessageRequest = async (senderId, recipientId, text) => {
+  await ensureEmailVerified();
   const initialText = text.trim();
   if (!initialText || initialText.length > 2000 || senderId === recipientId) throw new Error("invalid-message");
   const [following, followedBy] = await Promise.all([
@@ -179,6 +181,7 @@ export const respondToMessageRequest = async (conversationId, uid, status) => {
 // La photo est envoyée à Cloudinary et le message garde son lien. Sans Cloudinary, elle est réduite et
 // stockée dans le message (les règles Firestore limitent l'image à 450 000 caractères).
 export const sendConversationMessage = async (conversationId, uid, text, imageFile = null) => {
+  await ensureEmailVerified();
   const message = text.trim();
   if ((!message && !imageFile) || message.length > 2000) throw new Error("invalid-message");
   if (imageFile && !imageFile.type?.startsWith("image/")) throw new Error("invalid-image");

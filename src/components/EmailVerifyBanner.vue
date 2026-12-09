@@ -66,6 +66,7 @@ const refreshVerification = async () => {
   } else if (auth.currentUser) {
     await auth.currentUser.reload().catch(() => {});
     confirmed = auth.currentUser.emailVerified;
+    if (confirmed) await auth.currentUser.getIdToken(true).catch(() => {});
   }
   checking.value = false;
   if (confirmed) {
@@ -98,7 +99,7 @@ onUnmounted(() => {
         <strong>Ton adresse n’est pas encore confirmée.</strong> Ouvre le lien reçu par e-mail (regarde aussi dans les indésirables), ou clique sur « Renvoyer ».
       </template>
       <template v-else>
-        Confirme ton adresse e-mail (<strong>{{ unverifiedEmail }}</strong>) avec le lien que nous t’avons envoyé.
+        Confirme ton adresse e-mail (<strong>{{ unverifiedEmail }}</strong>) avec le lien que nous t’avons envoyé. Tant qu’elle n’est pas confirmée, tu peux regarder mais pas publier ni écrire.
       </template>
       <span v-if="verificationError"> {{ verificationError }}</span>
     </p>

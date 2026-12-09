@@ -1,5 +1,6 @@
 import { Timestamp, addDoc, arrayRemove, arrayUnion, collection, deleteDoc, deleteField, doc, getDocs, limit, limitToLast, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } from "firebase/firestore";
 import { db } from "../firebase";
+import { ensureEmailVerified } from "./emailVerification";
 import { uploadPhoto } from "./cloudinary";
 import { getMessageMember } from "./messageService";
 import { notifyGroupInvite } from "./notificationService";
@@ -94,6 +95,7 @@ export const inviteToGroup = async (groupId, targetUid, notify = null) => {
 
 // Crée le groupe puis invite une personne à la fois (chaque invitation est vérifiée par les règles).
 export const createGroup = async (uid, name, inviteeIds, photoFile = null, actorPseudo = "") => {
+  await ensureEmailVerified();
   const cleanName = name.trim();
   if (!cleanName || cleanName.length > GROUP_NAME_MAX || inviteeIds.length > GROUP_MAX_MEMBERS - 1) throw new Error("invalid-group");
   if (photoFile && !photoFile.type?.startsWith("image/")) throw new Error("invalid-image");
@@ -138,6 +140,7 @@ export const removeFromGroup = (groupId, targetUid, pending) => updateDoc(doc(db
 });
 
 export const sendGroupMessage = async (groupId, uid, text, imageFile = null) => {
+  await ensureEmailVerified();
   const message = text.trim();
   if ((!message && !imageFile) || message.length > 2000) throw new Error("invalid-message");
   if (imageFile && !imageFile.type?.startsWith("image/")) throw new Error("invalid-image");

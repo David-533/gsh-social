@@ -160,7 +160,7 @@ async function loadMember(uid) {
 
 function showError(error) {
   console.error("Messaging error", error);
-  errorMessage.value = error.code === "permission-denied"
+  errorMessage.value = error.code === "email-not-confirmed" ? error.message : error.code === "permission-denied"
     ? "Envoi ou accès refusé. Vérifie les règles Firestore ou le blocage de ce membre."
     : error.message === "member-not-found" ? "Ce membre est introuvable."
       : error.message === "image-too-large" || error.message === "image-invalid" ? "Cette photo ne peut pas être envoyée. Essaie une autre image."

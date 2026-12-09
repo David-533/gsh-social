@@ -61,8 +61,8 @@ async function submit() {
   try {
     const result = await createGroup(props.currentUid, name.value, selected.value.slice(0, GROUP_MAX_MEMBERS - 1), photoFile.value, userStore.getProfile().pseudo);
     emit("created", result);
-  } catch {
-    errorMessage.value = "Impossible de créer le groupe. Réessaie.";
+  } catch (error) {
+    errorMessage.value = error?.code === "email-not-confirmed" ? error.message : "Impossible de créer le groupe. Réessaie.";
     busy.value = false;
   }
 }
