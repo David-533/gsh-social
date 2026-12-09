@@ -18,5 +18,6 @@ Statut : 💡 idée · 🔧 en cours · ✅ fait
 | 11 | [Guide du premier lancement](notifications-et-accueil.md) | Fonctionnalité | Éviter qu'un nouvel inscrit parte devant un fil vide. Fait et testé | ✅ |
 | 12 | [Mon propre serveur](serveur-perso.md) | Projet d'apprentissage | Comprendre ce que Firebase et Cloudinary font à ma place. À part de l'appli, à tester avec de faux fichiers | 💡 |
 | 13 | [Notifications sur le téléphone](notifications-telephone.md) | Fonctionnalité | Prévenir même appli fermée (réponse du staff d'abord). Gratuit avec Firebase Cloud Messaging, demande un petit serveur | 💡 |
+| 14 | [Journal des nouveautés](journal-des-nouveautes.md) | Fonctionnalité | Une fois une maintenance ou une mise à jour terminée, la raconter simplement aux membres. Calme, sans points ni compteurs | 💡 |
 
 Les points 1 et 2 sont des corrections de l'existant. À partir du 3, ce sont des nouveautés.

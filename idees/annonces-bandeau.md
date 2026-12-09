@@ -22,6 +22,9 @@ Le bandeau se ferme, et une petite cloche pourrait garder l'historique.
   service worker, la permission de l'utilisateur et, en général, l'offre payante
   de Firebase. Sur iPhone, seulement si l'appli est installée sur l'écran d'accueil.
 
+## Et après ?
+Voir aussi [le journal des nouveautés](journal-des-nouveautes.md) : le bandeau prévient *avant*, le journal raconte *après* ce qui a été fait.
+
 ## Points à décider
 - Combien d'annonces affichées en même temps (une seule, la plus récente ?).
 - Faut-il la cloche avec l'historique, ou seulement le bandeau ?
