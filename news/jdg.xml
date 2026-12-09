@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 09 Dec 2026 13:43:37 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 14:15:30 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,49 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Sonic 4&#160;: la première bande annonce est là</title>
+		<link>https://www.journaldugeek.com/2026/12/09/sonic-4-la-premiere-bande-annonce-est-la/</link>
+					<comments>https://www.journaldugeek.com/2026/12/09/sonic-4-la-premiere-bande-annonce-est-la/#respond</comments>
+		
+		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 14:15:30 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Sonic]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662759</guid>
+
+					<description><![CDATA[Paramount nous dévoile enfin la première bande annonce de Sonic 4, avec quelques surprises au programme.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/sonic-4-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/sonic-4-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/sonic-4-1280x853.jpg" type="image/jpeg" length="163005" />
+	</item>
+		<item>
+		<title>Wildwood&#160;: pourquoi cette claque visuelle est exactement ce qui manquait au cinéma en 2026&#160;?</title>
+		<link>https://www.journaldugeek.com/critique/wildwood-pourquoi-cette-claque-visuelle-est-exactement-ce-qui-manquait-au-cinema-en-2026/</link>
+					<comments>https://www.journaldugeek.com/critique/wildwood-pourquoi-cette-claque-visuelle-est-exactement-ce-qui-manquait-au-cinema-en-2026/#respond</comments>
+		
+		<dc:creator><![CDATA[Julie Hay]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 14:14:24 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Stop Motion]]></category>
+		<category><![CDATA[Wildwood]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=critique&#038;p=50660706</guid>
+
+					<description><![CDATA[Le studio derrière Coraline et les Boxtrolls s'aventure dans la fantasy sombre et épique. Wildwood est une merveille d'animation à ne surtout pas manquer cette année au cinéma. Le réalisateur de Les Maîtres de l'Univers signe son magnum opus, aucun doute là-dessus.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/wildwood-pepite-danimation-5-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/wildwood-pepite-danimation-5-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/wildwood-pepite-danimation-5-1280x853.jpg" type="image/jpeg" length="1413997" />
+	</item>
+		<item>
 		<title>Ligue 1&#160;: beIN Sports rafle tout le championnat, et Disney+ repart bredouille</title>
 		<link>https://www.journaldugeek.com/2026/12/09/ligue-1-bein-sports-rafle-tout-le-championnat-et-disney-repart-bredouille/</link>
 					<comments>https://www.journaldugeek.com/2026/12/09/ligue-1-bein-sports-rafle-tout-le-championnat-et-disney-repart-bredouille/#respond</comments>
@@ -691,54 +734,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-bande-annonce-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-bande-annonce-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-bande-annonce-1280x853.jpg" type="image/jpeg" length="908049" />
-	</item>
-		<item>
-		<title>Auteur culte de Batman et Sin City, Frank Miller est mort</title>
-		<link>https://www.journaldugeek.com/2026/12/08/auteur-culte-de-batman-et-sin-city-frank-miller-est-mort/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/auteur-culte-de-batman-et-sin-city-frank-miller-est-mort/#respond</comments>
-		
-		<dc:creator><![CDATA[Amandine Jonniaux]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 16:26:14 +0000</pubDate>
-				<category><![CDATA[Bande dessinée]]></category>
-		<category><![CDATA[Batman]]></category>
-		<category><![CDATA[BD]]></category>
-		<category><![CDATA[Frank Miller]]></category>
-		<category><![CDATA[Sin City]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662589</guid>
-
-					<description><![CDATA[Le scénariste et dessinateur de The Dark Knight Returns, Sin City et 300 est décédé. Il pleut sur Gotham.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/batman-miller-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/batman-miller-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/batman-miller-1280x853.jpg" type="image/jpeg" length="1675280" />
-	</item>
-		<item>
-		<title>La NASA dévoile les premières images du Nancy Grace Roman Space Telescope&#160;: un spectacle d’une beauté et d’une précision extraordinaires</title>
-		<link>https://www.journaldugeek.com/2026/12/08/nasa-devoile-premieres-images-nancy-grace-roman-space-telescope-spectacle-beaute-precision-extraordinaires/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/nasa-devoile-premieres-images-nancy-grace-roman-space-telescope-spectacle-beaute-precision-extraordinaires/#respond</comments>
-		
-		<dc:creator><![CDATA[Camille Coirault]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 16:02:25 +0000</pubDate>
-				<category><![CDATA[Espace]]></category>
-		<category><![CDATA[Science]]></category>
-		<category><![CDATA[astronomie]]></category>
-		<category><![CDATA[Nancy Grace Roman Space Telescope]]></category>
-		<category><![CDATA[NASA]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662444</guid>
-
-					<description><![CDATA[Un peu plus de trois mois après son départ de Floride, la nouvelle Rolls-Royce de l'astronomie de la NASA vient enfin de nous livrer ses premiers clichés. Depuis les débuts de James Webb, en juillet 2022, l'Univers avait rarement paru aussi vaste, et nous, qui le contemplons, aussi minuscules.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Nebuleuse-de-la-Carene-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Nebuleuse-de-la-Carene-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Nebuleuse-de-la-Carene-1280x853.jpg" type="image/jpeg" length="1049481" />
 	</item>
 	</channel>
 </rss>
