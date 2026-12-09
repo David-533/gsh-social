@@ -32,6 +32,17 @@ service cloud.firestore {
     }
 
     // Adresse e-mail confirmée (les comptes Google le sont d'office) : requise pour publier, commenter, écrire et créer un groupe.
+    // Mode maintenance : à partir de l'heure fixée, seuls les admins peuvent publier et écrire.
+    function inMaintenance() {
+      return exists(/databases/$(database)/documents/settings/maintenance)
+        && get(/databases/$(database)/documents/settings/maintenance).data.active == true
+        && request.time >= get(/databases/$(database)/documents/settings/maintenance).data.startsAt;
+    }
+
+    function openToMe() {
+      return !inMaintenance() || isAdmin();
+    }
+
     function emailVerified() {
       return request.auth.token.email_verified == true;
     }
@@ -315,7 +326,7 @@ service cloud.firestore {
     match /groups/{groupId} {
       allow read: if signedIn()
         && (request.auth.uid in resource.data.memberIds || request.auth.uid in resource.data.invitedIds);
-      allow create: if signedIn() && emailVerified() && !sanctioned()
+      allow create: if signedIn() && emailVerified() && openToMe() && !sanctioned()
         && request.resource.data.keys().hasOnly(['name', 'photo', 'ownerId', 'memberIds', 'invitedIds', 'createdAt', 'updatedAt'])
         && (!('photo' in request.resource.data)
           || (request.resource.data.photo is string
@@ -416,7 +427,7 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow read: if signedIn()
           && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds;
-        allow create: if signedIn() && emailVerified() && !sanctioned()
+        allow create: if signedIn() && emailVerified() && openToMe() && !sanctioned()
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'image', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
@@ -449,7 +460,7 @@ service cloud.firestore {
 
     match /conversations/{conversationId} {
       allow read: if signedIn() && request.auth.uid in resource.data.participants;
-      allow create: if signedIn() && emailVerified() && !sanctioned()
+      allow create: if signedIn() && emailVerified() && openToMe() && !sanctioned()
         && request.resource.data.keys().hasOnly(['senderId', 'recipientId', 'participants', 'status', 'initialText', 'lastMessage', 'lastMessageAt', 'createdAt', 'updatedAt'])
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.recipientId is string
@@ -490,7 +501,7 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow read: if signedIn()
           && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants;
-        allow create: if signedIn() && emailVerified() && !sanctioned()
+        allow create: if signedIn() && emailVerified() && openToMe() && !sanctioned()
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'image', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
@@ -595,6 +606,18 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp;
     }
 
+    match /settings/maintenance {
+      allow read: if signedIn();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['active', 'startsAt', 'message', 'durationMin', 'updatedAt'])
+        && request.resource.data.active is bool
+        && request.resource.data.startsAt is timestamp
+        && request.resource.data.message is string && request.resource.data.message.size() <= 200
+        && request.resource.data.durationMin is int
+        && request.resource.data.durationMin >= 0 && request.resource.data.durationMin <= 10080
+        && request.resource.data.updatedAt == request.time;
+    }
+
     match /admins/{uid} {
       allow read: if owns(uid);
       allow write: if false;
@@ -623,7 +646,7 @@ service cloud.firestore {
 
     match /posts/{postId} {
       allow read: if canReadPostData(resource.data);
-      allow create: if signedIn() && emailVerified() && !sanctioned()
+      allow create: if signedIn() && emailVerified() && openToMe() && !sanctioned()
         && request.resource.data.authorId == request.auth.uid
         && request.resource.data.authorName is string
         && request.resource.data.text is string
@@ -658,7 +681,7 @@ service cloud.firestore {
 
       match /comments/{commentId} {
         allow read: if canReadPost(postId);
-        allow create: if canReadPost(postId) && emailVerified() && !sanctioned()
+        allow create: if canReadPost(postId) && emailVerified() && openToMe() && !sanctioned()
           && request.resource.data.keys().hasOnly(['authorId', 'authorName', 'authorPhoto', 'text', 'createdAt'])
           && request.resource.data.authorId == request.auth.uid
           && request.resource.data.authorName is string

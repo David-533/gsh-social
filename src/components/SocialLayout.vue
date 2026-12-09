@@ -7,6 +7,7 @@ import EmailVerifyBanner from "./EmailVerifyBanner.vue";
 import SanctionBanner from "./SanctionBanner.vue";
 import NotificationBell from "./NotificationBell.vue";
 import UpdatePill from "./UpdatePill.vue";
+import MaintenanceGate from "./MaintenanceGate.vue";
 import GuideTour from "./GuideTour.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
 import { subscribeUserProfile } from "../services/socialService";
@@ -182,6 +183,7 @@ const readAllNotifications = () => {
 
     <GuideTour v-if="guideOpen" @close="closeGuide" />
     <UpdatePill />
+    <MaintenanceGate />
   </div>
 </template>
 

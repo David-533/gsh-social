@@ -1,5 +1,6 @@
 <script setup>
 import AdminAnnouncements from "../components/AdminAnnouncements.vue";
+import AdminMaintenance from "../components/AdminMaintenance.vue";
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
@@ -10,7 +11,7 @@ const router = useRouter();
 const tab = ref("Bug");
 const filter = ref("new");
 // Noms affichés des sections (les clés restent au singulier dans les données).
-const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres", Historique: "Historiques", Annonces: "Annonces" };
+const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres", Historique: "Historiques", Annonces: "Annonces", Maintenance: "Maintenance" };
 const sectionName = section => SECTION_NAMES[section] || section;
 const selectedKey = ref(null);
 // Sur téléphone : la liste d'abord, puis le cas sur sa propre page (sur ordinateur, les deux restent côte à côte).
@@ -364,13 +365,14 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>
         <button type="button" :class="['sec-Historique', { on: tab === 'Historique' }]" @click="selectTab('Historique')"><span class="dot"></span>Historiques</button>
         <button type="button" :class="['sec-Annonces', { on: tab === 'Annonces' }]" @click="selectTab('Annonces')"><span class="dot"></span>Annonces</button>
+        <button type="button" :class="['sec-Maintenance', { on: tab === 'Maintenance' }]" @click="selectTab('Maintenance')"><span class="dot"></span>Maintenance</button>
       </nav>
     </aside>
 
     <main class="adm-main">
       <header>
         <h1>{{ sectionName(tab) }}</h1>
-        <div v-if="tab !== 'Historique' && tab !== 'Annonces'" class="adm-filters">
+        <div v-if="tab !== 'Historique' && tab !== 'Annonces' && tab !== 'Maintenance'" class="adm-filters">
           <button v-for="f in ['new', 'progress', 'done']" :key="f" type="button" :class="{ on: filter === f }" @click="selectFilter(f)">{{ STATUS_LABELS[f] }}</button>
         </div>
       </header>
@@ -378,6 +380,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
       <p v-if="error" class="adm-error" role="alert">{{ error }}</p>
 
       <AdminAnnouncements v-if="tab === 'Annonces'" />
+      <AdminMaintenance v-else-if="tab === 'Maintenance'" />
       <div v-else-if="tab === 'Historique'" class="adm-grid">
         <ul class="adm-list">
           <li v-for="person in people" :key="person.uid">
@@ -592,6 +595,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 .adm-side nav .sec-Autre .dot { background: #9fd07a; }
 .adm-side nav .sec-Historique .dot { background: #b79af0; }
 .adm-side nav .sec-Annonces .dot { background: #6fd0c2; }
+.adm-side nav .sec-Maintenance .dot { background: #e8a53a; }
 .adm-back { order: 3; margin-top: auto; color: #9fb8a8; font-size: 12px; text-decoration: none; }
 .adm-main { min-height: 0; overflow-y: auto; padding: 26px 30px; }
 .adm-main header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }

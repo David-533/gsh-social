@@ -1,5 +1,6 @@
 import { computed, ref } from "vue";
 import { activeAnnouncements } from "../utils/announcements.js";
+import { phase } from "./maintenanceState.js";
 
 // La croix masque le bandeau le temps de la visite. Il revient à chaque connexion, à chaque ouverture de l'appli
 // et dès qu'une nouvelle annonce est publiée.
@@ -15,7 +16,8 @@ try {
   closedSignature.value = sessionStorage.getItem(STORAGE_KEY) || "";
 } catch { /* stockage indisponible */ }
 
-export const announcementVisible = computed(() => announcements.value.length > 0 && closedSignature.value !== signature.value);
+// Pendant le compte à rebours de maintenance, le bandeau se cache : un seul message à la fois.
+export const announcementVisible = computed(() => phase.value !== "countdown" && announcements.value.length > 0 && closedSignature.value !== signature.value);
 
 export function closeAnnouncements() {
   closedSignature.value = signature.value;

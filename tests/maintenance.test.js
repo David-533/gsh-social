@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { cleanMinutes, formatCountdown, maintenancePhase, returnLabel, secondsLeft } from "../src/utils/maintenance.js";
+
+const now = new Date(2026, 11, 9, 22, 0, 0).getTime();
+const at = offset => ({ toMillis: () => now + offset });
+
+test("ouvert, compte à rebours puis bloqué", () => {
+  assert.equal(maintenancePhase(null, now), "open");
+  assert.equal(maintenancePhase({ active: false, startsAt: at(0) }, now), "open");
+  assert.equal(maintenancePhase({ active: true, startsAt: at(60000) }, now), "countdown");
+  assert.equal(maintenancePhase({ active: true, startsAt: at(0) }, now), "blocked");
+  assert.equal(secondsLeft({ startsAt: at(90000) }, now), 90);
+});
+
+test("affichage du temps et de l'heure de retour", () => {
+  assert.equal(formatCountdown(272), "4:32");
+  assert.equal(formatCountdown(3661), "1 h 01:01");
+  assert.equal(returnLabel({ startsAt: at(0), durationMin: 45 }), "22 h 45");
+  assert.equal(returnLabel({ startsAt: at(0), durationMin: 0 }), "");
+});
+
+test("les minutes saisies sont bornées", () => {
+  assert.equal(cleanMinutes("7"), 7);
+  assert.equal(cleanMinutes(-3), 0);
+  assert.equal(cleanMinutes("abc"), 0);
+  assert.equal(cleanMinutes(99999), 10080);
+});
