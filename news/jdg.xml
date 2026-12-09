@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 09 Dec 2026 11:50:33 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 13:17:37 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,29 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Highlander&#160;: oups, le reboot avec Henry Cavill s&#8217;est pris un coup d&#8217;épée</title>
+		<link>https://www.journaldugeek.com/2026/12/09/highlander-oups-le-reboot-avec-henry-cavill-sest-pris-un-coup-depee/</link>
+					<comments>https://www.journaldugeek.com/2026/12/09/highlander-oups-le-reboot-avec-henry-cavill-sest-pris-un-coup-depee/#respond</comments>
+		
+		<dc:creator><![CDATA[Allan Blanvillain]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 13:30:14 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Amazon MGM Studios]]></category>
+		<category><![CDATA[Henry Cavill]]></category>
+		<category><![CDATA[Highlander]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662746</guid>
+
+					<description><![CDATA[Si, comme nous, vous attendez le reboot du film Highlander avec Henry Cavill et Dave Bautista, il va falloir prendre votre mal en patience.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Highlander-_-oups-le-reboot-avec-Henry-Cavill-sest-pris-un-coup-depee-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Highlander-_-oups-le-reboot-avec-Henry-Cavill-sest-pris-un-coup-depee-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Highlander-_-oups-le-reboot-avec-Henry-Cavill-sest-pris-un-coup-depee-1280x853.jpg" type="image/jpeg" length="125552" />
+	</item>
+		<item>
 		<title>Micromania ouvre son plus gros magasin au monde, et il est peut-être à côté de chez vous</title>
 		<link>https://www.journaldugeek.com/2026/12/09/micromania-plus-grand-magasin-valvert-croix-blanche/</link>
 					<comments>https://www.journaldugeek.com/2026/12/09/micromania-plus-grand-magasin-valvert-croix-blanche/#respond</comments>
@@ -714,28 +737,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" type="image/jpeg" length="226167" />
-	</item>
-		<item>
-		<title>Ce message vocal piégé suffisait pour pirater les utilisateurs de Telegram&#160;: voici la seule façon de vous protéger</title>
-		<link>https://www.journaldugeek.com/2026/12/08/ce-message-vocal-piege-suffisait-pour-pirater-les-utilisateurs-de-telegram-voici-la-seule-facon-de-vous-proteger/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/ce-message-vocal-piege-suffisait-pour-pirater-les-utilisateurs-de-telegram-voici-la-seule-facon-de-vous-proteger/#respond</comments>
-		
-		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 15:00:12 +0000</pubDate>
-				<category><![CDATA[Sécurité]]></category>
-		<category><![CDATA[Messagerie instantanée]]></category>
-		<category><![CDATA[Telegram]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662495</guid>
-
-					<description><![CDATA[Des chercheurs ont trouvé un moyen de pirater les utilisateurs de Telegram en leur envoyant un message vocal piégé. Le problème a déjà été résolu, mais le patron de Telegram souligne l'importance des mises à jour, qui permettent d'obtenir les derniers correctifs de sécurité.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/08/Telegram-iPhone_1920x1280-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/08/Telegram-iPhone_1920x1280-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/08/Telegram-iPhone_1920x1280-1280x853.jpg" type="image/jpeg" length="361675" />
 	</item>
 	</channel>
 </rss>
