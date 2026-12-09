@@ -454,6 +454,9 @@ const removeMedia = async item => {
   .profile-bio { margin-top: 8px; }
   .profile-social-stats { gap: 11px; margin-top: 9px; font-size: 9px; }
   .edit-profile-action { margin-left: auto; }
+  /* Sur téléphone, les actions du profil sont sur une ligne : Suivre et Message à égalité, Signaler discret dessous. */
+  .profile-summary > .add-media-action, .profile-summary > .edit-profile-action { flex: 1 1 calc(50% - 6px); min-height: 42px; margin-left: 0; font-size: 13px; }
+  .profile-summary > .report-profile { flex: 1 1 100%; min-height: 28px; text-align: center; font-size: 12px; }
   .profile-section-heading { align-items: flex-start; }
   .profile-section-heading h2 { font-size: 16px; }
   .profile-section-heading { align-items: center; }

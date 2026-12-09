@@ -212,12 +212,12 @@ const readAllNotifications = () => {
 
 @media (max-width: 760px) {
   .desktop-sidebar { display: none; }
-  .mobile-header { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; height: 62px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); }
+  .mobile-header { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; height: 62px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: #fff; }
   .mobile-header .sidebar-brand { font-size: 18px; }
   .mobile-header .brand-symbol { width: 30px; height: 30px; font-size: 21px; }
   .mobile-account { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
   .social-workspace { width: 100%; min-height: 100svh; margin: 0 !important; padding: 78px 14px 92px; }
-  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: flex; justify-content: space-between; gap: 6px; min-height: 66px; padding: 6px 10px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
+  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: flex; justify-content: space-between; gap: 6px; min-height: 66px; padding: 6px 10px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
   .mobile-nav-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: #738078; font-size: 8.5px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
   .mobile-nav-link--active { color: var(--ink); }
   .mobile-nav-link--active svg { color: #5b7d44; }
