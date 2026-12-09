@@ -198,6 +198,23 @@ watch(displayedAccountId, (uid, previousUid, onCleanup) => {
     handleCloudError(error);
   });
 
+  // Vues d'une publication (profil perso). Juste après un envoi, la publication n'existe pas encore côté serveur : la lecture est alors refusée
+  // un instant. On réessaie quelques fois sans afficher d'erreur.
+  const watchViews = (postId, attempt = 0) => {
+    if (viewSubscriptions.has(postId)) return;
+    viewSubscriptions.set(postId, subscribePostViews(postId, viewCount => {
+      updateMedia(postId, { viewCount });
+    }, error => {
+      viewSubscriptions.get(postId)?.();
+      viewSubscriptions.delete(postId);
+      if (error?.code === "permission-denied" && attempt < 4) {
+        setTimeout(() => { if (mediaItems.value.some(item => item.id === postId)) watchViews(postId, attempt + 1); }, 1500 * (attempt + 1));
+        return;
+      }
+      handleCloudError(error);
+    }));
+  };
+
   const loadPosts = () => {
     if (!profileReady || !followReady) return;
     postsUnsubscribe?.();
@@ -227,12 +244,7 @@ watch(displayedAccountId, (uid, previousUid, onCleanup) => {
         viewSubscriptions.delete(postId);
       }
       if (isOwnProfile.value) {
-        mediaItems.value.forEach(item => {
-          if (viewSubscriptions.has(item.id)) return;
-          viewSubscriptions.set(item.id, subscribePostViews(item.id, viewCount => {
-            updateMedia(item.id, { viewCount });
-          }, handleCloudError));
-        });
+        mediaItems.value.forEach(item => watchViews(item.id));
       }
       mediaLoading.value = false;
     }, error => {
