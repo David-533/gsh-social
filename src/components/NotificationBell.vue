@@ -12,6 +12,7 @@ const emit = defineEmits(["read", "read-all", "open"]);
 
 const route = useRoute();
 const root = ref(null);
+const panel = ref(null);
 const open = ref(false);
 const now = ref(Date.now());
 let timer;
@@ -30,7 +31,14 @@ const choose = item => {
   emit("open", notificationRoute(item));
 };
 
-const handleOutside = event => { if (open.value && root.value && !root.value.contains(event.target)) close(); };
+// Sur téléphone, la liste est une page entière : tant qu'elle est ouverte, la page derrière ne défile plus.
+const isMobile = computed(() => props.variant === "mobile");
+watch(open, value => { if (isMobile.value) document.body.style.overflow = value ? "hidden" : ""; });
+const handleOutside = event => {
+  if (!open.value || isMobile.value) return; // plein écran sur téléphone : on ferme avec la flèche retour
+  const target = event.target;
+  if (root.value && !root.value.contains(target) && !(panel.value && panel.value.contains(target))) close();
+};
 const handleKey = event => { if (event.key === "Escape") close(); };
 
 onMounted(() => {
@@ -42,6 +50,7 @@ onBeforeUnmount(() => {
   document.removeEventListener("pointerdown", handleOutside);
   document.removeEventListener("keydown", handleKey);
   clearInterval(timer);
+  if (isMobile.value) document.body.style.overflow = "";
 });
 watch(() => route.fullPath, close);
 </script>
@@ -53,9 +62,11 @@ watch(() => route.fullPath, close);
       <span v-if="unreadCount" class="notif-badge" :aria-label="`${unreadCount} notifications non lues`">{{ badgeLabel }}</span>
     </button>
 
-    <Transition name="notif-pop">
-      <section v-if="open" class="notif-panel" aria-label="Notifications">
+    <Teleport to="body" :disabled="!isMobile">
+    <Transition :name="isMobile ? 'notif-page' : 'notif-pop'">
+      <section v-if="open" ref="panel" class="notif-panel" :class="['notif-panel--' + variant]" aria-label="Notifications">
         <header class="notif-head">
+          <button v-if="isMobile" type="button" class="notif-back" aria-label="Retour" @click="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
           <strong>Notifications</strong>
           <button v-if="unreadCount" type="button" class="notif-link" @click="emit('read-all')">Tout marquer comme lu</button>
         </header>
@@ -90,6 +101,7 @@ watch(() => route.fullPath, close);
         </div>
       </section>
     </Transition>
+    </Teleport>
   </div>
 </template>
 
@@ -102,7 +114,13 @@ watch(() => route.fullPath, close);
 
 .notif-panel { position: fixed; z-index: 60; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dfe6dc; border-radius: 8px; color: #23332d; background: #fff; box-shadow: 0 14px 40px rgba(25,56,47,.18); }
 .notif--desktop .notif-panel { top: 20px; left: 262px; width: 380px; max-height: min(560px, calc(100svh - 40px)); }
-.notif--mobile .notif-panel { top: 66px; right: 8px; left: 8px; max-height: calc(100svh - 150px); }
+.notif-panel--mobile { inset: 0; z-index: 200; width: 100%; height: 100dvh; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+.notif-panel--mobile .notif-head { padding: max(12px, env(safe-area-inset-top)) 12px 12px 8px; }
+.notif-panel--mobile .notif-head strong { flex: 1; font-size: 17px; }
+.notif-back { display: grid; flex: 0 0 auto; width: 40px; height: 40px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #19382f; background: transparent; cursor: pointer; }
+.notif-back:active { background: #e8f1dc; }
+.notif-back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+.notif-panel--mobile .notif-scroll { flex: 1; padding-bottom: env(safe-area-inset-bottom); }
 .notif-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #edf1ea; }
 .notif-head strong { color: #19382f; font: 600 15px 'Space Grotesk', sans-serif; }
 .notif-link { padding: 0; border: 0; color: #2f6b4a; background: none; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
@@ -128,9 +146,11 @@ watch(() => route.fullPath, close);
 .notif-empty strong { color: #19382f; font: 600 15px 'Space Grotesk', sans-serif; }
 .notif-empty p { margin: 0; color: #68756e; font-size: 13px; line-height: 1.5; }
 
+.notif-page-enter-active, .notif-page-leave-active { transition: transform .22s ease; }
+.notif-page-enter-from, .notif-page-leave-to { transform: translateX(100%); }
 .notif-pop-enter-active, .notif-pop-leave-active { transition: opacity .18s ease, transform .18s ease; }
 .notif-pop-enter-from, .notif-pop-leave-to { opacity: 0; transform: translateY(-6px); }
-@media (prefers-reduced-motion: reduce) { .notif-pop-enter-active, .notif-pop-leave-active { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .notif-pop-enter-active, .notif-pop-leave-active, .notif-page-enter-active, .notif-page-leave-active { transition: none; } }
 </style>
 
 <style>
@@ -138,6 +158,8 @@ html[data-theme="dark"] .notif-bell { color: #e7eee8; }
 html[data-theme="dark"] .notif-bell:hover, html[data-theme="dark"] .notif-bell--on { background: #31432d; }
 html[data-theme="dark"] .notif-panel { border-color: #34423a; color: #e7eee8; background: #1b2420; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
 html[data-theme="dark"] .notif-head { border-bottom-color: #34423a; }
+html[data-theme="dark"] .notif-back { color: #e7eee8; }
+html[data-theme="dark"] .notif-back:active { background: #31432d; }
 html[data-theme="dark"] .notif-head strong, html[data-theme="dark"] .notif-empty strong { color: #e7eee8; }
 html[data-theme="dark"] .notif-link { color: #c9ef74; }
 html[data-theme="dark"] .notif-group, html[data-theme="dark"] .notif-txt small { color: #a4b0a7; }
