@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Wed, 09 Dec 2026 09:39:46 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 09:52:05 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,62 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>OpenAI lance Dotmail, un concurrent de Gmail réservé aux dots (ses agents IA)</title>
+		<link>https://www.numerama.com/tech/2396171-openai-lance-dotmail-un-concurrent-de-gmail-reserve-aux-dots-ses-agents-ia.html</link>
+					<comments>https://www.numerama.com/tech/2396171-openai-lance-dotmail-un-concurrent-de-gmail-reserve-aux-dots-ses-agents-ia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 09:48:19 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[email]]></category>
+		<category><![CDATA[Meta Muse]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<category><![CDATA[OpenAI dots]]></category>
+		<guid>https://www.numerama.com/tech/2396171-openai-lance-dotmail-un-concurrent-de-gmail-reserve-aux-dots-ses-agents-ia.html</guid>
+
+					<description><![CDATA[
+OpenAI déploie « dotmail », une adresse e-mail propre à chaque dot, l'agent IA qui travaille en arrière-plan dans ChatGPT. On peut lui écrire, lui transférer un message ou le mettre en copie d'une conversation pour qu'il s'occupe d'une tâche. 
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/dotmail.jpg?resize=1200,675&key=439ddab9" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+OpenAI déploie « dotmail », une adresse e-mail propre à chaque dot, l'agent IA qui travaille en arrière-plan dans ChatGPT. On peut lui écrire, lui transférer un message ou le mettre en copie d'une conversation pour qu'il s'occupe d'une tâche. 
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2396171-openai-lance-dotmail-un-concurrent-de-gmail-reserve-aux-dots-ses-agents-ia.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>La fin de Photoshop ? Google frappe fort avec Nano Banana 3, son nouveau modèle d’image</title>
+		<link>https://www.numerama.com/tech/2396153-la-fin-de-photoshop-google-frappe-fort-avec-nano-banana-3-son-nouveau-modele-dimage.html</link>
+					<comments>https://www.numerama.com/tech/2396153-la-fin-de-photoshop-google-frappe-fort-avec-nano-banana-3-son-nouveau-modele-dimage.html#respond</comments>
+		
+		<dc:creator><![CDATA[Lisa Imperatrice]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 09:45:56 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Google]]></category>
+		<category><![CDATA[Google Nano Banana]]></category>
+		<category><![CDATA[IA générative]]></category>
+		<category><![CDATA[Nano Banana 3]]></category>
+		<guid>https://www.numerama.com/tech/2396153-la-fin-de-photoshop-google-frappe-fort-avec-nano-banana-3-son-nouveau-modele-dimage.html</guid>
+
+					<description><![CDATA[
+Google lance Nano Banana 3, un modèle d'image capable de modifier un seul élément sans tout redessiner. Sur le papier, ça ressemble beaucoup à Photoshop. En pratique, les outils varient selon les comptes et les applications. Voici ce qui change, et comment vous en servir.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/1-9.png?resize=1200,675&key=b0beb4b7" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Google lance Nano Banana 3, un modèle d'image capable de modifier un seul élément sans tout redessiner. Sur le papier, ça ressemble beaucoup à Photoshop. En pratique, les outils varient selon les comptes et les applications. Voici ce qui change, et comment vous en servir.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2396153-la-fin-de-photoshop-google-frappe-fort-avec-nano-banana-3-son-nouveau-modele-dimage.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>La Nintendo Switch 2 Zelda édition collector revient en stock, mais il faut faire vite</title>
 		<link>https://www.numerama.com/tech/2360005-la-nintendo-switch-2-zelda-edition-collector-revient-en-stock-mais-il-faut-faire-vite.html</link>
 					<comments>https://www.numerama.com/tech/2360005-la-nintendo-switch-2-zelda-edition-collector-revient-en-stock-mais-il-faut-faire-vite.html#respond</comments>
@@ -37,7 +93,7 @@
 					<description><![CDATA[
 [Deal du jour] La Nintendo Switch 2 Zelda 40e anniversaire revient en stock sur Cdisount juste avant Noël, mais ne tardez pas trop, elle risque de repartir aussi vite qu'elle est venue.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/10/switch-2-zelda.jpg?resize=1200,675&key=d9446871" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/10/switch-2-zelda.jpg?resize=1200,675&key=d9446871" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 [Deal du jour] La Nintendo Switch 2 Zelda 40e anniversaire revient en stock sur Cdisount juste avant Noël, mais ne tardez pas trop, elle risque de repartir aussi vite qu'elle est venue.
 </p>]]></content:encoded>
 					
@@ -406,66 +462,6 @@ Une Apple Watch sous le sapin, oui, mais laquelle ? Entre la SE 3 , la Series 12
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/tech/1820158-quelle-apple-watch-choisir-notre-comparatif-des-montres-connectees-dapple.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>8 nouveaux EPR2 annoncés par Macron en France : où seront construits ces réacteurs ? (CARTE)</title>
-		<link>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html</link>
-					<comments>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html#respond</comments>
-		
-		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 13:46:22 +0000</pubDate>
-				<category><![CDATA[Climat]]></category>
-		<category><![CDATA[Énergie]]></category>
-		<category><![CDATA[Environnement]]></category>
-		<category><![CDATA[Politique]]></category>
-		<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[Société]]></category>
-		<category><![CDATA[breaking]]></category>
-		<category><![CDATA[Commission européenne]]></category>
-		<category><![CDATA[EDF]]></category>
-		<category><![CDATA[Emmanuel Macron]]></category>
-		<category><![CDATA[France]]></category>
-		<category><![CDATA[gouvernement]]></category>
-		<category><![CDATA[nucléaire]]></category>
-		<guid>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html</guid>
-
-					<description><![CDATA[
-Emmanuel Macron a annoncé ce mardi 8 décembre 2026 les 4 centrales qui recevront chacune 2 nouveaux réacteurs EPR2 : Chinon, Nogent-sur-Seine, le Blayais et Creys-Mépieu. Le programme nucléaire français passera ainsi de 6 à 14 réacteurs.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/epr-flammanville.jpg?resize=1200,675&key=9833c233" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Emmanuel Macron a annoncé ce mardi 8 décembre 2026 les 4 centrales qui recevront chacune 2 nouveaux réacteurs EPR2 : Chinon, Nogent-sur-Seine, le Blayais et Creys-Mépieu. Le programme nucléaire français passera ainsi de 6 à 14 réacteurs.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/sciences/2395711-8-nouveaux-epr2-annonces-par-macron-en-france-ou-seront-construits-ces-nouveaux-reacteurs-carte.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Vous attendez le nouveau Professeur Layton ? Voici l&#8217;heure à laquelle vous pourrez y jouer</title>
-		<link>https://www.numerama.com/pop-culture/2395705-vous-attendez-le-nouveau-professeur-layton-voici-lheure-a-laquelle-vous-pourrez-y-jouer.html</link>
-					<comments>https://www.numerama.com/pop-culture/2395705-vous-attendez-le-nouveau-professeur-layton-voici-lheure-a-laquelle-vous-pourrez-y-jouer.html#respond</comments>
-		
-		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 13:44:46 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Nintendo Switch 2]]></category>
-		<category><![CDATA[Professeur Layton]]></category>
-		<category><![CDATA[PS5]]></category>
-		<guid>https://www.numerama.com/pop-culture/2395705-vous-attendez-le-nouveau-professeur-layton-voici-lheure-a-laquelle-vous-pourrez-y-jouer.html</guid>
-
-					<description><![CDATA[
-Annoncé en février 2023 puis repoussé à plusieurs reprises, Professeur Layton et le Nouveau Monde à vapeur sort enfin ce mercredi 9 décembre sur Nintendo Switch, Nintendo Switch 2, PS5 et Steam. Level-5 a donné l'heure du lancement mondial : en France, ce sera 16 heures.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2023/02/professeur-layton-and-the-new-world-of-steam-fiche-produit-1.jpg?resize=1200,675&key=21d5423c" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Annoncé en février 2023 puis repoussé à plusieurs reprises, Professeur Layton et le Nouveau Monde à vapeur sort enfin ce mercredi 9 décembre sur Nintendo Switch, Nintendo Switch 2, PS5 et Steam. Level-5 a donné l'heure du lancement mondial : en France, ce sera 16 heures.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2395705-vous-attendez-le-nouveau-professeur-layton-voici-lheure-a-laquelle-vous-pourrez-y-jouer.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		

@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Wed, 09 Dec 2026 09:07:43 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 09:43:29 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,32 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Microsoft corrige plus de 1&#160;300 failles Windows, mais «&#160;oublie&#160;» une vulnérabilité exploitée par des pirates</title>
+		<link>https://www.01net.com/actualites/microsoft-corrige-plus-de-1-300-failles-windows-mais-oublie-une-vulnerabilite-exploitee-par-des-pirates.html</link>
+					<comments>https://www.01net.com/actualites/microsoft-corrige-plus-de-1-300-failles-windows-mais-oublie-une-vulnerabilite-exploitee-par-des-pirates.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 09:40:40 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[faille de sécurité]]></category>
+		<category><![CDATA[Microsoft]]></category>
+		<category><![CDATA[outlook]]></category>
+		<category><![CDATA[Patch Tuesday]]></category>
+		<category><![CDATA[Windows 10]]></category>
+		<category><![CDATA[windows 11]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387617</guid>
+
+					<description><![CDATA[Microsoft vient de publier son dernier Patch Tuesday de l’année. La mise à jour corrige plus de 1 300 failles de sécurité dans Windows et les autres logiciels de Microsoft. Par contre, la mise à jour colmate pas une brèche d’Exchange Server... qui est déjà exploitée par des pirates.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/patch-tuesday-novembre-2026-windows-11-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/patch-tuesday-novembre-2026-windows-11-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/patch-tuesday-novembre-2026-windows-11-1344x756.jpg" type="image/jpeg" length="115868" />
+	</item>
+		<item>
 		<title>Huawei Watch GT 7 et Watch Fit 5&#160;: l&#8217;édition de Noël arrive avec ses cadeaux, l&#8217;idée parfaite sous le sapin</title>
 		<link>https://www.01net.com/bons-plans/huawei-watch-gt-7-watch-fit-5-edition-noel-cadeaux.html</link>
 		
@@ -653,23 +679,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/06/Xpeng-P7-Android-Auto-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/Xpeng-P7-Android-Auto-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/06/Xpeng-P7-Android-Auto-1344x896.jpg" type="image/jpeg" length="887254" />
-	</item>
-		<item>
-		<title>Promos&#160;: Office 2024 Pro est toujours à 21,27&#160;€ chez Godeal24, le prix du Black Friday ⏳</title>
-		<link>https://www.01net.com/bons-plans/derniere-chance-office-2024-pro-21-27-euros-godeal24-prix-black-friday.html</link>
-		
-		<dc:creator><![CDATA[En partenariat avec Godeal24]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 09:03:37 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1386431</guid>
-
-					<description><![CDATA[Le Black Friday est passé, mais Godeal24 affiche encore Office 2024 Professionnel à 21,27 € et Windows 11 Pro à 12,25 €, sans abonnement. Packs à -62 % avec le code NET62.]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/GoDeal24-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/GoDeal24-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/GoDeal24-1344x896.jpg" type="image/jpeg" length="439111" />
 	</item>
 	</channel>
 </rss>
