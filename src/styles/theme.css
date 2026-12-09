@@ -190,6 +190,7 @@ html[data-theme="dark"] .test-pill { color: #f0d58a; background: #4a3d17; }
 html[data-theme="dark"] .field-group label { color: var(--dark-text); }
 html[data-theme="dark"] .field-group input,
 html[data-theme="dark"] .google-button { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface); }
+html[data-theme="dark"] .google-button:hover:not(:disabled) { border-color: #4d6356; color: var(--dark-text); background: var(--dark-surface-raised); box-shadow: 0 0 0 3px rgba(201, 239, 116, .08); }
 html[data-theme="dark"] .field-group input::placeholder { color: #9aa79d; }
 /* Animation du préremplissage de l'adresse en mode sombre : halo vert doux, sans flash blanc. */
 html[data-theme="dark"] .field-group input:focus { border-color: #6fae8f; background: var(--dark-surface-raised); box-shadow: 0 0 0 3px rgba(111,174,143,.18); }

@@ -1,18 +1,13 @@
-# Compléter le blocage de membres
+# Blocage de membres
 
-**Statut :** 💡 idée
+**Statut :** ✅ fait
 
-## Ce qui existe déjà
-- Bouton **Bloquer / Débloquer** dans la conversation avec un membre (Messages).
-- Les règles Firestore empêchent deux membres de s'écrire quand l'un a bloqué l'autre (collection `users/{uid}/blocked`).
-- Dans un groupe, les messages d'une personne bloquée sont masqués.
-- Un membre suspendu ou banni par le staff voit une bannière « Ton compte est suspendu jusqu'au… » (ce n'est pas du blocage entre membres).
+## Comment ça marche
+- On **bloque** depuis le profil d'un membre (avec confirmation).
+- On **débloque** uniquement dans Paramètres, « Membres bloqués ».
+- Les publications et commentaires d'un membre bloqué disparaissent pour la personne qui a bloqué, et personne d'autre. Le membre bloqué n'est pas prévenu.
+- Les règles Firestore empêchent les deux de s'écrire ; dans un groupe, ses messages sont masqués.
 
-## Ce qui manque
-1. **Bloquer depuis le profil** d'un membre, pas seulement depuis une conversation.
-2. **Masquer ses publications** (et commentaires) dans la communauté et le profil quand on l'a bloqué ; aujourd'hui seuls les messages de groupe sont masqués.
-3. **Liste des membres bloqués** dans Paramètres, pour les voir et les débloquer facilement.
-
-## À décider
-- Un membre bloqué doit-il savoir qu'il est bloqué ? Par défaut non (comme sur la plupart des réseaux), il ne voit simplement plus la personne.
-- Masquer côté affichage seulement (simple), ou aussi interdire par les règles Firestore de lire ses publications (plus sûr, plus long).
+## Limites (masquage à l'affichage seulement)
+- Le membre bloqué peut encore voir les publications publiques, commenter et rester abonné.
+- Pour l'empêcher, il faudrait des règles Firestore plus strictes. Pas utile pendant la phase de test.

@@ -114,10 +114,10 @@ Le principe : l'utilisateur écrit, tu réponds depuis l'espace admin, il lit ta
 - ❌ Volontairement retiré : le bouton « Supprimer » (un cas se marque « Traité », il reste consultable ; le spam se supprime à la main dans la console Firebase) et les liens vers le profil du signalant / de l'auteur du message (peu utiles pour le travail du staff).
 - ⏳ Plus tard : message clair pour un membre bloqué (aujourd'hui l'erreur est générique), gestion des annonces, liste des utilisateurs, masquer une publication signalée, notifications push pour l'admin (cf. notifications-telephone.md).
 
-## À reprendre : le compte admin (à faire avant l'ouverture au public)
-- Aujourd'hui le compte admin est un compte normal : son profil est visible des membres (recherche, publications). Les messages du staff sont signés « Le staff », pas avec son pseudo.
-- Choix à faire : le laisser tel quel, le passer en **profil privé** avec un pseudo neutre, ou créer un **compte admin dédié** (adresse à part, sans publications) et garder un autre compte pour utiliser l'appli.
-- Si l'adresse e-mail du **même compte** change dans Firebase, le badge admin reste (il est lié à l'identifiant du compte). Un **nouveau compte** n'est pas admin : créer à la main, dans la console Firebase, un document `admins/{identifiant du nouveau compte}`.
+## Compte admin (fait)
+- Le compte admin de test a été remplacé par un compte à la vraie adresse (document `admins/{identifiant}` créé, ancien document supprimé), et l'adresse de contact est affichée dans les pages légales.
+- Pour changer d'admin plus tard : créer le compte, créer `admins/{identifiant}` dans la console Firebase, tester, puis supprimer l'ancien document.
+- Son profil reste visible des membres comme un profil normal. Les messages du staff sont signés « Le staff ».
 
 ## Le membre peut-il répondre au staff ? (fait)
 Oui, dans le même cas, une réponse à chaque message du staff.
