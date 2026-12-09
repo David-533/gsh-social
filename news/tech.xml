@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Wed, 09 Dec 2026 09:52:05 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 09:53:54 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,36 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>« C&#8217;est énorme pour la théorie des nombres » : les maths tanguent encore, Levent Alpöge et l&#8217;IA Claude récidivent sur de nouveaux problèmes</title>
+		<link>https://www.numerama.com/tech/2396135-cest-enorme-pour-la-theorie-des-nombres-les-maths-tanguent-encore-levent-alpoge-et-lia-claude-recidivent-sur-de-nouveaux-problemes.html</link>
+					<comments>https://www.numerama.com/tech/2396135-cest-enorme-pour-la-theorie-des-nombres-les-maths-tanguent-encore-levent-alpoge-et-lia-claude-recidivent-sur-de-nouveaux-problemes.html#respond</comments>
+		
+		<dc:creator><![CDATA[Julien Lausson]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 09:53:53 +0000</pubDate>
+				<category><![CDATA[Découvertes]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<category><![CDATA[IA générative]]></category>
+		<category><![CDATA[LLM (Large Language Model)]]></category>
+		<category><![CDATA[Mathématiques]]></category>
+		<guid>https://www.numerama.com/tech/2396135-cest-enorme-pour-la-theorie-des-nombres-les-maths-tanguent-encore-levent-alpoge-et-lia-claude-recidivent-sur-de-nouveaux-problemes.html</guid>
+
+					<description><![CDATA[
+Levent Alpöge, mathématicien chez Anthropic, affirme avoir démontré la conjecture abc et une série d'autres grands problèmes de théorie des nombres en s'appuyant sur Claude. Pour l'instant, il n'a publié que les énoncés, sans aucune preuve. Mais sa notoriété et ses précédents travaux donnent du poids à ses dires.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/claude-levent-alpoge.jpg?resize=1200,675&key=868e4a62" class="attachment-full size-full" alt="claude levent alpoge" decoding="async" /></p><p>
+Levent Alpöge, mathématicien chez Anthropic, affirme avoir démontré la conjecture abc et une série d'autres grands problèmes de théorie des nombres en s'appuyant sur Claude. Pour l'instant, il n'a publié que les énoncés, sans aucune preuve. Mais sa notoriété et ses précédents travaux donnent du poids à ses dires.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2396135-cest-enorme-pour-la-theorie-des-nombres-les-maths-tanguent-encore-levent-alpoge-et-lia-claude-recidivent-sur-de-nouveaux-problemes.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>OpenAI lance Dotmail, un concurrent de Gmail réservé aux dots (ses agents IA)</title>
 		<link>https://www.numerama.com/tech/2396171-openai-lance-dotmail-un-concurrent-de-gmail-reserve-aux-dots-ses-agents-ia.html</link>
 					<comments>https://www.numerama.com/tech/2396171-openai-lance-dotmail-un-concurrent-de-gmail-reserve-aux-dots-ses-agents-ia.html#respond</comments>
@@ -39,7 +69,7 @@
 					<description><![CDATA[
 OpenAI déploie « dotmail », une adresse e-mail propre à chaque dot, l'agent IA qui travaille en arrière-plan dans ChatGPT. On peut lui écrire, lui transférer un message ou le mettre en copie d'une conversation pour qu'il s'occupe d'une tâche. 
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/dotmail.jpg?resize=1200,675&key=439ddab9" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/dotmail.jpg?resize=1200,675&key=439ddab9" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 OpenAI déploie « dotmail », une adresse e-mail propre à chaque dot, l'agent IA qui travaille en arrière-plan dans ChatGPT. On peut lui écrire, lui transférer un message ou le mettre en copie d'une conversation pour qu'il s'occupe d'une tâche. 
 </p>]]></content:encoded>
 					
@@ -421,47 +451,6 @@ Un intercepteur guidé par l'intelligence artificielle a détruit un Geran-5 rus
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/tech/2395747-une-manoeuvre-quasi-hors-de-portee-humaine-lukraine-affirme-avoir-abattu-un-geran-5-de-front-grace-a-un-drone-dope-a-lia.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Quelle Apple Watch choisir en 2026 ? Notre comparatif des Series 12, Ultra 4 et SE 3</title>
-		<link>https://www.numerama.com/tech/1820158-quelle-apple-watch-choisir-notre-comparatif-des-montres-connectees-dapple.html</link>
-					<comments>https://www.numerama.com/tech/1820158-quelle-apple-watch-choisir-notre-comparatif-des-montres-connectees-dapple.html#respond</comments>
-		
-		<dc:creator><![CDATA[Adam Langumier]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 14:00:00 +0000</pubDate>
-				<category><![CDATA[Objets connectés]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Wearables]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[Apple Watch]]></category>
-		<category><![CDATA[Apple Watch SE]]></category>
-		<category><![CDATA[Apple Watch SE 3]]></category>
-		<category><![CDATA[Apple Watch Series 10]]></category>
-		<category><![CDATA[Apple Watch Series 11]]></category>
-		<category><![CDATA[Apple Watch Series 12]]></category>
-		<category><![CDATA[Apple Watch Series 7]]></category>
-		<category><![CDATA[Apple Watch Series 8]]></category>
-		<category><![CDATA[Apple Watch Series 9]]></category>
-		<category><![CDATA[Apple Watch Ultra]]></category>
-		<category><![CDATA[Apple Watch Ultra 2]]></category>
-		<category><![CDATA[Apple Watch Ultra 3]]></category>
-		<category><![CDATA[Apple Watch Ultra 4]]></category>
-		<category><![CDATA[guide d'achat]]></category>
-		<category><![CDATA[Montre]]></category>
-		<category><![CDATA[WatchOS]]></category>
-		<guid>https://www.numerama.com/tech/1820158-quelle-apple-watch-choisir-notre-comparatif-des-montres-connectees-dapple.html</guid>
-
-					<description><![CDATA[
-Une Apple Watch sous le sapin, oui, mais laquelle ? Entre la SE 3 , la Series 12 et l'Ultra 4, l'écart ne se résume pas au prix. Suivi cardiaque, autonomie, robustesse, chaque modèle vise un poignet bien précis. Notre comparatif vous aide à choisir la bonne, que vous la gardiez pour vous ou que vous l'offriez.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/09/aw-heart-rate.jpg?resize=1200,675&key=ea9717a8" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Une Apple Watch sous le sapin, oui, mais laquelle ? Entre la SE 3 , la Series 12 et l'Ultra 4, l'écart ne se résume pas au prix. Suivi cardiaque, autonomie, robustesse, chaque modèle vise un poignet bien précis. Notre comparatif vous aide à choisir la bonne, que vous la gardiez pour vous ou que vous l'offriez.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/1820158-quelle-apple-watch-choisir-notre-comparatif-des-montres-connectees-dapple.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		

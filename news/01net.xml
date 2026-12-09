@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Wed, 09 Dec 2026 09:43:29 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 09:59:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,30 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>J’ai couru 108 km dans le désert avec une Garmin Fenix 9 Pro et une Apple Watch Ultra 4&#160;: voici mon verdict</title>
+		<link>https://www.01net.com/tests/garmin-fenix-9-ou-apple-watch-ultra-4-avis-comparatif.html</link>
+					<comments>https://www.01net.com/tests/garmin-fenix-9-ou-apple-watch-ultra-4-avis-comparatif.html#respond</comments>
+		
+		<dc:creator><![CDATA[Dimitri Charitsis]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 09:58:34 +0000</pubDate>
+				<category><![CDATA[Montres connectées]]></category>
+		<category><![CDATA[Apple Watch Ultra 4]]></category>
+		<category><![CDATA[Garmin]]></category>
+		<category><![CDATA[montre connectée]]></category>
+		<category><![CDATA[montre de sport]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387215</guid>
+
+					<description><![CDATA[Quelle est la meilleure montre de sport outdoor du moment ? L'Apple Watch Ultra 4 et la Fenix 9 Pro de Garmin sont parmi les candidats les plus sérieux à cette distinction. Pour les départager, on les a testés dans des conditions réelles. Celle d'un trail de plus de 100 km pendant 3 jours.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/MEA-boucle-1344x1008.jpg" medium="image" type="image/jpeg" width="1344" height="1008" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/MEA-boucle-1344x1008.jpg" width="1344" height="1008" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/MEA-boucle-1344x1008.jpg" type="image/jpeg" length="705973" />
+	</item>
+		<item>
 		<title>Microsoft corrige plus de 1&#160;300 failles Windows, mais «&#160;oublie&#160;» une vulnérabilité exploitée par des pirates</title>
 		<link>https://www.01net.com/actualites/microsoft-corrige-plus-de-1-300-failles-windows-mais-oublie-une-vulnerabilite-exploitee-par-des-pirates.html</link>
 					<comments>https://www.01net.com/actualites/microsoft-corrige-plus-de-1-300-failles-windows-mais-oublie-une-vulnerabilite-exploitee-par-des-pirates.html#respond</comments>
@@ -658,27 +682,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Google-Pixel-6-vs-6-Pro-1344x897.jpg" medium="image" type="image/jpeg" width="1344" height="897" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Google-Pixel-6-vs-6-Pro-1344x897.jpg" width="1344" height="897" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Google-Pixel-6-vs-6-Pro-1344x897.jpg" type="image/jpeg" length="1098049" />
-	</item>
-		<item>
-		<title>Android Auto&#160;: une nouvelle fonctionnalité phare ne marchera sans doute pas sur les anciens smartphones</title>
-		<link>https://www.01net.com/actualites/android-auto-une-nouvelle-fonctionnalite-phare-ne-marchera-sans-doute-pas-sur-les-anciens-smartphones.html</link>
-					<comments>https://www.01net.com/actualites/android-auto-une-nouvelle-fonctionnalite-phare-ne-marchera-sans-doute-pas-sur-les-anciens-smartphones.html#respond</comments>
-		
-		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 09:40:57 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[android auto]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387409</guid>
-
-					<description><![CDATA[L'introduction des widgets dans Android Auto devrait imposer le passage à Android 17 pour fonctionner.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/06/Xpeng-P7-Android-Auto-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/Xpeng-P7-Android-Auto-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/06/Xpeng-P7-Android-Auto-1344x896.jpg" type="image/jpeg" length="887254" />
 	</item>
 	</channel>
 </rss>
