@@ -41,6 +41,13 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
     </section>
 
     <section>
+      <h2>Actualités</h2>
+      <p>Le fil d’actualité affiche les titres d’articles issus des flux publics de médias (par exemple France 24 ou Le Monde), avec le nom de la source. Chaque titre renvoie vers l’article sur le site du média, qui reste propriétaire de son contenu.</p>
+      <p>Les vignettes sont créées pour l’application et ne reprennent aucune image de média.</p>
+      <p>Un média ou un auteur qui souhaite le retrait d’un titre ou d’une source peut écrire à l’adresse de contact ci-dessus : la demande sera traitée rapidement.</p>
+    </section>
+
+    <section>
       <h2>Propriété intellectuelle</h2>
       <p>Le nom, le design et le code de l’application appartiennent à son éditeur. Chaque membre conserve les droits sur les photos, vidéos et textes qu’il publie, et autorise seulement leur affichage dans l’application selon ses réglages de confidentialité.</p>
     </section>
