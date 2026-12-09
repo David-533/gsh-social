@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 09 Dec 2026 17:24:40 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 18:03:33 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,28 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Google vient de lancer les &#8220;minis&#8221;, une nouvelle forme d&#8217;IA qui fonctionne comme collègue virtuel</title>
+		<link>https://www.journaldugeek.com/2026/12/09/google-vient-de-lancer-les-minis-une-nouvelle-forme-dia-qui-fonctionne-comme-collegue-virtuel/</link>
+					<comments>https://www.journaldugeek.com/2026/12/09/google-vient-de-lancer-les-minis-une-nouvelle-forme-dia-qui-fonctionne-comme-collegue-virtuel/#respond</comments>
+		
+		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 18:14:36 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Gemini]]></category>
+		<category><![CDATA[Google]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662843</guid>
+
+					<description><![CDATA[Google vient de présenter les minis pour les clients de son offre Google Workspace pour les entreprises. Il s'agit d'un nouvel agent IA qui, lorsqu'il est assigné à une équipe, agit comme un collègue virtuel.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/02/DSC04845-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/02/DSC04845-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/02/DSC04845-1280x853.jpg" type="image/jpeg" length="519259" />
+	</item>
+		<item>
 		<title>Perseverance vient de photographier une formation rocheuse particulièrement étrange à la surface de Mars&#160;: rayée comme un zèbre, son origine reste un mystère pour la NASA</title>
 		<link>https://www.journaldugeek.com/2026/12/09/perseverance-photographier-formation-rocheuse-etrange-surface-mars-rayee-zebre-origine-mystere-nasa/</link>
 					<comments>https://www.journaldugeek.com/2026/12/09/perseverance-photographier-formation-rocheuse-etrange-surface-mars-rayee-zebre-origine-mystere-nasa/#respond</comments>
@@ -711,29 +733,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Godzilla-x-Kong_-Supernova-_-une-bande-annonce-super-kong-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Godzilla-x-Kong_-Supernova-_-une-bande-annonce-super-kong-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Godzilla-x-Kong_-Supernova-_-une-bande-annonce-super-kong-1280x853.jpg" type="image/jpeg" length="159441" />
-	</item>
-		<item>
-		<title>GTA 6 &#8211; où trouver la voiture hommage à Ghostbusters&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/08/gta-6-ou-trouver-la-voiture-hommage-a-ghostbusters/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/gta-6-ou-trouver-la-voiture-hommage-a-ghostbusters/#respond</comments>
-		
-		<dc:creator><![CDATA[Chris Klippel]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 19:32:58 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Ghostbusters]]></category>
-		<category><![CDATA[GTA]]></category>
-		<category><![CDATA[GTA 6]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662587</guid>
-
-					<description><![CDATA[GTA 6 rend hommage aux célèbres chasseurs de fantômes avec un véhicule inspiré de la mythique voiture de Ghostbusters !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/easter-egg-ghostbusters-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/easter-egg-ghostbusters-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/easter-egg-ghostbusters-1280x853.jpg" type="image/jpeg" length="1005361" />
 	</item>
 	</channel>
 </rss>
