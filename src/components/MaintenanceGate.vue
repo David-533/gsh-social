@@ -19,6 +19,18 @@ const backAt = computed(() => returnLabel(maintenanceDoc.value));
 const late = computed(() => isOverdue(maintenanceDoc.value, maintenanceNow.value));
 let stop;
 
+// Le message du compte à rebours s'affiche quelques secondes, puis se réduit au chrono.
+const open = ref(false);
+let fold;
+function unfold() {
+  open.value = true;
+  clearTimeout(fold);
+  fold = setTimeout(() => { open.value = false; }, 6000);
+}
+watch(() => phase.value === "countdown", counting => { if (counting) unfold(); else clearTimeout(fold); }, { immediate: true });
+// Rappel à la dernière minute.
+watch(countdown, seconds => { if (seconds === 60 && phase.value === "countdown") unfold(); });
+
 // L'appli reste en place derrière (rien n'est perdu), mais on ne peut plus la toucher.
 const setInert = value => { const app = document.getElementById("app"); if (app) app.inert = value; };
 watch(blocked, value => {
@@ -38,6 +50,7 @@ onMounted(async () => {
 });
 onUnmounted(() => {
   stop?.();
+  clearTimeout(fold);
   setInert(false);
   document.body.style.overflow = "";
 });
@@ -45,14 +58,15 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="phase !== 'open' && isAdmin" class="mnt-admin" role="status">
-      {{ phase === "blocked" ? "Maintenance active : seuls les admins peuvent utiliser l’appli." : `Coupure des membres dans ${formatCountdown(countdown)}` }}
-    </div>
+    <p v-if="phase !== 'open' && isAdmin" class="mnt-admin" role="status">
+      <i aria-hidden="true"></i>{{ phase === "blocked" ? "Maintenance en cours : toi seul as accès" : `Maintenance dans ${formatCountdown(countdown)}` }}
+    </p>
 
-    <div v-else-if="phase === 'countdown' && isAdmin === false" :class="['mnt-count', { 'mnt-count--last': countdown <= 60 }]" role="status">
-      <b>{{ formatCountdown(countdown) }}</b>
-      <div><strong>Maintenance bientôt</strong>Termine et envoie ce que tu écris.</div>
-    </div>
+    <button v-else-if="phase === 'countdown' && isAdmin === false" type="button" :class="['mnt-chip', { 'mnt-chip--open': open, 'mnt-chip--last': countdown <= 60 }]" :aria-label="`Maintenance dans ${formatCountdown(countdown)}. Pense à envoyer ce que tu écris.`" @click="unfold">
+      <span aria-hidden="true">⏱</span>
+      <span class="mnt-chip-text" aria-hidden="true">Maintenance bientôt, pense à envoyer</span>
+      <b aria-hidden="true">{{ formatCountdown(countdown) }}</b>
+    </button>
 
     <div v-if="blocked" class="mnt-wall" role="alertdialog" aria-modal="true" aria-labelledby="mnt-title">
       <span class="mnt-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2" /><circle cx="12" cy="12" r="6.6" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg></span>
@@ -67,13 +81,19 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.mnt-admin { position: fixed; top: 0; left: 0; right: 0; z-index: 90; padding: calc(5px + env(safe-area-inset-top, 0px)) 12px 5px; color: #2c1d00; background: #f3c265; font: 700 11px 'DM Sans', sans-serif; text-align: center; pointer-events: none; }
-.mnt-count { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: flex; width: min(340px, calc(100% - 32px)); align-items: center; gap: 12px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; color: #eef4ef; background: #19382f; box-shadow: 0 10px 26px rgba(0, 0, 0, .25); font: 12px 'DM Sans', sans-serif; }
-.mnt-count b { color: #c9ef74; font-size: 20px; font-variant-numeric: tabular-nums; }
-.mnt-count strong { display: block; font-size: 13px; }
-.mnt-count--last { background: #b9610f; }
-.mnt-count--last b { color: #fff; }
-@media (max-width: 760px) { .mnt-count { right: 10px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); width: calc(100% - 20px); } }
+.mnt-admin { position: fixed; right: 14px; bottom: 14px; z-index: 90; display: flex; align-items: center; gap: 7px; margin: 0; padding: 6px 11px; border: 1px solid #f3d49a; border-radius: 999px; color: #6e4a08; background: #fff0d6; font: 700 11px 'DM Sans', sans-serif; white-space: nowrap; pointer-events: none; }
+.mnt-admin i { width: 8px; height: 8px; border-radius: 50%; background: #e8a53a; }
+.mnt-chip { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 90; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 999px; color: #fff; background: #19382f; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); font: 700 12px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.mnt-chip-text { max-width: 0; margin-left: -6px; overflow: hidden; opacity: 0; transition: max-width .5s ease, opacity .3s, margin-left .5s ease; }
+.mnt-chip--open .mnt-chip-text { max-width: 240px; margin-left: 0; opacity: 1; }
+.mnt-chip b { color: #c9ef74; }
+.mnt-chip--last { background: #b9610f; }
+.mnt-chip--last b { color: #fff; }
+@media (max-width: 760px) {
+  .mnt-chip { top: calc(64px + env(safe-area-inset-top, 0px)); right: 10px; }
+  .mnt-admin { right: 10px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .mnt-chip-text { transition: none; } }
 .mnt-wall { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow-y: auto; padding: 28px; color: #eef4ef; background: linear-gradient(160deg, #19382f, #2f5a45); font-family: 'DM Sans', sans-serif; text-align: center; }
 .mnt-wall h2 { margin: 0; font: 600 24px 'Space Grotesk', sans-serif; }
 .mnt-wall p { max-width: 360px; margin: 0; color: #cfe0d4; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
