@@ -17,6 +17,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
       <h2>Éditeur du site</h2>
       <p>SIO Social (« cercle. ») est une application sociale non commerciale, éditée à titre personnel par un particulier. Conformément à la loi pour la confiance dans l’économie numérique (article 6, III-2), l’éditeur a choisi de rester anonyme auprès du public : son identité a été communiquée aux hébergeurs ci-dessous.</p>
       <p>Responsable de la publication : l’éditeur du site.</p>
+      <p>L’application est conçue et dirigée par son éditeur, et développée avec l’aide d’outils d’intelligence artificielle (Claude, d’Anthropic).</p>
       <p>Contact : <a v-if="contactEmail" :href="`mailto:${contactEmail}`">{{ contactEmail }}</a><span v-else>via « Contacter le staff » dans les Paramètres de l’application</span>.</p>
     </section>
 
