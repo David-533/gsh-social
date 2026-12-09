@@ -49,7 +49,6 @@
           <button class="back-button" type="button" aria-label="Retour aux conversations" title="Retour aux conversations" @click="closeConversation">←</button>
           <img :src="selectedMember.photo || defaultPhoto" alt="" />
           <RouterLink :to="`/profil/${encodeURIComponent(selectedMember.id)}`">{{ selectedMember.pseudo || 'Membre' }}</RouterLink>
-          <button class="block-button" type="button" :disabled="busy" @click="toggleBlock">{{ blockedIds.includes(selectedMember.id) ? 'Débloquer' : 'Bloquer' }}</button>
         </header>
         <div class="chat-messages" aria-live="polite">
           <p v-if="loadingMember" class="chat-notice">Chargement…</p>
@@ -63,7 +62,7 @@
           <p v-else class="chat-notice">Commencer une conversation</p>
         </div>
         <p v-if="errorMessage" class="chat-error" role="alert">{{ errorMessage }}</p>
-        <div v-if="blockedIds.includes(selectedMember.id)" class="chat-notice action-notice">Tu as bloqué ce membre.</div>
+        <div v-if="blockedIds.includes(selectedMember.id)" class="chat-notice action-notice">Tu as bloqué ce membre. Pour le débloquer, va dans Paramètres, puis Membres bloqués.</div>
         <div v-else-if="selectedConversation?.status === 'declined'" class="chat-notice action-notice">Cette demande a été refusée.</div>
         <div v-else-if="canRespondToRequest(selectedConversation, currentUid)" class="request-actions">
           <button type="button" :disabled="busy" @click="respond('declined')">Refuser</button>
@@ -103,7 +102,7 @@ import { photoThumbnail } from "../services/cloudinary";
 import GroupChat from "../components/GroupChat.vue";
 import NewGroupDialog from "../components/NewGroupDialog.vue";
 import { respondToGroupInvite, subscribeGroups } from "../services/groupService";
-import { getMessageMember, markConversationRead, respondToMessageRequest, sendConversationMessage, sendMessageRequest, setActiveMessageConversation, setUserBlocked, subscribeBlockedUsers, subscribeConversationMessages, subscribeConversations, subscribeMessageNotifications } from "../services/messageService";
+import { getMessageMember, markConversationRead, respondToMessageRequest, sendConversationMessage, sendMessageRequest, setActiveMessageConversation, subscribeBlockedUsers, subscribeConversationMessages, subscribeConversations, subscribeMessageNotifications } from "../services/messageService";
 
 const route = useRoute();
 const router = useRouter();
@@ -341,14 +340,6 @@ async function respond(status) {
   finally { busy.value = false; }
 }
 
-async function toggleBlock() {
-  busy.value = true;
-  errorMessage.value = "";
-  try { await setUserBlocked(currentUid, selectedMember.value.id, !blockedIds.value.includes(selectedMember.value.id)); }
-  catch (error) { showError(error); }
-  finally { busy.value = false; }
-}
-
 onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clearImage(); memberRequest += 1; setActiveMessageConversation(""); stopConversations?.(); stopBlocked?.(); stopGroups?.(); stopMessages?.(); stopNotifications?.(); });
 </script>
 
@@ -391,9 +382,8 @@ onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clea
 .chat-panel { display: flex; min-width: 0; min-height: 480px; flex-direction: column; }
 .chat-header { display: flex; align-items: center; gap: 10px; padding: 14px; border-bottom: 1px solid #e6ebe5; }
 .chat-header a { min-width: 0; flex: 1; overflow: hidden; color: #263c31; font-size: 13px; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
-.back-button, .block-button { padding: 8px; border: 0; color: #64736a; background: transparent; font-size: 11px; cursor: pointer; }
+.back-button { padding: 8px; border: 0; color: #64736a; background: transparent; font-size: 11px; cursor: pointer; }
 .back-button { font-size: 20px; }
-.block-button { color: #a64e43; }
 .chat-messages { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
 .message-bubble { max-width: 80%; padding: 10px 12px; border-radius: 6px; color: #263c31; background: #f0f3ef; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
 .message-bubble.own { align-self: flex-end; background: #e7f2d5; }

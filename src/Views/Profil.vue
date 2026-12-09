@@ -22,8 +22,7 @@
         </button>
         <RouterLink v-if="!isOwnProfile" class="edit-profile-action" :to="{ path: '/messages', query: { to: displayedAccountId } }">Message</RouterLink>
         <button v-if="!isOwnProfile" class="report-profile" type="button" @click="reportProfile">Signaler</button>
-        <button v-if="!isOwnProfile && isBlockedMember" class="report-profile" type="button" :disabled="blockBusy" @click="unblockProfile">Débloquer</button>
-        <button v-else-if="!isOwnProfile" class="report-profile report-profile--block" type="button" @click="blockOpen = true">Bloquer</button>
+        <button v-if="!isOwnProfile && !isBlockedMember" class="report-profile report-profile--block" type="button" @click="blockOpen = true">Bloquer</button>
       </section>
     </header>
 
@@ -38,8 +37,7 @@
       <div v-if="isBlockedMember" class="profile-empty">
         <span class="empty-mark" aria-hidden="true">▧</span>
         <h3>Membre bloqué</h3>
-        <p>Tu ne vois plus ses publications.</p>
-        <button class="add-media-action" type="button" :disabled="blockBusy" @click="unblockProfile">Débloquer</button>
+        <p>Tu ne vois plus ses publications. Pour le débloquer, va dans Paramètres, puis Membres bloqués.</p>
       </div>
       <div v-else-if="mediaLoading" class="profile-empty"><p>Chargement des publications…</p></div>
 
@@ -109,7 +107,7 @@ import { canViewProfilePosts } from "../utils/profileVisibility";
 import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
 import ReportDialog from "../components/ReportDialog.vue";
 import BlockDialog from "../components/BlockDialog.vue";
-import { blockMember, blockedIds, unblockMember } from "../services/blockedMembers";
+import { blockMember, blockedIds } from "../services/blockedMembers";
 import {
   addPostComment,
   createPost,
@@ -157,12 +155,12 @@ const isBlockedMember = computed(() => !isOwnProfile.value && blockedIds.value.i
 const visibleComments = computed(() => (selectedMedia.value?.comments || []).filter(comment => !blockedIds.value.includes(comment.authorId)));
 const blockOpen = ref(false);
 const blockBusy = ref(false);
-async function changeBlock(blocked) {
+async function blockProfile() {
   if (blockBusy.value) return;
   blockBusy.value = true;
   try {
-    await (blocked ? blockMember : unblockMember)(currentUid, displayedAccountId.value);
-    if (blocked) selectedMedia.value = null;
+    await blockMember(currentUid, displayedAccountId.value);
+    selectedMedia.value = null;
     blockOpen.value = false;
   } catch (error) {
     handleCloudError(error);
@@ -171,8 +169,6 @@ async function changeBlock(blocked) {
     blockBusy.value = false;
   }
 }
-const blockProfile = () => changeBlock(true);
-const unblockProfile = () => changeBlock(false);
 
 let profileUnsubscribe;
 let postsUnsubscribe;
