@@ -97,11 +97,15 @@ Le principe : l'utilisateur écrit, tu réponds depuis l'espace admin, il lit ta
   plusieurs admins ou modérateurs. Pas nécessaire pour toi seul : on commence avec un seul compte + badge.
 - Séparer l'espace admin sur un autre site : possible un jour (équipe de modérateurs), inutile pour l'instant.
 
-## État (V1 faite)
-- ✅ Page `/admin` : messages du staff + signalements, statuts Nouveau / En cours / Traité, suppression, « Voir le profil ».
+## État (au 9 décembre 2026)
+- ✅ Page `/admin` : messages du staff (Bug, Question, Signalements, Autre) + signalements, statuts Nouveau / En cours / Traité (affichés tout de suite), captures d'écran.
 - ✅ Règles Firestore en ligne : admin = document `admins/{uid}` créé à la main dans la console.
-- ✅ Réponses dans l'appli : l'admin répond, le membre voit la réponse dans « Mes demandes » (pastille rouge + notification dans la cloche).
-- ⏳ Plus tard : sanctions (avertir / suspendre / bannir), « Voir la publication », gestion des annonces, liste des utilisateurs.
+- ✅ Réponses dans l'appli, messages au signalant et au signalé (textes pré-écrits, modifiables), liens « Voir la publication signalée » et « Voir le profil du signalé ».
+- ✅ **Sanctions** : classer sans suite, avertir, suspendre (24 h / 7 j / 30 j), bannir. Motif obligatoire, historique de la personne, « Lever la sanction ». Imposées par les règles Firestore (la personne ne peut plus publier, commenter ni écrire).
+- ✅ **Retirer une sanction (erreur)** : lève le compte, supprime le message de sanction et sa notification chez le membre, envoie des excuses, garde la trace dans l'historique du staff. Valable pleinement pour les sanctions posées après le 9 décembre 2026.
+- ✅ Côté membre : page **Staff** (`/staff`), façon boîte mail : Tout / Mes demandes / Messages du staff / Sanctions, état du compte en haut de l'onglet Sanctions. Accès : Paramètres, Aide, « Mes échanges avec le staff » (caché pour les admins). Notifications dans la cloche.
+- ❌ Volontairement retiré : le bouton « Supprimer » (un cas se marque « Traité », il reste consultable ; le spam se supprime à la main dans la console Firebase) et les liens vers le profil du signalant / de l'auteur du message (peu utiles pour le travail du staff).
+- ⏳ Plus tard : message clair pour un membre bloqué (aujourd'hui l'erreur est générique), gestion des annonces, liste des utilisateurs, masquer une publication signalée, bouton « Ça ne règle pas mon problème ».
 
 ## Le membre peut-il répondre au staff ? (idée)
 Aujourd'hui non : il peut seulement écrire un nouveau message, séparé du premier.
