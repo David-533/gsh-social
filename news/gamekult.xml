@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 18:38:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 19:06:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/jurassic-world-evolution-3-sanctuary-expansion-part-sauver-des-especes-en-danger-tout-autour-du-globe-3050873391.html]]></guid>
+                                            <title><![CDATA[Jurassic World Evolution 3 : Sanctuary Expansion part sauver des espèces en danger tout autour du globe]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/jurassic-world-evolution-3-sanctuary-expansion-part-sauver-des-especes-en-danger-tout-autour-du-globe-3050873391.html</link>
+                    <pubDate>Wed, 09 Dec 2026 19:06:00 +0100</pubDate>
+                    <description><![CDATA[Après une extension focalisée sur le film Jurassic World Rebirth, le simulateur de parcs à dinos Jurassic World Evolution 3 revient avec un DLC 100% maison qui suit les événements de la campagne principale et demande de sauver la population mourante (décidément) des dinosaures autour du globe en les réinsérant parmi trois nouveaux sanctuaires au Kenya, au Suriname et en Indonésie. Parmi les grosses nouveautés, l'arrivée de la savane africaine.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873391/23da1054__930_300__0-121-1920-741.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873391/23da1054__800_800__650-0-1731-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/playstation-plus-joyeux-noel-avec-astro-bot-dans-la-hotte-3050873397.html]]></guid>
                                             <title><![CDATA[Agenda - PlayStation Plus : joyeux Noël avec Astro Bot dans la hotte]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -583,17 +595,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873340/hideo-kojima-promet-qu-od-fera-tres-peur-mais-que-tout-le-monde-pourra-y-jouer-8a0f13af__930_300__0-178-1080-526.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873340/hideo-kojima-promet-qu-od-fera-tres-peur-mais-que-tout-le-monde-pourra-y-jouer-8a0f13af__800_800__246-102-840-696.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/gta-iv-propose-un-mod-qui-change-completement-la-donne-en-attendant-la-vue-fps-de-gta-6-3050873302.html]]></guid>
-                                            <title><![CDATA[GTA IV propose un mod qui change complètement la donne, en attendant la vue FPS de GTA 6]]></title>
-                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/gta-iv-propose-un-mod-qui-change-completement-la-donne-en-attendant-la-vue-fps-de-gta-6-3050873302.html</link>
-                    <pubDate>Sun, 06 Dec 2026 09:15:00 +0100</pubDate>
-                    <description><![CDATA[La popularité de GTA 6 permet aussi à d'anciens jeux de Rockstar de revenir sur le devant de la scène, quand bien même ils n'aient jamais vraiment disparu des radars : c'est complètement le cas de ce bon vieux Grand Theft Auto IV, dont la cote de popularité ne cesse finalement d'augmenter (et pour bien des bonnes raisons, pas vrai ?). Si vous hésitiez à refaire la plongée en enfer de Niko Bellic, sachez qu'il est possible de faire toute l'aventure en vue subjective.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873302/gta-iv-propose-un-mod-qui-change-completement-la-donne-en-attendant-la-vue-fps-de-gta-6-9ae1271d__930_300__0-294-1312-717.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873302/gta-iv-propose-un-mod-qui-change-completement-la-donne-en-attendant-la-vue-fps-de-gta-6-9ae1271d__800_800__403-202-930-730.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
