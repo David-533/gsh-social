@@ -5,7 +5,7 @@ import { reloadUrl } from "../utils/reloadUrl.js";
 // Ce numéro ne change pas quand le site est reconstruit seulement pour rafraîchir les actualités.
 const CURRENT = __APP_VERSION__;
 const CHECK_EVERY = 15 * 60 * 1000;
-const DONE_KEY = "sio:updated-to";
+const SEEN_KEY = "sio:app-version";
 
 export const updateAvailable = ref(false);
 export const updateDismissed = ref(false);
@@ -39,19 +39,19 @@ export function watchForUpdate() {
 }
 
 export async function applyUpdate() {
-  try { sessionStorage.setItem(DONE_KEY, latest); } catch { /* stockage indisponible */ }
   // Rafraîchit la page d'accueil gardée en mémoire, pour que la prochaine ouverture soit aussi à jour.
   try { await fetch(import.meta.env.BASE_URL, { cache: "reload" }); } catch { /* hors ligne */ }
   window.location.replace(reloadUrl(window.location, import.meta.env.BASE_URL, latest));
 }
 
-// Vrai une seule fois, juste après une mise à jour réussie.
+// Vrai une seule fois quand l'appli tourne sur une version plus récente que la dernière vue sur cet appareil :
+// après le bouton, après une actualisation à la main ou à la réouverture.
 export function consumeUpdatedNotice() {
+  if (import.meta.env.DEV) return false;
   try {
-    const target = sessionStorage.getItem(DONE_KEY);
-    if (!target) return false;
-    sessionStorage.removeItem(DONE_KEY);
-    return target === CURRENT;
+    const seen = localStorage.getItem(SEEN_KEY);
+    localStorage.setItem(SEEN_KEY, CURRENT);
+    return Boolean(seen) && seen !== CURRENT;
   } catch {
     return false;
   }

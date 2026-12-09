@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import { applyUpdate, consumeUpdatedNotice, updateAvailable, updateDismissed, watchForUpdate } from "../services/appUpdate";
 
 const done = ref(false);
@@ -9,7 +10,12 @@ const SHOWN_FOR = 8000;
 let timer;
 let hideTimer;
 
-const visible = computed(() => updateAvailable.value && !updateDismissed.value);
+// Sur Paramètres, la ligne « Mise à jour disponible » est déjà sous les yeux : pas de pastille.
+const route = useRoute();
+const onSettings = computed(() => route.path === "/parametres");
+const visible = computed(() => updateAvailable.value && !updateDismissed.value && !onSettings.value);
+// Une fois vue dans Paramètres, la pastille ne revient pas en quittant la page.
+watch(onSettings, here => { if (here && updateAvailable.value) updateDismissed.value = true; }, { immediate: true });
 
 // Sans appui, la pastille file vers le bouton Paramètres : c'est là qu'on retrouve la mise à jour.
 function flyToSettings() {
