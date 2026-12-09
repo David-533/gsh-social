@@ -118,6 +118,13 @@ export const subscribeSanction = (uid, callback) => onSnapshot(
   () => callback(null),
 );
 
+// Clés des cas (« report:abc ») sur lesquels une décision a déjà été prise (classé sans suite, avertissement, suspension, bannissement).
+export const subscribeDecidedCases = (callback, onError) => onSnapshot(
+  query(collection(db, "moderationLog"), orderBy("createdAt", "desc"), limit(500)),
+  snapshot => callback(new Set(snapshot.docs.map(item => item.data()).filter(entry => ["dismiss", "warn", "suspend", "ban"].includes(entry.kind) && entry.itemKey).map(entry => entry.itemKey))),
+  onError,
+);
+
 export const getModerationHistory = async uid => {
   try {
     const snapshot = await getDocs(query(collection(db, "moderationLog"), where("uid", "==", uid), limit(30)));

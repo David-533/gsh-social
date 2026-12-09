@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
+import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
@@ -34,7 +34,18 @@ const rawItems = computed(() => {
     ...reportDocs.value.map(data => reportItem(data, names, now)),
   ].sort((a, b) => b.sortTime - a.sortTime);
 });
-const items = computed(() => rawItems.value.map(item => (pendingStatus[item.key] ? { ...item, status: pendingStatus[item.key] } : item)));
+// Cas sur lesquels une décision a été prise. Un signalement marqué « traité » sans décision reste affiché « En cours ».
+const decided = ref(new Set());
+const decisionsLoaded = ref(false);
+// Un signalement n'est « traité » que lorsque les 3 étapes sont faites : prévenir la personne qui signale, prévenir la personne signalée, décider.
+const reportSteps = (item, isDecided = decided.value.has(item.key)) => ({ reporter: Boolean(item.reporterNotified), target: Boolean(item.targetNotified), decision: isDecided });
+const stepsComplete = steps => steps.reporter && steps.target && steps.decision;
+const displayStatus = item => {
+  if (pendingStatus[item.key]) return pendingStatus[item.key];
+  if (item.kind === "report" && item.status === "done" && decisionsLoaded.value && !stepsComplete(reportSteps(item))) return "progress";
+  return item.status;
+};
+const items = computed(() => rawItems.value.map(item => { const status = displayStatus(item); return status === item.status ? item : { ...item, status }; }));
 watch(rawItems, value => { value.forEach(item => { if (pendingStatus[item.key] === item.status) delete pendingStatus[item.key]; }); });
 const list = computed(() => items.value.filter(item => item.section === tab.value && (filter.value === "all" || item.status === filter.value)));
 const selected = computed(() => items.value.find(item => item.key === selectedKey.value) || null);
@@ -43,14 +54,15 @@ const count = section => countNew(items.value, section);
 const flash = text => {
   toast.value = text;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toast.value = ""; }, 2400);
+  toastTimer = setTimeout(() => { toast.value = ""; }, 4000);
 };
-const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; detailOpen.value = false; };
+const warnOpen = ref(false);
+const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; detailOpen.value = false; warnOpen.value = false; };
 const selectTab = next => { tab.value = next; selectFirst(); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
 // Quand le cas ouvert sort du filtre affiché (passé « En cours » ou « Traité »), le panneau passe au cas suivant.
 watch(list, value => { if (selectedKey.value && !value.some(item => item.key === selectedKey.value)) selectFirst(); });
-const pick = item => { selectedKey.value = item.key; replyText.value = ""; detailOpen.value = true; window.scrollTo({ top: 0 }); };
+const pick = item => { selectedKey.value = item.key; replyText.value = ""; warnOpen.value = false; detailOpen.value = true; window.scrollTo({ top: 0 }); };
 const backToList = () => { detailOpen.value = false; };
 
 const loadNames = docs => {
@@ -64,11 +76,25 @@ const loadNames = docs => {
 
 const fail = () => { error.value = "Action impossible. Vérifie que ton compte est bien déclaré admin."; };
 
+// Ce qu'il reste à faire avant de pouvoir passer un cas en « Traité ».
+const missingSteps = item => {
+  const decide = "décider (classer sans suite, avertir, suspendre ou bannir)";
+  if (item.kind === "report") {
+    const steps = reportSteps(item);
+    return [!steps.reporter && "prévenir la personne qui a signalé", !steps.target && "prévenir la personne signalée", !steps.decision && decide].filter(Boolean);
+  }
+  return item.kind === "staff" && targetLookup.value === "found" && !decided.value.has(item.key) ? [decide] : [];
+};
+const missingNow = computed(() => (selected.value ? missingSteps(selected.value) : []));
+const joinSteps = list => (list.length > 1 ? `${list.slice(0, -1).join(", ")} et ${list[list.length - 1]}` : list[0]);
+
 const setStatus = async status => {
   const item = selected.value;
   if (!item || item.status === status) return;
+  const missing = status === "done" ? missingSteps(item) : [];
+  if (missing.length) { warnOpen.value = true; return; }
   pendingStatus[item.key] = status;
-  flash(status === "done" ? "Marqué comme traité" : "Marqué comme en cours");
+  flash(status === "done" ? "Marqué comme traité : le cas est dans « Traité »" : "Le cas est maintenant dans « En cours »");
   try {
     await setItemStatus(item.kind, item.id, status);
   } catch {
@@ -86,7 +112,7 @@ const reply = async () => {
   try {
     await sendReply(item.id, text, item.userId, auth.currentUser?.uid);
     replyText.value = "";
-    flash(`Réponse envoyée à ${item.pseudo}`);
+    flash(`Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
   } catch { fail(); } finally { sending.value = false; }
 };
 
@@ -121,13 +147,17 @@ const sendMessage = async recipient => {
   if (!item || !recipient.uid || text.length < 3 || sendingTo.value) return;
   sendingTo.value = recipient.slot;
   try {
+    let complete = false;
     await sendStaffMessage(recipient.uid, text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
     if (item.kind === "report") {
       // Prévenir quelqu'un met le cas « En cours » ; seule une décision sur la personne (classer, avertir, suspendre, bannir) le passe en « Traité ».
-      await markReportNotified(item.id, recipient.slot, item.status === "done" ? "done" : "progress");
+      const steps = reportSteps(item);
+      steps[recipient.slot] = true;
+      complete = stepsComplete(steps);
+      await markReportNotified(item.id, recipient.slot, complete ? "done" : "progress");
     }
     if (recipient.slot === "extra") drafts.extra = "";
-    flash("Message envoyé");
+    flash(item.kind !== "report" ? "Message envoyé" : complete ? "Message envoyé : tout est fait, le cas est dans « Traité »" : "Message envoyé : le cas reste « En cours » tant que tout n’est pas fait");
   } catch { fail(); } finally { sendingTo.value = ""; }
 };
 
@@ -140,8 +170,8 @@ const openPost = async item => {
 // ---- Sanctionner la personne concernée (signalée, ou nommée dans un message « souci avec quelqu'un ») ----
 const targetLookup = ref("none"); // none | loading | found | missing
 const target = ref(null);
-// « Marquer comme traité » n'existe que s'il n'y a personne à sanctionner (Bug, Question, Autre…) : sinon le cas se ferme par une décision sur la personne.
-const canMarkDone = computed(() => selected.value?.status !== "done" && targetLookup.value !== "found" && targetLookup.value !== "loading");
+// « Marquer comme traité » est refusé (avec un message) tant qu'il reste une étape à faire sur un signalement.
+const canMarkDone = computed(() => selected.value?.status !== "done");
 const sanction = ref(null);
 const history = ref([]);
 const modal = ref(null);
@@ -193,8 +223,10 @@ const confirmSanction = async () => {
   busyModal.value = true;
   try {
     await applySanction({ uid: target.value.uid, kind: modal.value, duration: duration.value, reason: reason.value, itemKey: item.key, adminId: auth.currentUser?.uid });
-    try { await setItemStatus(item.kind, item.id, "done"); } catch { /* le statut peut rester inchangé */ }
-    flash(modal.value === "suspend" ? `Suspendu ${duration.value}` : modal.value === "ban" ? "Banni définitivement" : modal.value === "warn" ? "Avertissement envoyé" : "Classé sans suite");
+    const complete = item.kind !== "report" || stepsComplete(reportSteps(item, true));
+    try { await setItemStatus(item.kind, item.id, complete ? "done" : "progress"); } catch { /* le statut peut rester inchangé */ }
+    const label = modal.value === "suspend" ? `Suspendu ${duration.value}` : modal.value === "ban" ? "Banni définitivement" : modal.value === "warn" ? "Avertissement envoyé" : "Classé sans suite";
+    flash(complete ? `${label} : le cas est dans « Traité »` : `${label}. Le cas reste « En cours » : il reste à prévenir les personnes`);
     modal.value = null;
     loadHistory();
   } catch { fail(); } finally { busyModal.value = false; }
@@ -241,6 +273,7 @@ const lift = async () => {
 onMounted(() => {
   const onError = () => { loading.value = false; error.value = "Lecture impossible. Ton compte n’est pas déclaré admin."; };
   unsubscribers = [
+    subscribeDecidedCases(keys => { decided.value = keys; decisionsLoaded.value = true; }, () => {}),
     subscribeSupportMessages(docs => { supportDocs.value = docs; loading.value = false; if (!selectedKey.value) selectFirst(); }, onError),
     subscribeReports(docs => { reportDocs.value = docs; loadNames(docs); loading.value = false; if (!selectedKey.value) selectFirst(); }, onError),
   ];
@@ -368,6 +401,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <button v-if="canMarkDone" type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
             <button v-if="target && retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
           </div>
+          <p v-if="warnOpen && missingNow.length" class="d-warn" role="alert">Pas encore : il reste à {{ joinSteps(missingNow) }}. Le cas reste « En cours ».</p>
         </section>
         <section v-else class="adm-detail adm-empty">Sélectionne un message dans la liste.</section>
       </div>
@@ -476,6 +510,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .d-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
 .r-mail { color: #2f6b4a; font-size: 12px; font-weight: 700; text-decoration: none; }
 .r-mail:hover { text-decoration: underline; }
+.d-warn { margin: 10px 0 0; color: #b3392b; font-size: 13px; font-weight: 700; line-height: 1.45; }
 .d-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .d-actions button { padding: 10px 14px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
 .ghost { color: #4f5f56; background: #edf1ec; }
@@ -511,7 +546,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .m-actions button { padding: 10px 16px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
 .m-actions button:disabled { opacity: .5; cursor: not-allowed; }
 .danger-solid { color: #fff; background: #c0493a; }
-.adm-toast { position: fixed; right: 22px; bottom: 22px; padding: 12px 16px; border-radius: 6px; color: #fff; background: #19382f; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.adm-toast { position: fixed; z-index: 300; right: 22px; bottom: 22px; max-width: min(420px, calc(100vw - 32px)); line-height: 1.4; padding: 12px 16px; border-radius: 6px; color: #fff; background: #19382f; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 @media (max-width: 860px) {
   .adm { grid-template-columns: 1fr; align-content: start; }
   .adm-grid { grid-template-columns: 1fr; }
