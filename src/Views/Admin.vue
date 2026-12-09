@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { applySanction, retractSanction, deleteItem, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
+import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
@@ -15,19 +15,22 @@ const names = reactive({});
 const loading = ref(true);
 const error = ref("");
 const toast = ref("");
-const confirming = ref(false);
 const replyText = ref("");
 const sending = ref(false);
 let unsubscribers = [];
 let toastTimer = 0;
 
-const items = computed(() => {
+// Statut choisi par l'admin, affiché tout de suite sans attendre la réponse du serveur (retiré dès que Firestore le confirme).
+const pendingStatus = reactive({});
+const rawItems = computed(() => {
   const now = new Date();
   return [
     ...supportDocs.value.map(data => supportItem(data, now)),
     ...reportDocs.value.map(data => reportItem(data, names, now)),
   ].sort((a, b) => b.sortTime - a.sortTime);
 });
+const items = computed(() => rawItems.value.map(item => (pendingStatus[item.key] ? { ...item, status: pendingStatus[item.key] } : item)));
+watch(rawItems, value => { value.forEach(item => { if (pendingStatus[item.key] === item.status) delete pendingStatus[item.key]; }); });
 const list = computed(() => items.value.filter(item => item.section === tab.value && (filter.value === "all" || item.status === filter.value)));
 const selected = computed(() => items.value.find(item => item.key === selectedKey.value) || null);
 const count = section => countNew(items.value, section);
@@ -37,10 +40,10 @@ const flash = text => {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.value = ""; }, 2400);
 };
-const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; confirming.value = false; replyText.value = ""; };
+const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; };
 const selectTab = next => { tab.value = next; selectFirst(); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
-const pick = item => { selectedKey.value = item.key; confirming.value = false; replyText.value = ""; };
+const pick = item => { selectedKey.value = item.key; replyText.value = ""; };
 
 const loadNames = docs => {
   docs.forEach(data => [data.targetOwnerId, data.reporterId].forEach(async uid => {
@@ -55,11 +58,16 @@ const fail = () => { error.value = "Action impossible. Vérifie que ton compte e
 
 const setStatus = async status => {
   const item = selected.value;
-  if (!item) return;
+  if (!item || item.status === status) return;
+  pendingStatus[item.key] = status;
+  flash(status === "done" ? "Marqué comme traité" : "Marqué comme en cours");
   try {
     await setItemStatus(item.kind, item.id, status);
-    flash(status === "done" ? "Marqué comme traité" : "Marqué comme en cours");
-  } catch { fail(); }
+  } catch {
+    delete pendingStatus[item.key];
+    toast.value = "";
+    fail();
+  }
 };
 
 const reply = async () => {
@@ -220,18 +228,6 @@ const lift = async () => {
   } catch { fail(); } finally { busyModal.value = false; }
 };
 
-const remove = async () => {
-  const item = selected.value;
-  if (!item) return;
-  if (!confirming.value) { confirming.value = true; return; }
-  try {
-    await deleteItem(item.kind, item.id);
-    confirming.value = false;
-    flash("Message supprimé");
-    selectFirst();
-  } catch { fail(); }
-};
-
 onMounted(() => {
   const onError = () => { loading.value = false; error.value = "Lecture impossible. Ton compte n’est pas déclaré admin."; };
   unsubscribers = [
@@ -360,7 +356,6 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <button type="button" class="ghost" @click="setStatus('progress')">En cours</button>
             <button type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
             <button v-if="target && retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
-            <button type="button" class="danger" @click="remove">{{ confirming ? "Confirmer la suppression" : "Supprimer" }}</button>
           </div>
         </section>
         <section v-else class="adm-detail adm-empty">Sélectionne un message dans la liste.</section>
@@ -473,7 +468,6 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .d-actions button { padding: 10px 14px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
 .ghost { color: #4f5f56; background: #edf1ec; }
 .primary { color: #19382f; background: #c9ef74; }
-.danger { margin-left: auto; color: #a64e43; background: #fdeeea; }
 .adm-empty { padding: 28px; color: #7d8b81; font-size: 13px; text-align: center; }
 .d-target { margin-top: 16px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
 .t-head { display: flex; align-items: center; gap: 12px; }
