@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { startMaintenance, stopMaintenance, updateMaintenance, watchMaintenance } from "../services/maintenanceService";
 import { countdown, maintenanceDoc, maintenanceNow, phase } from "../data/maintenanceState";
-import { DEFAULT_MESSAGE, MESSAGE_MAX, MINUTES_MAX, cleanMinutes, formatCountdown, returnLabel } from "../utils/maintenance";
+import { DEFAULT_MESSAGE, MESSAGE_MAX, MINUTES_MAX, cleanMinutes, adminTime, adminTimeText, formatCountdown, returnLabel } from "../utils/maintenance";
 
 const message = ref("");
 const delay = ref(5);
@@ -16,7 +16,7 @@ const stateText = computed(() => {
   if (phase.value === "countdown") return `Coupure dans ${formatCountdown(countdown.value)}. Les membres sont prévenus.`;
   if (phase.value === "blocked") {
     const back = returnLabel(maintenanceDoc.value);
-    return `Maintenance active : les membres sont bloqués.${back ? ` Retour annoncé vers ${back}.` : ""}`;
+    return `Maintenance active : les membres sont bloqués.${back ? ` Retour annoncé vers ${back}.` : ""} ${adminTimeText(adminTime(maintenanceDoc.value, maintenanceNow.value))}.`;
   }
   return "L’appli est ouverte à tous.";
 });

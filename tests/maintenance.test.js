@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanMinutes, formatCountdown, isOverdue, maintenancePhase, returnLabel, secondsLeft } from "../src/utils/maintenance.js";
+import { adminTime, adminTimeText, cleanMinutes, formatCountdown, isOverdue, maintenancePhase, returnLabel, secondsLeft } from "../src/utils/maintenance.js";
 
 const now = new Date(2026, 11, 9, 22, 0, 0).getTime();
 const at = offset => ({ toMillis: () => now + offset });
@@ -31,4 +31,12 @@ test("délai dépassé seulement si une durée est annoncée et passée", () => 
   assert.equal(isOverdue({ startsAt: at(-120000), durationMin: 1 }, now), true);
   assert.equal(isOverdue({ startsAt: at(0), durationMin: 30 }, now), false);
   assert.equal(isOverdue({ startsAt: at(-120000), durationMin: 0 }, now), false);
+});
+
+test("temps affiché à l'admin selon le moment", () => {
+  assert.equal(adminTime({ active: false }, now), null);
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(60000), durationMin: 5 }, now)), "Coupure dans 1:00");
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-60000), durationMin: 5 }, now)), "Retour prévu dans 4:00");
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-90000), durationMin: 1 }, now)), "Délai dépassé de 0:30");
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-5000) }, now)), "En maintenance depuis 0:05");
 });

@@ -30,3 +30,20 @@ export const cleanMinutes = value => Math.min(MINUTES_MAX, Math.max(0, Math.roun
 
 // Vrai quand la durée annoncée est passée et que l'appli n'est pas encore rouverte.
 export const isOverdue = (data, now = Date.now()) => Boolean(data?.durationMin) && now >= millis(data.startsAt) + data.durationMin * 60000;
+
+// Temps affiché à l'admin : avant la coupure, avant le retour annoncé, ou depuis quand.
+export function adminTime(data, now = Date.now()) {
+  if (!data?.active) return null;
+  const start = millis(data.startsAt);
+  if (now < start) return { kind: "cut", short: formatCountdown(secondsLeft(data, now)) };
+  if (!data.durationMin) return { kind: "since", short: formatCountdown(Math.floor((now - start) / 1000)) };
+  const left = Math.ceil((start + data.durationMin * 60000 - now) / 1000);
+  return left > 0 ? { kind: "back", short: formatCountdown(left) } : { kind: "late", short: `+${formatCountdown(-left)}` };
+}
+
+export const adminTimeText = info => ({
+  cut: `Coupure dans ${info?.short}`,
+  back: `Retour prévu dans ${info?.short}`,
+  late: `Délai dépassé de ${info?.short?.slice(1)}`,
+  since: `En maintenance depuis ${info?.short}`,
+})[info?.kind] || "";
