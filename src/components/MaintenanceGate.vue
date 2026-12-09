@@ -63,7 +63,7 @@ onUnmounted(() => {
     </p>
 
     <button v-else-if="phase === 'countdown' && isAdmin === false" type="button" :class="['mnt-chip', { 'mnt-chip--open': open, 'mnt-chip--last': countdown <= 60 }]" :aria-label="`Maintenance dans ${formatCountdown(countdown)}.`" @click="unfold">
-      <span aria-hidden="true">⏱</span>
+      <i class="mnt-chip-dot" aria-hidden="true"></i>
       <span class="mnt-chip-text" aria-hidden="true">Maintenance bientôt</span>
       <b aria-hidden="true">{{ formatCountdown(countdown) }}</b>
     </button>
@@ -87,6 +87,8 @@ onUnmounted(() => {
 .mnt-chip-text { max-width: 0; margin-left: -6px; overflow: hidden; opacity: 0; transition: max-width .5s ease, opacity .3s, margin-left .5s ease; }
 .mnt-chip--open .mnt-chip-text { max-width: 240px; margin-left: 0; opacity: 1; }
 .mnt-chip b { color: #c9ef74; }
+.mnt-chip-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #e8a53a; }
+.mnt-chip--last .mnt-chip-dot { background: #fff; }
 .mnt-chip--last { background: #b9610f; }
 .mnt-chip--last b { color: #fff; }
 @media (max-width: 760px) {
