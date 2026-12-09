@@ -123,8 +123,8 @@ const sendMessage = async recipient => {
   try {
     await sendStaffMessage(recipient.uid, text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
     if (item.kind === "report") {
-      const both = (recipient.slot === "reporter" ? true : item.reporterNotified) && (recipient.slot === "target" ? true : item.targetNotified);
-      await markReportNotified(item.id, recipient.slot, both ? "done" : "progress");
+      // Prévenir quelqu'un met le cas « En cours » ; seule une décision sur la personne (classer, avertir, suspendre, bannir) le passe en « Traité ».
+      await markReportNotified(item.id, recipient.slot, item.status === "done" ? "done" : "progress");
     }
     if (recipient.slot === "extra") drafts.extra = "";
     flash("Message envoyé");
@@ -140,6 +140,8 @@ const openPost = async item => {
 // ---- Sanctionner la personne concernée (signalée, ou nommée dans un message « souci avec quelqu'un ») ----
 const targetLookup = ref("none"); // none | loading | found | missing
 const target = ref(null);
+// « Marquer comme traité » n'existe que s'il n'y a personne à sanctionner (Bug, Question, Autre…) : sinon le cas se ferme par une décision sur la personne.
+const canMarkDone = computed(() => selected.value?.status !== "done" && targetLookup.value !== "found" && targetLookup.value !== "loading");
 const sanction = ref(null);
 const history = ref([]);
 const modal = ref(null);
@@ -361,9 +363,9 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <button v-if="activeSanction" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
             </div>
           </div>
-          <div class="d-actions">
-            <button type="button" class="ghost" @click="setStatus('progress')">En cours</button>
-            <button type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
+          <div v-if="selected.status === 'new' || canMarkDone || (target && retractable.length)" class="d-actions">
+            <button v-if="selected.status === 'new'" type="button" class="ghost" @click="setStatus('progress')">En cours</button>
+            <button v-if="canMarkDone" type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
             <button v-if="target && retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
           </div>
         </section>
