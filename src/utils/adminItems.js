@@ -45,6 +45,8 @@ export const supportItem = (data, now) => ({
   screenshots: Array.isArray(data.screenshots) ? data.screenshots.filter(url => typeof url === "string").slice(0, 3) : [],
   reply: data.reply || "",
   replyDate: data.reply ? formatAdminDate(data.replyAt, now) : "",
+  followUp: data.followUp || "",
+  followUpDate: data.followUp ? formatAdminDate(data.followUpAt, now) : "",
 });
 
 // `names` : pseudos déjà connus ({ [uid]: pseudo }) du signalé et de la personne qui signale.

@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
+import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, saveFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
@@ -110,9 +110,11 @@ const reply = async () => {
   if (!item || item.kind !== "staff" || !text || sending.value) return;
   sending.value = true;
   try {
-    await sendReply(item.id, text, item.userId, auth.currentUser?.uid);
+    // Un bug reste « En cours » après la première réponse, jusqu'au message « c'est corrigé ».
+    const isBug = item.section === "Bug";
+    await sendReply(item.id, text, item.userId, auth.currentUser?.uid, isBug ? "progress" : "done");
     replyText.value = "";
-    flash(`Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
+    flash(isBug ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu'à la correction` : `Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
   } catch { fail(); } finally { sending.value = false; }
 };
 
@@ -148,7 +150,11 @@ const sendMessage = async recipient => {
   sendingTo.value = recipient.slot;
   try {
     let complete = false;
-    await sendStaffMessage(recipient.uid, text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
+    // Un message de suite rappelle le début de la demande, pour que la personne sache de quoi on parle.
+    const quote = recipient.slot === "extra" && item.kind === "staff" && item.text
+      ? "À propos de ton message : « " + item.text.replace(/\s+/g, " ").trim().slice(0, 80) + (item.text.length > 80 ? "…" : "") + " »\n\n"
+      : "";
+    await sendStaffMessage(recipient.uid, quote + text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
     if (item.kind === "report") {
       // Prévenir quelqu'un met le cas « En cours » ; seule une décision sur la personne (classer, avertir, suspendre, bannir) le passe en « Traité ».
       const steps = reportSteps(item);
@@ -156,7 +162,11 @@ const sendMessage = async recipient => {
       complete = stepsComplete(steps);
       await markReportNotified(item.id, recipient.slot, complete ? "done" : "progress");
     }
-    if (recipient.slot === "extra") drafts.extra = "";
+    // Un bug en cours est traité dès que la personne est prévenue de la correction.
+    const closesBug = recipient.slot === "extra" && item.section === "Bug" && item.status !== "done";
+    if (closesBug) { pendingStatus[item.key] = "done"; try { await saveFollowUp(item.id, text); } catch { delete pendingStatus[item.key]; } }
+    if (recipient.slot === "extra") { drafts.extra = ""; showExtra.value = false; }
+    if (closesBug) { flash("Message envoyé : le cas est dans « Traité »"); return; }
     flash(item.kind !== "report" ? "Message envoyé" : complete ? "Message envoyé : tout est fait, le cas est dans « Traité »" : "Message envoyé : le cas reste « En cours » tant que tout n’est pas fait");
   } catch { fail(); } finally { sendingTo.value = ""; }
 };
@@ -337,6 +347,10 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes échanges avec le staff » de {{ selected.pseudo }}</small>
               <p>{{ selected.reply }}</p>
             </div>
+            <div v-if="selected.followUp" class="r-bubble">
+              <small>Ton message de suite · {{ selected.followUpDate }} · reçu par {{ selected.pseudo }}</small>
+              <p>{{ selected.followUp }}</p>
+            </div>
             <template v-if="!selected.reply">
               <label class="m-field">Message pour {{ selected.pseudo }}
                 <textarea v-model="replyText" rows="3" maxlength="1000" placeholder="Écris ta réponse… elle apparaîtra dans l’appli de la personne."></textarea>
@@ -344,18 +358,18 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <div class="r-actions">
                 <button type="button" class="primary" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }}</button>
               </div>
-              <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Le message passe en « Traité ».</p>
+              <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. {{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu'à ce que tu préviennes que c’est corrigé." : "Le message passe en « Traité »." }}</p>
             </template>
-            <template v-else-if="selected.userId">
-              <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">+ Écrire un autre message à {{ selected.pseudo }}</button>
+            <template v-else-if="selected.userId && selected.section === 'Bug' && selected.status !== 'done'">
+              <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">+ Prévenir {{ selected.pseudo }} que c’est corrigé</button>
               <template v-else>
-                <label class="m-field">Autre message pour {{ selected.pseudo }}
-                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" placeholder="Écris ton message…"></textarea>
+                <label class="m-field">Message « c’est corrigé » pour {{ selected.pseudo }}
+                  <textarea v-model="drafts.extra" rows="3" maxlength="850" placeholder="Ex. : Le bug est corrigé, tu peux réessayer. Merci !"></textarea>
                 </label>
                 <div class="r-actions">
                   <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra'" @click="sendMessage({ slot: 'extra', uid: selected.userId })">{{ sendingTo === "extra" ? "Envoi…" : "Envoyer" }}</button>
                 </div>
-                <p class="m-note">Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche.</p>
+                <p class="m-note">Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Le début de sa demande est rappelé automatiquement au-dessus de ton message. Le cas passe en « Traité ».</p>
               </template>
             </template>
           </div>

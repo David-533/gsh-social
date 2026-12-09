@@ -61,6 +61,10 @@ test("la réponse du staff est reprise dans le message", () => {
   assert.equal(item.reply, "Voilà la réponse.");
   assert.equal(item.replyDate, "Aujourd’hui, 09:05");
   assert.equal(supportItem({ id: "b", category: "bug" }, now).reply, "");
+  const followed = supportItem({ id: "c", category: "bug", reply: "On regarde.", followUp: "C’est corrigé.", followUpAt: new Date(2026, 5, 10, 9, 30) }, now);
+  assert.equal(followed.followUp, "C’est corrigé.");
+  assert.equal(followed.followUpDate, "Aujourd’hui, 09:30");
+  assert.equal(supportItem({ id: "d", category: "bug" }, now).followUp, "");
 });
 
 test("un signalement garde de quoi renvoyer vers le contenu et prévenir les deux personnes", () => {

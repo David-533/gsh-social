@@ -44,13 +44,14 @@ export const getMemberPseudo = async uid => {
   return pseudo;
 };
 
-// Répond à un message du staff : la réponse apparaît dans « Mes demandes » du membre et le message passe en « traité ».
-export const sendReply = async (id, text, memberUid, adminUid) => {
+// Répond à un message du staff : la réponse apparaît dans « Mes échanges avec le staff » du membre. Le cas passe en `status` (« traité » par défaut ;
+// « progress » pour un bug, qui reste en cours jusqu'à ce que le membre soit prévenu de la correction).
+export const sendReply = async (id, text, memberUid, adminUid, status = "done") => {
   await updateDoc(doc(db, "support", id), {
     reply: String(text).trim().slice(0, 1000),
     replyAt: serverTimestamp(),
     replySeen: false,
-    status: "done",
+    status,
     statusAt: serverTimestamp(),
   });
   // Prévient le membre dans sa cloche. Un échec ne doit pas annuler la réponse déjà envoyée.
@@ -61,6 +62,14 @@ export const sendReply = async (id, text, memberUid, adminUid) => {
     });
   } catch { /* notification non envoyée */ }
 };
+
+// Garde dans le cas (support/{id}) le message « c'est corrigé » envoyé au membre, et ferme le cas. Une seule fois par cas.
+export const saveFollowUp = (id, text) => updateDoc(doc(db, "support", id), {
+  followUp: String(text).trim().slice(0, 1000),
+  followUpAt: serverTimestamp(),
+  status: "done",
+  statusAt: serverTimestamp(),
+});
 
 // Message du staff à un membre (visible dans « Messages du staff » + notification dans la cloche).
 // `reportId` relie le message au signalement concerné (facultatif).
