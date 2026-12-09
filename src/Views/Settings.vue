@@ -229,14 +229,6 @@ async function logout() {
         <button class="logout-action" type="button" @click="logout">Se déconnecter</button>
       </div>
     </section>
-
-    <section class="settings-section" aria-labelledby="about-heading">
-      <div class="section-heading"><h2 id="about-heading">À propos</h2></div>
-      <div class="setting-row">
-        <div class="setting-copy"><strong>Qui a fait cette application ?</strong><p>Conçue et dirigée par son éditeur, développée avec l’aide d’outils d’intelligence artificielle (Claude, d’Anthropic).</p></div>
-        <RouterLink class="action-link" to="/mentions-legales">Mentions légales</RouterLink>
-      </div>
-    </section>
     <ContactStaffDialog v-if="contactOpen" :send="sendToStaff" @close="contactOpen = false" />
   </main>
 </template>
