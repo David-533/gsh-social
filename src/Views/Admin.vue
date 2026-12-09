@@ -3,13 +3,13 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue"
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
 import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
-import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
+import { SECTIONS, STATUS_LABELS, buildPeople, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
 const tab = ref("Bug");
 const filter = ref("new");
 // Noms affichés des sections (les clés restent au singulier dans les données).
-const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres" };
+const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres", Historique: "Historique" };
 const sectionName = section => SECTION_NAMES[section] || section;
 const selectedKey = ref(null);
 // Sur téléphone : la liste d'abord, puis le cas sur sa propre page (sur ordinateur, les deux restent côte à côte).
@@ -58,7 +58,13 @@ const flash = text => {
 };
 const warnOpen = ref(false);
 const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; detailOpen.value = false; warnOpen.value = false; };
-const selectTab = next => { tab.value = next; selectFirst(); };
+const selectedPersonId = ref(null);
+const selectTab = next => {
+  tab.value = next;
+  selectFirst();
+  selectedPersonId.value = next === "Historique" ? people.value[0]?.uid ?? null : null;
+};
+const pickPerson = person => { selectedPersonId.value = person.uid; detailOpen.value = true; window.scrollTo({ top: 0 }); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
 // Quand le cas ouvert sort du filtre affiché (passé « En cours » ou « Traité »), le panneau passe au cas suivant.
 watch(list, value => { if (selectedKey.value && !value.some(item => item.key === selectedKey.value)) selectFirst(); });
@@ -112,9 +118,11 @@ const reply = async () => {
   try {
     // Un bug reste « En cours » après la première réponse, jusqu'au message « c'est corrigé ».
     const isBug = item.section === "Bug";
-    await sendReply(item.id, text, item.userId, auth.currentUser?.uid, isBug ? "progress" : "done");
+    // Un « souci avec quelqu'un » dont la personne est connue reste « En cours » tant qu'aucune décision n'a été prise sur elle.
+    const needsDecision = item.section === "Signalements" && targetLookup.value === "found" && !decided.value.has(item.key);
+    await sendReply(item.id, text, item.userId, auth.currentUser?.uid, isBug || needsDecision ? "progress" : "done");
     replyText.value = "";
-    flash(isBug ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu'à la correction` : `Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
+    flash(isBug ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu'à la correction` : needsDecision ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » tant que tu n'as pas décidé` : `Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
   } catch { fail(); } finally { sending.value = false; }
 };
 
@@ -192,13 +200,33 @@ let stopSanction = null;
 const SANCTION_LABELS = { dismiss: "Classer sans suite", warn: "Avertir", suspend: "Suspendre", ban: "Bannir" };
 const LOG_LABELS = { dismiss: "Classé sans suite", warn: "Avertissement", suspend: "Suspension", ban: "Bannissement", lift: "Sanction levée", retract: "Sanction retirée (erreur)" };
 const RETRACT_NAMES = { warn: "l’avertissement", suspend: "la suspension", ban: "le bannissement" };
-const activeSanction = computed(() => {
-  const value = sanction.value;
+const describeSanction = value => {
   if (!value) return null;
   if (value.kind === "banned") return "Banni";
   const until = value.until?.toMillis ? value.until.toMillis() : 0;
   return until > Date.now() ? `Suspendu jusqu’au ${new Date(until).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : null;
+};
+const activeSanction = computed(() => describeSanction(sanction.value));
+
+// ---- Historique : les personnes signalées et leur fiche ----
+const people = computed(() => buildPeople(items.value, names));
+// Sur l'onglet Historique, la première personne est ouverte dès que la liste est prête.
+watch(people, list => { if (tab.value === "Historique" && !selectedPersonId.value && list.length) selectedPersonId.value = list[0].uid; });
+const selectedPerson = computed(() => people.value.find(person => person.uid === selectedPersonId.value) || null);
+const personSanction = ref(null);
+const personHistory = ref([]);
+let stopPersonSanction = null;
+watch(selectedPersonId, async uid => {
+  stopPersonSanction?.(); stopPersonSanction = null;
+  personSanction.value = null; personHistory.value = [];
+  if (!uid) return;
+  stopPersonSanction = subscribeSanction(uid, value => { personSanction.value = value; });
+  const entries = await getModerationHistory(uid);
+  if (selectedPersonId.value === uid) personHistory.value = entries;
 });
+onBeforeUnmount(() => stopPersonSanction?.());
+// « Déjà signalée N autres fois » dans un cas : les autres signalements de la même personne.
+const otherReports = computed(() => (target.value ? items.value.filter(item => item.kind === "report" && item.userId === target.value.uid && item.key !== selected.value?.key).length : 0));
 const logDate = value => (value?.toDate ? value.toDate().toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "À l’instant");
 const loadHistory = async () => { history.value = target.value ? await getModerationHistory(target.value.uid) : []; };
 
@@ -233,10 +261,10 @@ const confirmSanction = async () => {
   busyModal.value = true;
   try {
     await applySanction({ uid: target.value.uid, kind: modal.value, duration: duration.value, reason: reason.value, itemKey: item.key, adminId: auth.currentUser?.uid });
-    const complete = item.kind !== "report" || stepsComplete(reportSteps(item, true));
+    const complete = item.kind === "report" ? stepsComplete(reportSteps(item, true)) : item.kind === "staff" ? Boolean(item.reply) : true;
     try { await setItemStatus(item.kind, item.id, complete ? "done" : "progress"); } catch { /* le statut peut rester inchangé */ }
     const label = modal.value === "suspend" ? `Suspendu ${duration.value}` : modal.value === "ban" ? "Banni définitivement" : modal.value === "warn" ? "Avertissement envoyé" : "Classé sans suite";
-    flash(complete ? `${label} : le cas est dans « Traité »` : `${label}. Le cas reste « En cours » : il reste à prévenir les personnes`);
+    flash(complete ? `${label} : le cas est dans « Traité »` : item.kind === "staff" ? `${label}. Le cas reste « En cours » : il reste à répondre à ${item.pseudo}` : `${label}. Le cas reste « En cours » : il reste à prévenir les personnes`);
     modal.value = null;
     loadHistory();
   } catch { fail(); } finally { busyModal.value = false; }
@@ -284,8 +312,8 @@ onMounted(() => {
   const onError = () => { loading.value = false; error.value = "Lecture impossible. Ton compte n’est pas déclaré admin."; };
   unsubscribers = [
     subscribeDecidedCases(keys => { decided.value = keys; decisionsLoaded.value = true; }, () => {}),
-    subscribeSupportMessages(docs => { supportDocs.value = docs; loading.value = false; if (!selectedKey.value) selectFirst(); }, onError),
-    subscribeReports(docs => { reportDocs.value = docs; loadNames(docs); loading.value = false; if (!selectedKey.value) selectFirst(); }, onError),
+    subscribeSupportMessages(docs => { supportDocs.value = docs; loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
+    subscribeReports(docs => { reportDocs.value = docs; loadNames(docs); loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
   ];
 });
 onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toastTimer); });
@@ -298,20 +326,58 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
       <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
       <nav>
         <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>
+        <button type="button" :class="['sec-Historique', { on: tab === 'Historique' }]" @click="selectTab('Historique')"><span class="dot"></span>Historique</button>
       </nav>
     </aside>
 
     <main class="adm-main">
       <header>
         <h1>{{ sectionName(tab) }}</h1>
-        <div class="adm-filters">
+        <div v-if="tab !== 'Historique'" class="adm-filters">
           <button v-for="f in ['new', 'progress', 'done']" :key="f" type="button" :class="{ on: filter === f }" @click="selectFilter(f)">{{ STATUS_LABELS[f] }}</button>
         </div>
       </header>
 
       <p v-if="error" class="adm-error" role="alert">{{ error }}</p>
 
-      <div class="adm-grid">
+      <div v-if="tab === 'Historique'" class="adm-grid">
+        <ul class="adm-list">
+          <li v-for="person in people" :key="person.uid">
+            <button type="button" :class="{ on: person.uid === selectedPersonId }" @click="pickPerson(person)">
+              <span class="row1"><strong>{{ person.name }}</strong><span class="chip" :class="person.level">{{ person.count }} signalement{{ person.count > 1 ? "s" : "" }}</span></span>
+              <span class="row2">Dernier : {{ person.last }}</span>
+              <span class="row3">{{ person.summary }}</span>
+            </button>
+          </li>
+          <li v-if="loading" class="adm-empty">Chargement…</li>
+          <li v-else-if="!people.length" class="adm-empty">Aucune personne signalée pour l’instant ✓</li>
+        </ul>
+
+        <section v-if="selectedPerson" class="adm-detail">
+          <button type="button" class="adm-case-back" @click="backToList">← Retour à la liste</button>
+          <div class="d-head">
+            <div><h2>{{ selectedPerson.name }}</h2><p>Signalée {{ selectedPerson.count }} fois · {{ selectedPerson.summary }}</p></div>
+            <span v-if="describeSanction(personSanction)" class="chip banned">{{ describeSanction(personSanction) }}</span>
+          </div>
+          <div class="d-links"><router-link class="r-mail" :to="'/profil/' + selectedPerson.uid">Voir le profil</router-link></div>
+          <h3 class="d-section h-title">Signalements reçus</h3>
+          <ul class="h-list">
+            <li v-for="report in selectedPerson.reports" :key="report.key">
+              <span class="h-date">{{ report.date }}</span>
+              <span class="h-what"><i>{{ report.category }}</i> · {{ report.text.replace(/^Motif : /, "").split(".")[0] }} <em>(par {{ report.reporterName || "un membre" }})</em></span>
+              <span class="chip" :class="report.status">{{ STATUS_LABELS[report.status] }}</span>
+            </li>
+          </ul>
+          <h3 class="d-section h-title">Décisions du staff</h3>
+          <ul v-if="personHistory.length" class="h-list">
+            <li v-for="entry in personHistory" :key="entry.id"><span class="h-date">{{ logDate(entry.createdAt) }}</span><span class="h-what">{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></span></li>
+          </ul>
+          <p v-else class="m-note">Aucune décision pour l’instant.</p>
+        </section>
+        <section v-else class="adm-detail adm-empty">Sélectionne une personne dans la liste.</section>
+      </div>
+
+      <div v-else class="adm-grid">
         <ul class="adm-list">
           <li v-for="item in list" :key="item.key">
             <button type="button" :class="{ on: item.key === selectedKey }" @click="pick(item)">
@@ -407,11 +473,14 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <h3>Historique</h3>
               <ul><li v-for="entry in history" :key="entry.id"><span>{{ logDate(entry.createdAt) }}</span>{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></li></ul>
             </div>
-            <div class="t-actions">
-              <button type="button" class="ghost" @click="openModal('dismiss')">Classer sans suite</button>
-              <button type="button" class="ghost" @click="openModal('warn')">Avertir</button>
-              <button type="button" class="warn" @click="openModal('suspend')">Suspendre</button>
-              <button type="button" class="danger-btn" @click="openModal('ban')">Bannir</button>
+            <p v-if="otherReports" class="t-seen" :class="otherReports >= 3 ? 't-seen--many' : 't-seen--some'">Déjà signalée {{ otherReports }} autre{{ otherReports > 1 ? "s" : "" }} fois : voir l’onglet Historique</p>
+            <div v-if="selected.status !== 'done' || activeSanction" class="t-actions">
+              <template v-if="selected.status !== 'done'">
+                <button type="button" class="ghost" @click="openModal('dismiss')">Classer sans suite</button>
+                <button type="button" class="ghost" @click="openModal('warn')">Avertir</button>
+                <button type="button" class="warn" @click="openModal('suspend')">Suspendre</button>
+                <button type="button" class="danger-btn" @click="openModal('ban')">Bannir</button>
+              </template>
               <button v-if="activeSanction" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
             </div>
           </div>
@@ -473,6 +542,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 .adm-side nav .sec-Question .dot { background: #6fa3e0; }
 .adm-side nav .sec-Signalements .dot { background: #f0bd4f; }
 .adm-side nav .sec-Autre .dot { background: #9fd07a; }
+.adm-side nav .sec-Historique .dot { background: #b79af0; }
 .adm-back { order: 3; margin-top: auto; color: #9fb8a8; font-size: 12px; text-decoration: none; }
 .adm-main { min-height: 0; overflow-y: auto; padding: 26px 30px; }
 .adm-main header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
@@ -511,6 +581,14 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .adm-zoom img { max-width: min(96vw, 900px); max-height: 82svh; border-radius: 8px; object-fit: contain; background: #fff; }
 .adm-zoom a { color: #dfe8e1; font-size: 13px; }
 .d-block { display: grid; gap: 10px; margin-top: 18px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
+.t-seen { margin: 10px 0 0; font-size: 12px; font-weight: 700; }
+.t-seen--some { color: #8a6a1a; }
+.t-seen--many { color: #b3392b; }
+.h-title { margin-top: 18px; }
+.h-list { display: grid; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; }
+.h-list li { display: grid; grid-template-columns: 78px 1fr auto; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid #edf1ea; font-size: 13px; line-height: 1.4; }
+.h-date { color: #8a978e; font-size: 12px; }
+.h-what em { color: #8a978e; font-style: normal; font-size: 12px; }
 .d-section { margin: 0; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; }
 .d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
 .d-sub:first-of-type { padding-top: 0; border-top: 0; }
@@ -577,7 +655,10 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
   .adm-side { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; gap: 22px 10px; padding: 16px 14px 18px; }
   .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; border: 1px solid #3b5b4e; border-radius: 6px; color: #dfe8e1; font-size: 12px; white-space: nowrap; }
   .adm-side nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; }
-  .adm-side nav button { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 9px 4px; font-size: 12px; white-space: nowrap; }
+  .adm-side nav { overflow-x: auto; scrollbar-width: none; }
+  .adm-side nav button { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 9px 7px; font-size: 12px; white-space: nowrap; }
+  .h-list li { grid-template-columns: 1fr auto; }
+  .h-date { grid-column: 1 / -1; }
   .adm-side nav .dot { width: 7px; height: 7px; margin-right: 5px; }
   .adm-side nav b { min-width: 16px; margin-left: 4px; padding: 0 4px; font-size: 10px; }
   .adm-main { padding: 18px 14px; }

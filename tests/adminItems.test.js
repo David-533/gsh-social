@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { countNew, formatAdminDate, reportItem, supportItem } from "../src/utils/adminItems.js";
+import { buildPeople, countNew, formatAdminDate, reportItem, supportItem } from "../src/utils/adminItems.js";
 
 const now = new Date(2026, 5, 10, 15, 0);
 
@@ -111,4 +111,16 @@ test("une réponse du membre à traiter compte comme nouveau dans la section", (
   assert.equal(answered.needsReply, false);
   assert.equal(countNew([answered], "Bug"), 0);
   assert.equal(supportItem({ id: "n", category: "bug", status: "progress", reply: "x" }, now).needsReply, false);
+});
+
+test("les personnes signalées sont regroupées, les plus signalées en premier", () => {
+  const report = (id, target, status, day) => reportItem({ id, targetOwnerId: target, reporterId: "r", targetType: "post", reason: "spam", status, createdAt: new Date(2026, 5, day, 10, 0) }, { a: "Moa", b: "Karim" }, now);
+  const people = buildPeople([report("1", "a", "done", 1), report("2", "a", "progress", 2), report("3", "a", "new", 3), report("4", "b", "done", 9)], { a: "Moa", b: "Karim" });
+  assert.deepEqual(people.map(person => [person.name, person.count]), [["Moa", 3], ["Karim", 1]]);
+  assert.equal(people[0].level, "new");
+  assert.equal(people[1].level, "progress");
+  assert.equal(people[0].summary, "1 traité · 1 en cours · 1 nouveau");
+  assert.equal(people[0].reports[0].id, "3");
+  assert.equal(buildPeople([], {}).length, 0);
+  assert.equal(buildPeople([supportItem({ id: "s", category: "bug" }, now)], {}).length, 0);
 });

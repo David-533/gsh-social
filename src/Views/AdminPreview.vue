@@ -16,10 +16,28 @@ const items = ref([
   { id: 4, kind: "report", category: "Publication", pseudo: "Signalé : Karim", email: "Signalé par Inès", date: "Aujourd’hui, 08:30", status: "new", text: "Motif : contenu inapproprié. Précisions : « Cette publication contient des insultes envers un autre membre. »", target: "karim", post: "Franchement t’es nul, personne ne veut de toi dans le groupe, dégage." },
   { id: 5, kind: "report", category: "Profil", pseudo: "Signalé : Bot_4521", email: "Signalé par Yanis", date: "Mardi, 14:20", status: "progress", text: "Motif : spam. Précisions : « Ce compte envoie le même lien à tout le monde. »", target: "bot", post: "" },
 ]);
+items.value.push({ id: 9, kind: "report", category: "Profil", pseudo: "Signalé : Moa", email: "Signalé par Lola", date: "Aujourd’hui, 10:05", status: "new", text: "Motif : harcèlement. Précisions : « Elle m’écrit en boucle. »", target: "moa" });
 const people = ref({
-  karim: { pseudo: "Karim", bio: "Fan de foot et de cinéma.", since: "Membre depuis 3 mois", posts: 14, followers: 22, state: "", history: [{ date: "Il y a 2 mois", text: "Signalement classé sans suite (motif : spam)" }] },
-  bot: { pseudo: "Bot_4521", bio: "Gagne de l’argent vite : clique ici !", since: "Membre depuis 2 jours", posts: 0, followers: 0, state: "", history: [] },
+  moa: { pseudo: "Moa", bio: "", since: "Membre depuis 5 mois", posts: 9, followers: 4, state: "", history: [{ date: "Il y a 3 semaines", text: "Avertissement — Propos blessants" }], reports: [
+    { date: "3 déc.", type: "Profil", reason: "harcèlement", status: "done" },
+    { date: "28 nov.", type: "Publication", reason: "contenu inapproprié", status: "done" },
+    { date: "20 nov.", type: "Profil", reason: "spam", status: "done" },
+    { date: "11 nov.", type: "Publication", reason: "insultes", status: "done" },
+    { date: "2 nov.", type: "Profil", reason: "autre", status: "progress" },
+  ] },
+  karim: { pseudo: "Karim", bio: "Fan de foot et de cinéma.", since: "Membre depuis 3 mois", posts: 14, followers: 22, state: "", history: [{ date: "Il y a 2 mois", text: "Signalement classé sans suite (motif : spam)" }], reports: [
+    { date: "12 oct.", type: "Publication", reason: "spam", status: "done" },
+    { date: "30 sept.", type: "Profil", reason: "autre", status: "done" },
+  ] },
+  bot: { pseudo: "Bot_4521", bio: "Gagne de l’argent vite : clique ici !", since: "Membre depuis 2 jours", posts: 0, followers: 0, state: "", history: [], reports: [] },
 });
+// Autres signalements de la personne (le cas ouvert n'est pas compté) : un résumé, les 3 plus récents, et « … et N autres ».
+const reportSummary = person => {
+  const all = person.reports || [];
+  const n = all.length;
+  const parts = [["done", "traité"], ["progress", "en cours"], ["new", "nouveau"]].map(([key, label]) => [all.filter(r => r.status === key).length, label]).filter(([c]) => c);
+  return { n, level: n === 0 ? "none" : n < 3 ? "some" : "many", text: n === 0 ? "Première fois qu’elle est signalée" : `Déjà signalée ${n} ${n > 1 ? "autres fois" : "autre fois"}`, detail: parts.map(([c, l]) => `${c} ${l}${c > 1 && l !== "en cours" ? "s" : ""}`).join(" · "), recent: all.slice(0, 3), more: Math.max(0, n - 3) };
+};
 const replyText = ref("");
 const selectedId = ref(1);
 const modal = ref(null);
@@ -143,6 +161,13 @@ function selectFilter(next) {
               <div><strong>{{ target.pseudo }}</strong><small>{{ target.since }} · {{ target.posts }} publications</small></div>
               <span v-if="target.state" class="chip banned">{{ target.state }}</span>
             </div>
+            <div class="t-rep" :class="'t-rep--' + reportSummary(target).level">
+              <strong>{{ reportSummary(target).text }}</strong><small v-if="reportSummary(target).detail">{{ reportSummary(target).detail }}</small>
+              <ul v-if="reportSummary(target).recent.length">
+                <li v-for="(r, i) in reportSummary(target).recent" :key="i"><span>{{ r.date }}</span>{{ r.type }} · motif : {{ r.reason }} · <em>{{ labels[r.status] }}</em></li>
+                <li v-if="reportSummary(target).more" class="more">… et {{ reportSummary(target).more }} autre{{ reportSummary(target).more > 1 ? "s" : "" }}</li>
+              </ul>
+            </div>
             <div class="t-links">
               <button type="button" @click="modal = 'profile'">Voir le profil</button>
               <button v-if="selected.post" type="button" @click="modal = 'post'">Voir la publication</button>
@@ -262,6 +287,15 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .chip.banned { color: #8a3a2e; background: #fde7e2; }
 .t-links { display: flex; gap: 8px; margin-top: 12px; }
 .t-links button { padding: 8px 12px; border: 1px solid #cfdccb; border-radius: 5px; color: #2f6b4a; background: #fff; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
+.t-rep { display: grid; gap: 3px; margin-top: 12px; padding: 9px 11px; border-radius: 6px; font-size: 12px; }
+.t-rep strong { font-size: 13px; }
+.t-rep small { font-size: 11px; opacity: .85; }
+.t-rep ul { display: grid; gap: 2px; margin: 5px 0 0; padding: 0; list-style: none; }
+.t-rep li span { margin-right: 8px; opacity: .7; }
+.t-rep li.more { opacity: .75; }
+.t-rep--none { color: #66776c; background: #f1f4ef; }
+.t-rep--some { color: #7a5a12; background: #fdf3d6; }
+.t-rep--many { color: #8a3a2e; background: #fde7e2; }
 .t-history { margin-top: 14px; }
 .t-history h3 { margin: 0 0 6px; color: #66776c; font-size: 12px; }
 .t-history ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: #4f5f56; }

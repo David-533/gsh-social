@@ -87,3 +87,28 @@ export const reportItem = (data, names = {}, now) => {
 };
 
 export const countNew = (items, section) => items.filter(item => item.section === section && (item.status === "new" || item.needsReply)).length;
+
+// Personnes signalées (avec le bouton Signaler), les plus signalées en premier. `items` : les cas déjà transformés (statuts affichés), `names` : { uid: pseudo }.
+export const buildPeople = (items, names = {}) => {
+  const byPerson = new Map();
+  items.filter(item => item.kind === "report" && item.userId).forEach(item => {
+    if (!byPerson.has(item.userId)) byPerson.set(item.userId, []);
+    byPerson.get(item.userId).push(item);
+  });
+  return [...byPerson].map(([uid, list]) => {
+    const reports = [...list].sort((a, b) => b.sortTime - a.sortTime);
+    const count = reports.length;
+    const of = status => reports.filter(report => report.status === status).length;
+    const parts = [[of("done"), "traité"], [of("progress"), "en cours"], [of("new"), "nouveau"]].filter(([n]) => n);
+    return {
+      uid,
+      name: names[uid] || reports.find(report => report.targetName)?.targetName || "Membre",
+      count,
+      reports,
+      last: reports[0].date,
+      lastTime: reports[0].sortTime,
+      level: count >= 3 ? "new" : "progress", // rouge à partir de 3 signalements, jaune avant
+      summary: parts.map(([n, label]) => `${n} ${label}${n > 1 && label !== "en cours" ? "s" : ""}`).join(" · "),
+    };
+  }).sort((a, b) => b.count - a.count || b.lastTime - a.lastTime);
+};
