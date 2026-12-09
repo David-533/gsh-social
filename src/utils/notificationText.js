@@ -13,8 +13,9 @@ export const notificationText = notification => {
 };
 
 export const notificationRoute = notification => {
-  if (notification.type === "staffmsg") return "/staff";
-  if (notification.type === "staff") return "/staff";
+  // `?open=` indique quel échange ouvrir (la page choisit alors le bon onglet).
+  if (notification.type === "staffmsg") return notification.requestId ? `/staff?open=${encodeURIComponent(`message:${notification.requestId}`)}` : "/staff";
+  if (notification.type === "staff") return notification.requestId ? `/staff?open=${encodeURIComponent(`request:${notification.requestId}`)}` : "/staff";
   if (notification.type === "follow") return `/profil/${notification.actorId}`;
   if (notification.type === "group") return notification.groupId ? `/messages?group=${encodeURIComponent(notification.groupId)}` : "/messages";
   const page = notification.surface === "feed" ? "/communaute" : "/profil";

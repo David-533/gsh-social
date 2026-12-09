@@ -1,6 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import StaffReplyDialog from "../components/StaffReplyDialog.vue";
 import { markReplySeen, markStaffMessageRead, sendMemberReply, sendSupportMessage, subscribeMyRequests, subscribeMySanction, subscribeStaffMessages } from "../services/supportService";
 import { useUserStore } from "../stores/userStore";
@@ -9,11 +9,11 @@ import { buildEntries, countUnread, filterEntries, sanctionState } from "../util
 // Une seule page pour tout ce qui concerne le staff : demandes, réponses, messages et sanctions.
 const userStore = useUserStore();
 const router = useRouter();
+const route = useRoute();
 const replyOpen = ref(false);
 const uid = userStore.user?.uid;
 
 const TABS = [
-  { id: "all", label: "Tout", icon: "▤" },
   { id: "request", label: "Mes demandes", icon: "?" },
   { id: "staff", label: "Messages du staff", icon: "✉" },
   { id: "sanction", label: "Sanctions", icon: "!" },
@@ -25,7 +25,7 @@ const requests = ref([]);
 const messages = ref([]);
 const sanction = ref(null);
 const loaded = ref(false);
-const tab = ref("all");
+const tab = ref("request");
 const openKey = ref(null);
 let stops = [];
 
@@ -53,6 +53,18 @@ const shortDate = value => {
   const d = value?.toDate ? value.toDate() : null;
   return d ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "À l’instant";
 };
+
+// Arrivée depuis une notification (`?open=`) : on ouvre directement le bon onglet et l'échange, une seule fois.
+let arrivedOpen = false;
+watch(entries, list => {
+  const wanted = route.query.open;
+  if (arrivedOpen || typeof wanted !== "string") return;
+  const entry = list.find(item => item.key === wanted);
+  if (!entry) return;
+  arrivedOpen = true;
+  tab.value = entry.type;
+  open(entry);
+});
 
 // Ouvrir un message = l'avoir lu : la pastille rouge disparaît.
 const open = entry => {
@@ -191,6 +203,7 @@ const sendReply = ({ message }) => {
   .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .tabs button { min-width: 0; padding: 9px 10px; background: #fff; font-size: 13px; }
   .tabs button.on { background: #e2eed7; }
+  .tabs button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .lbl { min-width: 0; overflow-wrap: anywhere; }
   .list { border-right: 0; }
   .inbox.has-open .list, .inbox.has-open .side, .inbox:not(.has-open) .detail { display: none; }
