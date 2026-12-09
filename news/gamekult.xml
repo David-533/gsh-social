@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 15:19:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 16:14:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/star-wars-galactic-racer-des-pilotes-gratuits-et-des-bolides-de-the-mandalorian-au-menu-3050873389.html]]></guid>
+                                            <title><![CDATA[Star Wars Galactic Racer : des pilotes gratuits et des bolides de The Mandalorian au menu]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/star-wars-galactic-racer-des-pilotes-gratuits-et-des-bolides-de-the-mandalorian-au-menu-3050873389.html</link>
+                    <pubDate>Wed, 09 Dec 2026 16:14:00 +0100</pubDate>
+                    <description><![CDATA[Première grosse étape du suivi post-lancement de Star Wars : Galactic Racer, le studio Fuse Games ajoute deux nouveaux pilotes de podracing gratuits et commence à dérouler les bolides payants avec des « véhicules emblématiques » des films de la saga.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873389/star-wars-galactic-racer-des-pilotes-gratuits-et-des-bolides-de-the-mandalorian-au-menu-246e49e5__930_300__0-222-1920-842.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873389/star-wars-galactic-racer-des-pilotes-gratuits-et-des-bolides-de-the-mandalorian-au-menu-246e49e5__800_800__607-0-1688-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/sonic-4-une-premiere-bande-annonce-qui-promet-des-tas-de-voyages-dans-le-temps-3050873393.html]]></guid>
                                             <title><![CDATA[Game and watch - Sonic 4 : une première bande-annonce qui promet des tas de voyages dans le temps]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -583,17 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873283/les-createurs-de-mortal-kombat-s-unissent-pour-sauver-raiden-un-enfant-malade-de-six-ans-2e613ad1__930_300__0-123-1424-583.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873283/les-createurs-de-mortal-kombat-s-unissent-pour-sauver-raiden-un-enfant-malade-de-six-ans-2e613ad1__800_800__622-0-1424-801.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/skyblivion-le-remake-d-oblivion-dans-skyrim-se-profile-pour-2027-apres-15-ans-de-developpement-3050873281.html]]></guid>
-                                            <title><![CDATA[Skyblivion : le remake d'Oblivion dans Skyrim se profile pour 2027 après 15 ans de développement]]></title>
-                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/skyblivion-le-remake-d-oblivion-dans-skyrim-se-profile-pour-2027-apres-15-ans-de-developpement-3050873281.html</link>
-                    <pubDate>Sat, 05 Dec 2026 13:25:00 +0100</pubDate>
-                    <description><![CDATA[Skyblivion peut largement concourir au titre de la plus grande Arlésienne vidéoludique, mais son statut amateur justifie aisément ce temps de développement : le remake d'Oblivion dans Skyrim devait, à la base, sortir en 2025, avant d'être repoussé cette année, puis d'être finalement calé au premier semestre 2027.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873281/skyblivion-le-remake-d-oblivion-dans-skyrim-se-profile-pour-2027-apres-15-ans-de-developpement-f7777caa__930_300__0-62-1920-682.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873281/skyblivion-le-remake-d-oblivion-dans-skyrim-se-profile-pour-2027-apres-15-ans-de-developpement-f7777caa__800_800__411-34-1321-943.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
