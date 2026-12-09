@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { applySanction, deleteItem, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
+import { applySanction, retractSanction, deleteItem, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendReply, sendStaffMessage, setItemStatus, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
@@ -132,7 +132,8 @@ const reason = ref("");
 const busyModal = ref(false);
 let stopSanction = null;
 const SANCTION_LABELS = { dismiss: "Classer sans suite", warn: "Avertir", suspend: "Suspendre", ban: "Bannir" };
-const LOG_LABELS = { dismiss: "Classé sans suite", warn: "Avertissement", suspend: "Suspension", ban: "Bannissement", lift: "Sanction levée" };
+const LOG_LABELS = { dismiss: "Classé sans suite", warn: "Avertissement", suspend: "Suspension", ban: "Bannissement", lift: "Sanction levée", retract: "Sanction retirée (erreur)" };
+const RETRACT_NAMES = { warn: "l’avertissement", suspend: "la suspension", ban: "le bannissement" };
 const activeSanction = computed(() => {
   const value = sanction.value;
   if (!value) return null;
@@ -177,6 +178,35 @@ const confirmSanction = async () => {
     try { await setItemStatus(item.kind, item.id, "done"); } catch { /* le statut peut rester inchangé */ }
     flash(modal.value === "suspend" ? `Suspendu ${duration.value}` : modal.value === "ban" ? "Banni définitivement" : modal.value === "warn" ? "Avertissement envoyé" : "Classé sans suite");
     modal.value = null;
+    loadHistory();
+  } catch { fail(); } finally { busyModal.value = false; }
+};
+// ---- Retirer une sanction posée par erreur ----
+const retractOpen = ref(false);
+const retractId = ref("");
+const apology = ref("");
+const retractable = computed(() => {
+  const done = new Set(history.value.filter(entry => entry.kind === "retract").map(entry => entry.refId));
+  return history.value.filter(entry => RETRACT_NAMES[entry.kind] && !done.has(entry.id));
+});
+const retractEntry = computed(() => retractable.value.find(entry => entry.id === retractId.value) || null);
+const apologyFor = entry => {
+  const agree = entry.kind === "suspend" ? "e" : "";
+  return `Bonjour${target.value?.pseudo ? " " + target.value.pseudo : ""}, nous avons regardé de nouveau ta situation et nous nous sommes trompés : ${RETRACT_NAMES[entry.kind]} n’aurait pas dû t’être appliqué${agree}. Nous l’avons retiré${agree} et nous sommes désolés pour la gêne. Merci de ta patience et de ta compréhension.`;
+};
+const pickRetract = id => { retractId.value = id; const entry = retractable.value.find(item => item.id === id); apology.value = entry ? apologyFor(entry) : ""; };
+const openRetract = () => { retractOpen.value = true; pickRetract(retractable.value[0]?.id || ""); };
+const confirmRetract = async () => {
+  const entry = retractEntry.value;
+  if (!entry || !target.value || busyModal.value || apology.value.trim().length < 10) return;
+  busyModal.value = true;
+  try {
+    // Le compte n'est débloqué que si c'est la dernière suspension/le dernier bannissement encore en cours.
+    const newestBlock = retractable.value.find(item => item.kind === "suspend" || item.kind === "ban");
+    const liftAccount = Boolean(sanction.value) && (entry.kind === "suspend" || entry.kind === "ban") && newestBlock?.id === entry.id;
+    await retractSanction({ uid: target.value.uid, entry, apology: apology.value, liftAccount, itemKey: selected.value?.key, adminId: auth.currentUser?.uid });
+    flash("Sanction retirée, excuses envoyées");
+    retractOpen.value = false;
     loadHistory();
   } catch { fail(); } finally { busyModal.value = false; }
 };
@@ -257,8 +287,8 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           </ul>
           <div class="d-links">
             <button v-if="selected.kind === 'report' && selected.targetType === 'post'" type="button" class="r-mail r-btn" @click="openPost(selected)">Voir la publication signalée</button>
-            <router-link v-if="selected.userId" class="r-mail" :to="'/profil/' + selected.userId">{{ selected.kind === "report" ? "Voir le profil du signalé" : "Voir le profil" }}</router-link>
-            <router-link v-if="selected.kind === 'report' && selected.reporterId" class="r-mail" :to="'/profil/' + selected.reporterId">Voir le profil du signalant</router-link>
+            <router-link v-if="selected.kind === 'report' && selected.userId" class="r-mail" :to="'/profil/' + selected.userId">Voir le profil du signalé</router-link>
+            <router-link v-if="selected.kind === 'staff' && selected.aboutPseudo && targetLookup === 'found' && target" class="r-mail" :to="'/profil/' + target.uid">Voir le profil du signalé ({{ target.pseudo }})</router-link>
           </div>
 
           <div v-if="selected.kind === 'staff'" class="d-block">
@@ -329,6 +359,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <div class="d-actions">
             <button type="button" class="ghost" @click="setStatus('progress')">En cours</button>
             <button type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
+            <button v-if="target && retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
             <button type="button" class="danger" @click="remove">{{ confirming ? "Confirmer la suppression" : "Supprimer" }}</button>
           </div>
         </section>
@@ -346,6 +377,18 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <textarea v-model="reason" rows="3" maxlength="500" placeholder="Ex. : propos insultants envers un autre membre"></textarea>
         </label>
         <div class="m-actions"><button type="button" class="ghost" @click="modal = null">Annuler</button><button type="submit" :class="modal === 'ban' ? 'danger-solid' : 'primary'" :disabled="reason.trim().length < 5 || busyModal">{{ busyModal ? "Envoi…" : "Confirmer" }}</button></div>
+      </form>
+    </div>
+    <div v-if="retractOpen && target" class="adm-backdrop" @click.self="retractOpen = false">
+      <form class="adm-modal" @submit.prevent="confirmRetract">
+        <header><h2>Retirer une sanction de {{ target.pseudo }}</h2><button type="button" aria-label="Fermer" @click="retractOpen = false">×</button></header>
+        <p class="m-note">À utiliser quand la sanction était une erreur. Elle disparaît de la boîte de la personne (et de la cloche), son compte est débloqué si besoin, et le message d’excuses ci-dessous lui est envoyé. L’historique du staff garde la trace.</p>
+        <div class="m-durations m-pick"><button v-for="entry in retractable" :key="entry.id" type="button" :class="{ on: retractId === entry.id }" @click="pickRetract(entry.id)">{{ LOG_LABELS[entry.kind] }} · {{ logDate(entry.createdAt) }}</button></div>
+        <p v-if="retractEntry && retractEntry.reason" class="m-note">Motif de l’époque : {{ retractEntry.reason }}</p>
+        <label class="m-field">Message d’excuses (envoyé à la personne)
+          <textarea v-model="apology" rows="5" maxlength="1000"></textarea>
+        </label>
+        <div class="m-actions"><button type="button" class="ghost" @click="retractOpen = false">Annuler</button><button type="submit" class="primary" :disabled="apology.trim().length < 10 || !retractEntry || busyModal">{{ busyModal ? "Envoi…" : "Retirer et envoyer les excuses" }}</button></div>
       </form>
     </div>
     <div v-if="zoomShot" class="adm-backdrop adm-zoom" @click="zoomShot = ''">
@@ -455,6 +498,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .adm-modal header button { border: 0; background: none; color: #68766f; font-size: 22px; cursor: pointer; }
 .m-alert { margin: 0; padding: 10px 12px; border-radius: 6px; color: #8a3a2e; background: #fde7e2; font-size: 12px; line-height: 1.5; }
 .m-durations { display: flex; gap: 8px; }
+.m-pick { flex-wrap: wrap; }
 .m-durations button { flex: 1; padding: 10px; border: 1px solid #dfe6dc; border-radius: 6px; color: #4f5f56; background: #f8faf7; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
 .m-durations button.on { border-color: #7fae5a; color: #19382f; background: #f1f9e4; box-shadow: 0 0 0 3px rgba(127,174,90,.16); }
 .m-actions { display: flex; justify-content: flex-end; gap: 8px; }

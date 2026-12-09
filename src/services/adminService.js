@@ -75,6 +75,7 @@ export const sendStaffMessage = async (memberUid, text, adminUid, reportId = "",
       type: "staffmsg", requestId: messageRef.id, actorId: adminUid, actorName: "Le staff", read: false, createdAt: serverTimestamp(),
     });
   } catch { /* notification non envoyée : le message reste lisible dans « Messages du staff » */ }
+  return messageRef.id;
 };
 
 // Note sur le signalement qu'on a prévenu la personne qui signale (`reporter`) ou la personne signalée (`target`).
@@ -125,8 +126,8 @@ export const getModerationHistory = async uid => {
   } catch { return []; }
 };
 
-const logDecision = (uid, kind, reason, itemKey, adminId) => addDoc(collection(db, "moderationLog"), {
-  uid, kind, reason: String(reason || "").slice(0, 500), itemKey: String(itemKey || "").slice(0, 200), adminId, createdAt: serverTimestamp(),
+const logDecision = (uid, kind, reason, itemKey, adminId, extra = {}) => addDoc(collection(db, "moderationLog"), {
+  uid, kind, reason: String(reason || "").slice(0, 500), itemKey: String(itemKey || "").slice(0, 200), adminId, ...extra, createdAt: serverTimestamp(),
 });
 
 const sanctionMessage = (kind, duration, reason) => {
@@ -146,8 +147,21 @@ export const applySanction = async ({ uid, kind, duration = "", reason, itemKey 
     if (kind === "suspend") data.until = Timestamp.fromMillis(Date.now() + (SANCTION_DURATIONS[duration] || SANCTION_DURATIONS["7 jours"]));
     await setDoc(doc(db, "sanctions", uid), data);
   }
-  await logDecision(uid, kind, kind === "suspend" ? `${duration} — ${text}` : text, itemKey, adminId);
-  if (kind !== "dismiss") await sendStaffMessage(uid, sanctionMessage(kind, duration, text), adminId, "", kind);
+  // Le message est envoyé avant l'historique : on y garde son identifiant pour pouvoir le retirer en cas d'erreur.
+  const messageId = kind !== "dismiss" ? await sendStaffMessage(uid, sanctionMessage(kind, duration, text), adminId, "", kind) : "";
+  await logDecision(uid, kind, kind === "suspend" ? `${duration} — ${text}` : text, itemKey, adminId, messageId ? { messageId } : {});
+};
+
+// Retire une sanction posée par erreur : la suspension/le bannissement est levé (si `liftAccount`), le message de sanction
+// disparaît de la boîte du membre (avec sa notification) et un message d'excuses le remplace. L'historique du staff garde la trace.
+export const retractSanction = async ({ uid, entry, apology, liftAccount = false, itemKey = "", adminId }) => {
+  if (liftAccount) await deleteDoc(doc(db, "sanctions", uid));
+  if (entry.messageId) {
+    try { await deleteDoc(doc(db, "users", uid, "staffMessages", entry.messageId)); } catch { /* déjà supprimé par le membre */ }
+    try { await deleteDoc(doc(db, "users", uid, "notifications", `staffmsg_${entry.messageId}`)); } catch { /* notification déjà retirée */ }
+  }
+  await sendStaffMessage(uid, apology, adminId);
+  await logDecision(uid, "retract", `Retiré (erreur) : ${entry.reason || entry.kind}`, itemKey, adminId, { refId: entry.id });
 };
 
 export const liftSanction = async (uid, adminId, itemKey = "") => {

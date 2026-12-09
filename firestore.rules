@@ -201,7 +201,9 @@ service cloud.firestore {
 
       // Messages du staff au membre (merci après un signalement, avertissement…) : écrits seulement par un admin.
       match /staffMessages/{messageId} {
-        allow read, delete: if owns(uid);
+        allow read: if owns(uid);
+        // Le membre supprime ses messages ; le staff peut retirer un message de sanction posé par erreur.
+        allow delete: if owns(uid) || isAdmin();
         allow create: if isAdmin()
           && request.resource.data.keys().hasOnly(['text', 'reportId', 'kind', 'read', 'createdAt'])
           && request.resource.data.get('kind', 'warn') in ['warn', 'suspend', 'ban', 'lift']
@@ -485,9 +487,11 @@ service cloud.firestore {
     match /moderationLog/{entryId} {
       allow read: if isAdmin();
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['uid', 'kind', 'reason', 'itemKey', 'adminId', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'kind', 'reason', 'itemKey', 'adminId', 'messageId', 'refId', 'createdAt'])
+        && request.resource.data.get('messageId', '') is string
+        && request.resource.data.get('refId', '') is string
         && request.resource.data.uid is string
-        && request.resource.data.kind in ['dismiss', 'warn', 'suspend', 'ban', 'lift']
+        && request.resource.data.kind in ['dismiss', 'warn', 'suspend', 'ban', 'lift', 'retract']
         && request.resource.data.reason is string
         && request.resource.data.reason.size() <= 500
         && request.resource.data.adminId == request.auth.uid
