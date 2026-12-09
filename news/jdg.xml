@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 09 Dec 2026 18:37:40 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 20:57:50 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,33 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Test Ooni Halo Core&#160;: ce pétrin à spirale va changer vos pizzas maison</title>
+		<link>https://www.journaldugeek.com/test/test-ooni-halo-core-ce-petrin-a-spirale-va-changer-vos-pizzas-maison/</link>
+					<comments>https://www.journaldugeek.com/test/test-ooni-halo-core-ce-petrin-a-spirale-va-changer-vos-pizzas-maison/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 20:57:38 +0000</pubDate>
+				<category><![CDATA[Electroménager]]></category>
+		<category><![CDATA[Tests et critiques]]></category>
+		<category><![CDATA[Halo Core]]></category>
+		<category><![CDATA[ooni]]></category>
+		<category><![CDATA[pétrin]]></category>
+		<category><![CDATA[pizza maison]]></category>
+		<category><![CDATA[robot de cuisine]]></category>
+		<category><![CDATA[Test]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=test&#038;p=50660782</guid>
+
+					<description><![CDATA[L'Ooni Halo Core est un pétrin à spirale à bol rotatif de 4,5 L, vendu 599 euros en France, il reprend le principe du Halo Pro dans un format plus compact, pour 200 euros de moins.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/ooni-halo-hero-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/ooni-halo-hero-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/ooni-halo-hero-1280x853.jpg" type="image/jpeg" length="588546" />
+	</item>
+		<item>
 		<title>Jusqu&#8217;à 165&#160;000 dollars pour arrêter de jouer à GTA VI&#160;: la folie des cures anti-jeux vidéo</title>
 		<link>https://www.journaldugeek.com/2026/12/09/jusqua-165-000-dollars-pour-arreter-de-jouer-a-gta-vi-la-folie-des-cures-anti-jeux-video/</link>
 					<comments>https://www.journaldugeek.com/2026/12/09/jusqua-165-000-dollars-pour-arreter-de-jouer-a-gta-vi-la-folie-des-cures-anti-jeux-video/#respond</comments>
@@ -719,27 +746,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/apple-watch-2-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/apple-watch-2-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/apple-watch-2-1280x853.jpg" type="image/jpeg" length="1687646" />
-	</item>
-		<item>
-		<title>Apple prépare un drôle de robot qui pourrait débarquer dès 2027</title>
-		<link>https://www.journaldugeek.com/2026/12/09/apple-prepare-un-drole-de-robot-qui-pourrait-debarquer-des-2027/</link>
-					<comments>https://www.journaldugeek.com/2026/12/09/apple-prepare-un-drole-de-robot-qui-pourrait-debarquer-des-2027/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Wed, 09 Dec 2026 06:27:56 +0000</pubDate>
-				<category><![CDATA[Apple]]></category>
-		<category><![CDATA[HomeView]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662642</guid>
-
-					<description><![CDATA[Le HomeView n'était qu'un début. Apple espère commercialiser d'ici la fin de l'année prochaine une version de son écran connecté montée sur un bras robotisé. Ce drôle d'appareil, qui doit beaucoup à la petite lampe de Pixar, pourrait faire une première apparition publique dès le mois de juin.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/10/Apple-HomeView-lineup-261013_Full-Bleed-Image.jpg.xlarge-1280x720.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/10/Apple-HomeView-lineup-261013_Full-Bleed-Image.jpg.xlarge-1280x720.jpg" width="1280" height="720" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/10/Apple-HomeView-lineup-261013_Full-Bleed-Image.jpg.xlarge-1280x720.jpg" type="image/jpeg" length="175914" />
 	</item>
 	</channel>
 </rss>
