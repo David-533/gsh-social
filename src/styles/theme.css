@@ -184,6 +184,14 @@ html[data-theme="dark"] .field-group label { color: var(--dark-text); }
 html[data-theme="dark"] .field-group input,
 html[data-theme="dark"] .google-button { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface); }
 html[data-theme="dark"] .field-group input::placeholder { color: #9aa79d; }
+/* Animation du préremplissage de l'adresse en mode sombre : halo vert doux, sans flash blanc. */
+html[data-theme="dark"] .field-group input:focus { border-color: #6fae8f; background: var(--dark-surface-raised); box-shadow: 0 0 0 3px rgba(111,174,143,.18); }
+html[data-theme="dark"] .field-group input.is-prefilled { animation: prefill-glow-dark 1.4s ease-out; }
+@keyframes prefill-glow-dark {
+  0% { border-color: #6fae8f; box-shadow: 0 0 0 0 rgba(111,174,143,.5); background: #2a4236; }
+  60% { box-shadow: 0 0 0 7px rgba(111,174,143,0); }
+  100% { box-shadow: 0 0 0 0 rgba(111,174,143,0); }
+}
 html[data-theme="dark"] .separator::before,
 html[data-theme="dark"] .separator::after { background: var(--dark-border); }
 html[data-theme="dark"] .separator { color: var(--dark-muted); }
