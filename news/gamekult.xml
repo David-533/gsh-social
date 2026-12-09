@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 10:01:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 11:13:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/south-of-midnight-la-societe-des-obama-adapte-le-jeu-en-serie-tv-3050873384.html]]></guid>
+                                            <title><![CDATA[Game and watch - South of Midnight : la société des Obama adapte le jeu en série TV]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/south-of-midnight-la-societe-des-obama-adapte-le-jeu-en-serie-tv-3050873384.html</link>
+                    <pubDate>Wed, 09 Dec 2026 11:13:00 +0100</pubDate>
+                    <description><![CDATA[Figurez-vous que le jeu South of Midnight, signé Compulsion Games, va être décliné en série télévisée sous la houlette de Higher Ground, la maison de production fondée par Barack et Michelle Obama. Aux commandes de cette transposition, on retrouvera la cinéaste Gina Prince-Bythewood, épaulée par le scénariste de comics Greg Rucka.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873384/south-of-midnight-la-societe-des-obama-adapte-le-jeu-en-serie-tv-43004dc6__930_300__0-146-1920-767.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873384/south-of-midnight-la-societe-des-obama-adapte-le-jeu-en-serie-tv-43004dc6__800_800__382-0-1461-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/ghost-of-tsushima-legends-devoile-enfin-son-anime-dans-un-premier-apercu-3050873383.html]]></guid>
                                             <title><![CDATA[Game and watch - Ghost of Tsushima : Legends dévoile enfin son anime dans un premier aperçu]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -585,22 +597,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873338/sony-n-a-pas-oublie-marvel-s-wolverine-et-vient-d-ameliorer-son-systeme-de-combat-via-une-mise-a-jour-gratuite-840054f9__930_300__0-105-1920-727.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873338/sony-n-a-pas-oublie-marvel-s-wolverine-et-vient-d-ameliorer-son-systeme-de-combat-via-une-mise-a-jour-gratuite-840054f9__800_800__972-105-1920-1053.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/jeux/dawn-of-war-4-3050888737/test.html]]></guid>
-                                            <title>Test : Warhammer 40,000 : Dawn of War IV touche au génie parce qu&#039;il n&#039;essaie pas d&#039;être StarCraft II</title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/jeux/dawn-of-war-4-3050888737/test.html</link>
-                    <pubDate>Fri, 04 Dec 2026 19:00:00 +0100</pubDate>
-                    <description><![CDATA[Neuf ans après l'échec de Dawn of War III, Relic a confié sa saga phare aux Allemands de KING Art Games (auteurs du très solide Iron Harvest). Et pour réussir à transformer l'essai de Warhammer 40,000 : Dawn of War IV, le studio de Brême a choisi de renouer avec la construction de bases de 2004, d'y greffer la finesse tactique de Dawn of War II et de servir une campagne solo extrêmement généreuse. S'il manque encore quelques broutilles à l'appel, Kronus n'avait pas été aussi bien défendue depuis longtemps.
-
-
-
-
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/review/30/3050873319/warhammer-40-000-dawn-of-war-iv-touche-au-genie-parce-qu-il-n-essaie-pas-d-etre-starcraft-ii-42fb383f__930_530__0-0-1891-1080.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/review/30/3050873319/warhammer-40-000-dawn-of-war-iv-touche-au-genie-parce-qu-il-n-essaie-pas-d-etre-starcraft-ii-42fb383f__800_800__0-0-1079-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
