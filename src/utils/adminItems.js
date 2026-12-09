@@ -28,6 +28,11 @@ export const formatAdminDate = (value, now = new Date()) => {
   return `${date.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}, ${time}`;
 };
 
+// Échanges supplémentaires d'un cas : demandes d'informations du staff ("staff") et réponses du membre ("me").
+const moreOf = (data, now) => (Array.isArray(data.more) ? data.more : [])
+  .filter(entry => entry && (entry.from === "staff" || entry.from === "me") && typeof entry.text === "string")
+  .map(entry => ({ from: entry.from, text: entry.text, at: entry.at, date: formatAdminDate(new Date(Number(entry.at) || Date.now()), now) }));
+
 export const supportItem = (data, now) => ({
   key: `staff:${data.id}`,
   kind: "staff",
@@ -50,7 +55,9 @@ export const supportItem = (data, now) => ({
   memberReply: data.memberReply || "",
   memberReplyDate: data.memberReply ? formatAdminDate(data.memberReplyAt, now) : "",
   // Le membre a répondu et le staff n'a pas encore eu le dernier mot : à regarder.
-  needsReply: Boolean(data.memberReply) && !data.followUp && statusOf(data) !== "done",
+  more: moreOf(data, now),
+  needsReply: Boolean(data.memberReply) && !data.followUp && statusOf(data) !== "done" && (moreOf(data, now).at(-1)?.from ?? "me") === "me",
+  waitingMember: Boolean(data.memberReply) && !data.followUp && moreOf(data, now).at(-1)?.from === "staff",
 });
 
 // `names` : pseudos déjà connus ({ [uid]: pseudo }) du signalé et de la personne qui signale.

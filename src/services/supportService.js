@@ -49,11 +49,17 @@ export const sendSupportMessage = async ({ category, message, pseudo, aboutPseud
 };
 
 // Réponse du membre à la réponse du staff, dans le même cas (une seule fois) : le cas repasse « en cours » côté admin.
-export const sendMemberReply = async (id, message) => {
+export const sendMemberReply = async (id, message, previous = null) => {
   const text = String(message || "").trim();
   if (text.length < SUPPORT_MESSAGE_MIN || text.length > SUPPORT_MESSAGE_MAX) throw new Error("Ton message est trop court ou trop long.");
   try {
-    await updateDoc(doc(db, "support", id), { memberReply: text, memberReplyAt: serverTimestamp(), status: "progress", statusAt: serverTimestamp() });
+    // `previous` : messages supplémentaires déjà échangés (réponse à une demande d'informations du staff) ; sinon, première réponse du membre.
+    if (previous) {
+      const kept = previous.map(({ from, text: t, at }) => ({ from, text: t, at }));
+      await updateDoc(doc(db, "support", id), { more: [...kept, { from: "me", text, at: Date.now() }], status: "progress", statusAt: serverTimestamp() });
+    } else {
+      await updateDoc(doc(db, "support", id), { memberReply: text, memberReplyAt: serverTimestamp(), status: "progress", statusAt: serverTimestamp() });
+    }
   } catch {
     throw new Error("Impossible d’envoyer ta réponse. Vérifie ta connexion et réessaie.");
   }

@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
+import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendAskMore, sendFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, buildPeople, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
@@ -130,14 +130,15 @@ const reply = async () => {
 // Messages du staff : un texte par destinataire (signalant, signalé, ou message libre), pré-rempli puis modifiable.
 const drafts = reactive({ reporter: "", target: "", extra: "" });
 const sendingTo = ref("");
-const showExtra = ref(false);
+// Zone d'écriture ouverte sous la conversation : "ask" (demander plus d'infos, le cas reste en cours) ou "close" (dernier message, ferme le cas).
+const showExtra = ref("");
 const zoomShot = ref("");
 const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci d’avoir pris le temps de nous écrire : ça nous aide à garder le cercle agréable pour tout le monde. Nous avons regardé la situation et nous avons agi. Si ça continue, ou si tu as besoin d’en parler, écris-nous, on est là pour t’écouter.`;
 const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, nous t’écrivons car un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Nous voulons que le cercle reste un endroit agréable pour tout le monde, et nous comptons sur toi pour ça. Si tu penses qu’il y a un malentendu ou si tu veux en parler, écris-nous depuis Paramètres, Aide : nous t’écouterons.`;
 watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.targetName], () => {
   const item = selected.value;
   drafts.extra = "";
-  showExtra.value = false;
+  showExtra.value = "";
   drafts.reporter = item?.kind === "report" ? reporterTemplate(item) : "";
   drafts.target = item?.kind === "report" ? targetTemplate(item) : "";
 }, { immediate: true });
@@ -154,7 +155,7 @@ const recipients = computed(() => {
 
 const sendMessage = async recipient => {
   const item = selected.value;
-  const text = drafts[recipient.slot].trim();
+  const text = drafts[recipient.slot === "ask" ? "extra" : recipient.slot].trim();
   if (!item || !recipient.uid || text.length < 3 || sendingTo.value) return;
   sendingTo.value = recipient.slot;
   try {
@@ -164,8 +165,15 @@ const sendMessage = async recipient => {
       pendingStatus[item.key] = "done";
       try { await sendFollowUp(item.id, text, item.userId, auth.currentUser?.uid); } catch (error) { delete pendingStatus[item.key]; throw error; }
       drafts.extra = "";
-      showExtra.value = false;
+      showExtra.value = "";
       flash("Message envoyé : le cas est dans « Traité »");
+      return;
+    }
+    if (recipient.slot === "ask" && item.kind === "staff") {
+      await sendAskMore(item.id, text, item.userId, auth.currentUser?.uid, item.more);
+      drafts.extra = "";
+      showExtra.value = "";
+      flash(`Message envoyé à ${item.pseudo} : le cas reste « En cours » jusqu'à sa réponse`);
       return;
     }
     await sendStaffMessage(recipient.uid, text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
@@ -420,6 +428,10 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <small>Réponse de {{ selected.pseudo }} · {{ selected.memberReplyDate }}</small>
               <p>{{ selected.memberReply }}</p>
             </div>
+            <div v-for="(entry, index) in selected.more" :key="index" :class="['r-bubble', { 'r-bubble--member': entry.from === 'me' }]">
+              <small>{{ entry.from === "me" ? "Réponse de " + selected.pseudo : "Ta demande d’infos" }} · {{ entry.date }}</small>
+              <p>{{ entry.text }}</p>
+            </div>
             <div v-if="selected.followUp" class="r-bubble">
               <small>Ton message de suite · {{ selected.followUpDate }} · reçu par {{ selected.pseudo }}</small>
               <p>{{ selected.followUp }}</p>
@@ -434,15 +446,20 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. {{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu'à ce que tu préviennes que c’est corrigé." : "Le message passe en « Traité »." }}</p>
             </template>
             <template v-else-if="selected.userId && !selected.followUp && (selected.section === 'Bug' || selected.memberReply)">
-              <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">{{ selected.memberReply ? "+ Répondre à " + selected.pseudo : "+ Prévenir " + selected.pseudo + " que c’est corrigé" }}</button>
+              <p v-if="selected.waitingMember" class="m-note">En attente de la réponse de {{ selected.pseudo }}. Le cas reste « En cours ».</p>
+              <div v-if="!showExtra" class="r-choice">
+                <button v-if="selected.memberReply && !selected.waitingMember" type="button" class="r-more" @click="showExtra = 'ask'">+ Demander plus d’infos à {{ selected.pseudo }}</button>
+                <button type="button" class="r-more" @click="showExtra = 'close'">{{ selected.memberReply ? "+ Répondre et clore le cas" : "+ Prévenir " + selected.pseudo + " que c’est corrigé" }}</button>
+              </div>
               <template v-else>
-                <label class="m-field">{{ selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
-                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" :placeholder="selected.memberReply ? 'Écris ta réponse…' : 'Ex. : Le bug est corrigé, tu peux réessayer. Merci !'"></textarea>
+                <label class="m-field">{{ showExtra === "ask" ? "Ta demande d’infos pour " + selected.pseudo : selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
+                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" :placeholder="showExtra === 'ask' ? 'Ex. : Peux-tu préciser sur quel écran ça arrive ?' : selected.memberReply ? 'Écris ta réponse…' : 'Ex. : Le bug est corrigé, tu peux réessayer. Merci !'"></textarea>
                 </label>
                 <div class="r-actions">
-                  <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra'" @click="sendMessage({ slot: 'extra', uid: selected.userId })">{{ sendingTo === "extra" ? "Envoi…" : "Envoyer" }}</button>
+                  <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra' || sendingTo === 'ask'" @click="sendMessage({ slot: showExtra === 'ask' ? 'ask' : 'extra', uid: selected.userId })">{{ sendingTo === "extra" || sendingTo === "ask" ? "Envoi…" : "Envoyer" }}</button>
+                  <button type="button" class="ghost" @click="showExtra = ''">Annuler</button>
                 </div>
-                <p class="m-note">Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Il apparaît dans la même conversation que sa demande. Le cas passe en « Traité ».</p>
+                <p class="m-note">{{ showExtra === "ask" ? "Il arrive dans la même conversation, avec une notification. Le cas reste « En cours » : " + selected.pseudo + " peut répondre une fois, puis tu pourras reposer une question ou clore." : "Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Il apparaît dans la même conversation que sa demande. Le cas passe en « Traité »." }}</p>
               </template>
             </template>
           </div>
@@ -594,6 +611,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .d-section { margin: 0; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; }
 .d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
 .d-sub:first-of-type { padding-top: 0; border-top: 0; }
+.r-choice { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .r-more { justify-self: start; padding: 0; border: 0; background: none; color: #2f6b4a; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
 .d-reply { display: grid; gap: 10px; margin-top: 16px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
 .r-bubble { padding: 12px 14px; border-radius: 8px; background: #eaf5dc; }

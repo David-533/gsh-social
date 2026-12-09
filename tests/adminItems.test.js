@@ -124,3 +124,14 @@ test("les personnes signalées sont regroupées, les plus signalées en premier"
   assert.equal(buildPeople([], {}).length, 0);
   assert.equal(buildPeople([supportItem({ id: "s", category: "bug" }, now)], {}).length, 0);
 });
+
+test("supportItem : demande d'infos en attente du membre, puis réponse à regarder", () => {
+  const base = { message: "Un bug", category: "bug", reply: "Merci", memberReply: "Voilà", status: "progress" };
+  const waiting = supportItem({ ...base, more: [{ from: "staff", text: "Quel écran ?", at: 1000 }] });
+  assert.equal(waiting.waitingMember, true);
+  assert.equal(waiting.needsReply, false);
+  const answered = supportItem({ ...base, more: [{ from: "staff", text: "Quel écran ?", at: 1000 }, { from: "me", text: "Le profil", at: 2000 }] });
+  assert.equal(answered.waitingMember, false);
+  assert.equal(answered.needsReply, true);
+  assert.equal(answered.more.length, 2);
+});

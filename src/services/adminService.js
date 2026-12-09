@@ -82,6 +82,24 @@ export const sendFollowUp = async (id, text, memberUid, adminUid) => {
   } catch { /* notification non envoyée : le message reste dans la conversation */ }
 };
 
+// Demande d'informations supplémentaires : le message s'ajoute à la conversation du membre (champ `more`), le cas reste « En cours »
+// et le membre peut répondre une fois. `previous` : les messages déjà échangés ({ from, text, at }).
+export const sendAskMore = async (id, text, memberUid, adminUid, previous = []) => {
+  const kept = previous.map(({ from, text: t, at }) => ({ from, text: t, at }));
+  await updateDoc(doc(db, "support", id), {
+    more: [...kept, { from: "staff", text: String(text).trim().slice(0, 1000), at: Date.now() }],
+    replySeen: false,
+    status: "progress",
+    statusAt: serverTimestamp(),
+  });
+  if (!memberUid || memberUid === adminUid) return;
+  const notification = doc(db, "users", memberUid, "notifications", `staff_${id}`);
+  try { await deleteDoc(notification); } catch { /* elle n'existait pas */ }
+  try {
+    await setDoc(notification, { type: "staff", requestId: id, actorId: adminUid, actorName: "Le staff", read: false, createdAt: serverTimestamp() });
+  } catch { /* notification non envoyée : le message reste dans la conversation */ }
+};
+
 // Message du staff à un membre (visible dans « Messages du staff » + notification dans la cloche).
 // `reportId` relie le message au signalement concerné (facultatif).
 // `kind` : "warn", "suspend", "ban" ou "lift" pour un message de sanction (classé dans l'onglet Sanctions du membre).

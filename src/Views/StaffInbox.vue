@@ -66,7 +66,7 @@ const pick = id => { tab.value = id; openKey.value = null; };
 // nouveau message au staff qui rappelle ce à quoi on répond.
 const sendReply = ({ message }) => {
   const entry = opened.value;
-  if (entry?.linked) return sendMemberReply(entry.id, message);
+  if (entry?.linked) return sendMemberReply(entry.id, message, entry.moreThread);
   const flat = String(entry?.quote || "").replace(/\s+/g, " ").trim();
   const quote = flat ? `En réponse à « ${flat.slice(0, 80)}${flat.length > 80 ? "…" : ""} » :\n\n` : "";
   return sendSupportMessage({ category: entry?.replyCategory || "other", message: quote + message, pseudo: userStore.user?.pseudo });

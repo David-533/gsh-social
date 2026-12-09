@@ -76,3 +76,19 @@ test("la réponse du membre reste dans la même conversation, une seule fois", (
   assert.equal(closed.unread, true);
   assert.equal(closed.waitNote, "");
 });
+
+test("après une demande d'infos du staff, le membre peut répondre à nouveau, une fois par demande", () => {
+  const base = { id: "a", category: "bug", message: "Le bug apparaît ici", reply: "Merci", replyAt: null, memberReply: "Voilà", memberReplyAt: null, createdAt: null };
+  const waitingStaff = buildEntries([base])[0];
+  assert.equal(waitingStaff.canReply, false);
+  assert.equal(waitingStaff.moreThread, null);
+  const asked = buildEntries([{ ...base, more: [{ from: "staff", text: "Quel écran ?", at: 1000 }] }])[0];
+  assert.equal(asked.canReply, true);
+  assert.equal(asked.quote, "Quel écran ?");
+  assert.equal(asked.thread.length, 4);
+  const answered = buildEntries([{ ...base, more: [{ from: "staff", text: "Quel écran ?", at: 1000 }, { from: "me", text: "Le profil", at: 2000 }] }])[0];
+  assert.equal(answered.canReply, false);
+  assert.match(answered.snippet, /Ta réponse/);
+  const closed = buildEntries([{ ...base, followUp: "Corrigé", more: [{ from: "staff", text: "Quel écran ?", at: 1000 }] }])[0];
+  assert.equal(closed.canReply, false);
+});

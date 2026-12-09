@@ -100,6 +100,49 @@ service cloud.firestore {
         && request.resource.data.statusAt == request.time;
     }
 
+    // Échanges supplémentaires dans un même cas (champ `more`, liste de { from, text, at }) : après la réponse du membre, le staff peut demander
+    // plus d'informations (le cas reste en cours), puis le membre répond, et ainsi de suite (20 messages au plus). Chacun écrit à son tour.
+    function moreOld() {
+      return resource.data.get('more', []);
+    }
+    function moreAdded(author) {
+      return request.resource.data.more is list
+        && request.resource.data.more.size() == moreOld().size() + 1
+        && request.resource.data.more.size() <= 20
+        && request.resource.data.more[0:moreOld().size()] == moreOld()
+        && request.resource.data.more[moreOld().size()].keys().hasOnly(['from', 'text', 'at'])
+        && request.resource.data.more[moreOld().size()].from == author
+        && request.resource.data.more[moreOld().size()].text is string
+        && request.resource.data.more[moreOld().size()].text.size() >= (author == 'staff' ? 1 : 10)
+        && request.resource.data.more[moreOld().size()].text.size() <= 1000
+        && request.resource.data.more[moreOld().size()].at is int;
+    }
+
+    // Le staff demande plus d'informations : possible quand c'est au staff de parler (le membre a répondu), tant que le cas n'est pas fermé.
+    function validAskMore() {
+      return 'memberReply' in resource.data
+        && !('followUp' in resource.data)
+        && (moreOld().size() == 0 || moreOld()[moreOld().size() - 1].from == 'me')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['more', 'replySeen', 'status', 'statusAt'])
+        && moreAdded('staff')
+        && request.resource.data.replySeen == false
+        && request.resource.data.status == 'progress'
+        && request.resource.data.statusAt == request.time;
+    }
+
+    // Le membre répond à une demande d'informations du staff (une réponse par demande).
+    function ownerRepliesMore() {
+      return signedIn()
+        && resource.data.uid == request.auth.uid
+        && !('followUp' in resource.data)
+        && moreOld().size() > 0
+        && moreOld()[moreOld().size() - 1].from == 'staff'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['more', 'status', 'statusAt'])
+        && moreAdded('me')
+        && request.resource.data.status == 'progress'
+        && request.resource.data.statusAt == request.time;
+    }
+
     function ownerMarksReplySeen() {
       return signedIn()
         && resource.data.uid == request.auth.uid
@@ -638,7 +681,7 @@ service cloud.firestore {
     match /support/{messageId} {
       allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow delete: if isAdmin();
-      allow update: if (isAdmin() && (onlyStatusChange() || validReply() || validFollowUp())) || ownerMarksReplySeen() || ownerReplies();
+      allow update: if (isAdmin() && (onlyStatusChange() || validReply() || validFollowUp() || validAskMore())) || ownerMarksReplySeen() || ownerReplies() || ownerRepliesMore();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'aboutPseudo', 'screenshots', 'createdAt'])
         && request.resource.data.get('screenshots', []) is list
