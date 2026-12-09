@@ -9,6 +9,7 @@ import NotificationBell from "./NotificationBell.vue";
 import UpdatePill from "./UpdatePill.vue";
 import GuideTour from "./GuideTour.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
+import { subscribeUserProfile } from "../services/socialService";
 import { unwatchBlocked, watchBlocked } from "../services/blockedMembers";
 import { markAllNotificationsRead, markNotificationRead, subscribeNotifications } from "../services/notificationService";
 
@@ -23,6 +24,7 @@ let stopMessageNotifications;
 const bellItems = ref([]);
 const bellUnread = computed(() => bellItems.value.filter(item => !item.read).length);
 let stopBell;
+let stopOwnProfile;
 const links = [
   { to: "/home", label: "Accueil", icon: "home" },
   { to: "/communaute", label: "Communauté", icon: "community" },
@@ -48,6 +50,15 @@ const isActive = path => route.path === path || (path === "/profil" && route.pat
 onMounted(() => {
   if (!userStore.user?.uid) return;
   watchBlocked(userStore.user.uid);
+  // La vignette « Mon compte » lit une copie gardée sur l'appareil : on la rafraîchit depuis la base,
+  // pour voir les changements faits ailleurs (autre appareil, autre adresse).
+  stopOwnProfile = subscribeUserProfile(userStore.user.uid, remote => {
+    if (!remote) return;
+    const local = userStore.getProfile();
+    const changes = {};
+    for (const key of ["pseudo", "photo", "bio"]) if (remote[key] && remote[key] !== local[key]) changes[key] = remote[key];
+    if (Object.keys(changes).length) userStore.updateProfile(changes);
+  }, error => console.error("Own profile error", error));
   stopMessageNotifications = subscribeMessageNotifications(userStore.user.uid, state => {
     messageNotificationCount.value = state.total;
   }, error => console.error("Message notifications error", error));
@@ -61,6 +72,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   unwatchBlocked();
+  stopOwnProfile?.();
   stopMessageNotifications?.();
   stopBell?.();
   clearTimeout(guideTimer);
