@@ -1,6 +1,8 @@
 # Journal des nouveautés (ce qui a été fait après une maintenance ou une mise à jour)
 
-**Statut :** 💡 idée, à confirmer
+**Statut :** 💡 idée, mise de côté (le bandeau suffit pendant la phase de test)
+
+**Si on le fait un jour, version simple :** pas de section en plus. Dans « Annonces », une case « Garder dans les Nouveautés » ; les annonces cochées restent lisibles dans une page « Nouveautés » (Paramètres), même après leur arrêt.
 
 ## Le principe
 Quand une maintenance, une mise à jour ou une nouveauté est terminée, l'admin (toi) publie une courte note : « Ce qui change ». Les membres la retrouvent dans une page « Nouveautés » (par exemple dans Paramètres, ou depuis le bandeau d'annonces). Une note = un titre, une date, trois lignes maximum.
