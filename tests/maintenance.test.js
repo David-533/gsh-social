@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanMinutes, formatCountdown, maintenancePhase, returnLabel, secondsLeft } from "../src/utils/maintenance.js";
+import { cleanMinutes, formatCountdown, isOverdue, maintenancePhase, returnLabel, secondsLeft } from "../src/utils/maintenance.js";
 
 const now = new Date(2026, 11, 9, 22, 0, 0).getTime();
 const at = offset => ({ toMillis: () => now + offset });
@@ -25,4 +25,10 @@ test("les minutes saisies sont bornées", () => {
   assert.equal(cleanMinutes(-3), 0);
   assert.equal(cleanMinutes("abc"), 0);
   assert.equal(cleanMinutes(99999), 10080);
+});
+
+test("délai dépassé seulement si une durée est annoncée et passée", () => {
+  assert.equal(isOverdue({ startsAt: at(-120000), durationMin: 1 }, now), true);
+  assert.equal(isOverdue({ startsAt: at(0), durationMin: 30 }, now), false);
+  assert.equal(isOverdue({ startsAt: at(-120000), durationMin: 0 }, now), false);
 });

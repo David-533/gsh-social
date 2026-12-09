@@ -27,3 +27,6 @@ export function returnLabel(data) {
 }
 
 export const cleanMinutes = value => Math.min(MINUTES_MAX, Math.max(0, Math.round(Number(value) || 0)));
+
+// Vrai quand la durée annoncée est passée et que l'appli n'est pas encore rouverte.
+export const isOverdue = (data, now = Date.now()) => Boolean(data?.durationMin) && now >= millis(data.startsAt) + data.durationMin * 60000;

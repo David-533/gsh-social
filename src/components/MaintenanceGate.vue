@@ -5,8 +5,8 @@ import { signOut } from "firebase/auth";
 import { auth } from "../firebase";
 import { checkIsAdmin } from "../services/adminService";
 import { watchMaintenance } from "../services/maintenanceService";
-import { countdown, maintenanceDoc, phase } from "../data/maintenanceState";
-import { DEFAULT_MESSAGE, formatCountdown, returnLabel } from "../utils/maintenance";
+import { countdown, maintenanceDoc, maintenanceNow, phase } from "../data/maintenanceState";
+import { DEFAULT_MESSAGE, formatCountdown, isOverdue, returnLabel } from "../utils/maintenance";
 import { useUserStore } from "../stores/userStore";
 
 const userStore = useUserStore();
@@ -16,6 +16,7 @@ const isAdmin = ref(null);
 const blocked = computed(() => phase.value === "blocked" && isAdmin.value === false);
 const message = computed(() => maintenanceDoc.value?.message || DEFAULT_MESSAGE);
 const backAt = computed(() => returnLabel(maintenanceDoc.value));
+const late = computed(() => isOverdue(maintenanceDoc.value, maintenanceNow.value));
 let stop;
 
 // L'appli reste en place derrière (rien n'est perdu), mais on ne peut plus la toucher.
@@ -57,7 +58,8 @@ onUnmounted(() => {
       <span class="mnt-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2" /><circle cx="12" cy="12" r="6.6" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg></span>
       <h2 id="mnt-title">Maintenance en cours</h2>
       <p>{{ message }}</p>
-      <span v-if="backAt" class="mnt-back">Retour prévu vers {{ backAt }}</span>
+      <span v-if="late" class="mnt-back">Désolé pour l’attente, l’appli revient très bientôt.</span>
+      <span v-else-if="backAt" class="mnt-back">Retour prévu vers {{ backAt }}</span>
       <p class="mnt-small">Rien à faire : l’appli revient toute seule.</p>
       <button type="button" @click="logout">Se déconnecter</button>
     </div>
