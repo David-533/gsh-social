@@ -8,6 +8,9 @@ import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../u
 const router = useRouter();
 const tab = ref("Bug");
 const filter = ref("new");
+// Noms affichés des sections (les clés restent au singulier dans les données).
+const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres" };
+const sectionName = section => SECTION_NAMES[section] || section;
 const selectedKey = ref(null);
 const supportDocs = ref([]);
 const reportDocs = ref([]);
@@ -246,13 +249,13 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
       <div class="adm-brand"><span>S</span> SIO/SOCIAL <em>Admin</em></div>
       <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
       <nav>
-        <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ section }} <b v-if="count(section)">{{ count(section) }}</b></button>
+        <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>
       </nav>
     </aside>
 
     <main class="adm-main">
       <header>
-        <h1>{{ tab }}</h1>
+        <h1>{{ sectionName(tab) }}</h1>
         <div class="adm-filters">
           <button v-for="f in ['new', 'progress', 'done', 'all']" :key="f" type="button" :class="{ on: filter === f }" @click="selectFilter(f)">{{ f === "all" ? "Tous" : STATUS_LABELS[f] }}</button>
         </div>
@@ -512,5 +515,9 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
   .adm-side nav .dot { width: 7px; height: 7px; margin-right: 5px; }
   .adm-side nav b { min-width: 16px; margin-left: 4px; padding: 0 4px; font-size: 10px; }
   .adm-main { padding: 18px 14px; }
+  /* Le titre de la section au-dessus, les filtres dessous, pareil pour toutes les sections. */
+  .adm-main header { flex-direction: column; align-items: stretch; gap: 10px; }
+  .adm-filters { justify-content: space-between; }
+  .adm-filters button { flex: 1 1 auto; padding: 8px 6px; }
 }
 </style>
