@@ -9,7 +9,7 @@ const router = useRouter();
 const tab = ref("Bug");
 const filter = ref("new");
 // Noms affichés des sections (les clés restent au singulier dans les données).
-const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres", Historique: "Historique" };
+const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres", Historique: "Historiques" };
 const sectionName = section => SECTION_NAMES[section] || section;
 const selectedKey = ref(null);
 // Sur téléphone : la liste d'abord, puis le cas sur sa propre page (sur ordinateur, les deux restent côte à côte).
@@ -361,7 +361,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
       <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
       <nav>
         <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>
-        <button type="button" :class="['sec-Historique', { on: tab === 'Historique' }]" @click="selectTab('Historique')"><span class="dot"></span>Historique</button>
+        <button type="button" :class="['sec-Historique', { on: tab === 'Historique' }]" @click="selectTab('Historique')"><span class="dot"></span>Historiques</button>
       </nav>
     </aside>
 
@@ -702,7 +702,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
   .row3 { display: block; overflow: visible; -webkit-line-clamp: unset; }
   .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; border: 1px solid #3b5b4e; border-radius: 6px; color: #dfe8e1; font-size: 12px; white-space: nowrap; }
   .adm-side nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; }
-  .adm-side nav { overflow-x: auto; scrollbar-width: none; }
+  .adm-side nav { flex-wrap: wrap; overflow: visible; }
   .adm-side nav button { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 9px 7px; font-size: 12px; white-space: nowrap; }
   .h-list li { grid-template-columns: 1fr auto; }
   .h-date { grid-column: 1 / -1; }
