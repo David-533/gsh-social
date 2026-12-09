@@ -6,7 +6,7 @@ export const SANCTION_TITLES = { warn: "Avertissement", suspend: "Suspension", b
 export const MESSAGE_KINDS = Object.keys(SANCTION_TITLES);
 
 const millis = value => (value?.toMillis ? value.toMillis() : value instanceof Date ? value.getTime() : 0);
-const oneLine = (text, max = 90) => {
+const oneLine = (text, max = 1000) => {
   const flat = String(text || "").replace(/\s+/g, " ").trim();
   return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
 };
@@ -31,7 +31,7 @@ export const buildEntries = (requests = [], messages = []) => {
       id: item.id,
       type: "request",
       title: REQUEST_LABELS[item.category] || "Autre",
-      snippet: !answered ? "En attente de réponse" : lastFromMe ? `Ta réponse : ${oneLine(lastText, 70)}` : `Réponse du staff : ${oneLine(lastText, 70)}`,
+      snippet: !answered ? "En attente de réponse" : lastFromMe ? `Ta réponse : ${oneLine(lastText)}` : `Réponse du staff : ${oneLine(lastText)}`,
       unread: answered && item.replySeen === false,
       waiting: !answered,
       waitNote: !answered ? "Le staff n’a pas encore répondu. Tu verras une pastille rouge ici dès qu’il y aura une réponse." : lastFromMe ? "Ta réponse est envoyée. Le staff te répondra dans cette conversation." : "",

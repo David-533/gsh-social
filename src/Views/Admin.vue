@@ -683,6 +683,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
   .adm-main { overflow: visible; }
   .adm-grid { grid-template-columns: 1fr; }
   .adm-side { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; gap: 22px 10px; padding: 16px 14px 18px; }
+  .row3 { display: block; overflow: visible; -webkit-line-clamp: unset; }
   .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; border: 1px solid #3b5b4e; border-radius: 6px; color: #dfe8e1; font-size: 12px; white-space: nowrap; }
   .adm-side nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; }
   .adm-side nav { overflow-x: auto; scrollbar-width: none; }

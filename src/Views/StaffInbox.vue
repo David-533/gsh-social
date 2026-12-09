@@ -162,10 +162,10 @@ const sendReply = ({ message }) => {
 .dot.show { background: #d0594a; }
 .mail-main { display: grid; min-width: 0; flex: 1; gap: 4px; }
 .mail-top { display: flex; align-items: baseline; gap: 8px; }
-.mail-top strong { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.mail-top strong { font-size: 14px; overflow-wrap: anywhere; }
 .mail-top time { margin-left: auto; flex: none; color: #8a978e; font-size: 11px; }
 .tag { width: fit-content; padding: 1px 8px; border-radius: 10px; font-size: 10px; font-style: normal; font-weight: 700; }
-.snip { overflow: hidden; color: #66756c; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.snip { color: #66756c; font-size: 13px; overflow-wrap: anywhere; }
 .detail { padding: 26px 32px; overflow-y: auto; }
 .detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e6ebe5; }
 .detail-head h2 { margin: 0 0 4px; color: #19382f; font: 600 20px 'Space Grotesk', sans-serif; }
