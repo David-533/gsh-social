@@ -43,6 +43,8 @@ const flash = text => {
 const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; };
 const selectTab = next => { tab.value = next; selectFirst(); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
+// Quand le cas ouvert sort du filtre affiché (passé « En cours » ou « Traité »), le panneau passe au cas suivant.
+watch(list, value => { if (selectedKey.value && !value.some(item => item.key === selectedKey.value)) selectFirst(); });
 const pick = item => { selectedKey.value = item.key; replyText.value = ""; };
 
 const loadNames = docs => {
