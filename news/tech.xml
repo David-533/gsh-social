@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Wed, 09 Dec 2026 16:20:26 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 16:35:39 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,41 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Tesla Holiday Update 2026 : FSD v15, Grok sur les vieilles Model 3 et Model Y et l&#8217;écran arrière enfin éteignable</title>
+		<link>https://www.numerama.com/vroom/2396747-tesla-holiday-update-2026-fsd-v15-grok-sur-les-vieilles-model-3-et-model-y-et-lecran-arriere-enfin-eteignable.html</link>
+					<comments>https://www.numerama.com/vroom/2396747-tesla-holiday-update-2026-fsd-v15-grok-sur-les-vieilles-model-3-et-model-y-et-lecran-arriere-enfin-eteignable.html#respond</comments>
+		
+		<dc:creator><![CDATA[Robin San Vicente]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:35:37 +0000</pubDate>
+				<category><![CDATA[Voiture]]></category>
+		<category><![CDATA[Voiture autonome]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<category><![CDATA[Vroom]]></category>
+		<category><![CDATA[Grok]]></category>
+		<category><![CDATA[Mise à jour]]></category>
+		<category><![CDATA[Tesla]]></category>
+		<category><![CDATA[Tesla FSD]]></category>
+		<category><![CDATA[Tesla Model 3 (2023)]]></category>
+		<category><![CDATA[Tesla Model 3 Performance (2024)]]></category>
+		<category><![CDATA[Tesla Model 3 Propulsion (2026)]]></category>
+		<category><![CDATA[Tesla Model Y (2025)]]></category>
+		<category><![CDATA[Tesla Model Y Performance (2025)]]></category>
+		<category><![CDATA[Tesla Model Y Standard (2025)]]></category>
+		<guid>https://www.numerama.com/vroom/2396747-tesla-holiday-update-2026-fsd-v15-grok-sur-les-vieilles-model-3-et-model-y-et-lecran-arriere-enfin-eteignable.html</guid>
+
+					<description><![CDATA[
+La fameuse grande mise à jour de Noël « Holiday Update » va bientôt débarquer dans les Tesla. Voici toutes les améliorations à retrouver à bord.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/tesla-holiday-update-2026-5.jpg?resize=1200,675&key=cd2904a2" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+La fameuse grande mise à jour de Noël « Holiday Update » va bientôt débarquer dans les Tesla. Voici toutes les améliorations à retrouver à bord.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/vroom/2396747-tesla-holiday-update-2026-fsd-v15-grok-sur-les-vieilles-model-3-et-model-y-et-lecran-arriere-enfin-eteignable.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>ArianeGroup va concevoir un missile de 2 500 km pour la France, sans charge nucléaire</title>
 		<link>https://www.numerama.com/tech/2396781-arianegroup-va-concevoir-un-missile-de-2-500-km-pour-la-france-sans-charge-nucleaire.html</link>
 					<comments>https://www.numerama.com/tech/2396781-arianegroup-va-concevoir-un-missile-de-2-500-km-pour-la-france-sans-charge-nucleaire.html#respond</comments>
@@ -39,7 +74,7 @@
 					<description><![CDATA[
 La Direction générale de l'armement (DGA) a confié à ArianeGroup une étude de deux ans pour préparer un missile balistique conventionnel d'une portée de plus de 2 500 kilomètres. Sa mise en service est prévue pour 2035-2036.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/missile-arianegroup.jpg?resize=1200,675&key=02f8c46a" class="attachment-full size-full" alt="missile arianegroup" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/missile-arianegroup.jpg?resize=1200,675&key=02f8c46a" class="attachment-full size-full" alt="missile arianegroup" decoding="async" loading="lazy" /></p><p>
 La Direction générale de l'armement (DGA) a confié à ArianeGroup une étude de deux ans pour préparer un missile balistique conventionnel d'une portée de plus de 2 500 kilomètres. Sa mise en service est prévue pour 2035-2036.
 </p>]]></content:encoded>
 					
@@ -446,33 +481,6 @@ Avec l’aide de Claude, un doctorant en astronomie a pu repérer ce qui ressemb
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/sciences/2396283-un-doctorant-utilise-claude-pour-chercher-la-planete-9-il-trouve-une-planete-naine-cachee-dans-des-donnees-astronomiques.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Microsoft alerte sur le « neuralese » : un code illisible pour les humains que les agents IA utiliseraient entre eux</title>
-		<link>https://www.numerama.com/tech/2396227-microsoft-alerte-sur-le-neuralese-un-code-illisible-pour-les-humains-que-les-agents-ia-utiliseraient-entre-eux.html</link>
-					<comments>https://www.numerama.com/tech/2396227-microsoft-alerte-sur-le-neuralese-un-code-illisible-pour-les-humains-que-les-agents-ia-utiliseraient-entre-eux.html#respond</comments>
-		
-		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
-		<pubDate>Wed, 09 Dec 2026 10:11:14 +0000</pubDate>
-				<category><![CDATA[Cyberguerre]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[Sécurité informatique B2B]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Agent IA]]></category>
-		<category><![CDATA[Microsoft]]></category>
-		<guid>https://www.numerama.com/tech/2396227-microsoft-alerte-sur-le-neuralese-un-code-illisible-pour-les-humains-que-les-agents-ia-utiliseraient-entre-eux.html</guid>
-
-					<description><![CDATA[
-Dans un long texte publié le 8 décembre 2026, Brad Smith, président de Microsoft, demande au Congrès américain de voter une loi sur la sécurité de l'IA dès 2027. Parmi les signaux d'alerte qu'il cite figure le neuralese, un mode de communication entre agents IA que les humains ne parviennent pas à comprendre.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/12/design-sans-titre-2025-12-18t173626715.jpg?resize=1200,675&key=e44f3be0" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Dans un long texte publié le 8 décembre 2026, Brad Smith, président de Microsoft, demande au Congrès américain de voter une loi sur la sécurité de l'IA dès 2027. Parmi les signaux d'alerte qu'il cite figure le neuralese, un mode de communication entre agents IA que les humains ne parviennent pas à comprendre.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2396227-microsoft-alerte-sur-le-neuralese-un-code-illisible-pour-les-humains-que-les-agents-ia-utiliseraient-entre-eux.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
