@@ -54,7 +54,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Cloudinary</strong> : héberge les photos et les vidéos que tu publies.</li>
         <li><strong>GitHub Pages</strong> : héberge le site.</li>
         <li><strong>Google Fonts</strong> : fournit les polices de l’application, ce qui lui permet de voir ton adresse IP.</li>
-        <li><strong>Sources d’actualités</strong> (France 24, Le Monde et autres médias) : les images des articles sont chargées depuis leurs serveurs, et ouvrir un article te mène sur leur site.</li>
+        <li><strong>Sources d’actualités</strong> (France 24, Le Monde et autres médias) : le fil affiche les titres de leurs articles (sans leurs images), et ouvrir un article te mène sur leur site.</li>
       </ul>
       <p>Certains de ces prestataires peuvent traiter des données en dehors de l’Union européenne.</p>
     </section>

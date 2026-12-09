@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { parseNewsFeed } from "../utils/newsParser";
-import { feedSources } from "../utils/newsConfig";
+import { defaultVisual, feedSources, themeVisuals } from "../utils/newsConfig";
 
 const props = defineProps({
   themes: { type: Array, required: true },
@@ -15,7 +15,6 @@ const loading = ref(true);
 const failedFeeds = ref(0);
 const activeTheme = ref("all");
 const visibleCount = ref(PAGE_SIZE);
-const brokenImages = ref(new Set());
 const sentinel = ref(null);
 let controller = null;
 let observer = null;
@@ -82,7 +81,9 @@ async function load() {
   loading.value = false;
 }
 
-const imageFailed = url => { brokenImages.value = new Set(brokenImages.value).add(url); };
+// Vignette dessinée du thème (pas de photo de média).
+const visualOf = themeId => themeVisuals[themeId] || defaultVisual;
+const thumbStyle = themeId => ({ background: `linear-gradient(135deg, ${visualOf(themeId).from}, ${visualOf(themeId).to})` });
 const showMore = () => { if (hasMore.value) visibleCount.value += PAGE_SIZE; };
 
 watch(activeTheme, () => { if (observer) visibleCount.value = PAGE_SIZE; });
@@ -124,9 +125,8 @@ onUnmounted(() => {
       <p v-if="!shown.length" class="news-status">Aucun article récent pour le moment.</p>
       <div v-else class="news-list">
         <a v-for="item in visible" :key="item.url" class="news-card" :href="item.url" target="_blank" rel="noopener noreferrer">
-          <span class="news-card-image">
-            <img v-if="item.image && !brokenImages.has(item.image)" :src="item.image" alt="" decoding="async" referrerpolicy="no-referrer" @error="imageFailed(item.image)" />
-            <span v-else class="news-card-fallback" aria-hidden="true">{{ item.themeLabel.charAt(0) }}</span>
+          <span class="news-card-image" :style="thumbStyle(item.themeId)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" v-html="visualOf(item.themeId).icon"></svg>
           </span>
           <span class="news-card-body">
             <span class="news-card-meta"><b v-if="activeTheme === 'all'">{{ item.themeLabel }}</b><time :datetime="new Date(item.timestamp).toISOString()">{{ formatAge(item.timestamp) }}</time><template v-if="item.source"><span aria-hidden="true">·</span><span>{{ item.source }}</span></template></span>
@@ -151,10 +151,10 @@ onUnmounted(() => {
 .news-list { display: grid; }
 .news-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 13px; padding: 12px 0; border-bottom: 1px solid #e1e9e1; color: #233b30; text-decoration: none; }
 .news-card:focus-visible { outline: 2px solid #527d5a; outline-offset: 3px; }
-.news-card-image { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 5px; background: #e7ece6; }
-.news-card-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
-.news-card:hover .news-card-image img { transform: scale(1.05); }
-.news-card-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: #c9ef74; background: linear-gradient(135deg, #1f4a3b, #3d7652); font: 700 28px 'Space Grotesk', sans-serif; }
+.news-card-image { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #2f6b8a; }
+.news-card-image::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 0, rgba(255,255,255,.28), transparent 55%); }
+.news-card-image svg { position: relative; width: 36px; height: 36px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.news-card:hover .news-card-image svg { transform: scale(1.1); }
 .news-card-body { display: grid; min-width: 0; gap: 5px; }
 .news-card-meta { display: flex; align-items: center; gap: 7px; color: #718078; font-size: 10px; }
 .news-card-meta b { padding: 2px 6px; border-radius: 3px; color: #2f503c; background: #eaf2e4; font-size: 9px; letter-spacing: .3px; text-transform: uppercase; }
@@ -169,7 +169,7 @@ onUnmounted(() => {
 
 
 @keyframes news-shimmer { to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .news-skeletons span, .news-card-image img { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .news-skeletons span, .news-card-image svg { animation: none; transition: none; } }
 </style>
 
 <style>
@@ -180,6 +180,5 @@ html[data-theme="dark"] .theme-chips button[aria-pressed="true"] { border-color:
 html[data-theme="dark"] .news-card { border-color: #34423a; color: #e7eee8; }
 html[data-theme="dark"] .news-card-meta, html[data-theme="dark"] .news-status { color: #a4b0a7; }
 html[data-theme="dark"] .news-card-meta b { color: #c9ef74; background: #2c3a32; }
-html[data-theme="dark"] .news-card-image { background: #141b17; }
 html[data-theme="dark"] .news-skeletons span { background: #222d27; }
 </style>
