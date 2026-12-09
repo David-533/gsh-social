@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 11:13:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 12:21:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/onimusha-way-of-the-sword-franchit-le-cap-des-2-millions-de-ventes-en-trois-mois-3050873385.html]]></guid>
+                                            <title><![CDATA[Onimusha : Way of the Sword franchit le cap des 2 millions de ventes en trois mois]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/onimusha-way-of-the-sword-franchit-le-cap-des-2-millions-de-ventes-en-trois-mois-3050873385.html</link>
+                    <pubDate>Wed, 09 Dec 2026 12:21:00 +0100</pubDate>
+                    <description><![CDATA[Il aura fallu patienter vingt ans pour voir la saga Onimusha reprendre du service, mais le pari de Capcom s'avère payant. Par l'intermédiaire d'un bref message publié sur Steam et d'un communiqué officiel diffusé le 8 décembre, l'éditeur japonais a annoncé qu'Onimusha : Way of the Sword venait de dépasser les 2 millions d'exemplaires écoulés dans le monde.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873385/onimusha-way-of-the-sword-franchit-le-cap-des-2-millions-de-ventes-en-trois-mois-6914a492__930_300__0-191-1920-812.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873385/onimusha-way-of-the-sword-franchit-le-cap-des-2-millions-de-ventes-en-trois-mois-6914a492__800_800__420-0-1500-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/south-of-midnight-la-societe-des-obama-adapte-le-jeu-en-serie-tv-3050873384.html]]></guid>
                                             <title><![CDATA[Game and watch - South of Midnight : la société des Obama adapte le jeu en série TV]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -584,19 +596,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873336/american-mcgee-s-alice-58c7d4e9__930_300__0-0-1600-514.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873336/american-mcgee-s-alice-58c7d4e9__800_800__316-0-1224-901.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/sony-n-a-pas-oublie-marvel-s-wolverine-et-vient-d-ameliorer-son-systeme-de-combat-via-une-mise-a-jour-gratuite-3050873338.html]]></guid>
-                                            <title><![CDATA[Sony n'a pas oublié Marvel's Wolverine et vient d'améliorer son système de combat via une mise à jour gratuite]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/sony-n-a-pas-oublie-marvel-s-wolverine-et-vient-d-ameliorer-son-systeme-de-combat-via-une-mise-a-jour-gratuite-3050873338.html</link>
-                    <pubDate>Fri, 04 Dec 2026 19:30:00 +0100</pubDate>
-                    <description><![CDATA[Le fil d'actualité a rarement le temps de refroidir quand il s'agit de Marvel. Alors que le voile est en train de se lever sur Marvel's Iron Man et que l'espoir subsiste pour Marvel's Blade, Insomniac vient de sortir une mise à jour plutôt généreuse à l'attention de Marvel's Wolverine.
-
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873338/sony-n-a-pas-oublie-marvel-s-wolverine-et-vient-d-ameliorer-son-systeme-de-combat-via-une-mise-a-jour-gratuite-840054f9__930_300__0-105-1920-727.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873338/sony-n-a-pas-oublie-marvel-s-wolverine-et-vient-d-ameliorer-son-systeme-de-combat-via-une-mise-a-jour-gratuite-840054f9__800_800__972-105-1920-1053.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
