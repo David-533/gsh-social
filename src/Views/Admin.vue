@@ -440,8 +440,8 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 </template>
 
 <style scoped>
-.adm { display: grid; min-height: 100svh; grid-template-columns: 236px 1fr; color: #23332d; background: #f3f6f1; font-family: 'DM Sans', sans-serif; }
-.adm-side { display: flex; flex-direction: column; gap: 22px; padding: 22px 16px; color: #dfe8e1; background: #19382f; }
+.adm { display: grid; grid-template-rows: minmax(0, 1fr); height: 100svh; overflow: hidden; grid-template-columns: 236px 1fr; color: #23332d; background: #f3f6f1; font-family: 'DM Sans', sans-serif; }
+.adm-side { display: flex; flex-direction: column; gap: 22px; min-height: 0; overflow-y: auto; padding: 22px 16px; color: #dfe8e1; background: #19382f; }
 .adm-brand { font: 700 16px 'Space Grotesk', sans-serif; letter-spacing: .02em; }
 .adm-brand span { display: inline-grid; width: 26px; height: 26px; margin-right: 6px; place-items: center; border-radius: 4px; color: #19382f; background: #c9ef74; }
 .adm-brand em { margin-left: 4px; padding: 2px 7px; border-radius: 10px; color: #19382f; background: #c9ef74; font: 700 10px 'DM Sans', sans-serif; text-transform: uppercase; font-style: normal; }
@@ -455,7 +455,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 .adm-side nav .sec-Signalements .dot { background: #f0bd4f; }
 .adm-side nav .sec-Autre .dot { background: #9fd07a; }
 .adm-back { order: 3; margin-top: auto; color: #9fb8a8; font-size: 12px; text-decoration: none; }
-.adm-main { padding: 26px 30px; }
+.adm-main { min-height: 0; overflow-y: auto; padding: 26px 30px; }
 .adm-main header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .adm-case-back { display: none; }
@@ -548,7 +548,10 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .danger-solid { color: #fff; background: #c0493a; }
 .adm-toast { position: fixed; z-index: 300; right: 22px; bottom: 22px; max-width: min(420px, calc(100vw - 32px)); line-height: 1.4; padding: 12px 16px; border-radius: 6px; color: #fff; background: #19382f; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 @media (max-width: 860px) {
-  .adm { grid-template-columns: 1fr; align-content: start; }
+  /* Sur téléphone, c'est la page entière qui défile. */
+  .adm { grid-template-columns: 1fr; grid-template-rows: none; align-content: start; height: auto; min-height: 100svh; overflow: visible; }
+  .adm-side { overflow: visible; }
+  .adm-main { overflow: visible; }
   .adm-grid { grid-template-columns: 1fr; }
   .adm-side { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; gap: 12px 10px; padding: 14px; }
   .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; border: 1px solid #3b5b4e; border-radius: 6px; color: #dfe8e1; font-size: 12px; white-space: nowrap; }
