@@ -181,12 +181,17 @@ const sendReply = ({ message }) => {
 .reply-btn { margin-top: 4px; padding: 10px 16px; border: 0; border-radius: 8px; color: #19382f; background: #c9ef74; font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
 .wait { margin: 0; color: #8a978e; font-size: 13px; font-style: italic; }
 @media (max-width: 1000px) {
-  .inbox { grid-template-columns: 1fr; min-height: 0; }
-  .side { padding: 12px; border-right: 0; border-bottom: 1px solid #e6ebe5; }
+  .inbox { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .side, .list, .detail { min-width: 0; }
+  .side { padding: 14px; border-right: 0; border-bottom: 1px solid #e6ebe5; }
+  .side h1 { margin: 0 0 6px; }
   .side-note { display: none; }
-  .write { margin-top: 6px; }
-  .tabs { display: flex; overflow-x: auto; }
-  .tabs button { flex: none; }
+  /* Le retour aux paramètres passe en haut, petit, au-dessus du titre. */
+  .write { order: -1; align-self: flex-start; margin: 0 0 8px; padding: 0; color: #2f5d43; background: none; font-size: 14px; }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .tabs button { min-width: 0; padding: 9px 10px; background: #fff; font-size: 13px; }
+  .tabs button.on { background: #e2eed7; }
+  .lbl { min-width: 0; overflow-wrap: anywhere; }
   .list { border-right: 0; }
   .inbox.has-open .list, .inbox.has-open .side, .inbox:not(.has-open) .detail { display: none; }
   .detail { padding: 18px; }
