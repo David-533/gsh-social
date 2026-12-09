@@ -306,7 +306,7 @@ onMounted(async () => {
           <p class="form-subtitle">
             {{ isRegister ? "Quelques détails et tu peux commencer." : "Connecte-toi pour retrouver ton fil." }}
           </p>
-          <p class="test-pill">Version de test · des données peuvent être effacées</p>
+          <p class="test-pill">Version de test · l’application évolue encore</p>
         </header>
 
         <p v-if="registrationComplete" class="form-message form-message--success" role="status">

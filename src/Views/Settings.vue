@@ -121,7 +121,7 @@ async function logout() {
       <h1>Paramètres</h1>
     </header>
 
-    <p class="test-pill">Version de test : l’application évolue, des données peuvent être effacées.</p>
+    <p class="test-pill">Version de test : l’application évolue encore.</p>
     <p v-if="errorMessage" class="notice notice-error" role="alert">{{ errorMessage }}</p>
     <p v-if="successMessage" class="notice notice-success" role="status">{{ successMessage }}</p>
 
