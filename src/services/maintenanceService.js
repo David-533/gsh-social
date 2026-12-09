@@ -1,4 +1,4 @@
-import { doc, onSnapshot, serverTimestamp, setDoc, Timestamp } from "firebase/firestore";
+import { doc, onSnapshot, serverTimestamp, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { maintenanceDoc, maintenanceNow } from "../data/maintenanceState";
 import { cleanMinutes } from "../utils/maintenance";
@@ -41,5 +41,13 @@ export const stopMaintenance = () => setDoc(maintenanceRef(), {
   startsAt: serverTimestamp(),
   durationMin: 0,
   message: "",
+  updatedAt: serverTimestamp(),
+});
+
+// Modifie une maintenance en cours (message, durée, et délai si le compte à rebours tourne encore).
+export const updateMaintenance = ({ message, durationMin, delayMin }) => updateDoc(maintenanceRef(), {
+  message,
+  ...(durationMin === undefined ? {} : { durationMin: cleanMinutes(durationMin) }),
+  ...(delayMin ? { startsAt: Timestamp.fromMillis(Date.now() + cleanMinutes(delayMin) * 60000) } : {}),
   updatedAt: serverTimestamp(),
 });

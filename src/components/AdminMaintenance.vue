@@ -1,7 +1,7 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from "vue";
-import { startMaintenance, stopMaintenance, watchMaintenance } from "../services/maintenanceService";
-import { countdown, maintenanceDoc, phase } from "../data/maintenanceState";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { startMaintenance, stopMaintenance, updateMaintenance, watchMaintenance } from "../services/maintenanceService";
+import { countdown, maintenanceDoc, maintenanceNow, phase } from "../data/maintenanceState";
 import { DEFAULT_MESSAGE, MESSAGE_MAX, MINUTES_MAX, cleanMinutes, formatCountdown, returnLabel } from "../utils/maintenance";
 
 const message = ref("");
@@ -37,7 +37,40 @@ async function run(action) {
 }
 
 const start = delayMin => run(() => startMaintenance({ delayMin, durationMin: duration.value, message: message.value.trim() || DEFAULT_MESSAGE }));
-const reopen = () => run(stopMaintenance);
+const reopen = () => run(async () => {
+  await stopMaintenance();
+  message.value = "";
+  duration.value = "";
+});
+
+// Pendant la maintenance, les champs restent modifiables.
+const newDelay = ref("");
+const saved = ref("");
+// Au passage au compte à rebours ou au blocage, on reprend ce qui est enregistré.
+watch(phase, value => {
+  if (value === "open") return;
+  message.value = maintenanceDoc.value?.message || "";
+  duration.value = value === "countdown" ? maintenanceDoc.value?.durationMin || "" : "";
+  newDelay.value = "";
+  saved.value = "";
+}, { immediate: true });
+
+const save = () => run(async () => {
+  saved.value = "";
+  const changes = { message: message.value.trim() || DEFAULT_MESSAGE };
+  if (phase.value === "countdown") {
+    changes.durationMin = duration.value;
+    changes.delayMin = cleanMinutes(newDelay.value);
+  } else if (cleanMinutes(duration.value)) {
+    // Maintenance en cours : les minutes saisies comptent à partir de maintenant.
+    const startsAt = maintenanceDoc.value.startsAt.toMillis();
+    changes.durationMin = Math.ceil((maintenanceNow.value - startsAt) / 60000) + cleanMinutes(duration.value);
+  }
+  await updateMaintenance(changes);
+  newDelay.value = "";
+  if (phase.value === "blocked") duration.value = "";
+  saved.value = "Changements enregistrés : les membres les voient aussitôt.";
+});
 
 onMounted(() => { stop = watchMaintenance(); });
 onUnmounted(() => stop?.());
@@ -66,9 +99,16 @@ onUnmounted(() => stop?.());
       </div>
     </div>
 
-    <div v-else class="mnt-card">
-      <button type="button" class="mnt-reopen" :disabled="busy" @click="reopen">{{ phase === "countdown" ? "Annuler le compte à rebours" : "Rouvrir l’appli" }}</button>
-    </div>
+    <form v-else class="mnt-card" @submit.prevent="save">
+      <label>Message aux membres<textarea v-model="message" rows="2" :maxlength="MESSAGE_MAX" :placeholder="DEFAULT_MESSAGE"></textarea></label>
+      <label v-if="phase === 'countdown'">Changer le délai : couper dans combien de minutes (facultatif)<input v-model="newDelay" type="number" min="1" :max="MINUTES_MAX" step="1" inputmode="numeric" /></label>
+      <label>{{ phase === "countdown" ? "Durée prévue de la maintenance, en minutes (facultatif)" : "Retour prévu dans combien de minutes, à partir de maintenant (facultatif)" }}<input v-model="duration" type="number" min="1" :max="MINUTES_MAX" step="1" inputmode="numeric" placeholder="30" /></label>
+      <p v-if="saved" class="mnt-help" role="status">{{ saved }}</p>
+      <div class="mnt-actions">
+        <button type="submit" :disabled="busy">Enregistrer les changements</button>
+        <button type="button" class="mnt-reopen" :disabled="busy" @click="reopen">{{ phase === "countdown" ? "Annuler le compte à rebours" : "Rouvrir l’appli" }}</button>
+      </div>
+    </form>
   </div>
 </template>
 
