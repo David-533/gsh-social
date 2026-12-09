@@ -27,6 +27,8 @@ const usernameKey = value => encodeURIComponent(value.trim().toLocaleLowerCase("
 const userReference = uid => doc(db, "users", uid);
 const usernameReference = pseudo => doc(db, "usernameReservations", usernameKey(pseudo));
 
+export const profileExists = async uid => (await getDoc(userReference(uid))).exists();
+
 export const ensureUserProfile = async (firebaseUser, requestedPseudo = "") => {
   const profileRef = userReference(firebaseUser.uid);
   const profileSnapshot = await getDoc(profileRef);

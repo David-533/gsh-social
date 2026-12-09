@@ -4,7 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, browserLocalPersistence, browserSessionPersistence, getRedirectResult, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, updateProfile } from "firebase/auth";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
-import { ensureUserProfile } from "../services/socialService";
+import { ensureUserProfile, profileExists } from "../services/socialService";
 
 const props = defineProps({
   mode: {
@@ -200,6 +200,11 @@ const googleError = code => {
 };
 
 const finishGoogleLogin = async user => {
+  // Première connexion avec Google : la personne choisit d'abord son pseudo.
+  if (!(await profileExists(user.uid))) {
+    await router.push("/choisir-pseudo");
+    return;
+  }
   const profile = await ensureUserProfile(user);
   userStore.setSession({ ...profile, provider: "google" });
   await finishLogin();
