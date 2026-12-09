@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 18:08:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 18:38:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/playstation-plus-joyeux-noel-avec-astro-bot-dans-la-hotte-3050873397.html]]></guid>
+                                            <title><![CDATA[Agenda - PlayStation Plus : joyeux Noël avec Astro Bot dans la hotte]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/playstation-plus-joyeux-noel-avec-astro-bot-dans-la-hotte-3050873397.html</link>
+                    <pubDate>Wed, 09 Dec 2026 18:38:00 +0100</pubDate>
+                    <description><![CDATA[Sony Interactive Entertainment vient d'annoncer ce qui sera la dernière livraison de jeux PlayStation Plus de cette année 2026. Et pour retrouver son âme d'enfant, ou tout simplement découvrir un superbe jeu de plateforme, c'est Astro Bot qui est à l'affiche.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873397/playstation-plus-joyeux-noel-avec-astro-bot-dans-la-hotte-8563d2a0__930_300__0-218-1920-840.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873397/playstation-plus-joyeux-noel-avec-astro-bot-dans-la-hotte-8563d2a0__800_800__742-211-1611-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/le-nouveau-playstation-portal-integre-128-go-d-espace-de-stockage-et-on-ne-sait-toujours-pas-pourquoi-3050873392.html]]></guid>
                                             <title><![CDATA[Le nouveau PlayStation Portal intègre 128 Go d'espace de stockage et on ne sait toujours pas pourquoi]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -583,17 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873302/gta-iv-propose-un-mod-qui-change-completement-la-donne-en-attendant-la-vue-fps-de-gta-6-9ae1271d__930_300__0-294-1312-717.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873302/gta-iv-propose-un-mod-qui-change-completement-la-donne-en-attendant-la-vue-fps-de-gta-6-9ae1271d__800_800__403-202-930-730.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/delirant-defoulant-et-decomplexe-die-hard-trilogy-est-un-heureux-accident-de-la-playstation-3050873308.html]]></guid>
-                                            <title><![CDATA[Mémoire cash - Délirant, défoulant et décomplexé : Die Hard Trilogy est un heureux accident de la PlayStation]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/delirant-defoulant-et-decomplexe-die-hard-trilogy-est-un-heureux-accident-de-la-playstation-3050873308.html</link>
-                    <pubDate>Sun, 06 Dec 2026 06:00:00 +0100</pubDate>
-                    <description><![CDATA[Quand on énumère les titres les plus marquants de la génération PlayStation, il est généralement question de nouvelles franchises mais rarement de jeux sous licence et autres adaptations cinématographiques. Mais au cœur de l'immense catalogue de la console, il existe un titre qui n'a laissé que des bons souvenirs à ceux qui ont mis la main dessus. C'est de l'action que vous voulez ?
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873308/delirant-defoulant-et-decomplexe-die-hard-trilogy-est-un-heureux-accident-de-la-playstation-f6f02e35__930_300__0-1139-2880-2072.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873308/delirant-defoulant-et-decomplexe-die-hard-trilogy-est-un-heureux-accident-de-la-playstation-f6f02e35__800_800__356-0-2516-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
