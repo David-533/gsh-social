@@ -1,9 +1,6 @@
 <script setup>
 import AdminAnnouncements from "../components/AdminAnnouncements.vue";
 import AdminMaintenance from "../components/AdminMaintenance.vue";
-import { watchMaintenance } from "../services/maintenanceService";
-import { maintenanceDoc, maintenanceNow } from "../data/maintenanceState";
-import { adminTime } from "../utils/maintenance";
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
@@ -348,13 +345,9 @@ const lift = async () => {
   } catch { fail(); } finally { busyModal.value = false; }
 };
 
-// Temps de la maintenance, visible depuis toutes les sections de l’espace admin.
-const maintenanceInfo = computed(() => adminTime(maintenanceDoc.value, maintenanceNow.value));
-
 onMounted(() => {
   const onError = () => { loading.value = false; error.value = "Lecture impossible. Ton compte n’est pas déclaré admin."; };
   unsubscribers = [
-    watchMaintenance(),
     subscribeDecidedCases(keys => { decided.value = keys; decisionsLoaded.value = true; }, () => {}),
     subscribeSupportMessages(docs => { supportDocs.value = docs; loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
     subscribeReports(docs => { reportDocs.value = docs; loadNames(docs); loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
@@ -372,7 +365,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>
         <button type="button" :class="['sec-Historique', { on: tab === 'Historique' }]" @click="selectTab('Historique')"><span class="dot"></span>Historiques</button>
         <button type="button" :class="['sec-Annonces', { on: tab === 'Annonces' }]" @click="selectTab('Annonces')"><span class="dot"></span>Annonces</button>
-        <button type="button" :class="['sec-Maintenance', { on: tab === 'Maintenance' }]" @click="selectTab('Maintenance')"><span class="dot"></span>Maintenance <b v-if="maintenanceInfo">{{ maintenanceInfo.short }}</b></button>
+        <button type="button" :class="['sec-Maintenance', { on: tab === 'Maintenance' }]" @click="selectTab('Maintenance')"><span class="dot"></span>Maintenance</button>
       </nav>
     </aside>
 

@@ -16,7 +16,7 @@ export function formatCountdown(seconds) {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const rest = String(seconds % 60).padStart(2, "0");
-  return hours ? `${hours} h ${String(minutes).padStart(2, "0")}:${rest}` : `${minutes}:${rest}`;
+  return hours ? `${hours} h ${String(minutes).padStart(2, "0")} : ${rest}` : `${minutes} : ${rest}`;
 }
 
 // Heure de retour prévue (affichée seulement : la réouverture reste manuelle).

@@ -14,8 +14,8 @@ test("ouvert, compte à rebours puis bloqué", () => {
 });
 
 test("affichage du temps et de l'heure de retour", () => {
-  assert.equal(formatCountdown(272), "4:32");
-  assert.equal(formatCountdown(3661), "1 h 01:01");
+  assert.equal(formatCountdown(272), "4 : 32");
+  assert.equal(formatCountdown(3661), "1 h 01 : 01");
   assert.equal(returnLabel({ startsAt: at(0), durationMin: 45 }), "22 h 45");
   assert.equal(returnLabel({ startsAt: at(0), durationMin: 0 }), "");
 });
@@ -35,8 +35,8 @@ test("délai dépassé seulement si une durée est annoncée et passée", () => 
 
 test("temps affiché à l'admin selon le moment", () => {
   assert.equal(adminTime({ active: false }, now), null);
-  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(60000), durationMin: 5 }, now)), "Coupure dans 1:00");
-  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-60000), durationMin: 5 }, now)), "Retour prévu dans 4:00");
-  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-90000), durationMin: 1 }, now)), "Délai dépassé de 0:30");
-  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-5000) }, now)), "En maintenance depuis 0:05");
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(60000), durationMin: 5 }, now)), "Coupure dans 1 : 00");
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-60000), durationMin: 5 }, now)), "Retour prévu dans 4 : 00");
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-90000), durationMin: 1 }, now)), "Délai dépassé de 0 : 30");
+  assert.equal(adminTimeText(adminTime({ active: true, startsAt: at(-5000) }, now)), "En maintenance depuis 0 : 05");
 });
