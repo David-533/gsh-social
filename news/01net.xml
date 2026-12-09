@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Wed, 09 Dec 2026 12:14:34 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 13:56:21 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,33 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Samsung comble enfin un manque que les utilisateurs de Galaxy lui reprochaient depuis des années</title>
+		<link>https://www.01net.com/actualites/samsung-comble-enfin-un-manque-que-les-utilisateurs-de-galaxy-lui-reprochaient-depuis-des-annees.html</link>
+					<comments>https://www.01net.com/actualites/samsung-comble-enfin-un-manque-que-les-utilisateurs-de-galaxy-lui-reprochaient-depuis-des-annees.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 13:56:51 +0000</pubDate>
+				<category><![CDATA[Smartphones]]></category>
+		<category><![CDATA[Android]]></category>
+		<category><![CDATA[One UI]]></category>
+		<category><![CDATA[Samsung]]></category>
+		<category><![CDATA[Samsung Galaxy S26]]></category>
+		<category><![CDATA[Samsung One UI 9]]></category>
+		<category><![CDATA[Sécurité]]></category>
+		<category><![CDATA[vie privée]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387672</guid>
+
+					<description><![CDATA[Avec One UI 9.5, actuellement en bêta sur les Galaxy S26, Samsung intègre enfin un verrouillage natif des applications, sans passer par le « Dossier sécurisé ». La protection est pratique, mais elle a une limite qu'il vaut mieux connaître.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/DSC00664-07-Samsung-Galaxy-A18-4G-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/DSC00664-07-Samsung-Galaxy-A18-4G-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/DSC00664-07-Samsung-Galaxy-A18-4G-1344x896.jpg" type="image/jpeg" length="1406467" />
+	</item>
+		<item>
 		<title>Google dévoile Nano Banana 3, l&#8217;IA qui veut rendre Photoshop obsolète</title>
 		<link>https://www.01net.com/actualites/google-devoile-nano-banana-3-lia-qui-veut-rendre-photoshop-obsolete.html</link>
 					<comments>https://www.01net.com/actualites/google-devoile-nano-banana-3-lia-qui-veut-rendre-photoshop-obsolete.html#respond</comments>
@@ -673,31 +700,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2025/05/whatsapp-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2025/05/whatsapp-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2025/05/whatsapp-1344x896.jpg" type="image/jpeg" length="447305" />
-	</item>
-		<item>
-		<title>Pas de fibre&#160;? Free installe un modem 5G sur votre façade et vous propose une vraie Freebox au prix de la fibre</title>
-		<link>https://www.01net.com/actualites/pas-de-fibre-free-installe-un-modem-5g-sur-votre-facade-et-vous-propose-une-vraie-freebox-au-prix-de-la-fibre.html</link>
-					<comments>https://www.01net.com/actualites/pas-de-fibre-free-installe-un-modem-5g-sur-votre-facade-et-vous-propose-une-vraie-freebox-au-prix-de-la-fibre.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 11:02:23 +0000</pubDate>
-				<category><![CDATA[Télécoms]]></category>
-		<category><![CDATA[5G]]></category>
-		<category><![CDATA[box internet]]></category>
-		<category><![CDATA[fibre]]></category>
-		<category><![CDATA[Free]]></category>
-		<category><![CDATA[freebox]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387431</guid>
-
-					<description><![CDATA[Free lance le Kit 5G, un modem installé à l'extérieur du logement qui relie une Freebox classique à son réseau mobile. Les foyers sans fibre ni ADSL accèdent ainsi aux offres Freebox, au même prix qu'en fibre.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/free-kit-5G-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/free-kit-5G-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/free-kit-5G-1344x896.jpg" type="image/jpeg" length="120605" />
 	</item>
 	</channel>
 </rss>
