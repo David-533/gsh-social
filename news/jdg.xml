@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 09 Dec 2026 13:17:37 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 13:43:37 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,29 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Ligue 1&#160;: beIN Sports rafle tout le championnat, et Disney+ repart bredouille</title>
+		<link>https://www.journaldugeek.com/2026/12/09/ligue-1-bein-sports-rafle-tout-le-championnat-et-disney-repart-bredouille/</link>
+					<comments>https://www.journaldugeek.com/2026/12/09/ligue-1-bein-sports-rafle-tout-le-championnat-et-disney-repart-bredouille/#respond</comments>
+		
+		<dc:creator><![CDATA[Amandine Jonniaux]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 13:43:37 +0000</pubDate>
+				<category><![CDATA[Sur le web]]></category>
+		<category><![CDATA[Disney+]]></category>
+		<category><![CDATA[Football]]></category>
+		<category><![CDATA[ligue 1]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662677</guid>
+
+					<description><![CDATA[Deux saisons après avoir sauvé les meubles, la chaîne maison de la LFP va fermer. Les supporters, eux, vont devoir sortir la carte bleue.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/football-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/football-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/football-1280x853.jpg" type="image/jpeg" length="209065" />
+	</item>
+		<item>
 		<title>Highlander&#160;: oups, le reboot avec Henry Cavill s&#8217;est pris un coup d&#8217;épée</title>
 		<link>https://www.journaldugeek.com/2026/12/09/highlander-oups-le-reboot-avec-henry-cavill-sest-pris-un-coup-depee/</link>
 					<comments>https://www.journaldugeek.com/2026/12/09/highlander-oups-le-reboot-avec-henry-cavill-sest-pris-un-coup-depee/#respond</comments>
@@ -716,27 +739,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Nebuleuse-de-la-Carene-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Nebuleuse-de-la-Carene-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Nebuleuse-de-la-Carene-1280x853.jpg" type="image/jpeg" length="1049481" />
-	</item>
-		<item>
-		<title>Le film Pokémon Wild Card montre une bande annonce étonnante</title>
-		<link>https://www.journaldugeek.com/2026/12/08/le-film-pokemon-wild-card-montre-une-bande-annonce-etonnante/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/le-film-pokemon-wild-card-montre-une-bande-annonce-etonnante/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 15:30:33 +0000</pubDate>
-				<category><![CDATA[Cinéma]]></category>
-		<category><![CDATA[Pokémon]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662443</guid>
-
-					<description><![CDATA[Les fans du jeu de cartes Pokémon auront bientôt droit à leur propre film, dès l'été 2027 au Japon.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/pokemon-wild-card-2-1280x853.jpg" type="image/jpeg" length="226167" />
 	</item>
 	</channel>
 </rss>
