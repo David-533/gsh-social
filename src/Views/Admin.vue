@@ -89,7 +89,13 @@ const missingSteps = item => {
     const steps = reportSteps(item);
     return [!steps.reporter && "prévenir la personne qui a signalé", !steps.target && "prévenir la personne signalée", !steps.decision && decide].filter(Boolean);
   }
-  return item.kind === "staff" && targetLookup.value === "found" && !decided.value.has(item.key) ? [decide] : [];
+  if (item.kind !== "staff") return [];
+  // Message au staff : répondre à la personne ; un bug attend aussi le message « c'est corrigé » ; une personne connue attend une décision.
+  return [
+    item.userId && !item.reply && `répondre à ${item.pseudo}`,
+    item.userId && item.reply && item.section === "Bug" && !item.followUp && `prévenir ${item.pseudo} que c’est corrigé`,
+    targetLookup.value === "found" && !decided.value.has(item.key) && decide,
+  ].filter(Boolean);
 };
 const missingNow = computed(() => (selected.value ? missingSteps(selected.value) : []));
 const joinSteps = list => (list.length > 1 ? `${list.slice(0, -1).join(", ")} et ${list[list.length - 1]}` : list[0]);
@@ -198,7 +204,8 @@ const openPost = async item => {
 const targetLookup = ref("none"); // none | loading | found | missing
 const target = ref(null);
 // « Marquer comme traité » est refusé (avec un message) tant qu'il reste une étape à faire sur un signalement.
-const canMarkDone = computed(() => selected.value?.status !== "done");
+// Le bouton n'apparaît que lorsque tout est fait : tant qu'il manque quelque chose, on affiche ce qu'il reste à faire.
+const canMarkDone = computed(() => selected.value?.status !== "done" && missingNow.value.length === 0);
 const sanction = ref(null);
 const history = ref([]);
 const modal = ref(null);
@@ -508,7 +515,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <button v-if="canMarkDone" type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
             <button v-if="target && retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
           </div>
-          <p v-if="warnOpen && missingNow.length" class="d-warn" role="alert">Pas encore : il reste à {{ joinSteps(missingNow) }}. Le cas reste « En cours ».</p>
+          <p v-if="selected.status !== 'done' && missingNow.length" class="d-warn">Pour pouvoir marquer ce cas comme traité, il reste à {{ joinSteps(missingNow) }}.</p>
         </section>
         <section v-else class="adm-detail adm-empty">Sélectionne un message dans la liste.</section>
       </div>
