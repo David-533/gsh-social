@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 15:00:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 15:19:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/sonic-4-une-premiere-bande-annonce-qui-promet-des-tas-de-voyages-dans-le-temps-3050873393.html]]></guid>
+                                            <title><![CDATA[Game and watch - Sonic 4 : une première bande-annonce qui promet des tas de voyages dans le temps]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/sonic-4-une-premiere-bande-annonce-qui-promet-des-tas-de-voyages-dans-le-temps-3050873393.html</link>
+                    <pubDate>Wed, 09 Dec 2026 15:19:00 +0100</pubDate>
+                    <description><![CDATA[En trois films, Sonic a réussi à rapporter plus d'un milliard de dollars au box-office. Rien de surprenant donc à voir Paramount remettre le couvert avec SEGA pour un quatrième volet, qui arrivera dès 2027 au cinéma.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873393/sonic-4-le-herisson-bleu-remet-les-gaz-dans-une-toute-premiere-bande-annonce-68289c55__930_300__0-303-2192-1009.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873393/sonic-4-le-herisson-bleu-remet-les-gaz-dans-une-toute-premiere-bande-annonce-68289c55__800_800__0-0-2192-2193.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/stranger-than-heaven-14-minutes-de-video-pour-comprendre-l-histoire-du-jeu-et-une-grosse-annonce-le-17-decembre-3050873388.html]]></guid>
                                             <title><![CDATA[Stranger Than Heaven : 14 minutes de vidéo pour comprendre l'histoire du jeu et une grosse annonce le 17 décembre]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -582,17 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873281/skyblivion-le-remake-d-oblivion-dans-skyrim-se-profile-pour-2027-apres-15-ans-de-developpement-f7777caa__930_300__0-62-1920-682.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873281/skyblivion-le-remake-d-oblivion-dans-skyrim-se-profile-pour-2027-apres-15-ans-de-developpement-f7777caa__800_800__411-34-1321-943.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/le-menu-cache-de-gta-6-permet-de-jouer-avec-sam-houser-patron-de-rockstar-ou-meme-red-hulk-3050873270.html]]></guid>
-                                            <title><![CDATA[Le menu caché de GTA 6 permet de jouer avec Sam Houser, patron de Rockstar, ou même Red Hulk]]></title>
-                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/le-menu-cache-de-gta-6-permet-de-jouer-avec-sam-houser-patron-de-rockstar-ou-meme-red-hulk-3050873270.html</link>
-                    <pubDate>Sat, 05 Dec 2026 11:05:00 +0100</pubDate>
-                    <description><![CDATA[Dire que GTA 6 est un jeu à easter-eggs ne serait qu'un doux euphémisme : le titre de Rockstar est la matière première idéale pour internet et ses réseaux sociaux, se voulant plein à craquer de secrets, de clins d'œil et de trucs farfelus à découvrir. Puis, en fouillant bien - probablement en trichant, d'ailleurs - des petits malins sont tombés sur le menu de développeurs. Celui-ci permet les plus grandes fantaisies possibles.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873270/le-menu-cache-de-gta-6-permet-de-jouer-avec-sam-houser-patron-de-rockstar-ou-meme-red-hulk-e53a84b6__930_300__0-125-1886-732.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873270/le-menu-cache-de-gta-6-permet-de-jouer-avec-sam-houser-patron-de-rockstar-ou-meme-red-hulk-e53a84b6__800_800__395-0-1406-1011.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
