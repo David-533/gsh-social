@@ -11,6 +11,8 @@ import Settings from '../Views/Settings.vue';
 import StaffInbox from '../Views/StaffInbox.vue';
 import ModifierProfil from '../Views/ModifierProfil.vue';
 import Privacy from '../Views/Privacy.vue';
+import Legal from '../Views/Legal.vue';
+import Terms from '../Views/Terms.vue';
 import NewsPreview from '../Views/NewsPreview.vue';
 import VerifyPreview from '../Views/VerifyPreview.vue';
 import ContactPreview from '../Views/ContactPreview.vue';
@@ -35,6 +37,8 @@ const routes = [
   { path: '/login', name: 'loginPage', component: Login },   // Route explicite pour la connexion
   { path: '/inscription', name: 'Inscription', component: Inscription }, // Page d'inscription
   { path: '/confidentialite', name: 'Privacy', component: Privacy },
+  { path: '/mentions-legales', name: 'Legal', component: Legal },
+  { path: '/conditions', name: 'Terms', component: Terms },
   { path: '/home', name: 'Home', component: Home, meta: { social: true } },
   { path: '/communaute', name: 'Communaute', component: Communaute, meta: { social: true } },
   { path: '/profil', name: 'Profil', component: Profil, meta: { social: true } },

@@ -393,7 +393,7 @@ onMounted(async () => {
 
           <label v-if="isRegister" class="age-row">
             <input v-model="ageAccepted" type="checkbox" name="age" />
-            <span>J’ai 15 ans ou plus et j’accepte la <RouterLink to="/confidentialite" target="_blank">politique de confidentialité</RouterLink>.</span>
+            <span>J’ai 15 ans ou plus et j’accepte les <RouterLink to="/conditions" target="_blank">conditions d’utilisation</RouterLink> et la <RouterLink to="/confidentialite" target="_blank">politique de confidentialité</RouterLink>.</span>
           </label>
 
           <div v-if="resetSentTo" class="form-message form-message--success form-message--notice reset-notice" role="status">
@@ -428,7 +428,7 @@ onMounted(async () => {
             {{ isRegister ? "Se connecter" : "Créer un compte" }}
           </RouterLink>
         </p>
-        <p class="legal-note">En continuant, tu confirmes avoir 15 ans ou plus et tu acceptes de garder les échanges respectueux. <RouterLink to="/confidentialite">Confidentialité</RouterLink></p>
+        <p class="legal-note">En continuant, tu confirmes avoir 15 ans ou plus et tu acceptes de garder les échanges respectueux. <RouterLink to="/confidentialite">Confidentialité</RouterLink> · <RouterLink to="/conditions">Conditions</RouterLink> · <RouterLink to="/mentions-legales">Mentions légales</RouterLink></p>
       </div>
     </section>
   </main>

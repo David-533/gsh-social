@@ -164,6 +164,14 @@ async function logout() {
         <RouterLink class="action-link" to="/confidentialite">Lire</RouterLink>
       </div>
       <div class="setting-row">
+        <div class="setting-copy"><strong>Conditions d’utilisation</strong><p>Les règles de l’application et ce que peut faire le staff.</p></div>
+        <RouterLink class="action-link" to="/conditions">Lire</RouterLink>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy"><strong>Mentions légales</strong><p>Qui édite l’application et qui l’héberge.</p></div>
+        <RouterLink class="action-link" to="/mentions-legales">Lire</RouterLink>
+      </div>
+      <div class="setting-row">
         <div class="setting-copy"><strong>Télécharger mes données</strong><p>Un résumé lisible de ton compte, à enregistrer en PDF. Le fichier complet (JSON) y est aussi disponible.</p></div>
         <RouterLink class="action-link" to="/mes-donnees">Ouvrir</RouterLink>
       </div>
