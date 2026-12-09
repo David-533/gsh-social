@@ -14,7 +14,7 @@ const CATEGORIES = [
   { id: "bug", label: "Bug", hint: "Quelque chose ne marche pas" },
   { id: "question", label: "Question", hint: "Besoin d’aide" },
   { id: "report", label: "Un souci avec quelqu’un", hint: "Message privé, groupe, comportement" },
-  { id: "other", label: "Autre", hint: "Une idée, un message" },
+  { id: "other", label: "Autre", hint: "Idées d’amélioration, un avis, autre chose" },
 ];
 
 const category = ref("question");
