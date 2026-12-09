@@ -120,9 +120,10 @@ const reply = async () => {
     const isBug = item.section === "Bug";
     // Un « souci avec quelqu'un » dont la personne est connue reste « En cours » tant qu'aucune décision n'a été prise sur elle.
     const needsDecision = item.section === "Signalements" && targetLookup.value === "found" && !decided.value.has(item.key);
-    await sendReply(item.id, text, item.userId, auth.currentUser?.uid, isBug || needsDecision ? "progress" : "done");
+    const keepOpen = isBug || item.section === "Signalements";
+    await sendReply(item.id, text, item.userId, auth.currentUser?.uid, keepOpen ? "progress" : "done");
     replyText.value = "";
-    flash(isBug ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu'à la correction` : needsDecision ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » tant que tu n'as pas décidé` : `Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
+    flash(isBug ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu'à la correction` : needsDecision ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » tant que tu n'as pas décidé` : item.section === "Signalements" ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours », clique sur « Marquer comme traité » quand tu as fini` : `Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
   } catch { fail(); } finally { sending.value = false; }
 };
 
@@ -173,9 +174,9 @@ const sendMessage = async recipient => {
       const steps = reportSteps(item);
       steps[recipient.slot] = true;
       complete = stepsComplete(steps);
-      await markReportNotified(item.id, recipient.slot, complete ? "done" : "progress");
+      await markReportNotified(item.id, recipient.slot, "progress");
     }
-    flash(item.kind !== "report" ? "Message envoyé" : complete ? "Message envoyé : tout est fait, le cas est dans « Traité »" : "Message envoyé : le cas reste « En cours » tant que tout n’est pas fait");
+    flash(item.kind !== "report" ? "Message envoyé" : complete ? "Message envoyé : tout est fait, clique sur « Marquer comme traité »" : "Message envoyé : le cas reste « En cours » tant que tout n’est pas fait");
   } catch { fail(); } finally { sendingTo.value = ""; }
 };
 
@@ -261,10 +262,11 @@ const confirmSanction = async () => {
   busyModal.value = true;
   try {
     await applySanction({ uid: target.value.uid, kind: modal.value, duration: duration.value, reason: reason.value, itemKey: item.key, adminId: auth.currentUser?.uid });
-    const complete = item.kind === "report" ? stepsComplete(reportSteps(item, true)) : item.kind === "staff" ? Boolean(item.reply) : true;
+    const complete = item.section === "Signalements" ? false : item.kind === "staff" ? Boolean(item.reply) : true;
+    const allDone = item.kind === "report" ? stepsComplete(reportSteps(item, true)) : item.kind === "staff" ? Boolean(item.reply) : true;
     try { await setItemStatus(item.kind, item.id, complete ? "done" : "progress"); } catch { /* le statut peut rester inchangé */ }
     const label = modal.value === "suspend" ? `Suspendu ${duration.value}` : modal.value === "ban" ? "Banni définitivement" : modal.value === "warn" ? "Avertissement envoyé" : "Classé sans suite";
-    flash(complete ? `${label} : le cas est dans « Traité »` : item.kind === "staff" ? `${label}. Le cas reste « En cours » : il reste à répondre à ${item.pseudo}` : `${label}. Le cas reste « En cours » : il reste à prévenir les personnes`);
+    flash(complete ? `${label} : le cas est dans « Traité »` : allDone ? `${label}. Tout est fait : clique sur « Marquer comme traité »` : item.kind === "staff" ? `${label}. Le cas reste « En cours » : il reste à répondre à ${item.pseudo}` : `${label}. Le cas reste « En cours » : il reste à prévenir les personnes`);
     modal.value = null;
     loadHistory();
   } catch { fail(); } finally { busyModal.value = false; }
