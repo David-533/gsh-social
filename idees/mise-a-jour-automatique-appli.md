@@ -1,6 +1,6 @@
 # Mise à jour automatique de l'appli installée
 
-**Statut :** 🔧 en place, à tester
+**Statut :** ✅ fait, testé sur téléphone et sur ordinateur
 
 ## Comment ça marche
 - Le site publie `version.json` (le numéro du dernier envoi sur GitHub). L'appli le compare au sien à l'ouverture, au retour dans l'appli et toutes les 15 minutes.

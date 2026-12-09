@@ -20,6 +20,6 @@ Statut : 💡 idée · 🔧 en cours · ✅ fait
 | 13 | [Notifications sur le téléphone](notifications-telephone.md) | Fonctionnalité | Prévenir même appli fermée (réponse du staff d'abord). Gratuit avec Firebase Cloud Messaging, demande un petit serveur | 💡 |
 | 15 | [Blocage de membres](bloquer-des-membres.md) | Fonctionnalité | Bloquer depuis le profil, débloquer dans Paramètres | ✅ |
 | 14 | [Journal des nouveautés](journal-des-nouveautes.md) | Fonctionnalité | Une fois une maintenance ou une mise à jour terminée, la raconter simplement aux membres. Calme, sans points ni compteurs | 💡 |
-| 16 | [Mise à jour automatique de l'appli installée](mise-a-jour-automatique-appli.md) | Amélioration | L'appli prévient quand une nouvelle version est en ligne | 🔧 |
+| 16 | [Mise à jour automatique de l'appli installée](mise-a-jour-automatique-appli.md) | Amélioration | L'appli prévient quand une nouvelle version est en ligne | ✅ |
 
 Les points 1 et 2 sont des corrections de l'existant. À partir du 3, ce sont des nouveautés.
