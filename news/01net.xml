@@ -27,6 +27,31 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Plus besoin de console pour jouer à GTA 6, votre télé Samsung suffit peut-être déjà</title>
+		<link>https://www.01net.com/actualites/plus-besoin-de-console-pour-jouer-a-gta-6-votre-tele-samsung-suffit-peut-etre-deja.html</link>
+					<comments>https://www.01net.com/actualites/plus-besoin-de-console-pour-jouer-a-gta-6-votre-tele-samsung-suffit-peut-etre-deja.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 10:47:45 +0000</pubDate>
+				<category><![CDATA[Gaming]]></category>
+		<category><![CDATA[GTA 6]]></category>
+		<category><![CDATA[GTA VI]]></category>
+		<category><![CDATA[rockstar games]]></category>
+		<category><![CDATA[xbox]]></category>
+		<category><![CDATA[Xbox Cloud Gaming]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387577</guid>
+
+					<description><![CDATA[Depuis le 8 décembre, Grand Theft Auto VI peut être lancé depuis l'application Xbox des téléviseurs Samsung compatibles, grâce au cloud gaming de Microsoft. Une manette et une bonne connexion suffisent, mais le temps de jeu reste compté.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/gta-6-tv-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/gta-6-tv-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/gta-6-tv-1344x896.jpg" type="image/jpeg" length="268425" />
+	</item>
+		<item>
 		<title>Galaxy Z Fold 9&#160;: Samsung ferait l&#8217;impasse sur la mise à jour la plus attendue des utilisateurs</title>
 		<link>https://www.01net.com/actualites/galaxy-z-fold-9-samsung-ferait-limpasse-sur-mise-a-jour-plus-attendue-des-utilisateurs.html</link>
 					<comments>https://www.01net.com/actualites/galaxy-z-fold-9-samsung-ferait-limpasse-sur-mise-a-jour-plus-attendue-des-utilisateurs.html#respond</comments>
@@ -667,23 +692,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/06/charger-anker-140w-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/charger-anker-140w-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/06/charger-anker-140w-1344x896.jpg" type="image/jpeg" length="174495" />
-	</item>
-		<item>
-		<title>01net Awards&#160;: Avast remporte le prix des lecteurs dans les catégories Meilleur Antivirus et VPN gratuit</title>
-		<link>https://www.01net.com/bons-plans/01net-awards-avast-remporte-les-prix-des-lecteurs-meilleur-antivirus-et-vpn-gratuit.html</link>
-		
-		<dc:creator><![CDATA[En partenariat avec Avast]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 10:32:27 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1386661</guid>
-
-					<description><![CDATA[Cette année encore, les 01net Awards récompensent les produits et services plébiscités par vous, nos lecteurs.]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-meilleur-antivirus-AVAST-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-meilleur-antivirus-AVAST-1344x896.jpeg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-meilleur-antivirus-AVAST-1344x896.jpeg" type="image/jpeg" length="570100" />
 	</item>
 	</channel>
 </rss>
