@@ -147,10 +147,12 @@ watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.
   const item = selected.value;
   drafts.extra = "";
   showExtra.value = "";
-  drafts.reporter = item?.kind === "report" ? reporterTemplate(item) : "";
-  drafts.target = item?.kind === "report" ? targetTemplate(item) : "";
+  // Les zones restent vides : le modèle s'affiche seulement en exemple (gris) et disparaît dès qu'on écrit.
+  drafts.reporter = "";
+  drafts.target = "";
 }, { immediate: true });
 
+const draftExample = slot => (selected.value?.kind !== "report" ? "" : slot === "reporter" ? reporterTemplate(selected.value) : slot === "target" ? targetTemplate(selected.value) : "");
 const recipients = computed(() => {
   const item = selected.value;
   if (!item) return [];
@@ -480,7 +482,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <p v-if="recipient.done" class="r-done r-done--line">✓ {{ recipient.doneLabel }}</p>
               <template v-else>
                 <label class="m-field">{{ recipient.label }}
-                  <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000"></textarea>
+                  <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000" :placeholder="draftExample(recipient.slot)"></textarea>
                 </label>
                 <div class="r-actions">
                   <button type="button" class="primary" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : "Envoyer" }}</button>
@@ -703,4 +705,76 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
   .adm-filters { justify-content: space-between; }
   .adm-filters button { flex: 1 1 auto; padding: 8px 6px; }
 }
+</style>
+
+<style>
+/* Mode sombre de l'espace admin (le style de base est clair). */
+html[data-theme="dark"] .adm { color:#e7eee8; background:#121916 }
+html[data-theme="dark"] .adm-side { background:#16241f }
+html[data-theme="dark"] .adm h1,
+html[data-theme="dark"] .adm .d-head h2,
+html[data-theme="dark"] .adm .d-section,
+html[data-theme="dark"] .adm .adm-main header h1 { color:#e7eee8 }
+html[data-theme="dark"] .adm .adm-filters { border-color:#34423a; background:#1b2420 }
+html[data-theme="dark"] .adm .adm-filters button { color:#a4b0a7 }
+html[data-theme="dark"] .adm .adm-filters button.on { color:#19382f; background:#c9ef74 }
+html[data-theme="dark"] .adm .adm-error { color:#f3b7ab; background:#4a2824 }
+html[data-theme="dark"] .adm .adm-list button { border-color:#34423a; color:#e7eee8; background:#1b2420 }
+html[data-theme="dark"] .adm .adm-list button:hover { border-color:#587a63 }
+html[data-theme="dark"] .adm .adm-list button.on { border-color:#7fae5a; box-shadow:0 0 0 3px rgba(127,174,90,.22) }
+html[data-theme="dark"] .adm .row2,
+html[data-theme="dark"] .adm .d-head p,
+html[data-theme="dark"] .adm .d-meta,
+html[data-theme="dark"] .adm .m-note,
+html[data-theme="dark"] .adm .adm-empty,
+html[data-theme="dark"] .adm .t-head small,
+html[data-theme="dark"] .adm .t-history h3 { color:#a4b0a7 }
+html[data-theme="dark"] .adm .row2 i,
+html[data-theme="dark"] .adm .d-meta i,
+html[data-theme="dark"] .adm .r-more,
+html[data-theme="dark"] .adm .r-mail { color:#a9d98a }
+html[data-theme="dark"] .adm .row3,
+html[data-theme="dark"] .adm .t-history ul { color:#c5d2c8 }
+html[data-theme="dark"] .adm .chip.new,
+html[data-theme="dark"] .adm .reply-tag,
+html[data-theme="dark"] .adm .chip.banned { color:#f3b0a2; background:#4a2824 }
+html[data-theme="dark"] .adm .chip.progress { color:#f0d58a; background:#4a3d17 }
+html[data-theme="dark"] .adm .chip.done { color:#a8e0c4; background:#1f3f31 }
+html[data-theme="dark"] .adm .adm-detail { border-color:#34423a; background:#1b2420 }
+html[data-theme="dark"] .adm .d-text { color:#e7eee8; background:#222d27 }
+html[data-theme="dark"] .adm .d-shots button { border-color:#34423a; background:#222d27 }
+html[data-theme="dark"] .adm .d-block,
+html[data-theme="dark"] .adm .d-reply,
+html[data-theme="dark"] .adm .d-target { border-color:#34423a; background:#202a25 }
+html[data-theme="dark"] .adm .d-sub,
+html[data-theme="dark"] .adm .t-actions { border-color:#2f3d35 }
+html[data-theme="dark"] .adm .h-list li { border-color:#2f3d35 }
+html[data-theme="dark"] .adm .h-date,
+html[data-theme="dark"] .adm .h-what em,
+html[data-theme="dark"] .adm .t-history li span { color:#8fa096 }
+html[data-theme="dark"] .adm .r-bubble { background:#28381f }
+html[data-theme="dark"] .adm .r-bubble.r-bubble--member { background:#1f323a }
+html[data-theme="dark"] .adm .r-bubble small { color:#a9c98f }
+html[data-theme="dark"] .adm .r-bubble p { color:#e7eee8 }
+html[data-theme="dark"] .adm .m-field { color:#b6c3b9 }
+html[data-theme="dark"] .adm .m-field textarea,
+html[data-theme="dark"] .adm-backdrop .m-field textarea,
+html[data-theme="dark"] .adm-backdrop textarea { border-color:#34423a; color:#e7eee8; background:#222d27 }
+html[data-theme="dark"] .adm .r-done { color:#a8e0c4 }
+html[data-theme="dark"] .adm .d-warn,
+html[data-theme="dark"] .adm .t-seen--many { color:#ff9c8b }
+html[data-theme="dark"] .adm .t-seen--some { color:#e8c56a }
+html[data-theme="dark"] .adm .ghost,
+html[data-theme="dark"] .adm-backdrop .ghost { color:#e1ece3; background:#2f4237 }
+html[data-theme="dark"] .adm .primary,
+html[data-theme="dark"] .adm-backdrop .primary { color:#19382f; background:#c9ef74 }
+html[data-theme="dark"] .adm .warn { color:#f0d58a; background:#4a3d17 }
+html[data-theme="dark"] .adm .danger-btn { color:#f3b0a2; background:#4a2824 }
+html[data-theme="dark"] .adm .adm-case-back { color:#e7eee8; background:#26332b }
+html[data-theme="dark"] .adm-backdrop .adm-modal { color:#e7eee8; background:#1b2420 }
+html[data-theme="dark"] .adm-backdrop .adm-modal h2 { color:#e7eee8 }
+html[data-theme="dark"] .adm-backdrop .adm-modal header button { color:#a4b0a7 }
+html[data-theme="dark"] .adm-backdrop .m-alert { color:#f3b7ab; background:#4a2824 }
+html[data-theme="dark"] .adm-backdrop .m-durations button { border-color:#34423a; color:#c5d2c8; background:#222d27 }
+html[data-theme="dark"] .adm-backdrop .m-durations button.on { border-color:#7fae5a; color:#e7eee8; background:#25331f }
 </style>
