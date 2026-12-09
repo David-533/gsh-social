@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 17:05:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 18:08:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/le-nouveau-playstation-portal-integre-128-go-d-espace-de-stockage-et-on-ne-sait-toujours-pas-pourquoi-3050873392.html]]></guid>
+                                            <title><![CDATA[Le nouveau PlayStation Portal intègre 128 Go d'espace de stockage et on ne sait toujours pas pourquoi]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/le-nouveau-playstation-portal-integre-128-go-d-espace-de-stockage-et-on-ne-sait-toujours-pas-pourquoi-3050873392.html</link>
+                    <pubDate>Wed, 09 Dec 2026 18:08:00 +0100</pubDate>
+                    <description><![CDATA[Le mystère autour du nouveau modèle de PlayStation Portal, qui débarque ce jeudi 10 décembre au Japon et en Corée du Sud, s'épaissit. Le test de l'appareil réalisé par Famitsu confirme en effet la présence d'un espace de stockage de 128 Go, destiné à de futures fonctionnalités dont on ne sait toujours rien.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873392/le-nouveau-playstation-portal-integre-128-go-d-espace-de-stockage-et-on-ne-sait-toujours-pas-pourquoi-af90d3d1__930_300__0-620-3600-1771.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873392/le-nouveau-playstation-portal-integre-128-go-d-espace-de-stockage-et-on-ne-sait-toujours-pas-pourquoi-af90d3d1__800_800__592-151-2829-2386.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/apres-avoir-bazarde-tous-ses-studios-occidentaux-square-enix-reveille-son-label-collective-pour-voir-au-dela-du-japon-3050873390.html]]></guid>
                                             <title><![CDATA[Après avoir bazardé tous ses studios occidentaux, Square Enix réveille son label Collective pour « voir au-delà du Japon »]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -583,17 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873308/delirant-defoulant-et-decomplexe-die-hard-trilogy-est-un-heureux-accident-de-la-playstation-f6f02e35__930_300__0-1139-2880-2072.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873308/delirant-defoulant-et-decomplexe-die-hard-trilogy-est-un-heureux-accident-de-la-playstation-f6f02e35__800_800__356-0-2516-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/cyberpunk-2077-en-plus-de-keanu-reeves-un-mod-rajoute-capri-d-edgerunners-2-dans-la-tete-de-v-3050873298.html]]></guid>
-                                            <title><![CDATA[Cyberpunk 2077 : en plus de Keanu Reeves, un mod rajoute Capri d'Edgerunners 2 dans la tête de V]]></title>
-                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/cyberpunk-2077-en-plus-de-keanu-reeves-un-mod-rajoute-capri-d-edgerunners-2-dans-la-tete-de-v-3050873298.html</link>
-                    <pubDate>Sat, 05 Dec 2026 17:48:00 +0100</pubDate>
-                    <description><![CDATA[Nos moddeurs ont du talent et notre héros du jour se prénomme Ethan7648 : il vient de proposer un mod pour la version PC de Cyberpunk 2077, rajoutant Capri dans l'esprit du protagoniste. La chose est particulièrement bien faite et mérite clairement le coup d'œil.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873298/cyberpunk-2077-en-plus-de-keanu-reeves-un-mod-rajoute-capri-d-edgerunners-2-dans-la-tete-de-v-91b40788__930_300__0-257-2560-1083.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873298/cyberpunk-2077-en-plus-de-keanu-reeves-un-mod-rajoute-capri-d-edgerunners-2-dans-la-tete-de-v-91b40788__800_800__644-0-2085-1440.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

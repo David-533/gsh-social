@@ -27,6 +27,28 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Anthropic interdit désormais à Claude de casser le chiffrement d&#8217;Internet</title>
+		<link>https://www.01net.com/actualites/anthropic-interdit-desormais-a-claude-de-casser-le-chiffrement-dinternet.html</link>
+					<comments>https://www.01net.com/actualites/anthropic-interdit-desormais-a-claude-de-casser-le-chiffrement-dinternet.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 17:06:16 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[chiffrement]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387658</guid>
+
+					<description><![CDATA[Trois jours après avoir reconnu, avec OpenAI, des faiblesses dans la cryptographie qui protège Internet, Anthropic verrouille Claude. La nouvelle interdiction ne prévoit aucune exception, pas même pour les spécialistes que l'entreprise a elle-même triés.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128020-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128020-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128020-1344x896.jpg" type="image/jpeg" length="97279" />
+	</item>
+		<item>
 		<title>Honor Pad X9a&#160;: cette tablette familiale à moins de 135€ fait carton plein (-47%)</title>
 		<link>https://www.01net.com/bons-plans/honor-pad-x9a-cette-tablette-familiale-a-moins-de-135e-fait-carton-plein-47.html</link>
 		
@@ -670,27 +692,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2025/12/test-MSI-GeForce-RTX5070Ti-Ventus-3X-OC-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2025/12/test-MSI-GeForce-RTX5070Ti-Ventus-3X-OC-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2025/12/test-MSI-GeForce-RTX5070Ti-Ventus-3X-OC-1344x896.jpg" type="image/jpeg" length="238154" />
-	</item>
-		<item>
-		<title>«&#160;Plus confortablement sûre&#160;» : le cofondateur d&#8217;Ethereum s&#8217;inquiète pour sa crypto à cause de l&#8217;IA</title>
-		<link>https://www.01net.com/actualites/plus-confortablement-sure-le-cofondateur-dethereum-sinquiete-pour-sa-crypto-a-cause-de-lia.html</link>
-					<comments>https://www.01net.com/actualites/plus-confortablement-sure-le-cofondateur-dethereum-sinquiete-pour-sa-crypto-a-cause-de-lia.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 15:00:50 +0000</pubDate>
-				<category><![CDATA[Crypto-monnaies]]></category>
-		<category><![CDATA[ethereum]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387449</guid>
-
-					<description><![CDATA[Les signatures qui sécurisent Ethereum ne sont « plus confortablement sûres », écrit Vitalik Buterin. Derrière l'aveu, des faiblesses découvertes en testant les modèles encore non publiés d'Anthropic et d'OpenAI, et un plan prévu pour 2029 qui ne tient plus.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128017-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128017-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128017-1344x896.jpg" type="image/jpeg" length="98181" />
 	</item>
 	</channel>
 </rss>
