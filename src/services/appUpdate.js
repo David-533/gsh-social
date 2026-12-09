@@ -34,6 +34,8 @@ export function watchForUpdate() {
   check();
   timer = setInterval(check, CHECK_EVERY);
   document.addEventListener("visibilitychange", onVisible);
+  // Sur ordinateur, revenir sur la fenêtre ne change pas toujours la visibilité de l’onglet.
+  window.addEventListener("focus", check);
 }
 
 export async function applyUpdate() {
