@@ -22,6 +22,8 @@
         </button>
         <RouterLink v-if="!isOwnProfile" class="edit-profile-action" :to="{ path: '/messages', query: { to: displayedAccountId } }">Message</RouterLink>
         <button v-if="!isOwnProfile" class="report-profile" type="button" @click="reportProfile">Signaler</button>
+        <button v-if="!isOwnProfile && isBlockedMember" class="report-profile" type="button" :disabled="blockBusy" @click="unblockProfile">Débloquer</button>
+        <button v-else-if="!isOwnProfile" class="report-profile report-profile--block" type="button" @click="blockOpen = true">Bloquer</button>
       </section>
     </header>
 
@@ -33,7 +35,13 @@
 
       <input v-if="isOwnProfile" ref="fileInput" class="media-input" type="file" accept="image/*,video/*" @change="handleMediaUpload" />
       <p v-if="mediaError" class="media-error" role="alert">{{ mediaError }}</p>
-      <div v-if="mediaLoading" class="profile-empty"><p>Chargement des publications…</p></div>
+      <div v-if="isBlockedMember" class="profile-empty">
+        <span class="empty-mark" aria-hidden="true">▧</span>
+        <h3>Membre bloqué</h3>
+        <p>Tu ne vois plus ses publications.</p>
+        <button class="add-media-action" type="button" :disabled="blockBusy" @click="unblockProfile">Débloquer</button>
+      </div>
+      <div v-else-if="mediaLoading" class="profile-empty"><p>Chargement des publications…</p></div>
 
       <div v-else-if="!mediaItems.length" class="profile-empty">
         <span class="empty-mark" aria-hidden="true">▧</span>
@@ -67,8 +75,8 @@
             <div><strong>{{ selectedMedia.authorName || profile.pseudo }}</strong><span>{{ formatMediaDate(selectedMedia.createdAt) }}</span></div>
           </header>
           <div class="viewer-comments">
-            <p v-if="!selectedMedia.comments?.length" class="no-comments">Pas encore de commentaire. Lance la conversation.</p>
-            <article v-for="comment in selectedMedia.comments || []" :key="comment.id" class="viewer-comment">
+            <p v-if="!visibleComments.length" class="no-comments">Pas encore de commentaire. Lance la conversation.</p>
+            <article v-for="comment in visibleComments" :key="comment.id" class="viewer-comment">
               <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" />
               <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
             </article>
@@ -89,6 +97,7 @@
       </div>
     </div>
     <ReportDialog :target="reportTarget" @close="reportTarget = null" />
+    <BlockDialog v-if="blockOpen" :pseudo="profile.pseudo" :busy="blockBusy" @cancel="blockOpen = false" @confirm="blockProfile" />
   </main>
 </template>
 
@@ -99,6 +108,8 @@ import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { canViewProfilePosts } from "../utils/profileVisibility";
 import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
 import ReportDialog from "../components/ReportDialog.vue";
+import BlockDialog from "../components/BlockDialog.vue";
+import { blockMember, blockedIds, unblockMember } from "../services/blockedMembers";
 import {
   addPostComment,
   createPost,
@@ -140,6 +151,28 @@ const reportMedia = media => {
 };
 const displayedAccountId = computed(() => String(route.params.memberId || currentUid));
 const isOwnProfile = computed(() => displayedAccountId.value === currentUid);
+
+// Blocage : on masque les publications de la personne, elle n'est pas prévenue.
+const isBlockedMember = computed(() => !isOwnProfile.value && blockedIds.value.includes(displayedAccountId.value));
+const visibleComments = computed(() => (selectedMedia.value?.comments || []).filter(comment => !blockedIds.value.includes(comment.authorId)));
+const blockOpen = ref(false);
+const blockBusy = ref(false);
+async function changeBlock(blocked) {
+  if (blockBusy.value) return;
+  blockBusy.value = true;
+  try {
+    await (blocked ? blockMember : unblockMember)(currentUid, displayedAccountId.value);
+    if (blocked) selectedMedia.value = null;
+    blockOpen.value = false;
+  } catch (error) {
+    handleCloudError(error);
+    blockOpen.value = false;
+  } finally {
+    blockBusy.value = false;
+  }
+}
+const blockProfile = () => changeBlock(true);
+const unblockProfile = () => changeBlock(false);
 
 let profileUnsubscribe;
 let postsUnsubscribe;
@@ -393,6 +426,7 @@ const removeMedia = async item => {
 <style scoped>
 .report-profile { min-height: 36px; padding: 0 8px; border: 0; color: #849087; background: none; font-size: 11px; text-decoration: underline; cursor: pointer; }
 .report-profile:hover { color: #a64e43; }
+.report-profile--block { color: #a64e43; }
 .profile-page { --profile-text: #111; }
 .profile-cover { overflow: hidden; border: 1px solid #e3e9e1; border-radius: 7px; background: #fff; }
 .cover-art { display: flex; height: 118px; align-items: flex-start; justify-content: flex-end; padding: 18px; color: rgba(255,255,255,.82); background-color: #315d49; background-image: linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,.06) 50%, transparent 50.5%), linear-gradient(45deg, transparent 49.5%, rgba(255,255,255,.05) 50%, transparent 50.5%); background-size: 30px 30px; }

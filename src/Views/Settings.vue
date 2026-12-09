@@ -139,6 +139,13 @@ async function logout() {
           <span aria-hidden="true"></span>
         </label>
       </div>
+      <div class="setting-row">
+        <div class="setting-copy">
+          <strong>Membres bloqués</strong>
+          <p>Un membre bloqué ne peut plus t’écrire et tu ne vois plus ses publications. Il n’est pas prévenu.</p>
+        </div>
+        <RouterLink class="action-link" to="/membres-bloques">Voir</RouterLink>
+      </div>
     </section>
 
     <section class="settings-section" aria-labelledby="appearance-heading">

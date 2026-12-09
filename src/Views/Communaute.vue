@@ -30,12 +30,12 @@
     <section class="community-feed" aria-label="Publications des membres">
       <div v-if="isLoading" class="empty-feed"><p>Chargement…</p></div>
       <p v-else-if="feedError" class="feed-error" role="alert">{{ feedError }}</p>
-      <div v-else-if="!posts.length" class="empty-feed">
+      <div v-else-if="!shownPosts.length" class="empty-feed">
         <h2>Aucune publication pour l’instant</h2>
         <p>Sois le premier à partager quelque chose avec la communauté.</p>
       </div>
 
-      <article v-for="post in posts" :key="post.id" :data-post="post.id" :ref="element => observePost(post, element)" class="post-card" :class="{ 'post-card--media': post.mediaUrl, 'post-card--mine': isMine(post), 'post-card--focus': focusedPostId === post.id }">
+      <article v-for="post in shownPosts" :key="post.id" :data-post="post.id" :ref="element => observePost(post, element)" class="post-card" :class="{ 'post-card--media': post.mediaUrl, 'post-card--mine': isMine(post), 'post-card--focus': focusedPostId === post.id }">
         <header class="post-header">
           <img :src="post.authorPhoto || defaultPhoto" :alt="`Photo de ${post.authorName}`" class="post-pic" />
           <div class="post-author">
@@ -66,7 +66,7 @@
           </button>
           <button class="comment-count" type="button" @click="openPost(post)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-            {{ post.comments?.length ? `${post.comments.length} commentaire${post.comments.length === 1 ? '' : 's'}` : 'Commenter' }}
+            {{ commentsOf(post).length ? `${commentsOf(post).length} commentaire${commentsOf(post).length === 1 ? '' : 's'}` : 'Commenter' }}
           </button>
         </div>
       </article>
@@ -89,8 +89,8 @@
           </header>
           <p v-if="openedPost.text" class="viewer-text">{{ openedPost.text }}</p>
           <div class="viewer-comments">
-            <p v-if="!openedPost.comments?.length" class="no-comments">Pas encore de commentaire. Lance la conversation.</p>
-            <article v-for="(comment, index) in openedPost.comments || []" :key="comment.id || index" class="viewer-comment">
+            <p v-if="!commentsOf(openedPost).length" class="no-comments">Pas encore de commentaire. Lance la conversation.</p>
+            <article v-for="(comment, index) in commentsOf(openedPost)" :key="comment.id || index" class="viewer-comment">
               <img :src="comment.authorPhoto || defaultPhoto" :alt="`Photo de ${comment.authorName}`" />
               <p><strong>{{ comment.authorName }}</strong> {{ comment.text }}</p>
             </article>
@@ -120,6 +120,7 @@ import ReportDialog from "../components/ReportDialog.vue";
 import { photoThumbnail } from "../services/cloudinary";
 import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
+import { blockedIds } from "../services/blockedMembers";
 import {
   addPostComment,
   createPost,
@@ -176,6 +177,10 @@ let postViewObserver = null;
 let noticeTimer = null;
 
 const isMine = post => post.authorId === myUid;
+
+// Membres bloqués : leurs publications et leurs commentaires disparaissent, sans rien afficher à la place.
+const shownPosts = computed(() => posts.value.filter(post => !blockedIds.value.includes(post.authorId)));
+const commentsOf = post => (post?.comments || []).filter(comment => !blockedIds.value.includes(comment.authorId));
 
 // Fond flou : la photo elle-même, agrandie et floutée, remplit les bandes autour d'une photo qui ne
 // couvre pas toute la zone. Pour les vidéos (et les anciennes photos stockées en data URL), le fond reste uni.

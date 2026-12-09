@@ -8,6 +8,7 @@ import SanctionBanner from "./SanctionBanner.vue";
 import NotificationBell from "./NotificationBell.vue";
 import GuideTour from "./GuideTour.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
+import { unwatchBlocked, watchBlocked } from "../services/blockedMembers";
 import { markAllNotificationsRead, markNotificationRead, subscribeNotifications } from "../services/notificationService";
 
 const route = useRoute();
@@ -45,6 +46,7 @@ const isActive = path => route.path === path || (path === "/profil" && route.pat
 
 onMounted(() => {
   if (!userStore.user?.uid) return;
+  watchBlocked(userStore.user.uid);
   stopMessageNotifications = subscribeMessageNotifications(userStore.user.uid, state => {
     messageNotificationCount.value = state.total;
   }, error => console.error("Message notifications error", error));
@@ -57,6 +59,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  unwatchBlocked();
   stopMessageNotifications?.();
   stopBell?.();
   clearTimeout(guideTimer);

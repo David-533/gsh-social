@@ -24,6 +24,7 @@ import NotificationsPreview from '../Views/NotificationsPreview.vue';
 import BellPreview from '../Views/BellPreview.vue';
 import GuidePreview from '../Views/GuidePreview.vue';
 import MyData from '../Views/MyData.vue';
+import BlockedMembers from '../Views/BlockedMembers.vue';
 import MobilePreview from '../Views/MobilePreview.vue';
 import { useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
@@ -51,6 +52,7 @@ const routes = [
   { path: '/staff', name: 'StaffInbox', component: StaffInbox, meta: { social: true } },
   { path: '/modifier-profil', name: 'ModifierProfil', component: ModifierProfil, meta: { social: true } },
   { path: '/mes-donnees', name: 'MesDonnees', component: MyData, meta: { social: true } },
+  { path: '/membres-bloques', name: 'MembresBloques', component: BlockedMembers, meta: { social: true } },
   { path: '/admin', name: 'Admin', component: () => import('../Views/Admin.vue'), meta: { admin: true } },
   ...(import.meta.env.DEV ? [{ path: '/apercu-actualites', name: 'NewsPreview', component: NewsPreview }, { path: '/apercu-mobile', name: 'MobilePreview', component: MobilePreview }, { path: '/apercu-confirmation', name: 'VerifyPreview', component: VerifyPreview }, { path: '/apercu-contact', name: 'ContactPreview', component: ContactPreview }, { path: '/apercu-admin', name: 'AdminPreview', component: AdminPreview }, { path: '/apercu-menu', name: 'MenuPreview', component: MenuPreview }, { path: '/apercu-donnees', name: 'DataExportPreview', component: DataExportPreview }, { path: '/apercu-notifications', name: 'NotificationsPreview', component: NotificationsPreview }, { path: '/apercu-cloche', name: 'BellPreview', component: BellPreview }, { path: '/apercu-guide', name: 'GuidePreview', component: GuidePreview }] : []),
   { path: '/:pathMatch(.*)*', redirect: '/' }               // Redirige vers la page de connexion si la route n'existe pas

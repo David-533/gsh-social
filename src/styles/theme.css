@@ -102,7 +102,6 @@ html[data-theme="dark"] .conversation-sidebar p,
 html[data-theme="dark"] .post-author time,
 html[data-theme="dark"] .comment-count { color: var(--dark-muted); }
 html[data-theme="dark"] .conversation-item:hover,
-html[data-theme="dark"] .search-member:hover { background: var(--dark-surface-raised); }
 html[data-theme="dark"] .chat-header a,
 html[data-theme="dark"] .conversation-item strong,
 html[data-theme="dark"] .post-author strong,
@@ -161,6 +160,7 @@ html[data-theme="dark"] .logout-action,
 html[data-theme="dark"] .edit-profile-action,
 html[data-theme="dark"] .profile-empty-action,
 html[data-theme="dark"] .visit-profile { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface-raised); }
+html[data-theme="dark"] .visit-profile:hover { border-color: var(--dark-accent, #c9ef74); color: #c9ef74; background: var(--dark-accent-soft); }
 html[data-theme="dark"] .following.add-media-action,
 html[data-theme="dark"] .add-media-action.following { border-color: var(--dark-border); color: var(--dark-text); background: var(--dark-surface-raised); }
 /* Au survol ou après un toucher, le bouton ne doit pas redevenir blanc (le texte clair devenait invisible). */
