@@ -17,6 +17,10 @@ const failedFeeds = ref(0);
 const activeTheme = ref("all");
 const visibleCount = ref(PAGE_SIZE);
 const sentinel = ref(null);
+const chips = ref(null);
+const canGoLeft = ref(false);
+const canGoRight = ref(false);
+let sweep = 0;
 let controller = null;
 let observer = null;
 
@@ -82,12 +86,41 @@ async function load() {
   loading.value = false;
 }
 
+// Flèches de la rangée de thèmes : un appui fait défiler toute la rangée, avec une animation.
+const updateArrows = () => {
+  const el = chips.value;
+  if (!el) return;
+  canGoLeft.value = el.scrollLeft > 4;
+  canGoRight.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+};
+
+const stopSweep = () => { cancelAnimationFrame(sweep); sweep = 0; };
+
+function sweepChips(direction) {
+  const el = chips.value;
+  if (!el) return;
+  stopSweep();
+  const from = el.scrollLeft;
+  const to = direction > 0 ? el.scrollWidth - el.clientWidth : 0;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.scrollLeft = to; return; }
+  const duration = Math.min(1600, Math.max(700, Math.abs(to - from) * 2));
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / duration);
+    el.scrollLeft = from + (to - from) * (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    sweep = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  sweep = requestAnimationFrame(step);
+}
+
 const showMore = () => { if (hasMore.value) visibleCount.value += PAGE_SIZE; };
 
 watch(activeTheme, () => { if (observer) visibleCount.value = PAGE_SIZE; });
 
 onMounted(() => {
   load();
+  updateArrows();
+  window.addEventListener("resize", updateArrows);
   if (!("IntersectionObserver" in window)) visibleCount.value = Infinity;
   else {
     observer = new IntersectionObserver(entries => {
@@ -102,6 +135,8 @@ watch(sentinel, (element, previous) => {
 });
 
 onUnmounted(() => {
+  stopSweep();
+  window.removeEventListener("resize", updateArrows);
   controller?.abort();
   observer?.disconnect();
 });
@@ -109,9 +144,13 @@ onUnmounted(() => {
 
 <template>
   <div class="news-stream">
-    <div class="theme-chips" role="group" aria-label="Filtrer par thème">
-      <button type="button" :aria-pressed="activeTheme === 'all'" @click="activeTheme = 'all'">Tout</button>
-      <button v-for="theme in themes" :key="theme.id" type="button" :aria-pressed="activeTheme === theme.id" @click="activeTheme = theme.id">{{ theme.label }}</button>
+    <div class="theme-bar">
+      <div ref="chips" class="theme-chips" role="group" aria-label="Filtrer par thème" @scroll.passive="updateArrows" @touchstart.passive="stopSweep" @wheel.passive="stopSweep">
+        <button type="button" :aria-pressed="activeTheme === 'all'" @click="activeTheme = 'all'">Tout</button>
+        <button v-for="theme in themes" :key="theme.id" type="button" :aria-pressed="activeTheme === theme.id" @click="activeTheme = theme.id">{{ theme.label }}</button>
+      </div>
+      <div class="chips-fade chips-fade--left" :class="{ show: canGoLeft }"><button type="button" tabindex="-1" aria-label="Voir les thèmes précédents" @click="sweepChips(-1)">‹</button></div>
+      <div class="chips-fade chips-fade--right" :class="{ show: canGoRight }"><button type="button" tabindex="-1" aria-label="Voir les thèmes suivants" @click="sweepChips(1)">›</button></div>
     </div>
 
     <div v-if="loading" class="news-skeletons" aria-hidden="true"><span v-for="n in 6" :key="n"></span></div>
@@ -140,11 +179,20 @@ onUnmounted(() => {
 
 <style scoped>
 .news-stream { min-width: 0; }
-.theme-chips { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; padding: 8px 0 10px; overflow-x: auto; background: var(--paper, #f5f7f3); scrollbar-width: none; }
+.theme-bar { position: sticky; top: 0; z-index: 2; background: var(--paper, #f5f7f3); }
+.theme-chips { display: flex; gap: 6px; padding: 8px 0 10px; overflow-x: auto; scrollbar-width: none; }
 .theme-chips::-webkit-scrollbar { display: none; }
 @media (min-width: 761px) {
-  .theme-chips { position: static; flex-wrap: wrap; overflow: visible; }
+  .theme-bar { position: static; }
+  .theme-chips { flex-wrap: wrap; overflow: visible; }
+  .chips-fade { display: none; }
 }
+.chips-fade { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; width: 46px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.chips-fade.show { opacity: 1; }
+.chips-fade--right { right: 0; justify-content: flex-end; background: linear-gradient(to left, var(--paper, #f5f7f3) 38%, rgba(245, 247, 243, 0)); }
+.chips-fade--left { left: 0; background: linear-gradient(to right, var(--paper, #f5f7f3) 38%, rgba(245, 247, 243, 0)); }
+.chips-fade button { width: 26px; height: 26px; padding: 0; border: 1px solid #dfe6dc; border-radius: 50%; color: #19382f; background: #fff; box-shadow: 0 1px 4px rgba(25, 56, 47, .15); font: 700 15px/1 'DM Sans', sans-serif; cursor: pointer; pointer-events: none; }
+.chips-fade.show button { pointer-events: auto; }
 .theme-chips button { flex: 0 0 auto; padding: 6px 11px; border: 1px solid #dfe6dc; border-radius: 999px; color: #53625b; background: #fff; font: 600 11px 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; }
 .theme-chips button[aria-pressed="true"] { border-color: #19382f; color: #c9ef74; background: #19382f; }
 .news-list { display: grid; }
