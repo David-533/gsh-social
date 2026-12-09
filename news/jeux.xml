@@ -14,6 +14,14 @@
         </image>
 
                                 <item>
+                <category>News jeu</category>
+                <title><![CDATA[Nous avons fait tourner GTA 6 en 60 images par seconde avec le DLSS 5 : notre méthode et nos vidéos]]></title>
+                <link>https://www.jeuxvideo.com/news/2119178/nous-avons-fait-tourner-gta-6-en-60-images-par-seconde-avec-le-dlss-5-notre-methode-et-nos-videos.htm</link>
+                <description><![CDATA[Bloqué à 30 images par seconde sur PS5 et Xbox Series depuis la sortie de GTA 6 le 19 novembre 2026, nous avons testé une méthode détournée pour goûter au 60 FPS grâce au DLSS 5 sur PC. Entre gain de fluidité bluffant et compromis techniques, voici notre comparatif complet.]]></description>
+                <pubDate>Wed, 09 Dec 2026 21:40:09 +0100</pubDate>
+                <guid isPermaLink="true">https://www.jeuxvideo.com/news/2119178/nous-avons-fait-tourner-gta-6-en-60-images-par-seconde-avec-le-dlss-5-notre-methode-et-nos-videos.htm</guid>
+                <dc:creator>Gui_tariste</dc:creator>                <enclosure url="https://image.jeuxvideo.com/medias-lg/179673/1796726147-838-card.jpeg" type="image/jpeg" />                            </item>
+                    <item>
                 <category>News astuce</category>
                 <title><![CDATA[Mission secondaire GTA 6 : Liste des quêtes annexes, comment les finir ?]]></title>
                 <link>https://www.jeuxvideo.com/news/2116183/mission-secondaire-gta-6-liste-des-quetes-annexes-comment-les-finir.htm</link>
@@ -172,14 +180,6 @@
                 <guid isPermaLink="true">https://www.jeuxvideo.com/news/2118875/les-avengers-du-jeu-video-se-reunissent-pour-creer-la-suite-d-un-fps-legendaire.htm</guid>
                 <dc:creator>Carnbee</dc:creator>                <enclosure url="https://image.jeuxvideo.com/medias-lg/179640/1796399445-637-card.jpg" type="image/jpeg" />                                    <author>Carnbee</author>
                     <author_url>https://www.jeuxvideo.com/auteur/6226611/</author_url>                            </item>
-                    <item>
-                <category>News jeu</category>
-                <title><![CDATA[Crabe glacé sucré DLC The Keepsake Sea : comment préparer cette recette 4 étoiles ?]]></title>
-                <link>https://www.jeuxvideo.com/news/2119304/crabe-glace-sucre-dlc-the-keepsake-sea-comment-preparer-cette-recette-4-etoiles.htm</link>
-                <description><![CDATA[Le Crabe glacé sucré est l'un des nouveaux plats disponibles avec l'extension The Keepsake Sea de Disney Dreamlight Valley. Si vous en avez besoin pour faire plaisir à vos villageois, mais que vous ne savez pas comment le préparer, voici la liste complète des ingrédients et où les trouver.]]></description>
-                <pubDate>Wed, 09 Dec 2026 07:00:12 +0100</pubDate>
-                <guid isPermaLink="true">https://www.jeuxvideo.com/news/2119304/crabe-glace-sucre-dlc-the-keepsake-sea-comment-preparer-cette-recette-4-etoiles.htm</guid>
-                <dc:creator>Raph_ael</dc:creator>                <enclosure url="https://image.jeuxvideo.com/medias-lg/179675/1796746847-6904-card.jpg" type="image/jpeg" />                            </item>
         
         </channel>
 </rss>
