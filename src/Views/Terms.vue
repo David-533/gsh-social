@@ -57,7 +57,8 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Responsabilité</h2>
-      <p>Chaque membre est responsable de ce qu’il publie. L’éditeur fait de son mieux pour que le service fonctionne, sans garantie de disponibilité permanente, et ne peut pas être tenu responsable d’une interruption ou d’une perte de données pendant la phase de test.</p>
+      <p>Chaque membre est responsable de ce qu’il publie. Quand le staff apprend qu’un contenu est illicite (par exemple grâce à un signalement), il le retire rapidement.</p>
+      <p><strong>Phase de test :</strong> l’application évolue encore. Elle peut changer, s’interrompre ou perdre des données (publications, messages, comptes de test). Nous faisons de notre mieux pour l’éviter, mais nous ne pouvons pas le garantir pour l’instant. Un bandeau « Version de test » te le rappelle à l’inscription et dans les Paramètres.</p>
     </section>
 
     <section>

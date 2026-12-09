@@ -306,6 +306,7 @@ onMounted(async () => {
           <p class="form-subtitle">
             {{ isRegister ? "Quelques détails et tu peux commencer." : "Connecte-toi pour retrouver ton fil." }}
           </p>
+          <p class="test-pill">Version de test · des données peuvent être effacées</p>
         </header>
 
         <p v-if="registrationComplete" class="form-message form-message--success" role="status">
@@ -624,6 +625,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .switch-mode a { margin-left: 4px; color: #285d49; font-weight: 700; text-decoration: none; }
 .switch-mode a:hover { text-decoration: underline; }
 .legal-note a { color: inherit; text-decoration: underline; }
+.test-pill { width: fit-content; margin: 10px 0 0; padding: 4px 10px; border-radius: 10px; color: #7a5a12; background: #fff1c9; font-size: 11px; font-weight: 700; }
 .legal-note { margin: 24px 0 0; color: #9aa39c; text-align: center; font-size: 10px; }
 .mobile-brand, .mobile-tagline { display: none; }
 
