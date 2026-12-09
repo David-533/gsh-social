@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 14:19:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 15:00:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/stranger-than-heaven-14-minutes-de-video-pour-comprendre-l-histoire-du-jeu-et-une-grosse-annonce-le-17-decembre-3050873388.html]]></guid>
+                                            <title><![CDATA[Stranger Than Heaven : 14 minutes de vidéo pour comprendre l'histoire du jeu et une grosse annonce le 17 décembre]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/stranger-than-heaven-14-minutes-de-video-pour-comprendre-l-histoire-du-jeu-et-une-grosse-annonce-le-17-decembre-3050873388.html</link>
+                    <pubDate>Wed, 09 Dec 2026 15:00:00 +0100</pubDate>
+                    <description><![CDATA[Ces derniers mois, Sega a diffusé un certain nombre de bandes-annonces de Stranger Than Heaven, l'ambitieux projet de RGG Studio qui entend raconter l'histoire d'un homme sur une période de 50 ans, à travers cinq époques et cinq villes. Si vous n'avez pas suivi le dossier, l'éditeur a compilé ces vidéos en une grande bande-annonce de 14 minutes.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873388/stranger-than-heaven-14-minutes-de-video-pour-comprendre-l-histoire-du-jeu-et-une-grosse-annonce-le-17-decembre-049bf92a__930_300__0-367-3840-1602.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873388/stranger-than-heaven-14-minutes-de-video-pour-comprendre-l-histoire-du-jeu-et-une-grosse-annonce-le-17-decembre-049bf92a__800_800__779-333-2469-2023.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/malgre-la-purge-des-studios-de-vr-chez-meta-camouflaj-batman-arkham-shadow-renait-de-ses-cendres-3050873387.html]]></guid>
                                             <title><![CDATA[Malgré la purge des studios de VR chez Meta, Camouflaj (Batman : Arkham Shadow) renaît de ses cendres]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -582,17 +593,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873270/le-menu-cache-de-gta-6-permet-de-jouer-avec-sam-houser-patron-de-rockstar-ou-meme-red-hulk-e53a84b6__930_300__0-125-1886-732.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873270/le-menu-cache-de-gta-6-permet-de-jouer-avec-sam-houser-patron-de-rockstar-ou-meme-red-hulk-e53a84b6__800_800__395-0-1406-1011.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/retour-sur-e-t-le-terrible-jeu-d-atari-enterre-dans-un-desert-americain-puis-transforme-en-legende-3050873267.html]]></guid>
-                                            <title><![CDATA[Retour sur E.T., le terrible jeu d'Atari enterré dans un désert américain, puis transformé en légende]]></title>
-                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/retour-sur-e-t-le-terrible-jeu-d-atari-enterre-dans-un-desert-americain-puis-transforme-en-legende-3050873267.html</link>
-                    <pubDate>Sat, 05 Dec 2026 09:05:00 +0100</pubDate>
-                    <description><![CDATA[Cette semaine se tenait le 2 décembre : pas n'importe quelle date dans le calendrier vidéoludique puisque ce même jour de l'année 1982, Atari proposait son adaptation d'E.T. L'Extraterrestre sur Atari 2600. Peut-être l'un des plus grands fours commerciaux de l'histoire, mais également un récit fascinant à se susurrer au coin du feu, de génération en génération.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873267/retour-sur-e-t-le-terrible-jeu-d-atari-enterre-dans-un-desert-americain-puis-transforme-en-legende-59baeac7__930_300__0-307-1280-720.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873267/retour-sur-e-t-le-terrible-jeu-d-atari-enterre-dans-un-desert-americain-puis-transforme-en-legende-59baeac7__800_800__320-0-1041-720.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
