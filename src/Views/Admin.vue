@@ -140,7 +140,21 @@ const sendingTo = ref("");
 const showExtra = ref("");
 const zoomShot = ref("");
 // Message tout prêt pour dire à la personne qu'on s'occupe de son problème (le cas reste « En cours »).
-const openWork = () => { drafts.extra = `Bonjour ${selected.value?.pseudo || ""}, merci pour ta réponse. Nous sommes bien en train de nous occuper de ton problème, nous te tenons au courant dès que c’est réglé.`; showExtra.value = "work"; };
+const openWork = () => { drafts.extra = ""; showExtra.value = "work"; };
+// Exemples de messages : ils s'affichent en gris dans la zone vide et disparaissent dès qu'on écrit.
+const hello = () => `Bonjour ${selected.value?.pseudo || ""}`.trim();
+const replyExample = computed(() => {
+  const section = selected.value?.section;
+  if (section === "Bug") return `${hello()}, merci de nous avoir signalé ce bug. Nous regardons ça et nous revenons vers toi dès que c’est corrigé.`;
+  if (section === "Question") return `${hello()}, merci pour ta question. Voici la réponse : …`;
+  if (section === "Signalements") return `${hello()}, merci de nous avoir prévenus. Nous avons regardé la situation et nous allons agir.`;
+  return `${hello()}, merci pour ton message. Nous te répondons : …`;
+});
+const extraExample = computed(() => {
+  if (showExtra.value === "ask") return `${hello()}, merci pour ton message. Pour mieux comprendre, peux-tu nous dire sur quel écran ça arrive et ce que tu faisais juste avant ?`;
+  if (showExtra.value === "work") return `${hello()}, merci pour ta réponse. Nous sommes bien en train de nous occuper de ton problème, nous te tenons au courant dès que c’est réglé.`;
+  return selected.value?.memberReply ? `${hello()}, merci pour ces précisions. C’est réglé, tu peux réessayer. Bonne journée !` : `${hello()}, bonne nouvelle : le bug est corrigé, tu peux réessayer. Merci de nous l’avoir signalé !`;
+});
 const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci d’avoir pris le temps de nous écrire : ça nous aide à garder le cercle agréable pour tout le monde. Nous avons regardé la situation et nous avons agi. Si ça continue, ou si tu as besoin d’en parler, écris-nous, on est là pour t’écouter.`;
 const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, nous t’écrivons car un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Nous voulons que le cercle reste un endroit agréable pour tout le monde, et nous comptons sur toi pour ça. Si tu penses qu’il y a un malentendu ou si tu veux en parler, écris-nous depuis Paramètres, Aide : nous t’écouterons.`;
 watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.targetName], () => {
@@ -449,7 +463,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             </div>
             <template v-if="!selected.reply">
               <label class="m-field">Message pour {{ selected.pseudo }}
-                <textarea v-model="replyText" rows="3" maxlength="1000" placeholder="Écris ta réponse… elle apparaîtra dans l’appli de la personne."></textarea>
+                <textarea v-model="replyText" rows="3" maxlength="1000" :placeholder="replyExample"></textarea>
               </label>
               <div class="r-actions">
                 <button type="button" class="primary" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }}</button>
@@ -465,7 +479,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               </div>
               <template v-else>
                 <label class="m-field">{{ showExtra === "work" ? "Ton message pour " + selected.pseudo : showExtra === "ask" ? "Ta demande d’infos pour " + selected.pseudo : selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
-                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" :placeholder="showExtra === 'ask' ? 'Ex. : Peux-tu préciser sur quel écran ça arrive ?' : selected.memberReply ? 'Écris ta réponse…' : 'Ex. : Le bug est corrigé, tu peux réessayer. Merci !'"></textarea>
+                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" :placeholder="extraExample"></textarea>
                 </label>
                 <div class="r-actions">
                   <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra' || sendingTo === 'ask'" @click="sendMessage({ slot: showExtra === 'close' ? 'extra' : 'ask', uid: selected.userId })">{{ sendingTo === "extra" || sendingTo === "ask" ? "Envoi…" : "Envoyer" }}</button>
