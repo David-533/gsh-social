@@ -54,6 +54,8 @@ export const useUserStore = defineStore("user", {
     },
 
     setSession(account, isGoogleAccount = false) {
+      // À chaque connexion, le bandeau « Confirme ton adresse e-mail » revient, même s'il avait été masqué avant.
+      try { sessionStorage.removeItem("sio:verify-banner-dismissed"); } catch { /* stockage indisponible */ }
       this.user = { ...account };
       if (isGoogleAccount) this.user.provider = "google";
       this.isLoggedIn = true;
@@ -246,6 +248,7 @@ export const useUserStore = defineStore("user", {
       this.isLoggedIn = false;
       localStorage.removeItem("user");
       localStorage.removeItem("isLogged");
+      try { sessionStorage.removeItem("sio:verify-banner-dismissed"); } catch { /* stockage indisponible */ }
     },
   },
 });
