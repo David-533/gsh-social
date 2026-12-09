@@ -12,6 +12,8 @@ const filter = ref("new");
 const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres" };
 const sectionName = section => SECTION_NAMES[section] || section;
 const selectedKey = ref(null);
+// Sur téléphone : la liste d'abord, puis le cas sur sa propre page (sur ordinateur, les deux restent côte à côte).
+const detailOpen = ref(false);
 const supportDocs = ref([]);
 const reportDocs = ref([]);
 const names = reactive({});
@@ -43,12 +45,13 @@ const flash = text => {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.value = ""; }, 2400);
 };
-const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; };
+const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; detailOpen.value = false; };
 const selectTab = next => { tab.value = next; selectFirst(); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
 // Quand le cas ouvert sort du filtre affiché (passé « En cours » ou « Traité »), le panneau passe au cas suivant.
 watch(list, value => { if (selectedKey.value && !value.some(item => item.key === selectedKey.value)) selectFirst(); });
-const pick = item => { selectedKey.value = item.key; replyText.value = ""; };
+const pick = item => { selectedKey.value = item.key; replyText.value = ""; detailOpen.value = true; window.scrollTo({ top: 0 }); };
+const backToList = () => { detailOpen.value = false; };
 
 const loadNames = docs => {
   docs.forEach(data => [data.targetOwnerId, data.reporterId].forEach(async uid => {
@@ -244,7 +247,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 </script>
 
 <template>
-  <div class="adm">
+  <div class="adm" :class="{ 'adm--case': detailOpen }">
     <aside class="adm-side">
       <div class="adm-brand"><span>S</span> SIO/SOCIAL <em>Admin</em></div>
       <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
@@ -277,6 +280,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         </ul>
 
         <section v-if="selected" class="adm-detail">
+          <button type="button" class="adm-case-back" @click="backToList">← Retour à la liste</button>
           <div class="d-head">
             <div><h2>{{ selected.pseudo }}</h2><p>{{ selected.email }}</p></div>
             <span class="chip" :class="selected.status">{{ STATUS_LABELS[selected.status] }}</span>
@@ -418,6 +422,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 .adm-main { padding: 26px 30px; }
 .adm-main header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
+.adm-case-back { display: none; }
 .adm-filters { display: flex; gap: 4px; padding: 3px; border: 1px solid #dfe6dc; border-radius: 6px; background: #fff; }
 .adm-filters button { padding: 7px 12px; border: 0; border-radius: 4px; color: #617267; background: transparent; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
 .adm-filters button.on { color: #19382f; background: #c9ef74; }
@@ -515,6 +520,11 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
   .adm-side nav .dot { width: 7px; height: 7px; margin-right: 5px; }
   .adm-side nav b { min-width: 16px; margin-left: 4px; padding: 0 4px; font-size: 10px; }
   .adm-main { padding: 18px 14px; }
+  /* Une seule chose à l'écran : la liste, ou le cas ouvert sur sa propre page. */
+  .adm:not(.adm--case) .adm-detail { display: none; }
+  .adm--case .adm-side, .adm--case .adm-main > header, .adm--case .adm-list { display: none; }
+  .adm--case .adm-main { padding-top: 12px; }
+  .adm-case-back { display: inline-flex; margin-bottom: 12px; padding: 9px 12px; border: 0; border-radius: 6px; color: #19382f; background: #e6efe0; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
   /* Le titre de la section au-dessus, les filtres dessous, pareil pour toutes les sections. */
   .adm-main header { flex-direction: column; align-items: stretch; gap: 10px; }
   .adm-filters { justify-content: space-between; }
