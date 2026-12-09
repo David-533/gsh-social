@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { resetAnnouncements } from "../data/announcementState";
 
 export const DEFAULT_PROFILE_PHOTO = `${import.meta.env.BASE_URL}default_pp.svg`;
 
@@ -56,6 +57,7 @@ export const useUserStore = defineStore("user", {
     setSession(account, isGoogleAccount = false) {
       // À chaque connexion, le bandeau « Confirme ton adresse e-mail » revient, même s'il avait été masqué avant.
       try { sessionStorage.removeItem("sio:verify-banner-dismissed"); } catch { /* stockage indisponible */ }
+      resetAnnouncements();
       this.user = { ...account };
       if (isGoogleAccount) this.user.provider = "google";
       this.isLoggedIn = true;
@@ -248,6 +250,7 @@ export const useUserStore = defineStore("user", {
       this.isLoggedIn = false;
       localStorage.removeItem("user");
       localStorage.removeItem("isLogged");
+      resetAnnouncements();
       try { sessionStorage.removeItem("sio:verify-banner-dismissed"); } catch { /* stockage indisponible */ }
     },
   },
