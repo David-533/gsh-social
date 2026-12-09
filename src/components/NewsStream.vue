@@ -126,7 +126,6 @@ onUnmounted(() => {
           <span class="news-card-image" :style="{ background: newsThumb(item.themeId, item.title).background }" aria-hidden="true">
             <svg class="news-card-deco" viewBox="0 0 112 84" preserveAspectRatio="xMidYMid slice" v-html="newsThumb(item.themeId, item.title).deco"></svg>
             <span class="news-card-badge"><svg viewBox="0 0 24 24" v-html="newsThumb(item.themeId, item.title).icon"></svg></span>
-            <span v-if="item.source" class="news-card-src">{{ item.source }}</span>
           </span>
           <span class="news-card-body">
             <span class="news-card-meta"><b v-if="activeTheme === 'all'">{{ item.themeLabel }}</b><time :datetime="new Date(item.timestamp).toISOString()">{{ formatAge(item.timestamp) }}</time><template v-if="item.source"><span aria-hidden="true">·</span><span>{{ item.source }}</span></template></span>
@@ -156,7 +155,6 @@ onUnmounted(() => {
 .news-card-badge { position: relative; display: grid; width: 42%; aspect-ratio: 1; place-items: center; border-radius: 50%; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); transition: transform .25s ease; }
 .news-card-badge svg { width: 56%; height: 56%; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .news-card:hover .news-card-badge { transform: scale(1.08); }
-.news-card-src { position: absolute; right: 6px; bottom: 5px; left: 7px; overflow: hidden; color: rgba(255,255,255,.88); font-size: 9px; font-weight: 700; letter-spacing: .04em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
 .news-card-body { display: grid; min-width: 0; gap: 5px; }
 .news-card-meta { display: flex; align-items: center; gap: 7px; color: #718078; font-size: 10px; }
 .news-card-meta b { padding: 2px 6px; border-radius: 3px; color: #2f503c; background: #eaf2e4; font-size: 9px; letter-spacing: .3px; text-transform: uppercase; }
