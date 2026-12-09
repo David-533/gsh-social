@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 09 Dec 2026 15:33:03 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 16:29:53 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,30 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Sony glisse un beau cadeau dans le PS Plus pour Noël</title>
+		<link>https://www.journaldugeek.com/2026/12/09/sony-glisse-un-beau-cadeau-dans-le-ps-plus-pour-noel/</link>
+					<comments>https://www.journaldugeek.com/2026/12/09/sony-glisse-un-beau-cadeau-dans-le-ps-plus-pour-noel/#respond</comments>
+		
+		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:36:58 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[astro bot]]></category>
+		<category><![CDATA[Playstation Plus]]></category>
+		<category><![CDATA[PS5]]></category>
+		<category><![CDATA[Sony]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662828</guid>
+
+					<description><![CDATA[Pas de nouvelle console, pas de nouvelle exclu surprise. Juste un petit quelque chose qu’on n’attendait pas forcément si tôt dans le catalogue de Sony.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2024/07/ps5-manette-dualsense-astro-bot-1403x935.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2024/07/ps5-manette-dualsense-astro-bot-1403x935.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2024/07/ps5-manette-dualsense-astro-bot-1403x935.jpg" type="image/jpeg" length="112308" />
+	</item>
+		<item>
 		<title>Le nouveau design des pièces Euro vient d&#8217;être officialisé, voici à quoi va ressembler votre monnaie en 2027</title>
 		<link>https://www.journaldugeek.com/2026/12/09/le-nouveau-design-des-pieces-euro-vient-detre-officialise-voici-a-quoi-va-ressembler-votre-monnaie-en-2027/</link>
 					<comments>https://www.journaldugeek.com/2026/12/09/le-nouveau-design-des-pieces-euro-vient-detre-officialise-voici-a-quoi-va-ressembler-votre-monnaie-en-2027/#respond</comments>
@@ -710,29 +734,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/affaire-nvidia-jensen-huang-audition-congres-puce-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/affaire-nvidia-jensen-huang-audition-congres-puce-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/affaire-nvidia-jensen-huang-audition-congres-puce-1280x853.jpg" type="image/jpeg" length="592039" />
-	</item>
-		<item>
-		<title>Canva officialise Cora, son IA gratuite, et encore plus intelligente</title>
-		<link>https://www.journaldugeek.com/2026/12/08/canva-officialise-cora-son-ia-gratuite-et-encore-plus-intelligente/</link>
-					<comments>https://www.journaldugeek.com/2026/12/08/canva-officialise-cora-son-ia-gratuite-et-encore-plus-intelligente/#respond</comments>
-		
-		<dc:creator><![CDATA[Amandine Jonniaux]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 18:00:44 +0000</pubDate>
-				<category><![CDATA[Graphic]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[Canva]]></category>
-		<category><![CDATA[IA]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662430</guid>
-
-					<description><![CDATA[En avril, Canva présentait le plus gros lancement de son histoire. Huit mois plus tard, l'entreprise reconnaît l'avoir mis en pause, et dévoile l'agente censée réparer les dégâts.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/canva-cora-1-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/canva-cora-1-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/canva-cora-1-1280x853.jpg" type="image/jpeg" length="676239" />
 	</item>
 	</channel>
 </rss>
