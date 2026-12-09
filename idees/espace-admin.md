@@ -104,11 +104,16 @@ Le principe : l'utilisateur écrit, tu réponds depuis l'espace admin, il lit ta
 - ✅ **Sanctions** : classer sans suite, avertir, suspendre (24 h / 7 j / 30 j), bannir. Motif obligatoire, historique de la personne, « Lever la sanction ». Imposées par les règles Firestore (la personne ne peut plus publier, commenter ni écrire).
 - ✅ **Retirer une sanction (erreur)** : lève le compte, supprime le message de sanction et sa notification chez le membre, envoie des excuses, garde la trace dans l'historique du staff. Valable pleinement pour les sanctions posées après le 9 décembre 2026.
 - ✅ Côté membre : page **Staff** (`/staff`), façon boîte mail : Tout / Mes demandes / Messages du staff / Sanctions, état du compte en haut de l'onglet Sanctions. Accès : Paramètres, Aide, « Mes échanges avec le staff » (caché pour les admins). Notifications dans la cloche.
+- ✅ **Signalement d'une personne : 3 étapes pour être « Traité »** : prévenir la personne qui a signalé, prévenir la personne signalée, décider (classer sans suite / avertir / suspendre / bannir). Tant qu'il en manque une, le cas reste « En cours » ; « Marquer comme traité » refuse avec un message rouge qui dit ce qu'il reste à faire. Passe en « Traité » tout seul à la dernière étape.
+- ✅ **Un échange complet dans le même cas** (Bug, Question, Autre) : demande du membre → réponse du staff → réponse du membre (une seule, bouton « Répondre », le cas repasse « En cours ») → dernier message du staff (le cas passe « Traité »). Tout reste dans la même conversation côté membre (« Mes échanges avec le staff ») et côté admin.
+- ✅ **Bug** : après ta première réponse il reste « En cours » jusqu'au message « c'est corrigé » (un seul, gardé dans le cas) ; on peut aussi le fermer à la main avec « Marquer comme traité ».
+- ✅ Côté admin : une réponse du membre à traiter porte l'étiquette « ↩ Réponse du membre » et compte dans la pastille rouge de sa section. Pas de vraie notification (pas de push) : il faut ouvrir l'espace admin.
+- ✅ Confort : sur téléphone, la liste d'abord puis chaque cas sur sa propre page ; sur ordinateur, menu fixe et seule la zone des cas défile ; filtres Nouveau / En cours / Traité (pas de « Tous ») ; les admins ne voient pas « Contacter le staff » ni « Mes échanges avec le staff » dans Paramètres.
 - ❌ Volontairement retiré : le bouton « Supprimer » (un cas se marque « Traité », il reste consultable ; le spam se supprime à la main dans la console Firebase) et les liens vers le profil du signalant / de l'auteur du message (peu utiles pour le travail du staff).
-- ⏳ Plus tard : message clair pour un membre bloqué (aujourd'hui l'erreur est générique), gestion des annonces, liste des utilisateurs, masquer une publication signalée, bouton « Ça ne règle pas mon problème ».
+- ⏳ Plus tard : message clair pour un membre bloqué (aujourd'hui l'erreur est générique), gestion des annonces, liste des utilisateurs, masquer une publication signalée, notifications push pour l'admin (cf. notifications-telephone.md).
 
-## Le membre peut-il répondre au staff ? (idée)
-Aujourd'hui non : il peut seulement écrire un nouveau message, séparé du premier.
-- **Décision : pas besoin au début.** Peu de membres, et la plupart des demandes se règlent en une réponse. Un vrai échange (fils de discussion, règles, prévenir l'admin, anti-spam) reviendrait à refaire une messagerie, et l'espace admin deviendrait un chat de support.
-- **Version simple, si le besoin se voit** : un bouton « Ça ne règle pas mon problème » sous la réponse. Un clic remet le message en « Nouveau » dans l'espace admin, avec une ligne de précision du membre. Un seul aller-retour de plus, sans chat.
-- **Signal pour le faire** : les gens renvoient souvent un message pour compléter le premier.
+## Le membre peut-il répondre au staff ? (fait)
+Oui, une fois, dans le même cas.
+- **Pourquoi une seule fois** : un fil de discussion illimité reviendrait à refaire une messagerie (règles, anti-spam, prévenir l'admin) et l'espace admin deviendrait un chat de support. Avec une réponse du membre puis un dernier message du staff, un cas a au plus 4 messages.
+- **Répondre à un message du staff qui ne vient pas d'une demande** (sanction, merci après un signalement) : le bouton crée un nouveau cas « Autre » avec le rappel du message.
+- **Si le besoin se voit** : autoriser plusieurs allers-retours (vrai fil), ou un bouton « Ça ne règle pas mon problème » qui rouvre un cas déjà traité.
