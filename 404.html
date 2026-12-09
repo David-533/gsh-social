@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>SIO Social</title>
+    <!-- GitHub Pages n'a pas de routage : un rechargement sur /parametres, /profil… donnerait une erreur 404.
+         Cette page renvoie vers l'accueil de l'appli en gardant l'adresse demandée (restaurée par index.html). -->
+    <script>
+      var segmentCount = 1; // /gsh-social/ (une seule partie avant les pages de l'appli)
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').slice(segmentCount).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
+    </script>
+  </head>
+  <body>Chargement…</body>
+</html>
