@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Wed, 09 Dec 2026 11:02:40 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 11:29:20 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,47 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Nos Selfies du Futur : premières images pour le film romantique Netflix avec Millie Bobby Brown</title>
+		<link>https://www.ecranlarge.com/films/news/selfies-futur-images-romantique-netflix-millie-bobby-brown</link>
+					<comments>https://www.ecranlarge.com/films/news/selfies-futur-images-romantique-netflix-millie-bobby-brown#respond</comments>
+		
+		<dc:creator><![CDATA[Déborah Lechner]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 12:30:00 +0000</pubDate>
+				<category><![CDATA[Netflix]]></category>
+		<category><![CDATA[Romance]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/selfies-futur-images-romantique-netflix-millie-bobby-brown</guid>
+
+					<description><![CDATA[Millie Bobby Brown (Stranger Things) va rester sur Netflix pour le film romantique Nos Selfies du Futur, et ça donne un peu envie de hurler. Depuis qu&#8217;elle a rejoint la série Stranger Things en 2016, Millie Bobby Brown a fait deux passages en salles, pour Godzilla 2 et Godzilla vs Kong (qui n&#8217;est même pas [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/selfies-futur-images-romantique-netflix-millie-bobby-brown/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/nos-selfies-du-futur.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/nos-selfies-du-futur.jpg" length="1331222" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
+		<title>Après Nope, Jordan Peele va enfin revenir avec un quatrième film très mystérieux</title>
+		<link>https://www.ecranlarge.com/films/news/apres-nope-peele-quatrieme-film-trois-femmes</link>
+					<comments>https://www.ecranlarge.com/films/news/apres-nope-peele-quatrieme-film-trois-femmes#respond</comments>
+		
+		<dc:creator><![CDATA[Alexandre Janowiak]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 11:45:00 +0000</pubDate>
+				<category><![CDATA[Thriller]]></category>
+		<category><![CDATA[Comedie]]></category>
+		<category><![CDATA[Horreur]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/apres-nope-peele-quatrieme-film-trois-femmes</guid>
+
+					<description><![CDATA[Presque cinq ans après son magnifique film de science-fiction Nope, Jordan Peele lance enfin son quatrième film très mystérieux. Après les succès splendides de Get Out (lui ayant aussi valu l&#8217;Oscar du meilleur scénario original) et de Us, Jordan Peele avait transposé sa soif d&#8217;horreur dans une intrigue autrement plus ambitieuse avec Nope, film de [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/apres-nope-peele-quatrieme-film-trois-femmes/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/apres-nope-jordan-peele-va-enfin-revenir-avec-un-quatrieme-film-tres-mysterieux.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/apres-nope-jordan-peele-va-enfin-revenir-avec-un-quatrieme-film-tres-mysterieux.jpg" length="1036040" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
 		<title>Ghost of Tsushima : bande-annonce sanglante pour la série tirée du jeu vidéo de samouraï</title>
 		<link>https://www.ecranlarge.com/series/news/ghost-of-tsushima-legends-bande-annonce-serie-animee</link>
 					<comments>https://www.ecranlarge.com/series/news/ghost-of-tsushima-legends-bande-annonce-serie-animee#respond</comments>
@@ -73,7 +114,7 @@
 		<item>
 		<title>Avengers Doomsday : une scène clé a été écrite la veille du tournage et ça en dit long sur Marvel</title>
 		<link>https://www.ecranlarge.com/films/news/avengers-doomsday-scene-cle-ecrite-veille-tournage-marvel</link>
-					<comments>https://www.ecranlarge.com/films/news/avengers-doomsday-scene-cle-ecrite-veille-tournage-marvel#respond</comments>
+					<comments>https://www.ecranlarge.com/films/news/avengers-doomsday-scene-cle-ecrite-veille-tournage-marvel#comments</comments>
 		
 		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
 		<pubDate>Wed, 09 Dec 2026 09:30:00 +0000</pubDate>
@@ -87,7 +128,7 @@
 					<description><![CDATA[Avengers : Doomsday a été écrit à l&#8217;arrache en plein tournage, épisode 5 989 : une scène clé de la promotion a quasiment été improvisée. En toute logique, il faut un scénario terminé avant de se lancer dans le tournage d&#8217;un film. Chez la plupart des artistes, c&#8217;est bel et bien un prérequis. Mais à [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/avengers-doomsday-scene-cle-ecrite-veille-tournage-marvel/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
+			<slash:comments>1</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-une-scene-cle-a-ete-ecrite-la-veille-du-tournage-et-ca-en-dit-long.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-une-scene-cle-a-ete-ecrite-la-veille-du-tournage-et-ca-en-dit-long.png" length="2184298" type="image/png" /><category><![CDATA[News]]></category>
@@ -460,7 +501,7 @@
 					<description><![CDATA[Le mythe des 7 Mercenaires remonte en selle sur Prime Video et MGM+ avec une série. Et voici un premier aperçu de sa nouvelle bande de hors-la-loi. On parlait fin 2025 de cette nouvelle série Les 7 Mercenaires, et le projet avance bien chez l&#8217;écurie Amazon. Difficile de compter combien de fois Hollywood a déjà [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/series/news/les-7-mercenaires-premiere-photo-serie-amazon/feed</wfw:commentRss>
-			<slash:comments>4</slash:comments>
+			<slash:comments>5</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/les-7-mercenaires-premiere-photo-pour-la-serie-amazon-adapte-du-film-culte.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/les-7-mercenaires-premiere-photo-pour-la-serie-amazon-adapte-du-film-culte.jpg" length="176420" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -1251,46 +1292,6 @@
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2025/08/videoprojecteur-led-laser-ou-a-lampe-quel-est-le-meilleur-choix-en-2026-duree-de-vie-luminosite-prix.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2025/08/videoprojecteur-led-laser-ou-a-lampe-quel-est-le-meilleur-choix-en-2026-duree-de-vie-luminosite-prix.jpg" length="325143" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[High-tech]]></category>
-			</item>
-		<item>
-		<title>Oppenheimer : Christopher Nolan raconte sa petite brouille avec Emily Blunt sur le tournage</title>
-		<link>https://www.ecranlarge.com/films/news/christopher-nolan-emily-blunt-oppenheimer-jeu-acteur</link>
-					<comments>https://www.ecranlarge.com/films/news/christopher-nolan-emily-blunt-oppenheimer-jeu-acteur#comments</comments>
-		
-		<dc:creator><![CDATA[A Sebald]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 18:00:00 +0000</pubDate>
-				<category><![CDATA[Historique]]></category>
-		<category><![CDATA[Drame]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/christopher-nolan-emily-blunt-oppenheimer-jeu-acteur</guid>
-
-					<description><![CDATA[Christopher Nolan est revenu sur le tournage d&#8217;Oppenheimer, en racontant un petit différent avec Emily Blunt sur la manière de diriger les acteurs. Christopher Nolan n&#8217;est pas un cinéaste unanimement apprécié, mais les cinéphiles s&#8217;accordent généralement pour reconnaître au réalisateur certaines qualités. La plupart, c&#8217;est à propos de sa mise en scène et de sa [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/christopher-nolan-emily-blunt-oppenheimer-jeu-acteur/feed</wfw:commentRss>
-			<slash:comments>2</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/emily-blunt-oppenheimer-nolan-2.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/emily-blunt-oppenheimer-nolan-2.jpg" length="1703078" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Wes Anderson a trouvé l&#8217;acteur de son prochain film et c&#8217;est (un peu) surprenant</title>
-		<link>https://www.ecranlarge.com/films/news/wes-anderson-acteur-prochain-film</link>
-					<comments>https://www.ecranlarge.com/films/news/wes-anderson-acteur-prochain-film#respond</comments>
-		
-		<dc:creator><![CDATA[Mathieu Victor-Pujebet]]></dc:creator>
-		<pubDate>Sat, 05 Dec 2026 16:00:00 +0000</pubDate>
-				<category><![CDATA[Drame]]></category>
-		<category><![CDATA[Comedie]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/wes-anderson-acteur-prochain-film</guid>
-
-					<description><![CDATA[Wes Anderson prépare un nouveau film, qui a déjà commencé à dévoiler son casting avec un visage encore peu connu du grand public. Après nous avoir un peu perdus avec The French Dispatch et divisés avec Asteroid City, Wes Anderson a fait un charmant retour avec le (un peu) plus épuré The Phoenician Scheme. En [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/wes-anderson-acteur-prochain-film/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/wes-anderson-a-trouve-lacteur-de-son-prochain-film-et-cest-un-peu-intrigant.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/wes-anderson-a-trouve-lacteur-de-son-prochain-film-et-cest-un-peu-intrigant.jpg" length="227156" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
 			</item>
 	</channel>
 </rss>

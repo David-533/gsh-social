@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Wed, 09 Dec 2026 10:23:07 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 12:14:34 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,30 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Un Français sur cinq&#160;: les arnaques font des ravages en France et l’IA risque d’aggraver le problème</title>
+		<link>https://www.01net.com/actualites/un-francais-sur-cinq-les-arnaques-font-des-ravages-en-france-et-lia-risque-daggraver-le-probleme.html</link>
+					<comments>https://www.01net.com/actualites/un-francais-sur-cinq-les-arnaques-font-des-ravages-en-france-et-lia-risque-daggraver-le-probleme.html#respond</comments>
+		
+		<dc:creator><![CDATA[Mehdi Smaini]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 12:12:17 +0000</pubDate>
+				<category><![CDATA[Société]]></category>
+		<category><![CDATA[arnaque]]></category>
+		<category><![CDATA[escroquerie]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[marchés financiers]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387659</guid>
+
+					<description><![CDATA[Les escroqueries financières gagnent du terrain en France, au point de concerner désormais plus d'un Français sur cinq. Face à des fraudeurs qui perfectionnent leurs méthodes, notamment grâce à l'intelligence artificielle, l'Autorité des marchés financiers tire la sonnette d'alarme.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/06/Arnaque-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/Arnaque-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/06/Arnaque-1-1344x896.jpg" type="image/jpeg" length="158145" />
+	</item>
+		<item>
 		<title>Plus besoin de console pour jouer à GTA 6, votre télé Samsung suffit peut-être déjà</title>
 		<link>https://www.01net.com/actualites/plus-besoin-de-console-pour-jouer-a-gta-6-votre-tele-samsung-suffit-peut-etre-deja.html</link>
 					<comments>https://www.01net.com/actualites/plus-besoin-de-console-pour-jouer-a-gta-6-votre-tele-samsung-suffit-peut-etre-deja.html#respond</comments>
@@ -344,23 +368,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/GTA-6-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/GTA-6-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/GTA-6-1344x896.jpg" type="image/jpeg" length="354554" />
-	</item>
-		<item>
-		<title>Streaming Aston Villa PSG&#160;: où regarder le match gratuit en direct HD&#160;? 🔴</title>
-		<link>https://www.01net.com/bons-plans/streaming-aston-villa-psg-ou-regarder-le-match-gratuit-en-direct-hd.html</link>
-		
-		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 18:25:56 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1386916</guid>
-
-					<description><![CDATA[Un déplacement anglais, une belle affiche européenne et un horaire à retenir : le PSG a rendez-vous avec Aston Villa ce mardi 8 décembre à 21h. Mais attention, l'offre Canal+ standard ne suffit pas pour suivre ce match de Ligue des champions.]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Streaming-Aston-Villa-PSG-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Streaming-Aston-Villa-PSG-1344x896.jpeg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Streaming-Aston-Villa-PSG-1344x896.jpeg" type="image/jpeg" length="433543" />
 	</item>
 		<item>
 		<title>Galaxy Buds 4 Pro&#160;: zappez les AirPods Pro, les écouteurs Samsung se font déjà broyés de -36% 🤯</title>

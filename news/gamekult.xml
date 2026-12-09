@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 12:21:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 13:30:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/fin-des-jeux-playstation-sur-disque-sony-fixe-une-date-limite-aux-editeurs-3050873386.html]]></guid>
+                                            <title><![CDATA[Fin des jeux PlayStation sur disque : Sony fixe une date limite aux éditeurs]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/fin-des-jeux-playstation-sur-disque-sony-fixe-une-date-limite-aux-editeurs-3050873386.html</link>
+                    <pubDate>Wed, 09 Dec 2026 13:30:00 +0100</pubDate>
+                    <description><![CDATA[En juillet 2026, Sony Interactive Entertainment a annoncé que plus aucun jeu PlayStation ne serait produit sur disque à partir de janvier 2028. Si jamais certains entretiennent encore l'espoir de voir le constructeur rétropédaler sur cette décision, voici les nouvelles du front : non seulement PlayStation ne reculera pas, mais les éditeurs et développeurs connaissent désormais la date butoir qu'il faudra respecter pour qu'un jeu puisse bénéficier d'un pressage sur disque.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873386/disque-75e0bd5a__930_300__0-852-2560-1678.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873386/disque-75e0bd5a__800_800__0-0-2560-2560.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/onimusha-way-of-the-sword-franchit-le-cap-des-2-millions-de-ventes-en-trois-mois-3050873385.html]]></guid>
                                             <title><![CDATA[Onimusha : Way of the Sword franchit le cap des 2 millions de ventes en trois mois]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -583,19 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867237/30-ans-apres-pourquoi-warcraft-ii-merite-votre-respect-eternel-fb88fcac__930_300__0-235-1920-857.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867237/30-ans-apres-pourquoi-warcraft-ii-merite-votre-respect-eternel-fb88fcac__800_800__0-0-1079-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/american-mcgee-s-alice-l-archetype-du-jeu-moyen-transcende-par-son-ambiance-3050873336.html]]></guid>
-                                            <title><![CDATA[Mémoire cash - American McGee's Alice : l'archétype du jeu moyen transcendé par son ambiance]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/american-mcgee-s-alice-l-archetype-du-jeu-moyen-transcende-par-son-ambiance-3050873336.html</link>
-                    <pubDate>Sat, 05 Dec 2026 06:01:00 +0100</pubDate>
-                    <description><![CDATA[Quel drôle d'effet que de voir une gamine avec un tablier blanc couvert de sang, un grand couteau de cuisine serré dans le poing et le logo d'Electronic Arts planté en bas de la jaquette d'American McGee's Alice. Imaginer le géant californien, alors occupé à imprimer des billets verts avec FIFA et Les Sims, financer un jeu sur une orpheline traumatisée internée à l'asile tenait de l'erreur d'aiguillage. À la manœuvre, ledit American McGee, tout juste viré d'id Software après Quake II, qui profite de la mode gothico-indus du tournant du millénaire pour vendre à EA un détournement morbide du roman de Lewis Carroll. Sur la boîte, le jeu promettait de la folie pure. Une fois le CD installé, il fallait d'abord survivre à l'un des pires bricolages ergonomiques du jeu PC de l'année 2000.
-
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873336/american-mcgee-s-alice-58c7d4e9__930_300__0-0-1600-514.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873336/american-mcgee-s-alice-58c7d4e9__800_800__316-0-1224-901.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
