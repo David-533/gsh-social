@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 16:14:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 17:05:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/apres-avoir-bazarde-tous-ses-studios-occidentaux-square-enix-reveille-son-label-collective-pour-voir-au-dela-du-japon-3050873390.html]]></guid>
+                                            <title><![CDATA[Après avoir bazardé tous ses studios occidentaux, Square Enix réveille son label Collective pour « voir au-delà du Japon »]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/apres-avoir-bazarde-tous-ses-studios-occidentaux-square-enix-reveille-son-label-collective-pour-voir-au-dela-du-japon-3050873390.html</link>
+                    <pubDate>Wed, 09 Dec 2026 17:05:00 +0100</pubDate>
+                    <description><![CDATA[Après avoir coupé les ponts avec l'ensemble de ses studios occidentaux (IO Interactive, Crystal Dynamics, Eidos Montréal, Square Enix Montréal) et terminé de faire le ménage dans ses bureaux américains et européens dans le cadre de sa récente restructuration, Square Enix est redevenu un éditeur purement japonais. Et il ne s'en porte pas si mal. Mais tout compte fait, la société de Takashi Kiryu a réalisé qu'il serait peut-être judicieux de garder des liens avec des créateurs étrangers. C'est ici qu'intervient la relance du programme Square Enix Collective.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873390/apres-avoir-bazarde-tous-ses-developpeurs-occidentaux-square-enx-reveille-son-label-collective-pour-voir-au-dela-du-japon-dcd402ee__930_300__0-158-1800-741.png" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873390/apres-avoir-bazarde-tous-ses-developpeurs-occidentaux-square-enx-reveille-son-label-collective-pour-voir-au-dela-du-japon-dcd402ee__800_800__429-71-1373-1014.png" type="image/png" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/star-wars-galactic-racer-des-pilotes-gratuits-et-des-bolides-de-the-mandalorian-au-menu-3050873389.html]]></guid>
                                             <title><![CDATA[Star Wars Galactic Racer : des pilotes gratuits et des bolides de The Mandalorian au menu]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -583,17 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873298/cyberpunk-2077-en-plus-de-keanu-reeves-un-mod-rajoute-capri-d-edgerunners-2-dans-la-tete-de-v-91b40788__930_300__0-257-2560-1083.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873298/cyberpunk-2077-en-plus-de-keanu-reeves-un-mod-rajoute-capri-d-edgerunners-2-dans-la-tete-de-v-91b40788__800_800__644-0-2085-1440.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/les-createurs-de-mortal-kombat-s-unissent-pour-sauver-raiden-un-enfant-malade-de-six-ans-3050873283.html]]></guid>
-                                            <title><![CDATA[Les créateurs de Mortal Kombat s'unissent pour sauver Raiden, un enfant malade de six ans]]></title>
-                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/les-createurs-de-mortal-kombat-s-unissent-pour-sauver-raiden-un-enfant-malade-de-six-ans-3050873283.html</link>
-                    <pubDate>Sat, 05 Dec 2026 15:28:00 +0100</pubDate>
-                    <description><![CDATA[Ed Boon et John Tobias, pères de Mortal Kombat, viennent d'annoncer leur soutien à la Raiden Science Foundation, une association à but lucratif créée en 2021. Celle-ci a été fondée par Tommy et Linda Pham après la naissance de leur fils, Raiden, prénommé en hommage au personnage éponyme de la saga. Atteint d'une maladie cérébrale rare liée au gène UBA5, il ne peut ni marcher, ni parler, et son cas suscite un appui communautaire des plus importants.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873283/les-createurs-de-mortal-kombat-s-unissent-pour-sauver-raiden-un-enfant-malade-de-six-ans-2e613ad1__930_300__0-123-1424-583.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873283/les-createurs-de-mortal-kombat-s-unissent-pour-sauver-raiden-un-enfant-malade-de-six-ans-2e613ad1__800_800__622-0-1424-801.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

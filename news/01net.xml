@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Wed, 09 Dec 2026 15:47:06 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 15:54:54 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,29 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Près de 6 millions de téléchargements par mois&#160;: LibreOffice bat tous les records sans aucune IA</title>
+		<link>https://www.01net.com/actualites/pres-de-6-millions-de-telechargements-par-mois-libreoffice-bat-tous-les-records-sans-aucune-ia.html</link>
+					<comments>https://www.01net.com/actualites/pres-de-6-millions-de-telechargements-par-mois-libreoffice-bat-tous-les-records-sans-aucune-ia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:02:42 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[LibreOffice]]></category>
+		<category><![CDATA[opensource]]></category>
+		<category><![CDATA[souveraineté numérique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387631</guid>
+
+					<description><![CDATA[Le compteur de la suite bureautique gratuite s'emballe depuis la rentrée, au point que son année record de 2025 est déjà battue. Et le décollage coïncide avec un choix que presque toute l'industrie refuse de faire.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128019-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128019-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128019-1344x896.jpg" type="image/jpeg" length="119317" />
+	</item>
+		<item>
 		<title>Samsung lance un nouveau Galaxy S26 avec 4 fonctionnalités inédites</title>
 		<link>https://www.01net.com/actualites/samsung-presente-galaxy-s26-defence-edition-avec-4-fonctionnalites-inedites.html</link>
 					<comments>https://www.01net.com/actualites/samsung-presente-galaxy-s26-defence-edition-avec-4-fonctionnalites-inedites.html#respond</comments>
@@ -671,31 +694,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2025/10/Nvidia-Jensen-Huang--1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2025/10/Nvidia-Jensen-Huang--1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2025/10/Nvidia-Jensen-Huang--1344x896.jpg" type="image/jpeg" length="114086" />
-	</item>
-		<item>
-		<title>Samsung One UI 9.5&#160;: cette vidéo dévoile une fonctionnalité très (trop) inspirée d&#8217;Apple</title>
-		<link>https://www.01net.com/actualites/one-ui-9-5-video-devoile-interface-inedite-trop-inspiree-apple.html</link>
-					<comments>https://www.01net.com/actualites/one-ui-9-5-video-devoile-interface-inedite-trop-inspiree-apple.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 12:52:24 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[mise à jour logicielle]]></category>
-		<category><![CDATA[Samsung Galaxy S27]]></category>
-		<category><![CDATA[Samsung Galaxy S27 Pro]]></category>
-		<category><![CDATA[Samsung Galaxy S27 Ultra]]></category>
-		<category><![CDATA[Samsung One UI 9]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387483</guid>
-
-					<description><![CDATA[Samsung préparerait une nouvelle façon d’afficher ses notifications en direct avec One UI 9.5, qui n’est pas sans rappeler la Dynamic Island d'Apple. Repérée dans une version bêta de l’application, cette nouveauté pourrait équiper les futurs Galaxy S27.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" type="image/jpeg" length="1411562" />
 	</item>
 	</channel>
 </rss>
