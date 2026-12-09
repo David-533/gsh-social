@@ -63,13 +63,24 @@ export const sendReply = async (id, text, memberUid, adminUid, status = "done") 
   } catch { /* notification non envoyée */ }
 };
 
-// Garde dans le cas (support/{id}) le message « c'est corrigé » envoyé au membre, et ferme le cas. Une seule fois par cas.
-export const saveFollowUp = (id, text) => updateDoc(doc(db, "support", id), {
-  followUp: String(text).trim().slice(0, 1000),
-  followUpAt: serverTimestamp(),
-  status: "done",
-  statusAt: serverTimestamp(),
-});
+// Dernier message du staff dans le cas (support/{id}) : « c'est corrigé » ou réponse à la réponse du membre. Il reste dans la conversation du membre
+// (pas de message séparé), le remet « non lu » avec une notification, et ferme le cas. Une seule fois par cas.
+export const sendFollowUp = async (id, text, memberUid, adminUid) => {
+  await updateDoc(doc(db, "support", id), {
+    followUp: String(text).trim().slice(0, 1000),
+    followUpAt: serverTimestamp(),
+    replySeen: false,
+    status: "done",
+    statusAt: serverTimestamp(),
+  });
+  if (!memberUid || memberUid === adminUid) return;
+  // La notification de la réponse existe déjà : on la retire (l'admin en est l'auteur) puis on la recrée « non lue ».
+  const notification = doc(db, "users", memberUid, "notifications", `staff_${id}`);
+  try { await deleteDoc(notification); } catch { /* elle n'existait pas */ }
+  try {
+    await setDoc(notification, { type: "staff", requestId: id, actorId: adminUid, actorName: "Le staff", read: false, createdAt: serverTimestamp() });
+  } catch { /* notification non envoyée : le message reste dans la conversation */ }
+};
 
 // Message du staff à un membre (visible dans « Messages du staff » + notification dans la cloche).
 // `reportId` relie le message au signalement concerné (facultatif).

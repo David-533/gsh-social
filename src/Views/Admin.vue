@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { auth } from "../firebase";
-import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, saveFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
+import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
@@ -150,11 +150,16 @@ const sendMessage = async recipient => {
   sendingTo.value = recipient.slot;
   try {
     let complete = false;
-    // Un message de suite rappelle le début de la demande, pour que la personne sache de quoi on parle.
-    const quote = recipient.slot === "extra" && item.kind === "staff" && item.text
-      ? "À propos de ton message : « " + item.text.replace(/\s+/g, " ").trim().slice(0, 80) + (item.text.length > 80 ? "…" : "") + " »\n\n"
-      : "";
-    await sendStaffMessage(recipient.uid, quote + text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
+    // Dernier message du staff dans la demande (« c'est corrigé », ou réponse à la réponse du membre) : il reste dans le cas et le ferme.
+    if (recipient.slot === "extra" && item.kind === "staff") {
+      pendingStatus[item.key] = "done";
+      try { await sendFollowUp(item.id, text, item.userId, auth.currentUser?.uid); } catch (error) { delete pendingStatus[item.key]; throw error; }
+      drafts.extra = "";
+      showExtra.value = false;
+      flash("Message envoyé : le cas est dans « Traité »");
+      return;
+    }
+    await sendStaffMessage(recipient.uid, text, auth.currentUser?.uid, item.kind === "report" ? item.id : "");
     if (item.kind === "report") {
       // Prévenir quelqu'un met le cas « En cours » ; seule une décision sur la personne (classer, avertir, suspendre, bannir) le passe en « Traité ».
       const steps = reportSteps(item);
@@ -162,11 +167,6 @@ const sendMessage = async recipient => {
       complete = stepsComplete(steps);
       await markReportNotified(item.id, recipient.slot, complete ? "done" : "progress");
     }
-    // Un bug en cours est traité dès que la personne est prévenue de la correction.
-    const closesBug = recipient.slot === "extra" && item.section === "Bug" && !item.followUp;
-    if (closesBug) { pendingStatus[item.key] = "done"; try { await saveFollowUp(item.id, text); } catch { delete pendingStatus[item.key]; fail(); } }
-    if (recipient.slot === "extra") { drafts.extra = ""; showExtra.value = false; }
-    if (closesBug) { flash("Message envoyé : le cas est dans « Traité »"); return; }
     flash(item.kind !== "report" ? "Message envoyé" : complete ? "Message envoyé : tout est fait, le cas est dans « Traité »" : "Message envoyé : le cas reste « En cours » tant que tout n’est pas fait");
   } catch { fail(); } finally { sendingTo.value = ""; }
 };
@@ -316,6 +316,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <li v-for="item in list" :key="item.key">
             <button type="button" :class="{ on: item.key === selectedKey }" @click="pick(item)">
               <span class="row1"><strong>{{ item.pseudo }}</strong><span class="chip" :class="item.status">{{ STATUS_LABELS[item.status] }}</span></span>
+              <span v-if="item.needsReply" class="reply-tag">↩ Réponse du membre</span>
               <span class="row2"><i>{{ item.category }}</i> · {{ item.date }}</span>
               <span class="row3">{{ item.text }}</span>
             </button>
@@ -347,6 +348,10 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes échanges avec le staff » de {{ selected.pseudo }}</small>
               <p>{{ selected.reply }}</p>
             </div>
+            <div v-if="selected.memberReply" class="r-bubble r-bubble--member">
+              <small>Réponse de {{ selected.pseudo }} · {{ selected.memberReplyDate }}</small>
+              <p>{{ selected.memberReply }}</p>
+            </div>
             <div v-if="selected.followUp" class="r-bubble">
               <small>Ton message de suite · {{ selected.followUpDate }} · reçu par {{ selected.pseudo }}</small>
               <p>{{ selected.followUp }}</p>
@@ -360,16 +365,16 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               </div>
               <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. {{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu'à ce que tu préviennes que c’est corrigé." : "Le message passe en « Traité »." }}</p>
             </template>
-            <template v-else-if="selected.userId && selected.section === 'Bug' && !selected.followUp">
-              <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">+ Prévenir {{ selected.pseudo }} que c’est corrigé</button>
+            <template v-else-if="selected.userId && !selected.followUp && (selected.section === 'Bug' || selected.memberReply)">
+              <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">{{ selected.memberReply ? "+ Répondre à " + selected.pseudo : "+ Prévenir " + selected.pseudo + " que c’est corrigé" }}</button>
               <template v-else>
-                <label class="m-field">Message « c’est corrigé » pour {{ selected.pseudo }}
-                  <textarea v-model="drafts.extra" rows="3" maxlength="850" placeholder="Ex. : Le bug est corrigé, tu peux réessayer. Merci !"></textarea>
+                <label class="m-field">{{ selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
+                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" :placeholder="selected.memberReply ? 'Écris ta réponse…' : 'Ex. : Le bug est corrigé, tu peux réessayer. Merci !'"></textarea>
                 </label>
                 <div class="r-actions">
                   <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra'" @click="sendMessage({ slot: 'extra', uid: selected.userId })">{{ sendingTo === "extra" ? "Envoi…" : "Envoyer" }}</button>
                 </div>
-                <p class="m-note">Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Le début de sa demande est rappelé automatiquement au-dessus de ton message. Le cas passe en « Traité ».</p>
+                <p class="m-note">Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Il apparaît dans la même conversation que sa demande. Le cas passe en « Traité ».</p>
               </template>
             </template>
           </div>
@@ -488,6 +493,8 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .row3 { display: -webkit-box; overflow: hidden; color: #5d6d64; font-size: 12px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .chip { padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
 .chip.new { color: #8a3a2e; background: #fde7e2; }
+.reply-tag { width: fit-content; padding: 2px 8px; border-radius: 10px; color: #8a3a2e; background: #fde7e2; font-size: 11px; font-weight: 700; }
+.r-bubble.r-bubble--member { background: #e8f1f5; }
 .chip.progress { color: #7a5a12; background: #fff1c9; }
 .chip.done { color: #1f5a45; background: #dff1e7; }
 .adm-detail { padding: 22px; border: 1px solid #e1e8df; border-radius: 8px; background: #fff; }

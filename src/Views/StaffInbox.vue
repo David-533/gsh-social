@@ -1,13 +1,15 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { markReplySeen, markStaffMessageRead, subscribeMyRequests, subscribeMySanction, subscribeStaffMessages } from "../services/supportService";
+import StaffReplyDialog from "../components/StaffReplyDialog.vue";
+import { markReplySeen, markStaffMessageRead, sendMemberReply, sendSupportMessage, subscribeMyRequests, subscribeMySanction, subscribeStaffMessages } from "../services/supportService";
 import { useUserStore } from "../stores/userStore";
 import { buildEntries, countUnread, filterEntries, sanctionState } from "../utils/staffInbox";
 
 // Une seule page pour tout ce qui concerne le staff : demandes, réponses, messages et sanctions.
 const userStore = useUserStore();
 const router = useRouter();
+const replyOpen = ref(false);
 const uid = userStore.user?.uid;
 
 const TABS = [
@@ -60,6 +62,15 @@ const open = entry => {
   else markStaffMessageRead(uid, entry.id).catch(() => {});
 };
 const pick = id => { tab.value = id; openKey.value = null; };
+// Répondre à la réponse du staff : le message rejoint la même conversation. Répondre à un message du staff (sanction, merci…) :
+// nouveau message au staff qui rappelle ce à quoi on répond.
+const sendReply = ({ message }) => {
+  const entry = opened.value;
+  if (entry?.linked) return sendMemberReply(entry.id, message);
+  const flat = String(entry?.quote || "").replace(/\s+/g, " ").trim();
+  const quote = flat ? `En réponse à « ${flat.slice(0, 80)}${flat.length > 80 ? "…" : ""} » :\n\n` : "";
+  return sendSupportMessage({ category: entry?.replyCategory || "other", message: quote + message, pseudo: userStore.user?.pseudo });
+};
 </script>
 
 <template>
@@ -108,10 +119,12 @@ const pick = id => { tab.value = id; openKey.value = null; };
           <small>{{ msg.from === "me" ? "Toi" : "Le staff" }} · {{ date(msg.at) }}</small>
           <p>{{ msg.text }}</p>
         </div>
-        <p v-if="opened.waiting" class="wait">Le staff n’a pas encore répondu. Tu verras une pastille rouge ici dès qu’il y aura une réponse.</p>
+        <button v-if="opened.canReply" type="button" class="reply-btn" @click="replyOpen = true">↩ Répondre</button>
+        <p v-if="opened.waitNote" class="wait">{{ opened.waitNote }}</p>
       </article>
       <article v-else class="detail empty-detail"><p>✉<br />Choisis un message pour le lire.</p></article>
     </section>
+    <StaffReplyDialog v-if="replyOpen && opened" :quote="opened.quote" :linked="opened.linked" :send="sendReply" @close="replyOpen = false" />
   </main>
 </template>
 
@@ -165,6 +178,7 @@ const pick = id => { tab.value = id; openKey.value = null; };
 .bubble small { color: #5d7a56; font-size: 11px; font-weight: 700; }
 .bubble.me small { color: #4a6f7d; }
 .bubble p { margin: 7px 0 0; color: #23332d; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reply-btn { margin-top: 4px; padding: 10px 16px; border: 0; border-radius: 8px; color: #19382f; background: #c9ef74; font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
 .wait { margin: 0; color: #8a978e; font-size: 13px; font-style: italic; }
 @media (max-width: 1000px) {
   .inbox { grid-template-columns: 1fr; min-height: 0; }

@@ -15,20 +15,31 @@ const oneLine = (text, max = 90) => {
 export const buildEntries = (requests = [], messages = []) => {
   const fromRequests = requests.map(item => {
     const answered = Boolean(item.reply);
+    const replied = Boolean(item.memberReply); // le membre a répondu à la réponse du staff
+    const closed = Boolean(item.followUp); // le staff a eu le dernier mot
+    const lastAt = closed ? item.followUpAt : replied ? item.memberReplyAt : answered ? item.replyAt || item.createdAt : item.createdAt;
     return {
       key: `request:${item.id}`,
       source: "request",
       id: item.id,
       type: "request",
       title: REQUEST_LABELS[item.category] || "Autre",
-      snippet: answered ? `Réponse du staff : ${oneLine(item.reply, 70)}` : "En attente de réponse",
+      snippet: closed ? `Réponse du staff : ${oneLine(item.followUp, 70)}` : replied ? `Ta réponse : ${oneLine(item.memberReply, 70)}` : answered ? `Réponse du staff : ${oneLine(item.reply, 70)}` : "En attente de réponse",
       unread: answered && item.replySeen === false,
       waiting: !answered,
-      at: answered ? item.replyAt || item.createdAt : item.createdAt,
-      sort: millis(answered ? item.replyAt || item.createdAt : item.createdAt),
+      waitNote: !answered ? "Le staff n’a pas encore répondu. Tu verras une pastille rouge ici dès qu’il y aura une réponse." : replied && !closed ? "Ta réponse est envoyée. Le staff te répondra dans cette conversation." : "",
+      // On peut répondre une seule fois à la réponse du staff, dans la même conversation (une demande « souci avec quelqu'un » devient « Autre »).
+      canReply: answered && !replied && !closed,
+      linked: true,
+      quote: answered ? item.reply : "",
+      replyCategory: item.category === "report" ? "other" : item.category,
+      at: lastAt,
+      sort: millis(lastAt),
       thread: [
         { from: "me", at: item.createdAt, text: item.message },
         ...(answered ? [{ from: "staff", at: item.replyAt, text: item.reply }] : []),
+        ...(replied ? [{ from: "me", at: item.memberReplyAt, text: item.memberReply }] : []),
+        ...(closed ? [{ from: "staff", at: item.followUpAt, text: item.followUp }] : []),
       ],
     };
   });
@@ -43,6 +54,11 @@ export const buildEntries = (requests = [], messages = []) => {
       snippet: oneLine(item.text),
       unread: item.read === false,
       waiting: false,
+      waitNote: "",
+      canReply: true,
+      linked: false,
+      quote: item.text || "",
+      replyCategory: "other",
       at: item.createdAt,
       sort: millis(item.createdAt),
       thread: [{ from: "staff", at: item.createdAt, text: item.text }],

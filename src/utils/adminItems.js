@@ -47,6 +47,10 @@ export const supportItem = (data, now) => ({
   replyDate: data.reply ? formatAdminDate(data.replyAt, now) : "",
   followUp: data.followUp || "",
   followUpDate: data.followUp ? formatAdminDate(data.followUpAt, now) : "",
+  memberReply: data.memberReply || "",
+  memberReplyDate: data.memberReply ? formatAdminDate(data.memberReplyAt, now) : "",
+  // Le membre a répondu et le staff n'a pas encore eu le dernier mot : à regarder.
+  needsReply: Boolean(data.memberReply) && !data.followUp && statusOf(data) !== "done",
 });
 
 // `names` : pseudos déjà connus ({ [uid]: pseudo }) du signalé et de la personne qui signale.
@@ -82,4 +86,4 @@ export const reportItem = (data, names = {}, now) => {
   };
 };
 
-export const countNew = (items, section) => items.filter(item => item.section === section && item.status === "new").length;
+export const countNew = (items, section) => items.filter(item => item.section === section && (item.status === "new" || item.needsReply)).length;

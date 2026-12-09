@@ -100,3 +100,15 @@ test("un signalement a les mêmes champs d'affichage qu'un message (pas de plant
   assert.equal(item.aboutPseudo, "");
   assert.equal(item.reply, "");
 });
+
+test("une réponse du membre à traiter compte comme nouveau dans la section", () => {
+  const replied = supportItem({ id: "r", category: "bug", status: "progress", reply: "On regarde", memberReply: "Toujours pareil", memberReplyAt: new Date(2026, 5, 10, 9, 40) }, now);
+  assert.equal(replied.memberReply, "Toujours pareil");
+  assert.equal(replied.memberReplyDate, "Aujourd’hui, 09:40");
+  assert.equal(replied.needsReply, true);
+  assert.equal(countNew([replied], "Bug"), 1);
+  const answered = supportItem({ id: "r", category: "bug", status: "done", reply: "x", memberReply: "y", followUp: "z" }, now);
+  assert.equal(answered.needsReply, false);
+  assert.equal(countNew([answered], "Bug"), 0);
+  assert.equal(supportItem({ id: "n", category: "bug", status: "progress", reply: "x" }, now).needsReply, false);
+});

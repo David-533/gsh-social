@@ -57,11 +57,13 @@ service cloud.firestore {
     }
 
     // Réponse de l'admin à un message du staff (le statut passe en même temps à « traité »).
-    // Message « c'est corrigé » envoyé après la réponse : l'admin en garde la trace dans le cas (un seul, après une réponse) et le ferme.
+    // Dernier message du staff dans le cas (« c'est corrigé », ou réponse à la réponse du membre) : un seul, après une réponse ; il ferme le cas
+    // et le remet « non lu » chez le membre.
     function validFollowUp() {
       return 'reply' in resource.data
         && !('followUp' in resource.data)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followUp', 'followUpAt', 'status', 'statusAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followUp', 'followUpAt', 'replySeen', 'status', 'statusAt'])
+        && request.resource.data.replySeen == false
         && request.resource.data.followUp is string
         && request.resource.data.followUp.size() >= 1
         && request.resource.data.followUp.size() <= 1000
@@ -82,6 +84,22 @@ service cloud.firestore {
     }
 
     // L'auteur du message peut seulement marquer la réponse comme lue.
+    // Le membre répond une fois à la réponse du staff, dans le même cas ; le cas repasse « en cours ».
+    function ownerReplies() {
+      return signedIn()
+        && resource.data.uid == request.auth.uid
+        && 'reply' in resource.data
+        && !('memberReply' in resource.data)
+        && !('followUp' in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberReply', 'memberReplyAt', 'status', 'statusAt'])
+        && request.resource.data.memberReply is string
+        && request.resource.data.memberReply.size() >= 10
+        && request.resource.data.memberReply.size() <= 1000
+        && request.resource.data.memberReplyAt == request.time
+        && request.resource.data.status == 'progress'
+        && request.resource.data.statusAt == request.time;
+    }
+
     function ownerMarksReplySeen() {
       return signedIn()
         && resource.data.uid == request.auth.uid
@@ -620,7 +638,7 @@ service cloud.firestore {
     match /support/{messageId} {
       allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow delete: if isAdmin();
-      allow update: if (isAdmin() && (onlyStatusChange() || validReply() || validFollowUp())) || ownerMarksReplySeen();
+      allow update: if (isAdmin() && (onlyStatusChange() || validReply() || validFollowUp())) || ownerMarksReplySeen() || ownerReplies();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'aboutPseudo', 'screenshots', 'createdAt'])
         && request.resource.data.get('screenshots', []) is list

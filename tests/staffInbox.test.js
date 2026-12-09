@@ -44,3 +44,35 @@ test("l'état du compte : suspension en cours, expirée, bannissement, rien", ()
   assert.match(sanctionState({ kind: "suspended", until: at(99_999_999_999) }, now), /suspendu jusqu’au/);
   assert.match(sanctionState({ kind: "banned" }, now), /banni/);
 });
+
+test("on peut répondre à une réponse ou à un message du staff, pas à une demande en attente", () => {
+  const [waiting, answered, report] = buildEntries([
+    { id: "w", category: "bug", message: "B", createdAt: at(1) },
+    { id: "a", category: "question", message: "Q", reply: "Oui", replyAt: at(5), createdAt: at(2) },
+    { id: "r", category: "report", message: "R", reply: "Merci", replyAt: at(9), createdAt: at(3) },
+  ].reverse()).reverse();
+  assert.equal(waiting.quote, "");
+  assert.equal(answered.quote, "Oui");
+  assert.equal(answered.replyCategory, "question");
+  assert.equal(report.replyCategory, "other");
+  const [message] = buildEntries([], [{ id: "m", text: "Bonjour", read: true, createdAt: at(1) }]);
+  assert.equal(message.quote, "Bonjour");
+  assert.equal(message.replyCategory, "other");
+});
+
+test("la réponse du membre reste dans la même conversation, une seule fois", () => {
+  const base = { id: "a", category: "bug", message: "Bug", reply: "On regarde", replyAt: at(5), createdAt: at(1) };
+  const [open] = buildEntries([base]);
+  assert.equal(open.canReply, true);
+  assert.equal(open.linked, true);
+  const [replied] = buildEntries([{ ...base, memberReply: "Toujours pareil", memberReplyAt: at(8), status: "progress" }]);
+  assert.equal(replied.canReply, false);
+  assert.deepEqual(replied.thread.map(message => message.from), ["me", "staff", "me"]);
+  assert.match(replied.waitNote, /Le staff te répondra/);
+  assert.equal(replied.sort, 8);
+  const [closed] = buildEntries([{ ...base, memberReply: "Toujours pareil", memberReplyAt: at(8), followUp: "Corrigé !", followUpAt: at(9), replySeen: false }]);
+  assert.equal(closed.canReply, false);
+  assert.deepEqual(closed.thread.map(message => message.from), ["me", "staff", "me", "staff"]);
+  assert.equal(closed.unread, true);
+  assert.equal(closed.waitNote, "");
+});
