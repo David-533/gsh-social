@@ -62,9 +62,9 @@ onUnmounted(() => {
       <i aria-hidden="true"></i>{{ phase === "blocked" ? "Maintenance en cours : toi seul as accès" : `Maintenance dans ${formatCountdown(countdown)}` }}
     </p>
 
-    <button v-else-if="phase === 'countdown' && isAdmin === false" type="button" :class="['mnt-chip', { 'mnt-chip--open': open, 'mnt-chip--last': countdown <= 60 }]" :aria-label="`Maintenance dans ${formatCountdown(countdown)}. Pense à envoyer ce que tu écris.`" @click="unfold">
+    <button v-else-if="phase === 'countdown' && isAdmin === false" type="button" :class="['mnt-chip', { 'mnt-chip--open': open, 'mnt-chip--last': countdown <= 60 }]" :aria-label="`Maintenance dans ${formatCountdown(countdown)}.`" @click="unfold">
       <span aria-hidden="true">⏱</span>
-      <span class="mnt-chip-text" aria-hidden="true">Maintenance bientôt, pense à envoyer</span>
+      <span class="mnt-chip-text" aria-hidden="true">Maintenance bientôt</span>
       <b aria-hidden="true">{{ formatCountdown(countdown) }}</b>
     </button>
 
