@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Wed, 09 Dec 2026 15:03:52 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 15:44:09 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,28 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Samsung lance un nouveau Galaxy S26 avec 4 fonctionnalités inédites</title>
+		<link>https://www.01net.com/actualites/samsung-presente-galaxy-s26-defence-edition-avec-4-fonctionnalites-inedites.html</link>
+					<comments>https://www.01net.com/actualites/samsung-presente-galaxy-s26-defence-edition-avec-4-fonctionnalites-inedites.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 15:44:09 +0000</pubDate>
+				<category><![CDATA[Smartphones]]></category>
+		<category><![CDATA[Galaxy S26]]></category>
+		<category><![CDATA[Samsung Galaxy S26]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387767</guid>
+
+					<description><![CDATA[Samsung Europe vient de dévoiler le Galaxy S26 Defence Edition, une déclinaison de son smartphone haut de gamme dédiée aux forces armées européennes. Basé sur le modèle Enterprise Edition, le smartphone débarque avec quatre fonctions logicielles inédites pensées pour les militaires.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/03/test-samsung-galaxy-s26-vs-ultra-avis-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/03/test-samsung-galaxy-s26-vs-ultra-avis-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/03/test-samsung-galaxy-s26-vs-ultra-avis-1344x896.jpg" type="image/jpeg" length="542205" />
+	</item>
+		<item>
 		<title>Samsung Galaxy S28 Ultra&#160;: l&#8217;autonomie risque encore de vous décevoir</title>
 		<link>https://www.01net.com/actualites/samsung-galaxy-s28-ultra-lautonomie-risque-encore-de-vous-decevoir.html</link>
 					<comments>https://www.01net.com/actualites/samsung-galaxy-s28-ultra-lautonomie-risque-encore-de-vous-decevoir.html#respond</comments>
@@ -674,30 +696,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-14-1344x896.jpg" type="image/jpeg" length="1411562" />
-	</item>
-		<item>
-		<title>Cyberattaques dopées à l’IA&#160;: le FBI appelle à riposter à «&#160;la vitesse des machines&#160;»</title>
-		<link>https://www.01net.com/actualites/cyberattaques-dopees-a-lia-le-fbi-appelle-a-riposter-a-la-vitesse-des-machines.html</link>
-					<comments>https://www.01net.com/actualites/cyberattaques-dopees-a-lia-le-fbi-appelle-a-riposter-a-la-vitesse-des-machines.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 12:00:35 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[États-Unis]]></category>
-		<category><![CDATA[FBI]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387421</guid>
-
-					<description><![CDATA[Le FBI a lancé une nouvelle alerte. La police fédérale américaine pointe du doigt les campagnes de cyberattaques assistées par l’intelligence artificielle. Ces attaques animées par l'IA se multiplient ces dernières semaines. Pour empêcher les pirates de faire des dégâts, la police fédérale recommande d’automatiser certaines mesures d’urgence. L'idée est de répondre au feu par le jeu.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/10/code-ia-php2shell-1344x1008.jpg" medium="image" type="image/jpeg" width="1344" height="1008" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/code-ia-php2shell-1344x1008.jpg" width="1344" height="1008" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/10/code-ia-php2shell-1344x1008.jpg" type="image/jpeg" length="260695" />
 	</item>
 	</channel>
 </rss>
