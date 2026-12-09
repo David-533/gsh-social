@@ -11,6 +11,7 @@ import GuideTour from "./GuideTour.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
 import { subscribeUserProfile } from "../services/socialService";
 import { unwatchBlocked, watchBlocked } from "../services/blockedMembers";
+import { watchAnnouncements } from "../services/announcementService";
 import { markAllNotificationsRead, markNotificationRead, subscribeNotifications } from "../services/notificationService";
 
 const route = useRoute();
@@ -25,6 +26,7 @@ const bellItems = ref([]);
 const bellUnread = computed(() => bellItems.value.filter(item => !item.read).length);
 let stopBell;
 let stopOwnProfile;
+let stopAnnouncements;
 const links = [
   { to: "/home", label: "Accueil", icon: "home" },
   { to: "/communaute", label: "Communauté", icon: "community" },
@@ -50,6 +52,7 @@ const isActive = path => route.path === path || (path === "/profil" && route.pat
 onMounted(() => {
   if (!userStore.user?.uid) return;
   watchBlocked(userStore.user.uid);
+  stopAnnouncements = watchAnnouncements();
   // La vignette « Mon compte » lit une copie gardée sur l'appareil : on la rafraîchit depuis la base,
   // pour voir les changements faits ailleurs (autre appareil, autre adresse).
   stopOwnProfile = subscribeUserProfile(userStore.user.uid, remote => {
@@ -73,6 +76,7 @@ onMounted(() => {
 onUnmounted(() => {
   unwatchBlocked();
   stopOwnProfile?.();
+  stopAnnouncements?.();
   stopMessageNotifications?.();
   stopBell?.();
   clearTimeout(guideTimer);

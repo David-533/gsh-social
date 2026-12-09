@@ -579,6 +579,22 @@ service cloud.firestore {
     }
 
     // Chacun peut seulement lire son propre document admins/{uid} (pour savoir s'il voit le lien « Admin »).
+    // Bandeau d'annonces : lu par les membres connectés, écrit par un admin seulement.
+    match /announcements/{announcementId} {
+      allow read: if signedIn();
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['title', 'text', 'color', 'live', 'endsAt', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 60
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 200
+        && request.resource.data.color in ['vert', 'bleu', 'violet', 'orange', 'rouge']
+        && request.resource.data.live is bool
+        && request.resource.data.endsAt is string && request.resource.data.endsAt.size() <= 10
+        && request.resource.data.createdAt is timestamp;
+    }
+
     match /admins/{uid} {
       allow read: if owns(uid);
       allow write: if false;

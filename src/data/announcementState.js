@@ -1,25 +1,29 @@
 import { computed, ref } from "vue";
-import { announcements } from "./announcements";
+import { activeAnnouncements } from "../utils/announcements.js";
 
-// La croix masque le bandeau le temps de la visite. Il revient à chaque connexion et à chaque nouvelle ouverture de l'appli.
+// La croix masque le bandeau le temps de la visite. Il revient à chaque connexion, à chaque ouverture de l'appli
+// et dès qu'une nouvelle annonce est publiée.
 const STORAGE_KEY = "cercle-announcements-closed";
-export const announcementSignature = announcements.map(item => `${item.id}:${item.title}:${item.text}`).join("|");
 
-const closed = ref(false);
+export const announcementDocs = ref(null);
+export const announcements = computed(() => activeAnnouncements(announcementDocs.value));
+const signature = computed(() => announcements.value.map(item => `${item.id}:${item.title}:${item.text}`).join("|"));
+
+const closedSignature = ref("");
 try {
   localStorage.removeItem(STORAGE_KEY); // ancien stockage permanent
-  closed.value = sessionStorage.getItem(STORAGE_KEY) === announcementSignature;
+  closedSignature.value = sessionStorage.getItem(STORAGE_KEY) || "";
 } catch { /* stockage indisponible */ }
 
-export const announcementVisible = computed(() => announcements.length > 0 && !closed.value);
+export const announcementVisible = computed(() => announcements.value.length > 0 && closedSignature.value !== signature.value);
 
 export function closeAnnouncements() {
-  closed.value = true;
-  try { sessionStorage.setItem(STORAGE_KEY, announcementSignature); } catch { /* ignore */ }
+  closedSignature.value = signature.value;
+  try { sessionStorage.setItem(STORAGE_KEY, signature.value); } catch { /* ignore */ }
 }
 
 // Appelé à la connexion et à la déconnexion : le bandeau réapparaît.
 export function resetAnnouncements() {
-  closed.value = false;
+  closedSignature.value = "";
   try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
 }
