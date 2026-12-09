@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Wed, 09 Dec 2026 09:24:58 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 09:39:46 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,33 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>La Nintendo Switch 2 Zelda édition collector revient en stock, mais il faut faire vite</title>
+		<link>https://www.numerama.com/tech/2360005-la-nintendo-switch-2-zelda-edition-collector-revient-en-stock-mais-il-faut-faire-vite.html</link>
+					<comments>https://www.numerama.com/tech/2360005-la-nintendo-switch-2-zelda-edition-collector-revient-en-stock-mais-il-faut-faire-vite.html#respond</comments>
+		
+		<dc:creator><![CDATA[Matthieu Fabris]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 09:39:16 +0000</pubDate>
+				<category><![CDATA[Consoles de jeu]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Nintendo]]></category>
+		<category><![CDATA[Nintendo Switch 2]]></category>
+		<category><![CDATA[Précommandes : jeux vidéo, tech et pop culture | Numerama]]></category>
+		<category><![CDATA[Zelda]]></category>
+		<guid>https://www.numerama.com/tech/2360005-la-nintendo-switch-2-zelda-edition-collector-revient-en-stock-mais-il-faut-faire-vite.html</guid>
+
+					<description><![CDATA[
+[Deal du jour] La Nintendo Switch 2 Zelda 40e anniversaire revient en stock sur Cdisount juste avant Noël, mais ne tardez pas trop, elle risque de repartir aussi vite qu'elle est venue.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/10/switch-2-zelda.jpg?resize=1200,675&key=d9446871" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+[Deal du jour] La Nintendo Switch 2 Zelda 40e anniversaire revient en stock sur Cdisount juste avant Noël, mais ne tardez pas trop, elle risque de repartir aussi vite qu'elle est venue.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2360005-la-nintendo-switch-2-zelda-edition-collector-revient-en-stock-mais-il-faut-faire-vite.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>On a GTA 6 sur les téléviseurs Samsung avant de l&#8217;avoir sur PC</title>
 		<link>https://www.numerama.com/pop-culture/2396155-on-a-gta-6-sur-les-televiseurs-samsung-avant-de-lavoir-sur-pc.html</link>
 					<comments>https://www.numerama.com/pop-culture/2396155-on-a-gta-6-sur-les-televiseurs-samsung-avant-de-lavoir-sur-pc.html#respond</comments>
@@ -40,7 +67,7 @@
 					<description><![CDATA[
 GTA 6 est désormais jouable sur certains téléviseurs Samsung, sans avoir besoin d'une PS5 ou d'une Xbox. Grâce au Xbox Cloud Gaming, le jeu de Rockstar peut être lancé directement depuis le téléviseur, alors que les joueuses et les joueurs PC, eux, attendent toujours leur tour.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/jason-and-lucia-17117-b11r13mg5.jpg?resize=1200,675&key=6dfbae18" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/jason-and-lucia-17117-b11r13mg5.jpg?resize=1200,675&key=6dfbae18" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 GTA 6 est désormais jouable sur certains téléviseurs Samsung, sans avoir besoin d'une PS5 ou d'une Xbox. Grâce au Xbox Cloud Gaming, le jeu de Rockstar peut être lancé directement depuis le téléviseur, alors que les joueuses et les joueurs PC, eux, attendent toujours leur tour.
 </p>]]></content:encoded>
 					
@@ -68,7 +95,7 @@ GTA 6 est désormais jouable sur certains téléviseurs Samsung, sans avoir beso
 					<description><![CDATA[
 Anthropic interdit désormais d'utiliser ses modèles les plus puissants pour chercher à casser la cryptographie qui protège Internet. L'annonce arrive une semaine après l'alerte de la NSA sur des failles découvertes par des IA.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-39.png?resize=1200,675&key=28532dcd" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-39.png?resize=1200,675&key=28532dcd" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 Anthropic interdit désormais d'utiliser ses modèles les plus puissants pour chercher à casser la cryptographie qui protège Internet. L'annonce arrive une semaine après l'alerte de la NSA sur des failles découvertes par des IA.
 </p>]]></content:encoded>
 					
@@ -439,32 +466,6 @@ Annoncé en février 2023 puis repoussé à plusieurs reprises, Professeur Layto
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2395705-vous-attendez-le-nouveau-professeur-layton-voici-lheure-a-laquelle-vous-pourrez-y-jouer.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Amazon fait passer le Nothing Headphone (a) sous les 100 €</title>
-		<link>https://www.numerama.com/tech/2395483-amazon-fait-passer-sous-les-100-e-le-nothing-headphone-a-un-casque-audio-au-design-original.html</link>
-					<comments>https://www.numerama.com/tech/2395483-amazon-fait-passer-sous-les-100-e-le-nothing-headphone-a-un-casque-audio-au-design-original.html#respond</comments>
-		
-		<dc:creator><![CDATA[Matthieu Fabris]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 13:30:00 +0000</pubDate>
-				<category><![CDATA[Casques]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Bons plans]]></category>
-		<category><![CDATA[casque]]></category>
-		<category><![CDATA[Nothing]]></category>
-		<guid>https://www.numerama.com/tech/2395483-amazon-fait-passer-sous-les-100-e-le-nothing-headphone-a-un-casque-audio-au-design-original.html</guid>
-
-					<description><![CDATA[
-[Deal du jour] À un peu plus de deux semaines de Noël, le Nothing Headphone (a) passe sous la barre des 100 € sur Amazon. Le casque à réduction de bruit atypique, sorti en mars 2026, est affiché à 99,99 € au lieu de 141,35 €.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/nothing-headphone-a.png?resize=1200,675&key=d26979a0" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-[Deal du jour] À un peu plus de deux semaines de Noël, le Nothing Headphone (a) passe sous la barre des 100 € sur Amazon. Le casque à réduction de bruit atypique, sorti en mars 2026, est affiché à 99,99 € au lieu de 141,35 €.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2395483-amazon-fait-passer-sous-les-100-e-le-nothing-headphone-a-un-casque-audio-au-design-original.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
