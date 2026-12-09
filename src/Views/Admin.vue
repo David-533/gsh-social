@@ -163,8 +163,8 @@ const sendMessage = async recipient => {
       await markReportNotified(item.id, recipient.slot, complete ? "done" : "progress");
     }
     // Un bug en cours est traité dès que la personne est prévenue de la correction.
-    const closesBug = recipient.slot === "extra" && item.section === "Bug" && item.status !== "done";
-    if (closesBug) { pendingStatus[item.key] = "done"; try { await saveFollowUp(item.id, text); } catch { delete pendingStatus[item.key]; } }
+    const closesBug = recipient.slot === "extra" && item.section === "Bug" && !item.followUp;
+    if (closesBug) { pendingStatus[item.key] = "done"; try { await saveFollowUp(item.id, text); } catch { delete pendingStatus[item.key]; fail(); } }
     if (recipient.slot === "extra") { drafts.extra = ""; showExtra.value = false; }
     if (closesBug) { flash("Message envoyé : le cas est dans « Traité »"); return; }
     flash(item.kind !== "report" ? "Message envoyé" : complete ? "Message envoyé : tout est fait, le cas est dans « Traité »" : "Message envoyé : le cas reste « En cours » tant que tout n’est pas fait");
@@ -360,7 +360,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               </div>
               <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. {{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu'à ce que tu préviennes que c’est corrigé." : "Le message passe en « Traité »." }}</p>
             </template>
-            <template v-else-if="selected.userId && selected.section === 'Bug' && selected.status !== 'done'">
+            <template v-else-if="selected.userId && selected.section === 'Bug' && !selected.followUp">
               <button v-if="!showExtra" type="button" class="r-more" @click="showExtra = true">+ Prévenir {{ selected.pseudo }} que c’est corrigé</button>
               <template v-else>
                 <label class="m-field">Message « c’est corrigé » pour {{ selected.pseudo }}
