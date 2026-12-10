@@ -33,7 +33,11 @@ const rememberedEmail = props.mode === "login" && !justRegistered ? (localStorag
 const email = ref("");
 const emailPrefilled = ref(false);
 // Décochée après une inscription : le nouveau compte ne doit hériter d’aucun choix précédent.
-const rememberMe = ref(!justRegistered);
+// Sinon, on reprend le dernier choix fait sur cet appareil (cochée tant qu’on n’y a pas touché).
+const REMEMBER_CHOICE_KEY = "sio:remember-me";
+const rememberMe = ref(!justRegistered && localStorage.getItem(REMEMBER_CHOICE_KEY) !== "no");
+// Enregistré seulement quand la personne touche la case elle-même.
+const saveRememberChoice = () => localStorage.setItem(REMEMBER_CHOICE_KEY, rememberMe.value ? "yes" : "no");
 // Âge minimum : 15 ans (déclaration à l’inscription, voir la politique de confidentialité).
 const ageAccepted = ref(false);
 const password = ref("");
@@ -393,7 +397,7 @@ onMounted(async () => {
           </div>
 
           <label v-if="!isRegister" class="remember-row">
-            <input v-model="rememberMe" type="checkbox" name="remember" />
+            <input v-model="rememberMe" type="checkbox" name="remember" @change="saveRememberChoice" />
             <span>Rester connecté</span>
           </label>
 
