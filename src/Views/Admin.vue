@@ -504,9 +504,9 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <div v-if="describeSanction(personSanction) || retractable.length" class="why">
             <h3 class="d-section">En ce moment</h3>
             <p v-if="describeSanction(personSanction)"><strong>{{ personSanction.kind === "banned" ? "Bannissement" : "Suspension" }}</strong> : « {{ personSanction.reason }} »</p>
-            <p v-else>Aucune sanction en cours.</p>
-            <div class="d-actions">
-              <button v-if="describeSanction(personSanction)" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
+            <p v-else>Aucune sanction en cours ✓</p>
+            <div v-if="describeSanction(personSanction)" class="d-actions">
+              <button type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
               <button v-if="retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
             </div>
           </div>
@@ -524,6 +524,8 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <ul class="h-list">
               <li v-for="entry in pastSanctions" :key="entry.id"><span class="h-date">{{ logDate(entry.createdAt) }}</span><span class="h-what">{{ LOG_LABELS[entry.kind] }}<template v-if="entry.reason"> : {{ entry.reason }}</template> <em v-if="entry.end">· {{ entry.end }}</em></span></li>
             </ul>
+            <!-- Sans sanction en cours, la correction d'une erreur passée reste possible ici, sans bouton en évidence. -->
+            <button v-if="!describeSanction(personSanction) && retractable.length" type="button" class="r-mail r-btn" @click="openRetract">Une de ces sanctions était une erreur ?</button>
           </details>
         </section>
         <section v-else class="adm-detail adm-empty">Sélectionne une personne dans la liste.</section>
