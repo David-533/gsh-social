@@ -266,6 +266,8 @@ html[data-theme="dark"] .contact-suggest button:hover { background: #28381f; }
 html[data-theme="dark"] .contact-suggest strong { color: #e7eee8; }
 html[data-theme="dark"] .contact-who-ok { color: #a9c98f; }
 html[data-theme="dark"] .contact-field input, html[data-theme="dark"] .contact-field textarea { border-color: #34423a; color: #e7eee8; background: #202b25; }
+/* Pendant la saisie : la règle « focus » claire est plus forte, il faut la remplacer ici sinon le fond devient blanc. */
+html[data-theme="dark"] .contact-dialog .contact-field input:focus, html[data-theme="dark"] .contact-dialog .contact-field textarea:focus { border-color: #6fae8f; background: #202b25; }
 html[data-theme="dark"] .contact-tip { color: #f0dfa0; background: #3b3416; }
 html[data-theme="dark"] .contact-ghost { color: #dfe8e1; background: #2a342e; }
 html[data-theme="dark"] .contact-primary { color: #e7eee8; background: #3a513c; }
