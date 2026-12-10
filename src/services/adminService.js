@@ -14,6 +14,15 @@ export const checkIsAdmin = async uid => {
   return isAdmin;
 };
 
+// Comptes du staff, pour ne pas les proposer aux membres. Si la lecture est refusée, personne n’est masqué.
+let staffIds;
+export const getStaffIds = () => {
+  staffIds ??= getDocs(collection(db, "admins"))
+    .then(snapshot => new Set(snapshot.docs.map(item => item.id)))
+    .catch(() => { staffIds = undefined; return new Set(); });
+  return staffIds;
+};
+
 const COLLECTIONS = { staff: "support", report: "reports" };
 const MAX_ITEMS = 300;
 

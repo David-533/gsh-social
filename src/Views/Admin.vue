@@ -3,11 +3,19 @@ import AdminAnnouncements from "../components/AdminAnnouncements.vue";
 import AdminMaintenance from "../components/AdminMaintenance.vue";
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import { signOut } from "firebase/auth";
+import { useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendAskMore, sendFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
 import { SECTIONS, STATUS_LABELS, buildPeople, countNew, reportItem, supportItem } from "../utils/adminItems";
 
 const router = useRouter();
+const userStore = useUserStore();
+async function logout() {
+  await signOut(auth);
+  userStore.logout();
+  await router.push("/login");
+}
 const tab = ref("Bug");
 const filter = ref("new");
 // Noms affichés des sections (les clés restent au singulier dans les données).
@@ -360,7 +368,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
   <div class="adm" :class="{ 'adm--case': detailOpen }">
     <aside class="adm-side">
       <div class="adm-brand"><span>c</span> Cerclia <em>Admin</em></div>
-      <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
+      <button type="button" class="adm-back" @click="logout">Se déconnecter</button>
       <nav>
         <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>
         <button type="button" :class="['sec-Historique', { on: tab === 'Historique' }]" @click="selectTab('Historique')"><span class="dot"></span>Historiques</button>
@@ -596,7 +604,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 .adm-side nav .sec-Historique .dot { background: #b79af0; }
 .adm-side nav .sec-Annonces .dot { background: #6fd0c2; }
 .adm-side nav .sec-Maintenance .dot { background: #e8a53a; }
-.adm-back { order: 3; margin-top: auto; color: #9fb8a8; font-size: 12px; text-decoration: none; }
+.adm-back { order: 3; margin-top: auto; padding: 9px 10px; border: 1px solid #e77b5d; border-radius: 6px; color: #ffb3a0; background: transparent; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
 .adm-main { min-height: 0; overflow-y: auto; padding: 26px 30px; }
 .adm-main header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
@@ -708,7 +716,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
   .adm-grid { grid-template-columns: 1fr; }
   .adm-side { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; gap: 22px 10px; padding: 16px 14px 18px; }
   .row3 { display: block; overflow: visible; -webkit-line-clamp: unset; }
-  .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; border: 1px solid #3b5b4e; border-radius: 6px; color: #dfe8e1; font-size: 12px; white-space: nowrap; }
+  .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; white-space: nowrap; }
   .adm-side nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; }
   .adm-side nav { flex-wrap: wrap; overflow: visible; }
   .adm-side nav button { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 9px 7px; font-size: 12px; white-space: nowrap; }

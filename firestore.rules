@@ -619,7 +619,8 @@ service cloud.firestore {
     }
 
     match /admins/{uid} {
-      allow read: if owns(uid);
+      // Lisible par les membres connectés : l’appli s’en sert pour ne pas proposer le compte du staff.
+      allow read: if signedIn();
       allow write: if false;
     }
 

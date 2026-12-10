@@ -22,6 +22,8 @@ function flyToSettings() {
   const element = pill.value;
   if (!element || busy.value) return;
   const target = [...document.querySelectorAll('a[href$="/parametres"]')].find(link => link.getClientRects().length);
+  // Pas de bouton Paramètres (compte admin) : la pastille reste, c’est le seul moyen de mettre à jour.
+  if (!target) return;
   if (!element.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     updateDismissed.value = true;
     return;

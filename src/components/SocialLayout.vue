@@ -1,4 +1,5 @@
 <script setup>
+import { adminSession } from "../data/adminSession";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
@@ -51,7 +52,8 @@ const closeGuide = () => {
 const isActive = path => route.path === path || (path === "/profil" && route.path === "/modifier-profil");
 
 onMounted(() => {
-  if (!userStore.user?.uid) return;
+  // Compte admin : pas de côté membre, donc ni cloche, ni messages, ni guide.
+  if (!userStore.user?.uid || adminSession.value) return;
   watchBlocked(userStore.user.uid);
   stopAnnouncements = watchAnnouncements();
   // La vignette « Mon compte » lit une copie gardée sur l'appareil : on la rafraîchit depuis la base,
@@ -99,7 +101,10 @@ const readAllNotifications = () => {
 </script>
 
 <template>
-  <div class="social-shell">
+  <div :class="['social-shell', { 'social-shell--staff': adminSession }]">
+    <RouterLink v-if="adminSession" class="staff-back" to="/admin">← Retour à l’admin</RouterLink>
+
+    <template v-else>
     <aside class="desktop-sidebar">
       <div class="sidebar-top">
         <div class="sidebar-brand">
@@ -150,17 +155,18 @@ const readAllNotifications = () => {
         <NotificationBell data-guide="bell" variant="mobile" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
       </div>
     </header>
+    </template>
 
     <main class="social-workspace">
-      <AnnouncementBar />
+      <AnnouncementBar v-if="!adminSession" />
       <div class="workspace-inner">
-        <EmailVerifyBanner />
-        <SanctionBanner />
+        <EmailVerifyBanner v-if="!adminSession" />
+        <SanctionBanner v-if="!adminSession" />
         <slot />
       </div>
     </main>
 
-    <nav class="mobile-nav" aria-label="Navigation principale">
+    <nav v-if="!adminSession" class="mobile-nav" aria-label="Navigation principale">
       <RouterLink
         v-for="link in links"
         :key="link.to"
@@ -216,6 +222,10 @@ const readAllNotifications = () => {
 .sidebar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
 .brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; color: var(--ink); background: var(--accent); font-size: 24px; }
 .brand-dot { color: #e77b5d; }
+.staff-back { position: fixed; inset: 0 0 auto; z-index: 30; padding: 15px 18px; color: #c9ef74; background: #19382f; font: 700 14px 'DM Sans', sans-serif; text-decoration: none; }
+.social-shell--staff .social-workspace { margin-left: 0 !important; padding-top: 70px; padding-bottom: 30px; }
+/* Pour juger un signalement, l'admin regarde : il ne publie pas, ne suit pas, n'écrit pas. */
+.social-shell--staff :deep(.composer), .social-shell--staff :deep(.add-media-action), .social-shell--staff :deep(.edit-profile-action), .social-shell--staff :deep(.report-profile), .social-shell--staff :deep(.media-like), .social-shell--staff :deep(.media-comment-form), .social-shell--staff :deep(.viewer-form) { display: none !important; }
 .sidebar-label { margin: 45px 0 10px 12px; color: #9aa59f; font-size: 10px; font-weight: 700; }
 .primary-nav { display: grid; gap: 5px; }
 .nav-link { display: flex; min-height: 46px; align-items: center; gap: 13px; padding: 0 13px; border-radius: 6px; color: #53625b; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .16s ease, color .16s ease; }

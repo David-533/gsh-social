@@ -16,6 +16,7 @@ import {
   updateDoc,
   where,
 } from "firebase/firestore";
+import { getStaffIds } from "./adminService";
 import { db } from "../firebase";
 import { ensureEmailVerified } from "./emailVerification";
 import { compressImage } from "../utils/imageCompression";
@@ -113,7 +114,9 @@ export const searchUsers = async (searchText, currentUid) => {
     limit(20),
   );
   const result = await getDocs(usersQuery);
-  return filterSearchableUsers(result.docs.map(user => ({ id: user.id, ...user.data() })), term, currentUid);
+  const staff = await getStaffIds();
+  return filterSearchableUsers(result.docs.map(user => ({ id: user.id, ...user.data() })), term, currentUid)
+    .filter(user => !staff.has(user.id));
 };
 
 export const subscribeUserProfile = (uid, callback, onError) => onSnapshot(
@@ -236,7 +239,10 @@ export const subscribePostViews = (postId, callback, onError) => onSnapshot(
 
 export const subscribeMembers = (callback, onError) => onSnapshot(
   query(collection(db, "users"), orderBy("usernameLower"), limit(100)),
-  snapshot => callback(snapshot.docs.map(member => ({ id: member.id, ...member.data() }))),
+  async snapshot => {
+    const staff = await getStaffIds();
+    callback(snapshot.docs.filter(member => !staff.has(member.id)).map(member => ({ id: member.id, ...member.data() })));
+  },
   onError,
 );
 

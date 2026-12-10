@@ -29,6 +29,8 @@ import MobilePreview from '../Views/MobilePreview.vue';
 import { useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
 import { checkIsAdmin } from "../services/adminService";
+import { adminSession } from "../data/adminSession";
+import { adminCanOpen } from "../utils/adminAccess";
 
 /**
  * Définit les routes de l'application
@@ -82,6 +84,8 @@ router.beforeEach(async to => {
 
   if (!hasSession && userStore.isLoggedIn) userStore.logout();
   if ((to.meta.social || to.meta.admin) && !hasSession) return { name: "login" };
+  adminSession.value = hasSession && await checkIsAdmin(auth.currentUser.uid);
+  if (adminSession.value) return adminCanOpen(to, auth.currentUser.uid) ? undefined : { name: "Admin" };
   // Choix du pseudo (première connexion Google) : il faut être connecté à Google, mais pas encore avoir de profil.
   if (to.meta.setup) return auth.currentUser ? (hasSession ? { name: "Home" } : undefined) : { name: "login" };
   if (to.meta.admin && !(await checkIsAdmin(auth.currentUser.uid))) return { name: "Home" };
