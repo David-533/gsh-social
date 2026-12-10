@@ -385,6 +385,24 @@ const retractable = computed(() => {
   const done = new Set(entries.filter(entry => entry.kind === "retract").map(entry => entry.refId));
   return entries.filter(entry => RETRACT_NAMES[entry.kind] && !done.has(entry.id));
 });
+// « Anciennes sanctions » : avertissements, suspensions et bannissements passés. Les erreurs retirées ne s'affichent pas,
+// et une levée n'a pas sa propre ligne : elle est notée « levée » à côté de la sanction. (`history` : de la plus récente à la plus ancienne.)
+const pastSanctions = computed(() => {
+  let current = Boolean(describeSanction(personSanction.value));
+  let lifted = false;
+  const past = [];
+  const kept = new Set(retractable.value.map(entry => entry.id));
+  for (const entry of personHistory.value) {
+    if (entry.kind === "lift") { lifted = true; continue; }
+    if (!kept.has(entry.id)) continue;
+    if (entry.kind === "warn") { past.push(entry); continue; }
+    // La sanction en cours est déjà affichée dans « En ce moment ».
+    if (current) { current = false; lifted = false; continue; }
+    past.push({ ...entry, end: lifted ? "levée" : "terminée" });
+    lifted = false;
+  }
+  return past;
+});
 const retractEntry = computed(() => retractable.value.find(entry => entry.id === retractId.value) || null);
 const apologyFor = entry => {
   const agree = entry.kind === "suspend" ? "e" : "";
@@ -479,27 +497,34 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         <section v-if="selectedPerson" class="adm-detail">
           <button type="button" class="adm-case-back" @click="backToList">← Retour à la liste</button>
           <div class="d-head">
-            <div><h2>{{ selectedPerson.name }}</h2><p><template v-if="selectedPerson.count">Signalée {{ selectedPerson.count }} fois · </template>{{ selectedPerson.summary }}</p></div>
+            <div><h2>{{ selectedPerson.name }}</h2><p v-if="!selectedPerson.count">{{ selectedPerson.summary }}</p></div>
             <span v-if="describeSanction(personSanction)" class="chip banned">{{ describeSanction(personSanction) }}</span>
           </div>
           <div class="d-links"><router-link class="r-mail" :to="'/profil/' + selectedPerson.uid">Voir le profil</router-link></div>
-          <div v-if="describeSanction(personSanction) || retractable.length" class="d-actions">
-            <button v-if="describeSanction(personSanction)" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
-            <button v-if="retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
+          <div v-if="describeSanction(personSanction) || retractable.length" class="why">
+            <h3 class="d-section">En ce moment</h3>
+            <p v-if="describeSanction(personSanction)"><strong>{{ personSanction.kind === "banned" ? "Bannissement" : "Suspension" }}</strong> : « {{ personSanction.reason }} »</p>
+            <p v-else>Aucune sanction en cours.</p>
+            <div class="d-actions">
+              <button v-if="describeSanction(personSanction)" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
+              <button v-if="retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
+            </div>
           </div>
-          <h3 v-if="selectedPerson.count" class="d-section h-title">Signalements reçus</h3>
-          <ul class="h-list">
-            <li v-for="report in selectedPerson.reports" :key="report.key">
-              <span class="h-date">{{ report.date }}</span>
-              <span class="h-what"><i>{{ report.category }}</i> · {{ report.text.replace(/^Motif : /, "").split(".")[0] }} <em>(par {{ report.reporterName || "un membre" }})</em></span>
-              <span class="chip" :class="report.status">{{ STATUS_LABELS[report.status] }}</span>
-            </li>
-          </ul>
-          <h3 class="d-section h-title">Décisions du staff</h3>
-          <ul v-if="personHistory.length" class="h-list">
-            <li v-for="entry in personHistory" :key="entry.id"><span class="h-date">{{ logDate(entry.createdAt) }}</span><span class="h-what">{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></span></li>
-          </ul>
-          <p v-else class="m-note">Aucune décision pour l’instant.</p>
+          <details v-if="selectedPerson.count" :key="'reports-' + selectedPerson.uid" class="h-more">
+            <summary>Signalements reçus <span>({{ selectedPerson.count }})</span></summary>
+            <ul class="h-list">
+              <li v-for="report in selectedPerson.reports" :key="report.key">
+                <span class="h-date">{{ report.date }}</span>
+                <span class="h-what">{{ report.text.replace(/^Motif : /, "").split(".")[0] }} <em>par {{ report.reporterName || "un membre" }}</em></span>
+              </li>
+            </ul>
+          </details>
+          <details v-if="pastSanctions.length" :key="'past-' + selectedPerson.uid" class="h-more">
+            <summary>Anciennes sanctions <span>({{ pastSanctions.length }})</span></summary>
+            <ul class="h-list">
+              <li v-for="entry in pastSanctions" :key="entry.id"><span class="h-date">{{ logDate(entry.createdAt) }}</span><span class="h-what">{{ LOG_LABELS[entry.kind] }}<template v-if="entry.reason"> : {{ entry.reason }}</template> <em v-if="entry.end">· {{ entry.end }}</em></span></li>
+            </ul>
+          </details>
         </section>
         <section v-else class="adm-detail adm-empty">Sélectionne une personne dans la liste.</section>
       </div>
@@ -736,7 +761,6 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .t-seen { margin: 10px 0 0; font-size: 12px; font-weight: 700; }
 .t-seen--some { color: #8a6a1a; }
 .t-seen--many { color: #b3392b; }
-.h-title { margin-top: 18px; }
 .h-list { display: grid; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; }
 .h-list li { display: grid; grid-template-columns: 78px 1fr auto; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid #edf1ea; font-size: 13px; line-height: 1.4; }
 .h-date { color: #8a978e; font-size: 12px; }
@@ -746,6 +770,10 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .why p { margin: 6px 0 0; }
 .why small { display: block; margin-top: 4px; color: #8a978e; font-size: 12px; }
 .why > button { margin-top: 10px; }
+.why .d-actions { margin-top: 12px; }
+.h-more { margin-top: 14px; border-top: 1px solid #edf1ea; }
+.h-more summary { padding: 12px 0 4px; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; cursor: pointer; }
+.h-more summary span { color: #8a978e; font-weight: 400; }
 .d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
 .d-sub:first-of-type { padding-top: 0; border-top: 0; }
 .r-choice { display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -875,6 +903,8 @@ html[data-theme="dark"] .adm .d-sub,
 html[data-theme="dark"] .adm .t-actions { border-color:#2f3d35 }
 html[data-theme="dark"] .adm .h-list li { border-color:#2f3d35 }
 html[data-theme="dark"] .adm .why { border-color:#34423a; background:#202a25 }
+html[data-theme="dark"] .adm .h-more { border-color:#2f3d35 }
+html[data-theme="dark"] .adm .h-more summary { color:#e7eee8 }
 html[data-theme="dark"] .adm .h-date,
 html[data-theme="dark"] .adm .h-what em,
 html[data-theme="dark"] .adm .t-history li span { color:#8fa096 }
