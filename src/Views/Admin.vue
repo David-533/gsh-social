@@ -159,6 +159,15 @@ const victimWords = computed(() => {
   const text = victimReport.value?.text || "";
   return text.match(/Précisions : (« .* »)$/s)?.[1] || text.replace(/^Motif : /, "Raison cochée : ");
 });
+// Pour savoir sans quitter le message si la personne est encore bloquée. `undefined` : pas encore lu.
+const senderSanction = ref(undefined);
+let stopSenderSanction = null;
+const sanctionOver = computed(() => {
+  if (senderSanction.value === undefined) return "";
+  if (!senderSanction.value) return "Sanction levée";
+  return describeSanction(senderSanction.value) ? "" : "Sanction terminée";
+});
+onBeforeUnmount(() => stopSenderSanction?.());
 const openPersonFile = uid => {
   selectTab("Historique");
   selectedPersonId.value = uid;
@@ -167,7 +176,10 @@ const openPersonFile = uid => {
 };
 watch(() => (isAppeal.value ? selected.value.userId : ""), async uid => {
   senderHistory.value = [];
+  stopSenderSanction?.(); stopSenderSanction = null;
+  senderSanction.value = undefined;
   if (!uid) return;
+  stopSenderSanction = subscribeSanction(uid, value => { senderSanction.value = value; });
   const entries = await getModerationHistory(uid);
   if (isAppeal.value && selected.value.userId === uid) senderHistory.value = entries;
 });
@@ -552,6 +564,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <span class="chip" :class="selected.status">{{ STATUS_LABELS[selected.status] }}</span>
           </div>
           <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
+          <p v-if="isAppeal && sanctionOver" class="lifted">✓ {{ sanctionOver }}</p>
           <div v-if="isAppeal && selected.userId" class="why">
             <h3 class="d-section">La plainte de la victime</h3>
             <template v-if="victimReport">
@@ -772,6 +785,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .why p { margin: 6px 0 0; }
 .why small { display: block; margin-top: 4px; color: #8a978e; font-size: 12px; }
 .why > button { margin-top: 10px; }
+.lifted { margin: 12px 0 0; color: #2f6b4a; font-size: 13px; font-weight: 700; }
 .why .d-actions { margin-top: 12px; }
 .h-more { margin-top: 14px; border-top: 1px solid #edf1ea; }
 .h-more summary { padding: 12px 0 4px; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; cursor: pointer; }
@@ -906,6 +920,7 @@ html[data-theme="dark"] .adm .t-actions { border-color:#2f3d35 }
 html[data-theme="dark"] .adm .h-list li { border-color:#2f3d35 }
 html[data-theme="dark"] .adm .why { border-color:#34423a; background:#202a25 }
 html[data-theme="dark"] .adm .h-more { border-color:#2f3d35 }
+html[data-theme="dark"] .adm .lifted { color:#a9d98f }
 html[data-theme="dark"] .adm .h-more summary { color:#e7eee8 }
 html[data-theme="dark"] .adm .h-date,
 html[data-theme="dark"] .adm .h-what em,
