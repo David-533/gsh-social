@@ -34,8 +34,9 @@
       /* Appli installée sur téléphone : le système vient d'afficher le grand logo. On repart de ce grand logo,
          qui rétrécit avant que le nom en sorte, au lieu de le faire disparaître puis réapparaître. */
       @media (display-mode: standalone) and (pointer: coarse) {
-        #splash .splash-mark { animation: splash-shrink .55s cubic-bezier(.6, 0, .2, 1) both; }
-        #splash .splash-clip, #splash .splash-name { animation-delay: .35s; }
+        #splash { animation-delay: 2.2s; }
+        #splash .splash-mark { animation: splash-shrink .8s cubic-bezier(.6, 0, .2, 1) both; }
+        #splash .splash-clip, #splash .splash-name { animation-delay: .55s; }
       }
       @keyframes splash-shrink { from { transform: scale(2); border-radius: 22%; } to { transform: none; border-radius: 0; } }
       /* En attente tant que la page charge : sur téléphone, l'écran de démarrage du système la cacherait. */
@@ -66,7 +67,7 @@
           started = true;
           // Petit délai : le temps que l'écran de démarrage du téléphone disparaisse.
           var installed = window.matchMedia("(display-mode: standalone) and (pointer: coarse)").matches;
-          setTimeout(function () { document.documentElement.classList.add("splash-go"); }, installed ? 200 : 400);
+          setTimeout(function () { document.documentElement.classList.add("splash-go"); }, installed ? 700 : 400);
         }
         window.addEventListener("load", start);
         setTimeout(start, 4000); // filet de sécurité si le chargement traîne
