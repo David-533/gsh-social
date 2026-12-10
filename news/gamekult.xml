@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Thu, 10 Dec 2026 17:30:00 +0100</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 19:06:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/bethesda-sort-a-wasteland-full-of-cats-spin-off-caritatif-de-fallout-3050873410.html]]></guid>
+                                            <title><![CDATA[Bethesda sort A Wasteland Full of Cats, spin-off caritatif de Fallout]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/bethesda-sort-a-wasteland-full-of-cats-spin-off-caritatif-de-fallout-3050873410.html</link>
+                    <pubDate>Thu, 10 Dec 2026 19:06:00 +0100</pubDate>
+                    <description><![CDATA[Engagé envers la protection des animaux depuis plusieurs années, Bethesda a sorti par surprise A Wasteland Full of Cats, jeu d'objets cachés dans l'univers de Fallout dont les revenus vont partiellement à une association texane de défense des animaux.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873410/a-wasteland-full-of-cats-d2ef97ab__930_300__0-291-1280-705.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873410/a-wasteland-full-of-cats-d2ef97ab__800_800__285-0-1006-720.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/il-y-a-encore-de-la-vie-dans-marathon-3050873408.html]]></guid>
                                             <title><![CDATA[Il y a encore de la vie dans Marathon]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -576,17 +588,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873350/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-dc121866__930_300__0-848-2146-1538.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873350/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-dc121866__800_800__209-69-1931-1789.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/godot-les-outils-de-portage-console-de-w4-games-deviendront-gratuits-des-l-annee-prochaine-3050873349.html]]></guid>
-                                            <title><![CDATA[Godot : les outils de portage console de W4 Games deviendront gratuits dès l'année prochaine]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/godot-les-outils-de-portage-console-de-w4-games-deviendront-gratuits-des-l-annee-prochaine-3050873349.html</link>
-                    <pubDate>Mon, 07 Dec 2026 11:48:00 +0100</pubDate>
-                    <description><![CDATA[Dans un communiqué joint publié le 4 décembre dernier, W4 Games annonce avoir fait don de sa technologie de portage sur consoles, W4 Consoles, à la Godot Foundation. Ainsi, à partir de 2027, les utilisateurs de Godot qui disposent d'une licence auprès des constructeurs pourront employer cet intergiciel sans frais pour porter leurs jeux plus simplement, et surtout gratuitement : jusqu'ici, l'accès commençait à 800 dollars par an.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873349/godot-les-outils-de-portage-console-de-w4-games-deviendront-gratuits-des-l-annee-prochaine-f89ad8e3__930_300__0-193-1920-812.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873349/godot-les-outils-de-portage-console-de-w4-games-deviendront-gratuits-des-l-annee-prochaine-f89ad8e3__800_800__417-0-1499-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
