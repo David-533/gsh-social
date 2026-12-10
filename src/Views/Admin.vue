@@ -359,7 +359,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 <template>
   <div class="adm" :class="{ 'adm--case': detailOpen }">
     <aside class="adm-side">
-      <div class="adm-brand"><span>S</span> SIO/SOCIAL <em>Admin</em></div>
+      <div class="adm-brand"><span>c</span> Cerclia <em>Admin</em></div>
       <router-link class="adm-back" to="/parametres">← Retour à l’appli</router-link>
       <nav>
         <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>

@@ -36,7 +36,7 @@ async function downloadTechnical() {
   jsonBusy.value = true;
   errorMessage.value = "";
   try {
-    downloadJson(await exportUserData(userStore.user.uid), "mes-donnees-sio-social.json");
+    downloadJson(await exportUserData(userStore.user.uid), "mes-donnees-cerclia.json");
   } catch (error) {
     console.error("Export error", error);
     errorMessage.value = "Impossible de préparer le fichier technique. Réessaie.";
@@ -57,7 +57,7 @@ onUnmounted(() => stopProfile?.());
       <div>
         <RouterLink class="back" to="/parametres">← Paramètres</RouterLink>
         <h1>Mes données</h1>
-        <p>Voici un résumé lisible des informations que SIO Social conserve sur toi.</p>
+        <p>Voici un résumé lisible des informations que Cerclia conserve sur toi.</p>
       </div>
       <div class="toolbar-actions">
         <button type="button" class="primary" @click="printPage">Enregistrer en PDF</button>
@@ -68,7 +68,7 @@ onUnmounted(() => stopProfile?.());
 
     <article class="sheet">
       <header class="sheet-head">
-        <div class="brand"><span>S</span><strong>SIO<em>/</em>SOCIAL</strong></div>
+        <div class="brand"><span>c</span><strong>Cerclia<em>.</em></strong></div>
         <div class="doc-title">
           <h2>Mes données personnelles</h2>
           <p>Exportées le {{ exportedAt }}</p>

@@ -19,7 +19,7 @@ const route = useRoute();
 const userStore = useUserStore();
 const isRegister = computed(() => props.mode === "register");
 const registrationComplete = computed(() => !isRegister.value && route.query.registered === "1");
-const pageTitle = computed(() => "Bienvenue dans le cercle.");
+const pageTitle = computed(() => "Bienvenue dans Cerclia.");
 const pageDescription = computed(() => isRegister.value
   ? "Crée ton espace et partage ce qui compte pour toi."
   : "Les idées, les visages et les nouvelles de ton cercle, au même endroit.");
@@ -267,10 +267,10 @@ onMounted(async () => {
 
 <template>
   <main class="auth-page" :class="{ 'auth-page--register': isRegister }">
-    <section class="auth-visual" aria-label="SIO Social">
-      <div class="brand" aria-label="SIO Social">
-        <span class="brand-mark">S</span>
-        <span>SIO<span class="brand-light">/</span>SOCIAL</span>
+    <section class="auth-visual" aria-label="Cerclia">
+      <div class="brand" aria-label="Cerclia">
+        <span class="brand-mark">c</span>
+        <span>Cerclia<span class="brand-dot">.</span></span>
       </div>
 
       <div class="social-markers" aria-hidden="true">
@@ -306,7 +306,7 @@ onMounted(async () => {
     </section>
 
     <section class="auth-main">
-      <div class="mobile-brand">SIO<span>/</span>SOCIAL</div>
+      <div class="mobile-brand"><span class="brand-mark">c</span><span>Cerclia<span class="brand-dot">.</span></span></div>
       <p class="mobile-tagline">Un réseau calme · sans pub · à ton rythme</p>
       <div class="auth-content">
         <header class="form-heading">
@@ -531,7 +531,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .social-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9; }
 .social-icon { position: relative; display: grid; width: 29px; height: 29px; flex: 0 0 29px; place-items: center; border-radius: 7px; color: #fff; }
 
-.brand-light { color: #c9ef74; }
+.brand-dot { color: #ed7457; }
 .visual-copy { max-width: 490px; margin: auto 0 0; padding: 46px 0 30px; text-shadow: 0 2px 18px rgba(8, 28, 22, .55); }
 .visual-kicker, .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
 .visual-kicker { color: #e2f6b4; }
@@ -655,7 +655,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .auth-visual { display: none; }
   .auth-main { display: block; min-height: 100svh; padding: 20px 22px 24px; place-items: stretch; }
   .mobile-brand { display: flex; width: min(100%, 410px); margin: 0 auto 6px; color: #183f33; font-size: 14px; }
-  .mobile-brand span { color: #ed7457; }
+  .mobile-brand .brand-mark { width: 30px; height: 30px; font-size: 18px; }
   .mobile-tagline { display: block; width: min(100%, 410px); margin: 0 auto 24px; text-align: left; color: #4f5f56; font-size: 13px; font-weight: 600; line-height: 1.4; }
   .auth-content { margin: 0 auto; }
   .form-heading { margin-bottom: 20px; }

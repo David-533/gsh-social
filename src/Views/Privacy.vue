@@ -15,7 +15,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Qui es-tu en train d’utiliser ?</h2>
-      <p>SIO Social est une application sociale indépendante, réalisée à titre personnel. Elle est éditée par son auteur, qui est responsable du traitement de tes données.</p>
+      <p>Cerclia est une application sociale indépendante, réalisée à titre personnel. Elle est éditée par son auteur, qui est responsable du traitement de tes données.</p>
       <p>
         Pour toute question ou pour exercer tes droits :
         <a v-if="contactEmail" :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>

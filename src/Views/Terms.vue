@@ -15,7 +15,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>En bref</h2>
-      <p>SIO Social (« cercle. ») est un petit réseau social calme. Pour que tout le monde s’y sente bien, voici les règles. En créant un compte ou en utilisant l’application, tu les acceptes.</p>
+      <p>Cerclia est un petit réseau social calme. Pour que tout le monde s’y sente bien, voici les règles. En créant un compte ou en utilisant l’application, tu les acceptes.</p>
       <p>L’application est en phase de test : elle est fournie telle quelle, peut évoluer ou s’interrompre, et des données de test peuvent être effacées.</p>
     </section>
 

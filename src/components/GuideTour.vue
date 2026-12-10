@@ -6,7 +6,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 const emit = defineEmits(["close"]);
 
 const STEPS = [
-  { id: "welcome", title: "Bienvenue sur cercle. 👋", text: "Fais un tour rapide de 30 secondes pour savoir où tout se trouve. Tu peux passer à tout moment." },
+  { id: "welcome", title: "Bienvenue sur Cerclia. 👋", text: "Fais un tour rapide de 30 secondes pour savoir où tout se trouve. Tu peux passer à tout moment." },
   { id: "community", title: "Communauté", text: "Partage tes photos et tes vidéos, et aime ou commente celles des autres membres." },
   { id: "search", title: "Recherche", text: "Trouve des amis par leur pseudo et abonne-toi pour les suivre." },
   { id: "bell", title: "La cloche", text: "Elle te prévient quand quelqu’un aime ou commente ta publication, s’abonne à toi ou t’invite dans un groupe. Un clic t’emmène au bon endroit." },
