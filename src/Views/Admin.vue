@@ -145,12 +145,25 @@ const closeDiscussion = async () => {
   flash("Discussion close : le cas est dans « Traité »");
   try { await setItemStatus(item.kind, item.id, "done"); } catch { delete pendingStatus[item.key]; toast.value = ""; fail(); }
 };
+// « Pourquoi cette sanction » : la sanction et son motif, les plaintes reçues et les anciennes décisions, pour comparer avec ses explications.
 const senderSanction = ref(null);
+const senderHistory = ref([]);
+const senderReports = computed(() => (isAppeal.value ? items.value.filter(item => item.kind === "report" && item.userId === selected.value.userId) : []));
+const openPersonFile = uid => {
+  selectTab("Historique");
+  selectedPersonId.value = uid;
+  detailOpen.value = true;
+  window.scrollTo({ top: 0 });
+};
 let stopSenderSanction = null;
-watch(() => (isAppeal.value ? selected.value.userId : ""), uid => {
+watch(() => (isAppeal.value ? selected.value.userId : ""), async uid => {
   stopSenderSanction?.(); stopSenderSanction = null;
   senderSanction.value = null;
-  if (uid) stopSenderSanction = subscribeSanction(uid, value => { senderSanction.value = value; });
+  senderHistory.value = [];
+  if (!uid) return;
+  stopSenderSanction = subscribeSanction(uid, value => { senderSanction.value = value; });
+  const entries = await getModerationHistory(uid);
+  if (isAppeal.value && selected.value.userId === uid) senderHistory.value = entries;
 });
 onBeforeUnmount(() => stopSenderSanction?.());
 
@@ -507,6 +520,30 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <span class="chip" :class="selected.status">{{ STATUS_LABELS[selected.status] }}</span>
           </div>
           <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
+          <div v-if="isAppeal && selected.userId" class="why">
+            <h3 class="d-section">Pourquoi cette sanction</h3>
+            <template v-if="describeSanction(senderSanction)">
+              <p><strong>{{ describeSanction(senderSanction) }}</strong> (décidé le {{ logDate(senderSanction.createdAt) }})</p>
+              <p>Motif que tu as écrit : « {{ senderSanction.reason }} »</p>
+            </template>
+            <p v-else>Aucune sanction en cours pour cette personne.</p>
+            <template v-if="senderReports.length">
+              <h4>Signalements reçus</h4>
+              <ul class="h-list">
+                <li v-for="report in senderReports" :key="report.key">
+                  <span class="h-date">{{ report.date }}</span>
+                  <span class="h-what">{{ report.text.replace(/^Motif : /, "") }} <em>(par {{ report.reporterName || "un membre" }})</em></span>
+                </li>
+              </ul>
+            </template>
+            <template v-if="senderHistory.length">
+              <h4>Décisions du staff</h4>
+              <ul class="h-list">
+                <li v-for="entry in senderHistory" :key="entry.id"><span class="h-date">{{ logDate(entry.createdAt) }}</span><span class="h-what">{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></span></li>
+              </ul>
+            </template>
+            <button type="button" class="r-mail r-btn" @click="openPersonFile(selected.userId)">Voir toute sa fiche dans Historiques →</button>
+          </div>
           <p class="d-text">{{ selected.text }}</p>
           <ul v-if="selected.screenshots?.length" class="d-shots" aria-label="Captures d’écran jointes">
             <li v-for="(url, index) in selected.screenshots" :key="url"><button type="button" @click="zoomShot = url"><img :src="url" :alt="'Capture d’écran ' + (index + 1)" loading="lazy" /></button></li>
@@ -601,7 +638,6 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               </template>
             </div>
           </div>
-          <p v-if="isAppeal" class="m-note">{{ describeSanction(senderSanction) ? describeSanction(senderSanction) + ". Pour lever la sanction, va dans Historiques." : "Aucune sanction en cours pour cette personne." }}</p>
           <p v-if="appealClosed" class="m-note">Discussion close : la personne ne peut plus répondre dans ce message.</p>
           <div v-if="selected.status === 'new' || canMarkDone || (isAppeal && !appealClosed && !followChoice)" class="d-actions">
             <button v-if="isAppeal && !appealClosed && !followChoice" type="button" class="primary" @click="closeDiscussion">Clore la discussion</button>
@@ -716,6 +752,11 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .h-date { color: #8a978e; font-size: 12px; }
 .h-what em { color: #8a978e; font-style: normal; font-size: 12px; }
 .d-section { margin: 0; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; }
+.why { margin-top: 14px; padding: 14px 16px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; font-size: 13px; line-height: 1.5; }
+.why p { margin: 6px 0 0; }
+.why h4 { margin: 14px 0 0; color: #66776c; font-size: 12px; }
+.why .h-list li { grid-template-columns: 90px 1fr; }
+.why > button { margin-top: 10px; }
 .d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
 .d-sub:first-of-type { padding-top: 0; border-top: 0; }
 .r-choice { display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -844,6 +885,8 @@ html[data-theme="dark"] .adm .d-target { border-color:#34423a; background:#202a2
 html[data-theme="dark"] .adm .d-sub,
 html[data-theme="dark"] .adm .t-actions { border-color:#2f3d35 }
 html[data-theme="dark"] .adm .h-list li { border-color:#2f3d35 }
+html[data-theme="dark"] .adm .why { border-color:#34423a; background:#202a25 }
+html[data-theme="dark"] .adm .why h4 { color:#9aa79d }
 html[data-theme="dark"] .adm .h-date,
 html[data-theme="dark"] .adm .h-what em,
 html[data-theme="dark"] .adm .t-history li span { color:#8fa096 }
