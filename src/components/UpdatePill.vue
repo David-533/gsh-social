@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { applyUpdate, consumeUpdatedNotice, updateAvailable, updateDismissed, watchForUpdate } from "../services/appUpdate";
+import { applyUpdate, checkForUpdate, consumeUpdatedNotice, updateAvailable, updateDismissed, watchForUpdate } from "../services/appUpdate";
+import { membersBlocked } from "../data/maintenanceState";
 
 const done = ref(false);
 const busy = ref(false);
@@ -13,7 +14,14 @@ let hideTimer;
 // Sur Paramètres, la ligne « Mise à jour disponible » est déjà sous les yeux : pas de pastille.
 const route = useRoute();
 const onSettings = computed(() => route.path === "/parametres");
-const visible = computed(() => updateAvailable.value && !updateDismissed.value && !onSettings.value);
+// Pendant une maintenance, la pastille attend : elle serait cachée derrière l’écran et partirait sans être vue.
+const visible = computed(() => updateAvailable.value && !updateDismissed.value && !onSettings.value && !membersBlocked.value);
+// À la réouverture, on revérifie aussitôt et la pastille se (re)montre.
+watch(membersBlocked, (blocked, before) => {
+  if (!before || blocked) return;
+  updateDismissed.value = false;
+  checkForUpdate();
+});
 // Une fois vue dans Paramètres, la pastille ne revient pas en quittant la page.
 watch(onSettings, here => { if (here && updateAvailable.value) updateDismissed.value = true; }, { immediate: true });
 

@@ -23,6 +23,9 @@ async function check() {
   } catch { /* hors ligne : on réessaiera plus tard */ }
 }
 
+// Vérification demandée tout de suite, sans attendre le prochain passage.
+export const checkForUpdate = () => { if (!import.meta.env.DEV) check(); };
+
 const onVisible = () => {
   if (document.visibilityState !== "visible") return;
   updateDismissed.value = false;

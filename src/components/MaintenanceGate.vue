@@ -5,7 +5,7 @@ import { signOut } from "firebase/auth";
 import { auth } from "../firebase";
 import { checkIsAdmin } from "../services/adminService";
 import { watchMaintenance } from "../services/maintenanceService";
-import { countdown, maintenanceDoc, maintenanceNow, phase } from "../data/maintenanceState";
+import { countdown, maintenanceDoc, maintenanceNow, membersBlocked, phase } from "../data/maintenanceState";
 import { DEFAULT_MESSAGE, adminTime, adminTimeText, formatCountdown, isOverdue, returnLabel } from "../utils/maintenance";
 import { useUserStore } from "../stores/userStore";
 
@@ -37,6 +37,7 @@ watch(countdown, seconds => { if (seconds === 60 && phase.value === "countdown")
 // L'appli reste en place derrière (rien n'est perdu), mais on ne peut plus la toucher.
 const setInert = value => { const app = document.getElementById("app"); if (app) app.inert = value; };
 watch(blocked, value => {
+  membersBlocked.value = value;
   setInert(value);
   document.body.style.overflow = value ? "hidden" : "";
 });
@@ -54,6 +55,7 @@ onMounted(async () => {
 onUnmounted(() => {
   stop?.();
   clearTimeout(fold);
+  membersBlocked.value = false;
   setInert(false);
   document.body.style.overflow = "";
 });
