@@ -11,9 +11,10 @@ const STEPS = [
   { id: "search", title: "Recherche", text: "Trouve des amis par leur pseudo et abonne-toi pour les suivre." },
   { id: "bell", title: "La cloche", text: "Elle te prévient quand quelqu’un aime ou commente ta publication, s’abonne à toi ou t’invite dans un groupe. Un clic t’emmène au bon endroit." },
   { id: "messages", title: "Messages", text: "Tes conversations et tes groupes sont ici, à part de la cloche. Une pastille rouge te prévient d’un nouveau message." },
+  { id: "settings", title: "Paramètres", text: "Choisis ton thème, gère ta confidentialité et tes données, ou écris au staff." },
   { id: "done", title: "C’est parti !", text: "Tu peux revoir ce guide à tout moment dans Paramètres. Commence par publier ta première photo ou chercher un ami." },
 ];
-const POINTED = ["community", "search", "bell", "messages"];
+const POINTED = ["community", "search", "bell", "messages", "settings"];
 
 const index = ref(0);
 const step = computed(() => STEPS[index.value]);

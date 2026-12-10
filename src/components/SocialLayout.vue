@@ -38,7 +38,7 @@ const links = [
 ];
 
 // Les éléments pointés par le guide du premier lancement.
-const GUIDE_TARGETS = { "/communaute": "community", "/recherche": "search", "/messages": "messages" };
+const GUIDE_TARGETS = { "/communaute": "community", "/recherche": "search", "/messages": "messages", "/parametres": "settings" };
 const guideKey = () => `sio:${userStore.user?.uid}:guide-done`;
 const guideOpen = ref(false);
 let guideTimer;
