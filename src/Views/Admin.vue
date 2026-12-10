@@ -320,41 +320,57 @@ const confirmSanction = async () => {
   } catch { fail(); } finally { busyModal.value = false; }
 };
 // ---- Retirer une sanction posée par erreur ----
+// La personne visée : celle de la fiche ouverte (onglet Historiques) ou celle du cas ouvert (Signalements, messages).
+const subject = computed(() => {
+  if (tab.value === "Historique") {
+    const person = selectedPerson.value;
+    return person ? { uid: person.uid, pseudo: person.name, history: personHistory.value, sanction: personSanction.value, itemKey: "" } : null;
+  }
+  return target.value ? { uid: target.value.uid, pseudo: target.value.pseudo, history: history.value, sanction: sanction.value, itemKey: selected.value?.key } : null;
+});
+const reloadSubject = async uid => {
+  if (tab.value !== "Historique") return loadHistory();
+  const entries = await getModerationHistory(uid);
+  if (selectedPersonId.value === uid) personHistory.value = entries;
+};
 const retractOpen = ref(false);
 const retractId = ref("");
 const apology = ref("");
 const retractable = computed(() => {
-  const done = new Set(history.value.filter(entry => entry.kind === "retract").map(entry => entry.refId));
-  return history.value.filter(entry => RETRACT_NAMES[entry.kind] && !done.has(entry.id));
+  const entries = subject.value?.history || [];
+  const done = new Set(entries.filter(entry => entry.kind === "retract").map(entry => entry.refId));
+  return entries.filter(entry => RETRACT_NAMES[entry.kind] && !done.has(entry.id));
 });
 const retractEntry = computed(() => retractable.value.find(entry => entry.id === retractId.value) || null);
 const apologyFor = entry => {
   const agree = entry.kind === "suspend" ? "e" : "";
-  return `Bonjour${target.value?.pseudo ? " " + target.value.pseudo : ""}, nous avons regardé de nouveau ta situation et nous nous sommes trompés : ${RETRACT_NAMES[entry.kind]} n’aurait pas dû t’être appliqué${agree}. Nous l’avons retiré${agree} et nous sommes désolés pour la gêne. Merci de ta patience et de ta compréhension.`;
+  return `Bonjour${subject.value && subject.value.pseudo !== "Membre" ? " " + subject.value.pseudo : ""}, nous avons regardé de nouveau ta situation et nous nous sommes trompés : ${RETRACT_NAMES[entry.kind]} n’aurait pas dû t’être appliqué${agree}. Nous l’avons retiré${agree} et nous sommes désolés pour la gêne. Merci de ta patience et de ta compréhension.`;
 };
 const pickRetract = id => { retractId.value = id; const entry = retractable.value.find(item => item.id === id); apology.value = entry ? apologyFor(entry) : ""; };
 const openRetract = () => { retractOpen.value = true; pickRetract(retractable.value[0]?.id || ""); };
 const confirmRetract = async () => {
   const entry = retractEntry.value;
-  if (!entry || !target.value || busyModal.value || apology.value.trim().length < 10) return;
+  const person = subject.value;
+  if (!entry || !person || busyModal.value || apology.value.trim().length < 10) return;
   busyModal.value = true;
   try {
     // Le compte n'est débloqué que si c'est la dernière suspension/le dernier bannissement encore en cours.
     const newestBlock = retractable.value.find(item => item.kind === "suspend" || item.kind === "ban");
-    const liftAccount = Boolean(sanction.value) && (entry.kind === "suspend" || entry.kind === "ban") && newestBlock?.id === entry.id;
-    await retractSanction({ uid: target.value.uid, entry, apology: apology.value, liftAccount, itemKey: selected.value?.key, adminId: auth.currentUser?.uid });
+    const liftAccount = Boolean(person.sanction) && (entry.kind === "suspend" || entry.kind === "ban") && newestBlock?.id === entry.id;
+    await retractSanction({ uid: person.uid, entry, apology: apology.value, liftAccount, itemKey: person.itemKey, adminId: auth.currentUser?.uid });
     flash("Sanction retirée, excuses envoyées");
     retractOpen.value = false;
-    loadHistory();
+    reloadSubject(person.uid);
   } catch { fail(); } finally { busyModal.value = false; }
 };
 const lift = async () => {
-  if (!target.value || busyModal.value) return;
+  const person = subject.value;
+  if (!person || busyModal.value) return;
   busyModal.value = true;
   try {
-    await liftSanction(target.value.uid, auth.currentUser?.uid, selected.value?.key);
+    await liftSanction(person.uid, auth.currentUser?.uid, person.itemKey);
     flash("Sanction levée");
-    loadHistory();
+    reloadSubject(person.uid);
   } catch { fail(); } finally { busyModal.value = false; }
 };
 
@@ -418,6 +434,10 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <span v-if="describeSanction(personSanction)" class="chip banned">{{ describeSanction(personSanction) }}</span>
           </div>
           <div class="d-links"><router-link class="r-mail" :to="'/profil/' + selectedPerson.uid">Voir le profil</router-link></div>
+          <div v-if="describeSanction(personSanction) || retractable.length" class="d-actions">
+            <button v-if="describeSanction(personSanction)" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
+            <button v-if="retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
+          </div>
           <h3 class="d-section h-title">Signalements reçus</h3>
           <ul class="h-list">
             <li v-for="report in selectedPerson.reports" :key="report.key">
@@ -575,9 +595,9 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         <div class="m-actions"><button type="button" class="ghost" @click="modal = null">Annuler</button><button type="submit" :class="modal === 'ban' ? 'danger-solid' : 'primary'" :disabled="reason.trim().length < 5 || busyModal">{{ busyModal ? "Envoi…" : "Confirmer" }}</button></div>
       </form>
     </div>
-    <div v-if="retractOpen && target" class="adm-backdrop" @click.self="retractOpen = false">
+    <div v-if="retractOpen && subject" class="adm-backdrop" @click.self="retractOpen = false">
       <form class="adm-modal" @submit.prevent="confirmRetract">
-        <header><h2>Retirer une sanction de {{ target.pseudo }}</h2><button type="button" aria-label="Fermer" @click="retractOpen = false">×</button></header>
+        <header><h2>Retirer une sanction de {{ subject.pseudo }}</h2><button type="button" aria-label="Fermer" @click="retractOpen = false">×</button></header>
         <p class="m-note">À utiliser quand la sanction était une erreur. Elle disparaît de la boîte de la personne (et de la cloche), son compte est débloqué si besoin, et le message d’excuses ci-dessous lui est envoyé. L’historique du staff garde la trace.</p>
         <div class="m-durations m-pick"><button v-for="entry in retractable" :key="entry.id" type="button" :class="{ on: retractId === entry.id }" @click="pickRetract(entry.id)">{{ LOG_LABELS[entry.kind] }} · {{ logDate(entry.createdAt) }}</button></div>
         <p v-if="retractEntry && retractEntry.reason" class="m-note">Motif de l’époque : {{ retractEntry.reason }}</p>
