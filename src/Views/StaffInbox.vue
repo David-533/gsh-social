@@ -81,7 +81,9 @@ const sendReply = ({ message }) => {
   if (entry?.linked) return sendMemberReply(entry.id, message, entry.moreThread);
   const flat = String(entry?.quote || "").replace(/\s+/g, " ").trim();
   const quote = flat ? `En réponse à « ${flat.slice(0, 80)}${flat.length > 80 ? "…" : ""} » :\n\n` : "";
-  return sendSupportMessage({ category: entry?.replyCategory || "other", message: quote + message, pseudo: userStore.user?.pseudo });
+  // Sanction terminée : la réponse redevient un message ordinaire.
+  const category = entry?.replyCategory === "appeal" && !state.value ? "other" : entry?.replyCategory || "other";
+  return sendSupportMessage({ category, message: quote + message, pseudo: userStore.user?.pseudo });
 };
 </script>
 

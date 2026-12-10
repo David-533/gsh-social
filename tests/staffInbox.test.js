@@ -92,3 +92,20 @@ test("après une demande d'infos du staff, le membre peut répondre à nouveau, 
   const closed = buildEntries([{ ...base, followUp: "Corrigé", more: [{ from: "staff", text: "Quel écran ?", at: 1000 }] }])[0];
   assert.equal(closed.canReply, false);
 });
+
+test("une explication close par le staff ne permet plus de répondre", () => {
+  const base = { id: "x", category: "appeal", message: "Je suis désolé", createdAt: new Date(1), reply: "Merci", replyAt: new Date(2) };
+  assert.equal(buildEntries([{ ...base, status: "progress" }])[0].canReply, true);
+  const [closed] = buildEntries([{ ...base, status: "done" }]);
+  assert.equal(closed.canReply, false);
+  assert.match(closed.waitNote, /clos/);
+});
+
+test("une seule explication à la fois : pas de seconde depuis le message de sanction", () => {
+  const sanctionMessage = [{ id: "m", kind: "suspend", text: "Compte suspendu", createdAt: new Date(3) }];
+  const open = buildEntries([{ id: "x", category: "appeal", status: "progress", message: "…", createdAt: new Date(1) }], sanctionMessage);
+  assert.equal(open.find(entry => entry.source === "message").canReply, false);
+  const free = buildEntries([], sanctionMessage)[0];
+  assert.equal(free.canReply, true);
+  assert.equal(free.replyCategory, "appeal");
+});

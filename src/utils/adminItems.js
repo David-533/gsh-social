@@ -1,10 +1,10 @@
 // Mise en forme des messages du staff et des signalements pour l'espace admin.
 
-export const SECTIONS = ["Bug", "Question", "Signalements", "Autre"];
+export const SECTIONS = ["Bug", "Question", "Signalements", "Autre", "Sanctionnés"];
 export const STATUS_LABELS = { new: "Nouveau", progress: "En cours", done: "Traité" };
 
-const CATEGORY_SECTIONS = { bug: "Bug", question: "Question", report: "Signalements", other: "Autre" };
-const CATEGORY_LABELS = { bug: "Bug", question: "Question", report: "Signalement", other: "Autre" };
+const CATEGORY_SECTIONS = { bug: "Bug", question: "Question", report: "Signalements", other: "Autre", appeal: "Sanctionnés" };
+const CATEGORY_LABELS = { bug: "Bug", question: "Question", report: "Signalement", other: "Autre", appeal: "Sanctionné" };
 const REASON_LABELS = {
   spam: "spam",
   harcelement: "harcèlement",

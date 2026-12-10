@@ -104,7 +104,8 @@ const missingSteps = item => {
     const steps = reportSteps(item);
     return [!steps.reporter && "prévenir la personne qui a signalé", !steps.target && "prévenir la personne signalée", !steps.decision && decide].filter(Boolean);
   }
-  if (item.kind !== "staff") return [];
+  // Une explication se ferme seulement avec « Clore la discussion ».
+  if (item.kind !== "staff" || item.section === "Sanctionnés") return [];
   // Message au staff : répondre à la personne ; un bug attend aussi le message « c'est corrigé » ; une personne connue attend une décision.
   return [
     item.userId && !item.reply && `répondre à ${item.pseudo}`,
@@ -131,6 +132,28 @@ const setStatus = async status => {
   }
 };
 
+// ---- « Sanctionnés » : le dossier reste « En cours » jusqu'au bouton « Clore la discussion » ----
+const isAppeal = computed(() => selected.value?.kind === "staff" && selected.value.section === "Sanctionnés");
+const appealClosed = computed(() => isAppeal.value && selected.value.status === "done");
+// Les boutons de suite sont affichés (le membre a répondu) : « Clore » se met à côté d'eux, sinon dans la barre du bas.
+const followChoice = computed(() => Boolean(selected.value?.reply && selected.value.memberReply && !selected.value.waitingMember && !selected.value.followUp && !showExtra.value));
+const closeDiscussion = async () => {
+  const item = selected.value;
+  if (!item || !isAppeal.value) return;
+  showExtra.value = "";
+  pendingStatus[item.key] = "done";
+  flash("Discussion close : le cas est dans « Traité »");
+  try { await setItemStatus(item.kind, item.id, "done"); } catch { delete pendingStatus[item.key]; toast.value = ""; fail(); }
+};
+const senderSanction = ref(null);
+let stopSenderSanction = null;
+watch(() => (isAppeal.value ? selected.value.userId : ""), uid => {
+  stopSenderSanction?.(); stopSenderSanction = null;
+  senderSanction.value = null;
+  if (uid) stopSenderSanction = subscribeSanction(uid, value => { senderSanction.value = value; });
+});
+onBeforeUnmount(() => stopSenderSanction?.());
+
 const reply = async () => {
   const item = selected.value;
   const text = replyText.value.trim();
@@ -141,10 +164,11 @@ const reply = async () => {
     const isBug = item.section === "Bug";
     // Un « souci avec quelqu'un » dont la personne est connue reste « En cours » tant qu'aucune décision n'a été prise sur elle.
     const needsDecision = item.section === "Signalements" && targetLookup.value === "found" && !decided.value.has(item.key);
-    const keepOpen = isBug || item.section === "Signalements";
+    const appeal = item.section === "Sanctionnés";
+    const keepOpen = isBug || appeal || item.section === "Signalements";
     await sendReply(item.id, text, item.userId, auth.currentUser?.uid, keepOpen ? "progress" : "done");
     replyText.value = "";
-    flash(isBug ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu'à la correction` : needsDecision ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » tant que tu n'as pas décidé` : item.section === "Signalements" ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours », clique sur « Marquer comme traité » quand tu as fini` : `Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
+    flash(appeal ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu’à « Clore la discussion »` : isBug ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » jusqu'à la correction` : needsDecision ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours » tant que tu n'as pas décidé` : item.section === "Signalements" ? `Réponse envoyée à ${item.pseudo} : le cas reste « En cours », clique sur « Marquer comme traité » quand tu as fini` : `Réponse envoyée à ${item.pseudo} : le cas est dans « Traité »`);
   } catch { fail(); } finally { sending.value = false; }
 };
 
@@ -160,6 +184,7 @@ const openWork = () => { drafts.extra = ""; showExtra.value = "work"; };
 const hello = () => `Bonjour ${selected.value?.pseudo || ""}`.trim();
 const replyExample = computed(() => {
   const section = selected.value?.section;
+  if (section === "Sanctionnés") return `${hello()}, merci d’avoir pris le temps de t’expliquer. Nous avons lu ton message : …`;
   if (section === "Bug") return `${hello()}, merci de nous avoir signalé ce bug. Nous regardons ça et nous revenons vers toi dès que c’est corrigé.`;
   if (section === "Question") return `${hello()}, merci pour ta question. Voici la réponse : …`;
   if (section === "Signalements") return `${hello()}, merci de nous avoir prévenus. Nous avons regardé la situation et nous allons agir.`;
@@ -238,7 +263,7 @@ const targetLookup = ref("none"); // none | loading | found | missing
 const target = ref(null);
 // « Marquer comme traité » est refusé (avec un message) tant qu'il reste une étape à faire sur un signalement.
 // Le bouton n'apparaît que lorsque tout est fait : tant qu'il manque quelque chose, on affiche ce qu'il reste à faire.
-const canMarkDone = computed(() => selected.value?.status !== "done" && missingNow.value.length === 0);
+const canMarkDone = computed(() => !isAppeal.value && selected.value?.status !== "done" && missingNow.value.length === 0);
 const sanction = ref(null);
 const history = ref([]);
 const modal = ref(null);
@@ -325,6 +350,9 @@ const confirmSanction = async () => {
   } catch { fail(); } finally { busyModal.value = false; }
 };
 // ---- Retirer une sanction posée par erreur ----
+const retractOpen = ref(false);
+const retractId = ref("");
+const apology = ref("");
 // La personne visée : celle de la fiche ouverte dans « Historiques ».
 const subject = computed(() => {
   const person = selectedPerson.value;
@@ -507,7 +535,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               <small>Ton message de suite · {{ selected.followUpDate }} · reçu par {{ selected.pseudo }}</small>
               <p>{{ selected.followUp }}</p>
             </div>
-            <template v-if="!selected.reply">
+            <template v-if="!selected.reply && !appealClosed">
               <label class="m-field">Message pour {{ selected.pseudo }}
                 <textarea v-model="replyText" rows="3" maxlength="1000" :placeholder="replyExample"></textarea>
               </label>
@@ -516,12 +544,13 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               </div>
               <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. {{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu'à ce que tu préviennes que c’est corrigé." : "Le message passe en « Traité »." }}</p>
             </template>
-            <template v-else-if="selected.userId && !selected.followUp && (selected.section === 'Bug' || selected.memberReply)">
+            <template v-else-if="selected.userId && !selected.followUp && !appealClosed && (selected.section === 'Bug' || selected.memberReply)">
               <p v-if="selected.waitingMember" class="m-note">En attente de la réponse de {{ selected.pseudo }}. Le cas reste « En cours ».</p>
               <div v-if="!showExtra" class="r-choice">
                 <button v-if="selected.memberReply && !selected.waitingMember" type="button" class="r-more" @click="showExtra = 'ask'">+ Demander plus d’infos à {{ selected.pseudo }}</button>
-                <button v-if="selected.memberReply && !selected.waitingMember" type="button" class="r-more" @click="openWork">+ Prévenir qu’on s’en occupe</button>
-                <button type="button" class="r-more" @click="showExtra = 'close'">{{ selected.memberReply ? "+ Répondre et clore le cas" : "+ Prévenir " + selected.pseudo + " que c’est corrigé" }}</button>
+                <button v-if="selected.memberReply && !selected.waitingMember && !isAppeal" type="button" class="r-more" @click="openWork">+ Prévenir qu’on s’en occupe</button>
+                <button v-if="isAppeal && followChoice" type="button" class="r-more" @click="closeDiscussion">Clore la discussion</button>
+                <button v-if="!isAppeal" type="button" class="r-more" @click="showExtra = 'close'">{{ selected.memberReply ? "+ Répondre et clore le cas" : "+ Prévenir " + selected.pseudo + " que c’est corrigé" }}</button>
               </div>
               <template v-else>
                 <label class="m-field">{{ showExtra === "work" ? "Ton message pour " + selected.pseudo : showExtra === "ask" ? "Ta demande d’infos pour " + selected.pseudo : selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
@@ -572,7 +601,10 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               </template>
             </div>
           </div>
-          <div v-if="selected.status === 'new' || canMarkDone" class="d-actions">
+          <p v-if="isAppeal" class="m-note">{{ describeSanction(senderSanction) ? describeSanction(senderSanction) + ". Pour lever la sanction, va dans Historiques." : "Aucune sanction en cours pour cette personne." }}</p>
+          <p v-if="appealClosed" class="m-note">Discussion close : la personne ne peut plus répondre dans ce message.</p>
+          <div v-if="selected.status === 'new' || canMarkDone || (isAppeal && !appealClosed && !followChoice)" class="d-actions">
+            <button v-if="isAppeal && !appealClosed && !followChoice" type="button" class="primary" @click="closeDiscussion">Clore la discussion</button>
             <button v-if="selected.status === 'new'" type="button" class="ghost" @click="setStatus('progress')">En cours</button>
             <button v-if="canMarkDone" type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
           </div>
@@ -629,6 +661,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 .adm-side nav .sec-Question .dot { background: #6fa3e0; }
 .adm-side nav .sec-Signalements .dot { background: #f0bd4f; }
 .adm-side nav .sec-Autre .dot { background: #9fd07a; }
+.adm-side nav .sec-Sanctionnés .dot { background: #e98a7c; }
 .adm-side nav .sec-Historique .dot { background: #b79af0; }
 .adm-side nav .sec-Annonces .dot { background: #6fd0c2; }
 .adm-side nav .sec-Maintenance .dot { background: #e8a53a; }

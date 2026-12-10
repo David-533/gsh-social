@@ -5,7 +5,7 @@ import { uploadToCloudinary } from "./cloudinary";
 
 export const SUPPORT_MESSAGE_MIN = 10;
 export const SUPPORT_MESSAGE_MAX = 1000;
-export const SUPPORT_CATEGORIES = ["bug", "question", "report", "other"];
+export const SUPPORT_CATEGORIES = ["bug", "question", "report", "other", "appeal"];
 
 // Envoie un message au staff. Le délai minimum entre deux messages (15 s) est imposé par les règles
 // Firestore via le document `supportMeta/{uid}`, écrit dans le même lot que le message.

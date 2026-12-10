@@ -1,8 +1,9 @@
 <script setup>
+import { sanctionState } from "../utils/staffInbox";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { auth } from "../firebase";
 import { searchUsers } from "../services/socialService";
-import { SUPPORT_SCREENSHOTS_MAX, uploadScreenshot } from "../services/supportService";
+import { SUPPORT_SCREENSHOTS_MAX, subscribeMyRequests, subscribeMySanction, uploadScreenshot } from "../services/supportService";
 import { DEFAULT_PROFILE_PHOTO } from "../stores/userStore";
 
 // `send` : fonction asynchrone fournie par la page ({ category, message }) ; elle lève une erreur en cas d'échec.
@@ -10,12 +11,22 @@ const props = defineProps({ send: { type: Function, required: true } });
 const emit = defineEmits(["close"]);
 
 const MESSAGE_MAX = 1000;
-const CATEGORIES = [
+const BASE_CATEGORIES = [
   { id: "bug", label: "Bug", hint: "Quelque chose ne marche pas" },
   { id: "question", label: "Question", hint: "Besoin d’aide" },
   { id: "report", label: "Un souci avec quelqu’un", hint: "Message privé, groupe, comportement" },
   { id: "other", label: "Autre", hint: "Idées d’amélioration, un avis, autre chose" },
 ];
+
+// Membre suspendu ou banni : un choix en plus, mis en premier, pour s'expliquer.
+const APPEAL = { id: "appeal", label: "M’expliquer", hint: "À propos de ma suspension ou de mon bannissement" };
+const sanction = ref(null);
+const myRequests = ref([]);
+const punished = computed(() => Boolean(sanctionState(sanction.value)));
+const CATEGORIES = computed(() => (punished.value ? [APPEAL, ...BASE_CATEGORIES] : BASE_CATEGORIES));
+const appealOpen = computed(() => myRequests.value.some(item => item.category === "appeal" && item.status !== "done"));
+const appealWaiting = computed(() => category.value === "appeal" && appealOpen.value);
+let stops = [];
 
 const category = ref("question");
 const message = ref("");
@@ -69,10 +80,24 @@ const sent = ref(false);
 const errorMessage = ref("");
 
 const remaining = computed(() => MESSAGE_MAX - message.value.length);
-const canSend = computed(() => message.value.trim().length >= 10 && !busy.value && (category.value !== "report" || Boolean(picked.value)));
+const canSend = computed(() => message.value.trim().length >= 10 && !busy.value && !appealWaiting.value && (category.value !== "report" || Boolean(picked.value)));
 
 const onKey = event => { if (event.key === "Escape" && !busy.value) emit("close"); };
-onMounted(() => document.addEventListener("keydown", onKey));
+onMounted(() => {
+  document.addEventListener("keydown", onKey);
+  const uid = auth.currentUser?.uid;
+  if (!uid) return;
+  stops = [
+    subscribeMySanction(uid, value => { sanction.value = value; }),
+    subscribeMyRequests(uid, list => { myRequests.value = list; }, () => {}),
+  ];
+});
+onBeforeUnmount(() => stops.forEach(stop => stop?.()));
+// Le choix « M'expliquer » est présélectionné dès qu'on sait que le compte est sanctionné.
+watch(punished, value => {
+  if (value) category.value = "appeal";
+  else if (category.value === "appeal") category.value = "question";
+});
 onBeforeUnmount(() => { document.removeEventListener("keydown", onKey); clearTimeout(searchTimer); shots.value.forEach(shot => URL.revokeObjectURL(shot.preview)); });
 
 async function submit() {
@@ -112,12 +137,14 @@ async function submit() {
           <p class="contact-intro">Un souci, une question, un contenu à signaler ? Écris-nous : le staff te répondra dans « Mes échanges avec le staff » (Paramètres, Aide).</p>
           <fieldset class="contact-categories">
             <legend>Sujet</legend>
-            <label v-for="item in CATEGORIES" :key="item.id" :class="{ active: category === item.id }">
+            <label v-for="item in CATEGORIES" :key="item.id" :class="{ active: category === item.id, appeal: item.id === 'appeal' }">
               <input v-model="category" type="radio" name="contact-category" :value="item.id" :disabled="busy" />
               <strong>{{ item.label }}</strong>
               <small>{{ item.hint }}</small>
             </label>
           </fieldset>
+          <p v-if="appealWaiting" class="contact-tip" role="status">Tu as déjà une explication en cours. Continue dans « Mes échanges avec le staff » (Paramètres, Aide).</p>
+          <p v-else-if="category === 'appeal'" class="contact-tip" role="note">Prends ton temps : tu peux expliquer ce qui s’est passé, présenter des excuses ou dire pourquoi tu penses que c’est une erreur. Le staff te lira.</p>
           <p v-if="category === 'report'" class="contact-tip" role="note">Tu n’as rien à prouver : raconte-nous ce qui s’est passé (qui, où, quand), on est là pour t’écouter. Pour signaler une <strong>publication</strong> ou un <strong>profil</strong>, tu peux aussi utiliser le bouton « Signaler » directement dessus : le staff voit alors exactement le contenu.</p>
           <div v-if="category === 'report'" class="contact-field contact-who">
             <label for="contact-about">Pseudo de la personne concernée</label>
@@ -179,6 +206,7 @@ async function submit() {
 .contact-categories label { display: grid; gap: 1px; padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 6px; background: #f8faf7; cursor: pointer; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
 .contact-categories label:hover { border-color: #b7c9b3; }
 .contact-categories label.active { border-color: #7fae5a; background: #f1f9e4; box-shadow: 0 0 0 3px rgba(127,174,90,.16); }
+.contact-categories label.appeal { grid-column: 1 / -1; border-color: #d98d82; }
 .contact-categories input { position: absolute; opacity: 0; pointer-events: none; }
 .contact-categories strong { color: #263c31; font-size: 13px; }
 .contact-categories small { color: #7d8b81; font-size: 11px; line-height: 1.35; }

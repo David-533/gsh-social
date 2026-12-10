@@ -99,6 +99,11 @@ service cloud.firestore {
         && request.resource.data.statusAt == request.time;
     }
 
+    // Une explication close par le staff (« Clore la discussion ») ne se rouvre pas.
+    function closedAppeal() {
+      return resource.data.category == 'appeal' && resource.data.get('status', 'new') == 'done';
+    }
+
     // L'auteur du message peut seulement marquer la réponse comme lue.
     // Le membre répond une fois à la réponse du staff, dans le même cas ; le cas repasse « en cours ».
     function ownerReplies() {
@@ -107,6 +112,7 @@ service cloud.firestore {
         && 'reply' in resource.data
         && !('memberReply' in resource.data)
         && !('followUp' in resource.data)
+        && !closedAppeal()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberReply', 'memberReplyAt', 'status', 'statusAt'])
         && request.resource.data.memberReply is string
         && request.resource.data.memberReply.size() >= 10
@@ -151,6 +157,7 @@ service cloud.firestore {
       return signedIn()
         && resource.data.uid == request.auth.uid
         && !('followUp' in resource.data)
+        && !closedAppeal()
         && moreOld().size() > 0
         && moreOld()[moreOld().size() - 1].from == 'staff'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['more', 'status', 'statusAt'])
@@ -737,7 +744,9 @@ service cloud.firestore {
         && request.resource.data.get('aboutPseudo', '') is string
         && request.resource.data.get('aboutPseudo', '').size() <= 40
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.category in ['bug', 'question', 'report', 'other']
+        // « appeal » : un membre suspendu ou banni qui veut s'expliquer.
+        && request.resource.data.category in ['bug', 'question', 'report', 'other', 'appeal']
+        && (request.resource.data.category != 'appeal' || sanctioned())
         && request.resource.data.message is string
         && request.resource.data.message.size() >= 10
         && request.resource.data.message.size() <= 1000

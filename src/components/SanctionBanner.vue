@@ -25,7 +25,7 @@ onBeforeUnmount(() => { stop?.(); clearInterval(timer); });
 <template>
   <div v-if="active" class="sanction-banner" role="alert">
     <strong>{{ sanction.kind === "banned" ? "Ton compte est banni." : `Ton compte est suspendu jusqu’au ${untilText}.` }}</strong>
-    <span>Tu peux lire l’appli, mais pas publier, commenter ni écrire. Motif : {{ sanction.reason }}. Une question ? Écris au staff depuis Paramètres, Aide.</span>
+    <span>Tu peux lire l’appli, mais pas publier, commenter ni écrire. Motif : {{ sanction.reason }}. Si tu veux t’expliquer, contacte le staff depuis Paramètres, Aide.</span>
   </div>
 </template>
 

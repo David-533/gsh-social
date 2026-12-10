@@ -1,7 +1,7 @@
 // Boîte « Mes échanges avec le staff » : regroupe les demandes du membre, les réponses du staff
 // et les messages du staff (dont les sanctions) dans une seule liste triable.
 
-export const REQUEST_LABELS = { bug: "Bug", question: "Question", report: "Souci avec quelqu’un", other: "Autre" };
+export const REQUEST_LABELS = { bug: "Bug", question: "Question", report: "Souci avec quelqu’un", other: "Autre", appeal: "Mon explication" };
 export const SANCTION_TITLES = { warn: "Avertissement", suspend: "Suspension", ban: "Bannissement", lift: "Sanction levée" };
 export const MESSAGE_KINDS = Object.keys(SANCTION_TITLES);
 
@@ -13,15 +13,18 @@ const oneLine = (text, max = 1000) => {
 
 // `requests` : documents `support` du membre ; `messages` : `users/{uid}/staffMessages`.
 export const buildEntries = (requests = [], messages = []) => {
+  // Une seule explication à la fois : tant qu’elle n’est pas close, on continue dans la même conversation.
+  const openAppeal = requests.some(item => item.category === "appeal" && item.status !== "done");
   const fromRequests = requests.map(item => {
     const answered = Boolean(item.reply);
     const replied = Boolean(item.memberReply); // le membre a répondu à la réponse du staff
     const closed = Boolean(item.followUp); // le staff a eu le dernier mot
+    const ended = item.category === "appeal" && item.status === "done"; // discussion close par le staff
     const more = Array.isArray(item.more) ? item.more.filter(entry => entry && (entry.from === "staff" || entry.from === "me") && typeof entry.text === "string") : [];
     const lastMore = more.at(-1);
     const moreAt = entry => (entry?.at ? new Date(Number(entry.at)) : null);
     // C'est au membre de parler : après la réponse du staff, ou après une demande d'informations (une réponse par message du staff).
-    const myTurn = answered && !closed && (more.length ? lastMore.from === "staff" : !replied);
+    const myTurn = answered && !closed && !ended && (more.length ? lastMore.from === "staff" : !replied);
     const lastAt = closed ? item.followUpAt : lastMore ? moreAt(lastMore) : replied ? item.memberReplyAt : answered ? item.replyAt || item.createdAt : item.createdAt;
     const lastText = closed ? item.followUp : lastMore ? lastMore.text : replied ? item.memberReply : answered ? item.reply : "";
     const lastFromMe = !closed && (lastMore ? lastMore.from === "me" : replied);
@@ -31,10 +34,10 @@ export const buildEntries = (requests = [], messages = []) => {
       id: item.id,
       type: "request",
       title: REQUEST_LABELS[item.category] || "Autre",
-      snippet: !answered ? "En attente de réponse" : lastFromMe ? `Ta réponse : ${oneLine(lastText)}` : `Réponse du staff : ${oneLine(lastText)}`,
+      snippet: ended && !answered ? "Discussion close" : !answered ? "En attente de réponse" : lastFromMe ? `Ta réponse : ${oneLine(lastText)}` : `Réponse du staff : ${oneLine(lastText)}`,
       unread: answered && item.replySeen === false,
-      waiting: !answered,
-      waitNote: !answered ? "Le staff n’a pas encore répondu. Tu verras une pastille rouge ici dès qu’il y aura une réponse." : lastFromMe ? "Ta réponse est envoyée. Le staff te répondra dans cette conversation." : "",
+      waiting: !answered && !ended,
+      waitNote: ended ? "Le staff a clos cette discussion." : !answered ? "Le staff n’a pas encore répondu. Tu verras une pastille rouge ici dès qu’il y aura une réponse." : lastFromMe ? "Ta réponse est envoyée. Le staff te répondra dans cette conversation." : "",
       // On répond une fois à chaque message du staff, dans la même conversation (une demande « souci avec quelqu'un » devient « Autre »).
       canReply: myTurn,
       linked: true,
@@ -55,6 +58,7 @@ export const buildEntries = (requests = [], messages = []) => {
   });
   const fromMessages = messages.map(item => {
     const sanction = MESSAGE_KINDS.includes(item.kind);
+    const punished = item.kind === "suspend" || item.kind === "ban";
     return {
       key: `message:${item.id}`,
       source: "message",
@@ -64,11 +68,11 @@ export const buildEntries = (requests = [], messages = []) => {
       snippet: oneLine(item.text),
       unread: item.read === false,
       waiting: false,
-      waitNote: "",
-      canReply: true,
+      waitNote: punished && openAppeal ? "Tu as déjà une explication en cours : continue dans cette conversation-là." : "",
+      canReply: !(punished && openAppeal),
       linked: false,
       quote: item.text || "",
-      replyCategory: "other",
+      replyCategory: punished ? "appeal" : "other",
       at: item.createdAt,
       sort: millis(item.createdAt),
       thread: [{ from: "staff", at: item.createdAt, text: item.text }],
