@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Thu, 10 Dec 2026 19:06:00 +0100</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 19:30:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/mode-photo-mode-histoire-qssr-demo-jouable-il-y-a-du-nouveau-dans-la-mise-a-jour-1-5-de-control-resonant-3050873414.html]]></guid>
+                                            <title><![CDATA[Mode photo, mode histoire, QSSR, démo jouable : il y a du nouveau dans la mise à jour 1.5 de Control Resonant]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/mode-photo-mode-histoire-qssr-demo-jouable-il-y-a-du-nouveau-dans-la-mise-a-jour-1-5-de-control-resonant-3050873414.html</link>
+                    <pubDate>Thu, 10 Dec 2026 19:30:00 +0100</pubDate>
+                    <description><![CDATA[Faisant honneur à la nomination de Control Resonant dans la catégorie du meilleur jeu de l'année aux Game Awards 2026, Remedy Entertainment vient de déployer une mise à jour 1.5 à quelques heures de la cérémonie annuelle.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873414/mode-photo-mode-histoire-qssr-demo-il-y-a-du-nouveau-dans-la-mise-a-jour-1-5-de-control-resonant-9e7964ab__930_300__0-201-1920-823.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873414/mode-photo-mode-histoire-qssr-demo-il-y-a-du-nouveau-dans-la-mise-a-jour-1-5-de-control-resonant-9e7964ab__800_800__872-159-1793-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/bethesda-sort-a-wasteland-full-of-cats-spin-off-caritatif-de-fallout-3050873410.html]]></guid>
                                             <title><![CDATA[Bethesda sort A Wasteland Full of Cats, spin-off caritatif de Fallout]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -577,17 +588,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873348/playerunknown-productions-le-studio-du-createur-de-pubg-a-discretement-fait-faillite-bb0f256d__930_300__0-62-1920-683.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873348/playerunknown-productions-le-studio-du-createur-de-pubg-a-discretement-fait-faillite-bb0f256d__800_800__540-19-1304-784.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-3050873350.html]]></guid>
-                                            <title><![CDATA[De l'utilité d'un syndicat : chez Activision, les testeurs QA syndiqués ratifient leur premier contrat collectif]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-3050873350.html</link>
-                    <pubDate>Mon, 07 Dec 2026 12:59:00 +0100</pubDate>
-                    <description><![CDATA[Les testeurs d'assurance qualité syndiqués d'Activision ont ratifié leur premier contrat collectif, après plus de deux ans de négociations entre le syndicat AQAU-CWA, affilié aux Communications Workers of America, et Activision. En totalité, le texte couvre plus de 260 testeurs du studio détenu par Microsoft.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873350/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-dc121866__930_300__0-848-2146-1538.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873350/de-l-utilite-d-un-syndicat-chez-activision-les-testeurs-qa-syndiques-ratifient-leur-premier-contrat-collectif-dc121866__800_800__209-69-1931-1789.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
