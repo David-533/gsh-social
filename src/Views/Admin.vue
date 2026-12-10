@@ -145,27 +145,32 @@ const closeDiscussion = async () => {
   flash("Discussion close : le cas est dans « Traité »");
   try { await setItemStatus(item.kind, item.id, "done"); } catch { delete pendingStatus[item.key]; toast.value = ""; fail(); }
 };
-// « Pourquoi cette sanction » : la sanction et son motif, les plaintes reçues et les anciennes décisions, pour comparer avec ses explications.
-const senderSanction = ref(null);
+// La plainte de la victime : le signalement sur lequel la sanction en cours a été décidée, pour comparer avec les explications.
+// Le reste (motif, anciennes décisions, autres signalements) se lit dans Historiques.
 const senderHistory = ref([]);
-const senderReports = computed(() => (isAppeal.value ? items.value.filter(item => item.kind === "report" && item.userId === selected.value.userId) : []));
+const victimReport = computed(() => {
+  if (!isAppeal.value) return null;
+  const retracted = new Set(senderHistory.value.filter(entry => entry.kind === "retract").map(entry => entry.refId));
+  const decision = senderHistory.value.find(entry => (entry.kind === "suspend" || entry.kind === "ban") && !retracted.has(entry.id));
+  return items.value.find(item => item.kind === "report" && item.key === decision?.itemKey) || null;
+});
+// Sans message écrit par la victime, on affiche la raison qu'elle a cochée.
+const victimWords = computed(() => {
+  const text = victimReport.value?.text || "";
+  return text.match(/Précisions : (« .* »)$/s)?.[1] || text.replace(/^Motif : /, "Raison cochée : ");
+});
 const openPersonFile = uid => {
   selectTab("Historique");
   selectedPersonId.value = uid;
   detailOpen.value = true;
   window.scrollTo({ top: 0 });
 };
-let stopSenderSanction = null;
 watch(() => (isAppeal.value ? selected.value.userId : ""), async uid => {
-  stopSenderSanction?.(); stopSenderSanction = null;
-  senderSanction.value = null;
   senderHistory.value = [];
   if (!uid) return;
-  stopSenderSanction = subscribeSanction(uid, value => { senderSanction.value = value; });
   const entries = await getModerationHistory(uid);
   if (isAppeal.value && selected.value.userId === uid) senderHistory.value = entries;
 });
-onBeforeUnmount(() => stopSenderSanction?.());
 
 const reply = async () => {
   const item = selected.value;
@@ -521,28 +526,13 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           </div>
           <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
           <div v-if="isAppeal && selected.userId" class="why">
-            <h3 class="d-section">Pourquoi cette sanction</h3>
-            <template v-if="describeSanction(senderSanction)">
-              <p><strong>{{ describeSanction(senderSanction) }}</strong> (décidé le {{ logDate(senderSanction.createdAt) }})</p>
-              <p>Motif que tu as écrit : « {{ senderSanction.reason }} »</p>
+            <h3 class="d-section">La plainte de la victime</h3>
+            <template v-if="victimReport">
+              <p>{{ victimWords }}</p>
+              <small>{{ victimReport.reporterName || "un membre" }} · {{ victimReport.date }}</small>
             </template>
-            <p v-else>Aucune sanction en cours pour cette personne.</p>
-            <template v-if="senderReports.length">
-              <h4>Signalements reçus</h4>
-              <ul class="h-list">
-                <li v-for="report in senderReports" :key="report.key">
-                  <span class="h-date">{{ report.date }}</span>
-                  <span class="h-what">{{ report.text.replace(/^Motif : /, "") }} <em>(par {{ report.reporterName || "un membre" }})</em></span>
-                </li>
-              </ul>
-            </template>
-            <template v-if="senderHistory.length">
-              <h4>Décisions du staff</h4>
-              <ul class="h-list">
-                <li v-for="entry in senderHistory" :key="entry.id"><span class="h-date">{{ logDate(entry.createdAt) }}</span><span class="h-what">{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></span></li>
-              </ul>
-            </template>
-            <button type="button" class="r-mail r-btn" @click="openPersonFile(selected.userId)">Voir toute sa fiche dans Historiques →</button>
+            <p v-else>Aucune plainte liée à cette sanction.</p>
+            <button type="button" class="r-mail r-btn" @click="openPersonFile(selected.userId)">Voir sa fiche dans Historiques →</button>
           </div>
           <p class="d-text">{{ selected.text }}</p>
           <ul v-if="selected.screenshots?.length" class="d-shots" aria-label="Captures d’écran jointes">
@@ -754,8 +744,7 @@ h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .d-section { margin: 0; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; }
 .why { margin-top: 14px; padding: 14px 16px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; font-size: 13px; line-height: 1.5; }
 .why p { margin: 6px 0 0; }
-.why h4 { margin: 14px 0 0; color: #66776c; font-size: 12px; }
-.why .h-list li { grid-template-columns: 90px 1fr; }
+.why small { display: block; margin-top: 4px; color: #8a978e; font-size: 12px; }
 .why > button { margin-top: 10px; }
 .d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
 .d-sub:first-of-type { padding-top: 0; border-top: 0; }
@@ -886,7 +875,6 @@ html[data-theme="dark"] .adm .d-sub,
 html[data-theme="dark"] .adm .t-actions { border-color:#2f3d35 }
 html[data-theme="dark"] .adm .h-list li { border-color:#2f3d35 }
 html[data-theme="dark"] .adm .why { border-color:#34423a; background:#202a25 }
-html[data-theme="dark"] .adm .why h4 { color:#9aa79d }
 html[data-theme="dark"] .adm .h-date,
 html[data-theme="dark"] .adm .h-what em,
 html[data-theme="dark"] .adm .t-history li span { color:#8fa096 }
