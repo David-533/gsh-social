@@ -1,6 +1,6 @@
 # Un seul nom et une animation d'ouverture
 
-**Statut :** nom « Cerclia » et logo carré « c » ✅ faits le 10/12/2026 (« Cercle » était déjà pris par d’autres applis) ; animation d'ouverture 💡 à décider
+**Statut :** nom « Cerclia » et logo carré « c » ✅ faits le 10/12/2026 (« Cercle » était déjà pris par d’autres applis) ; animation d'ouverture ✅ (version A) faite le 10/12/2026
 
 Reste à faire à la main : changer le nom public du projet dans la console Firebase (e-mails envoyés).
 
