@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Thu, 10 Dec 2026 15:26:51 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 10 Dec 2026 15:50:55 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,24 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Cet aspirateur Tineco 3-en-1 passe sous les meubles pour aspirer, laver et se nettoie seul&#8230; pour 198€</title>
+		<link>https://www.01net.com/bons-plans/cet-aspirateur-tineco-3-en-1-passe-sous-les-meubles-pour-aspirer-laver-et-se-nettoie-seul-pour-198e.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 17:49:27 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<category><![CDATA[aliexpress]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387378</guid>
+
+					<description><![CDATA[Le Tineco Floor One S7 Stretch Ultra est un aspirateur balai qui est capable de nettoyer la poussière et de laver le sol en un seul passage. Avec son format inclinable, il passe sous les meubles sans encombre puis quand il a terminé, il s'auto-nettoie depuis sa station. Excellent pour gagner du temps, il tombe à moins de 220 euros pour les "Promos de Noël" chez AliExpress.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/07/tineco-floor-one-s7-stretch-ultra-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/07/tineco-floor-one-s7-stretch-ultra-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/07/tineco-floor-one-s7-stretch-ultra-1344x896.jpg" type="image/jpeg" length="436746" />
+	</item>
+		<item>
 		<title>GTA 6 sur PC&#160;: un fan veut rendre le jeu événement accessible à tous</title>
 		<link>https://www.01net.com/actualites/gta-6-pc-portage-amateur-reduit-ram-necessaire-rend-accessible-configurations-grand-public.html</link>
 					<comments>https://www.01net.com/actualites/gta-6-pc-portage-amateur-reduit-ram-necessaire-rend-accessible-configurations-grand-public.html#respond</comments>
@@ -627,32 +645,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2025/08/insta360-x5-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2025/08/insta360-x5-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2025/08/insta360-x5-1344x896.jpg" type="image/jpeg" length="397709" />
-	</item>
-		<item>
-		<title>Vous revendez votre électricité solaire à prix d&#8217;or depuis plus de 15 ans&#160;? L&#8217;État veut y mettre fin, mais tout n&#8217;est pas joué</title>
-		<link>https://www.01net.com/actualites/vous-revendez-votre-electricite-solaire-a-prix-dor-depuis-plus-de-15-ans-letat-veut-y-mettre-fin-mais-tout-nest-pas-joue.html</link>
-					<comments>https://www.01net.com/actualites/vous-revendez-votre-electricite-solaire-a-prix-dor-depuis-plus-de-15-ans-letat-veut-y-mettre-fin-mais-tout-nest-pas-joue.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Wed, 09 Dec 2026 17:38:10 +0000</pubDate>
-				<category><![CDATA[Maison connectée]]></category>
-		<category><![CDATA[EDF]]></category>
-		<category><![CDATA[électricité]]></category>
-		<category><![CDATA[énergie]]></category>
-		<category><![CDATA[panneaux solaires]]></category>
-		<category><![CDATA[photovoltaïque]]></category>
-		<category><![CDATA[Sénat]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387768</guid>
-
-					<description><![CDATA[Le gouvernement veut mettre fin dès 2027 aux anciens contrats de rachat d'électricité solaire, très avantageux, signés par plus de 200 000 producteurs, en majorité des particuliers. Le Sénat s'y est opposé à l'unanimité, mais rien n'est encore joué.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/panneaux-solaires-toit-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/panneaux-solaires-toit-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/panneaux-solaires-toit-1344x896.jpg" type="image/jpeg" length="127946" />
 	</item>
 	</channel>
 </rss>
