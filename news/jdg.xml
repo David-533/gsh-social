@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Thu, 10 Dec 2026 18:05:38 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 10 Dec 2026 18:21:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,29 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>GTA 6 &#8211; C&#8217;est quoi ce message caché dans une radio qui sous-entends qu&#8217;une seconde ville se cache sous la carte du jeu&#160;?</title>
+		<link>https://www.journaldugeek.com/2026/12/10/gta-6-cest-quoi-ce-message-cache-dans-une-radio-qui-sous-entends-quune-seconde-ville-se-cache-sous-la-carte-du-jeu/</link>
+					<comments>https://www.journaldugeek.com/2026/12/10/gta-6-cest-quoi-ce-message-cache-dans-une-radio-qui-sous-entends-quune-seconde-ville-se-cache-sous-la-carte-du-jeu/#respond</comments>
+		
+		<dc:creator><![CDATA[Chris Klippel]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 19:02:56 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[GTA]]></category>
+		<category><![CDATA[GTA 6]]></category>
+		<category><![CDATA[GTA VI]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662966</guid>
+
+					<description><![CDATA[Une seconde ville dans la région de Leonida, sous la MAP de GTA 6 ? C'est ce que sous-entends cet étrange mystère qui vient d'être découvert.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-ville-cachee-seconde-map-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-ville-cachee-seconde-map-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-ville-cachee-seconde-map-1280x853.jpg" type="image/jpeg" length="1120197" />
+	</item>
+		<item>
 		<title>GTA 6 &#8211; une excellente référence aux Dents de la Mer de Steven Spielberg</title>
 		<link>https://www.journaldugeek.com/2026/12/10/gta-6-une-excellente-reference-aux-dents-de-la-mer-de-steven-spielberg/</link>
 					<comments>https://www.journaldugeek.com/2026/12/10/gta-6-une-excellente-reference-aux-dents-de-la-mer-de-steven-spielberg/#respond</comments>
@@ -730,33 +753,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/10/perseverance-rover-nasa-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/10/perseverance-rover-nasa-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/10/perseverance-rover-nasa-1280x853.jpg" type="image/jpeg" length="327939" />
-	</item>
-		<item>
-		<title>Arnaques sur WhatsApp&#160;: cette nouvelle alerte va changer la donne</title>
-		<link>https://www.journaldugeek.com/2026/12/09/arnaques-sur-whatsapp-cette-nouvelle-alerte-va-changer-la-donne/</link>
-					<comments>https://www.journaldugeek.com/2026/12/09/arnaques-sur-whatsapp-cette-nouvelle-alerte-va-changer-la-donne/#respond</comments>
-		
-		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
-		<pubDate>Wed, 09 Dec 2026 17:33:58 +0000</pubDate>
-				<category><![CDATA[Apps]]></category>
-		<category><![CDATA[Sécurité]]></category>
-		<category><![CDATA[Arnaque]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[Messagerie]]></category>
-		<category><![CDATA[Meta]]></category>
-		<category><![CDATA[Scam Alert]]></category>
-		<category><![CDATA[whatsapp]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662800</guid>
-
-					<description><![CDATA[WhatsApp a déployé Scam Alert, une fonction qui repère les messages d'arnaque envoyés par des inconnus et met la conversation en pause. Elle arrive d'abord dans les pays où l'anglais est largement parlé, et les autres langues sont prévues pour 2027.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/whatsapp-scam-alert-arnaque-alerte-smartphone-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/whatsapp-scam-alert-arnaque-alerte-smartphone-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/whatsapp-scam-alert-arnaque-alerte-smartphone-1280x853.jpg" type="image/jpeg" length="353601" />
 	</item>
 	</channel>
 </rss>
