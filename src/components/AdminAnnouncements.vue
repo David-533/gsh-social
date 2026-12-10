@@ -46,7 +46,7 @@ const toggle = item => run(() => setAnnouncementLive(item, !item.online, list.va
 function remove(item) {
   if (confirmId.value !== item.id) { confirmId.value = item.id; return; }
   confirmId.value = "";
-  run(() => deleteAnnouncement(item.id), "Annonce supprimée.");
+  run(() => deleteAnnouncement(item), "Annonce supprimée.");
 }
 
 onMounted(() => {
@@ -83,12 +83,13 @@ onUnmounted(() => stop?.());
     <section class="ann-card">
       <p class="ann-label">Annonces</p>
       <p v-if="docs === null" class="ann-empty">Chargement…</p>
+      <p v-else-if="!list.length" class="ann-empty">Aucune annonce.</p>
       <div v-for="item in list" :key="item.id" class="ann-item">
         <span :class="['ann-dot', 'announce', `announce--${item.color}`]"></span>
         <div class="ann-copy"><strong>{{ item.title }}</strong><small>{{ item.text }}</small><small v-if="item.endsAt">Jusqu’au {{ item.endsAt.split("-").reverse().join("/") }}</small></div>
         <span :class="['ann-tag', { 'ann-tag--live': item.online }]">{{ item.online ? "En ligne" : "Arrêtée" }}</span>
         <button type="button" :disabled="busy" @click="toggle(item)">{{ item.online ? "Arrêter" : "Remettre" }}</button>
-        <button v-if="!item.builtIn" type="button" class="ann-delete" :disabled="busy" @click="remove(item)">{{ confirmId === item.id ? "Confirmer" : "Supprimer" }}</button>
+        <button type="button" class="ann-delete" :disabled="busy" @click="remove(item)">{{ confirmId === item.id ? "Confirmer" : "Supprimer" }}</button>
       </div>
     </section>
   </div>

@@ -25,3 +25,9 @@ test("le message de bienvenue reste dans la liste admin pour être remis", () =>
   assert.equal(list[1].online, false);
   assert.equal(adminList([], day)[0].online, true);
 });
+
+test("le message de bienvenue supprimé ne revient ni dans la liste ni chez les membres", () => {
+  const docs = [{ id: "bienvenue", live: false, endsAt: "supprime" }];
+  assert.deepEqual(adminList(docs, day), []);
+  assert.deepEqual(activeAnnouncements(docs, day), []);
+});

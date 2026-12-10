@@ -3,7 +3,7 @@
 // Les autres annonces se publient depuis l'espace admin.
 export const welcome = {
   id: "bienvenue",
-  title: "Bienvenue sur cercle !",
+  title: "Bienvenue sur Cerclia !",
   text: "Une plateforme de discussion et d’interaction, l’espace où tes idées prennent vie. Grandissons ensemble.",
   color: "vert",
   endsAt: "",

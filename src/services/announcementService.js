@@ -1,6 +1,7 @@
-import { collection, deleteDoc, doc, onSnapshot, serverTimestamp, writeBatch } from "firebase/firestore";
+import { collection, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
 import { db } from "../firebase";
 import { announcementDocs } from "../data/announcementState";
+import { DELETED } from "../utils/announcements";
 
 const announcementsRef = () => collection(db, "announcements");
 const fields = ({ title, text, color, endsAt = "" }, live) => ({ title, text, color, endsAt, live, createdAt: serverTimestamp() });
@@ -45,4 +46,6 @@ export async function setAnnouncementLive(item, live, list) {
   await batch.commit();
 }
 
-export const deleteAnnouncement = id => deleteDoc(doc(db, "announcements", id));
+export const deleteAnnouncement = item => item.builtIn
+  ? setDoc(doc(db, "announcements", item.id), fields({ ...item, endsAt: DELETED }, false))
+  : deleteDoc(doc(db, "announcements", item.id));
