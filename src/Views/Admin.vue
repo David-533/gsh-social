@@ -255,10 +255,15 @@ const describeSanction = value => {
   const until = value.until?.toMillis ? value.until.toMillis() : 0;
   return until > Date.now() ? `Suspendu jusqu’au ${new Date(until).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : null;
 };
-const activeSanction = computed(() => describeSanction(sanction.value));
 
 // ---- Historique : les personnes signalées et leur fiche ----
-const people = computed(() => buildPeople(items.value, names));
+const sanctionedIds = ref([]);
+const people = computed(() => {
+  const reported = buildPeople(items.value, names);
+  const known = new Set(reported.map(person => person.uid));
+  const others = sanctionedIds.value.filter(uid => !known.has(uid)).map(uid => ({ uid, name: names[uid] || "Membre", count: 0, reports: [], last: "", level: "progress", summary: "Sanction depuis un message au staff" }));
+  return [...reported, ...others];
+});
 // Sur l'onglet Historique, la première personne est ouverte dès que la liste est prête.
 watch(people, list => { if (tab.value === "Historique" && !selectedPersonId.value && list.length) selectedPersonId.value = list[0].uid; });
 const selectedPerson = computed(() => people.value.find(person => person.uid === selectedPersonId.value) || null);
@@ -320,22 +325,15 @@ const confirmSanction = async () => {
   } catch { fail(); } finally { busyModal.value = false; }
 };
 // ---- Retirer une sanction posée par erreur ----
-// La personne visée : celle de la fiche ouverte (onglet Historiques) ou celle du cas ouvert (Signalements, messages).
+// La personne visée : celle de la fiche ouverte dans « Historiques ».
 const subject = computed(() => {
-  if (tab.value === "Historique") {
-    const person = selectedPerson.value;
-    return person ? { uid: person.uid, pseudo: person.name, history: personHistory.value, sanction: personSanction.value, itemKey: "" } : null;
-  }
-  return target.value ? { uid: target.value.uid, pseudo: target.value.pseudo, history: history.value, sanction: sanction.value, itemKey: selected.value?.key } : null;
+  const person = selectedPerson.value;
+  return person ? { uid: person.uid, pseudo: person.name, history: personHistory.value, sanction: personSanction.value } : null;
 });
 const reloadSubject = async uid => {
-  if (tab.value !== "Historique") return loadHistory();
   const entries = await getModerationHistory(uid);
   if (selectedPersonId.value === uid) personHistory.value = entries;
 };
-const retractOpen = ref(false);
-const retractId = ref("");
-const apology = ref("");
 const retractable = computed(() => {
   const entries = subject.value?.history || [];
   const done = new Set(entries.filter(entry => entry.kind === "retract").map(entry => entry.refId));
@@ -357,7 +355,7 @@ const confirmRetract = async () => {
     // Le compte n'est débloqué que si c'est la dernière suspension/le dernier bannissement encore en cours.
     const newestBlock = retractable.value.find(item => item.kind === "suspend" || item.kind === "ban");
     const liftAccount = Boolean(person.sanction) && (entry.kind === "suspend" || entry.kind === "ban") && newestBlock?.id === entry.id;
-    await retractSanction({ uid: person.uid, entry, apology: apology.value, liftAccount, itemKey: person.itemKey, adminId: auth.currentUser?.uid });
+    await retractSanction({ uid: person.uid, entry, apology: apology.value, liftAccount, adminId: auth.currentUser?.uid });
     flash("Sanction retirée, excuses envoyées");
     retractOpen.value = false;
     reloadSubject(person.uid);
@@ -368,7 +366,7 @@ const lift = async () => {
   if (!person || busyModal.value) return;
   busyModal.value = true;
   try {
-    await liftSanction(person.uid, auth.currentUser?.uid, person.itemKey);
+    await liftSanction(person.uid, auth.currentUser?.uid);
     flash("Sanction levée");
     reloadSubject(person.uid);
   } catch { fail(); } finally { busyModal.value = false; }
@@ -377,7 +375,12 @@ const lift = async () => {
 onMounted(() => {
   const onError = () => { loading.value = false; error.value = "Lecture impossible. Ton compte n’est pas déclaré admin."; };
   unsubscribers = [
-    subscribeDecidedCases(keys => { decided.value = keys; decisionsLoaded.value = true; }, () => {}),
+    subscribeDecidedCases((keys, uids) => {
+      decided.value = keys;
+      decisionsLoaded.value = true;
+      sanctionedIds.value = uids;
+      loadNames(uids.map(uid => ({ targetOwnerId: uid })));
+    }, () => {}),
     subscribeSupportMessages(docs => { supportDocs.value = docs; loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
     subscribeReports(docs => { reportDocs.value = docs; loadNames(docs); loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
   ];
@@ -418,19 +421,19 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
         <ul class="adm-list">
           <li v-for="person in people" :key="person.uid">
             <button type="button" :class="{ on: person.uid === selectedPersonId }" @click="pickPerson(person)">
-              <span class="row1"><strong>{{ person.name }}</strong><span class="chip" :class="person.level">{{ person.count }} signalement{{ person.count > 1 ? "s" : "" }}</span></span>
-              <span class="row2">Dernier : {{ person.last }}</span>
+              <span class="row1"><strong>{{ person.name }}</strong><span class="chip" :class="person.level">{{ person.count ? person.count + " signalement" + (person.count > 1 ? "s" : "") : "Sanction" }}</span></span>
+              <span v-if="person.last" class="row2">Dernier : {{ person.last }}</span>
               <span class="row3">{{ person.summary }}</span>
             </button>
           </li>
           <li v-if="loading" class="adm-empty">Chargement…</li>
-          <li v-else-if="!people.length" class="adm-empty">Aucune personne signalée pour l’instant ✓</li>
+          <li v-else-if="!people.length" class="adm-empty">Aucune personne signalée ou sanctionnée pour l’instant ✓</li>
         </ul>
 
         <section v-if="selectedPerson" class="adm-detail">
           <button type="button" class="adm-case-back" @click="backToList">← Retour à la liste</button>
           <div class="d-head">
-            <div><h2>{{ selectedPerson.name }}</h2><p>Signalée {{ selectedPerson.count }} fois · {{ selectedPerson.summary }}</p></div>
+            <div><h2>{{ selectedPerson.name }}</h2><p><template v-if="selectedPerson.count">Signalée {{ selectedPerson.count }} fois · </template>{{ selectedPerson.summary }}</p></div>
             <span v-if="describeSanction(personSanction)" class="chip banned">{{ describeSanction(personSanction) }}</span>
           </div>
           <div class="d-links"><router-link class="r-mail" :to="'/profil/' + selectedPerson.uid">Voir le profil</router-link></div>
@@ -438,7 +441,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <button v-if="describeSanction(personSanction)" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
             <button v-if="retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
           </div>
-          <h3 class="d-section h-title">Signalements reçus</h3>
+          <h3 v-if="selectedPerson.count" class="d-section h-title">Signalements reçus</h3>
           <ul class="h-list">
             <li v-for="report in selectedPerson.reports" :key="report.key">
               <span class="h-date">{{ report.date }}</span>
@@ -554,28 +557,24 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <div class="t-head">
               <span class="t-avatar">{{ (target.pseudo || "?")[0].toUpperCase() }}</span>
               <div><strong>{{ target.pseudo }}</strong><small>Personne concernée</small></div>
-              <span v-if="activeSanction" class="chip banned">{{ activeSanction }}</span>
             </div>
-            <div v-if="activeSanction && sanction" class="m-note t-reason">Motif : {{ sanction.reason }}</div>
             <div v-if="history.length" class="t-history">
               <h3>Historique</h3>
               <ul><li v-for="entry in history" :key="entry.id"><span>{{ logDate(entry.createdAt) }}</span>{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></li></ul>
             </div>
             <p v-if="otherReports" class="t-seen" :class="otherReports >= 3 ? 't-seen--many' : 't-seen--some'">Déjà signalée {{ otherReports }} autre{{ otherReports > 1 ? "s" : "" }} fois : voir l’onglet Historique</p>
-            <div v-if="selected.status !== 'done' || activeSanction" class="t-actions">
+            <div v-if="selected.status !== 'done'" class="t-actions">
               <template v-if="selected.status !== 'done'">
                 <button type="button" class="ghost" @click="openModal('dismiss')">Classer sans suite</button>
                 <button type="button" class="ghost" @click="openModal('warn')">Avertir</button>
                 <button type="button" class="warn" @click="openModal('suspend')">Suspendre</button>
                 <button type="button" class="danger-btn" @click="openModal('ban')">Bannir</button>
               </template>
-              <button v-if="activeSanction" type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
             </div>
           </div>
-          <div v-if="selected.status === 'new' || canMarkDone || (target && retractable.length)" class="d-actions">
+          <div v-if="selected.status === 'new' || canMarkDone" class="d-actions">
             <button v-if="selected.status === 'new'" type="button" class="ghost" @click="setStatus('progress')">En cours</button>
             <button v-if="canMarkDone" type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
-            <button v-if="target && retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
           </div>
           <p v-if="selected.status !== 'done' && missingNow.length" class="d-warn">Pour pouvoir marquer ce cas comme traité, il reste à {{ joinSteps(missingNow) }}.</p>
         </section>
