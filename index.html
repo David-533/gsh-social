@@ -31,11 +31,15 @@
       @keyframes splash-open { to { max-width: 260px; } }
       @keyframes splash-slide { to { transform: none; } }
       @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
-      /* Appli installée sur téléphone : le système affiche et fait disparaître son propre grand logo. On n'ajoute
-         aucun effet au nôtre (il est déjà là), seul le nom en sort. */
+      #splash .splash-mark img { display: none; }
+      /* Appli installée sur téléphone : le système vient d'afficher l'icône en grand. On repart de la même image,
+         à la même taille (le raccord ne se voit pas), puis elle rétrécit pendant que le nom en sort. */
       @media (display-mode: standalone) and (pointer: coarse) {
-        #splash .splash-mark { animation: none; }
+        #splash .splash-mark { position: relative; overflow: hidden; width: 153px; height: 153px; border-radius: 33px; font-size: 0; animation: splash-shrink .7s cubic-bezier(.6, 0, .2, 1) .35s forwards; }
+        #splash .splash-mark img { display: block; position: absolute; top: -39.3%; left: -39.3%; width: 178.6%; height: 178.6%; }
+        #splash .splash-clip, #splash .splash-name { animation-delay: .35s; }
       }
+      @keyframes splash-shrink { to { width: 64px; height: 64px; border-radius: 0; } }
       /* En attente tant que la page charge : sur téléphone, l'écran de démarrage du système la cacherait. */
       html:not(.splash-go) #splash, html:not(.splash-go) #splash span { animation-play-state: paused; }
       .no-splash #splash { display: none; }
@@ -50,7 +54,7 @@
   </head>
   <body>
     <div id="splash" aria-hidden="true">
-      <span class="splash-mark">c</span>
+      <span class="splash-mark">c<img src="/icon-512.png" alt=""></span>
       <span class="splash-clip"><span class="splash-name">Cerclia<span class="splash-dot">.</span></span></span>
     </div>
     <script>
