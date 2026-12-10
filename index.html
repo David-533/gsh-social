@@ -31,6 +31,8 @@
       @keyframes splash-open { to { max-width: 260px; } }
       @keyframes splash-slide { to { transform: none; } }
       @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+      /* En attente tant que la page charge : sur téléphone, l'écran de démarrage du système la cacherait. */
+      html:not(.splash-go) #splash, html:not(.splash-go) #splash span { animation-play-state: paused; }
       .no-splash #splash { display: none; }
       @media (prefers-reduced-motion: reduce) { #splash { display: none; } }
     </style>
@@ -47,9 +49,20 @@
       <span class="splash-clip"><span class="splash-name">Cerclia<span class="splash-dot">.</span></span></span>
     </div>
     <script>
-      document.getElementById("splash").addEventListener("animationend", function (event) {
-        if (event.animationName === "splash-out") this.remove();
-      });
+      (function () {
+        document.getElementById("splash").addEventListener("animationend", function (event) {
+          if (event.animationName === "splash-out") this.remove();
+        });
+        var started = false;
+        function start() {
+          if (started) return;
+          started = true;
+          // Petit délai : le temps que l'écran de démarrage du téléphone disparaisse.
+          setTimeout(function () { document.documentElement.classList.add("splash-go"); }, 400);
+        }
+        window.addEventListener("load", start);
+        setTimeout(start, 4000); // filet de sécurité si le chargement traîne
+      }());
     </script>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
