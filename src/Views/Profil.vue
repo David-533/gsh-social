@@ -559,8 +559,8 @@ html[data-theme="dark"] .profile-page { --pf-page: #07080d; --pf-card: #11131c; 
   .pf-actions > .pf-more .pf-btn { width: 42px; min-height: 42px; }
   .pf-long { display: none; }
   .pf-short { display: inline; }
-  .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
-  .pf-tile { aspect-ratio: 1; border-radius: 8px; }
+  .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .pf-tile { border-radius: 12px; }
   .pf-viewer { padding: 0; }
   .pf-media { position: relative; display: block; }
   .pf-media > img, .pf-media > video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; min-width: 0; }
