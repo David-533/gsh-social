@@ -1,25 +1,43 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import StaffReplyDialog from "../components/StaffReplyDialog.vue";
-import { markReplySeen, markStaffMessageRead, sendMemberReply, sendSupportMessage, subscribeMyRequests, subscribeMySanction, subscribeStaffMessages } from "../services/supportService";
+import { markReplySeen, markStaffMessageRead, sendMemberReply, sendSupportMessage, subscribeMyRequests, subscribeMySanction, subscribeStaffMessages, SUPPORT_MESSAGE_MIN } from "../services/supportService";
 import { useUserStore } from "../stores/userStore";
-import { buildEntries, countUnread, filterEntries, sanctionState } from "../utils/staffInbox";
+import { buildEntries, countUnread, filterEntries, sanctionState, STAGES, suspensionProgress } from "../utils/staffInbox";
 
-// Une seule page pour tout ce qui concerne le staff : demandes, réponses, messages et sanctions.
+// Une seule page pour lire tout ce qui concerne le staff : demandes, messages et sanctions.
+// On y répond dans la conversation ; un nouveau message au staff s'écrit depuis Paramètres, Aide.
 const userStore = useUserStore();
 const router = useRouter();
 const route = useRoute();
-const replyOpen = ref(false);
 const uid = userStore.user?.uid;
+const REPLY_MAX = 850; // le rappel du message du staff est ajouté en plus, la limite totale reste 1000
 
 const TABS = [
-  { id: "request", label: "Mes demandes", icon: "?" },
-  { id: "staff", label: "Messages du staff", icon: "✉" },
-  { id: "sanction", label: "Sanctions", icon: "!" },
+  { id: "request", label: "Mes demandes" },
+  { id: "staff", label: "Messages du staff" },
+  { id: "sanction", label: "Sanctions" },
 ];
-const ICONS = { request: "?", staff: "✉", sanction: "!" };
-const TYPE_LABEL = { request: "Ta demande", staff: "Le staff", sanction: "Sanction" };
+// Icônes au trait (grille 24).
+const ICONS = {
+  back: "M15 5l-7 7 7 7",
+  bug: "M12 7a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4zM9 7a3 3 0 0 1 6 0M4 12h4M16 12h4M5 19l3-3M19 19l-3-3M5 6l3 3M19 6l-3 3",
+  question: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01",
+  talk: "M4 5h16v11H9l-5 4z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  check: "M5 13l4 4 10-10",
+  cross: "M7 7l10 10M17 7L7 17",
+  send: "M5 12h14M13 6l6 6-6 6",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+};
+const iconOf = entry => (entry.type === "sanction" || entry.category === "appeal" ? "shield" : entry.category === "bug" ? "bug" : entry.category === "question" ? "question" : "talk");
+const RIGHTS = [
+  { ok: true, label: "Lire les publications" },
+  { ok: true, label: "Aimer et suivre" },
+  { ok: true, label: "Écrire au staff" },
+  { ok: false, label: "Publier et commenter" },
+  { ok: false, label: "Envoyer des messages et créer un groupe" },
+];
 
 const requests = ref([]);
 const messages = ref([]);
@@ -42,17 +60,91 @@ onBeforeUnmount(() => stops.forEach(stop => stop?.()));
 const entries = computed(() => buildEntries(requests.value, messages.value));
 const visible = computed(() => filterEntries(entries.value, tab.value));
 const opened = computed(() => entries.value.find(entry => entry.key === openKey.value) || null);
-const state = computed(() => sanctionState(sanction.value));
 const unread = id => countUnread(entries.value, id);
+const tabIndex = computed(() => TABS.findIndex(item => item.id === tab.value));
 
-const date = value => {
-  const d = value?.toDate ? value.toDate() : null;
-  return d ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "À l’instant";
+// « Mes demandes » : la réponse pas encore lue en grand, puis les demandes en cours, puis les terminées.
+const news = computed(() => (tab.value === "request" ? visible.value.find(entry => entry.unread) || null : null));
+const groups = computed(() => {
+  if (tab.value !== "request") return [{ id: tab.value, label: tab.value === "sanction" && visible.value.length ? "Messages reçus" : "", list: visible.value }];
+  const rest = visible.value.filter(entry => entry !== news.value);
+  return [
+    { id: "open", label: "En cours", list: rest.filter(entry => entry.stage < 3) },
+    { id: "done", label: "Terminées", list: rest.filter(entry => entry.stage === 3) },
+  ].filter(group => group.list.length);
+});
+
+const state = computed(() => sanctionState(sanction.value));
+const banned = computed(() => Boolean(state.value) && sanction.value?.kind === "banned");
+const progress = computed(() => suspensionProgress(sanction.value));
+
+const toDate = value => (value?.toDate ? value.toDate() : value instanceof Date ? value : null);
+const dayLabel = value => {
+  const d = toDate(value);
+  return d ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "Aujourd’hui";
+};
+const timeLabel = value => {
+  const d = toDate(value);
+  return d ? d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "À l’instant";
 };
 const shortDate = value => {
-  const d = value?.toDate ? value.toDate() : null;
-  return d ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "À l’instant";
+  const d = toDate(value);
+  if (!d) return "À l’instant";
+  return d.toDateString() === new Date().toDateString() ? timeLabel(value) : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 };
+const longDay = ms => new Date(ms).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+// Un séparateur de date à chaque changement de jour dans la conversation.
+const bubbles = computed(() => (opened.value?.thread || []).map((message, index, list) => ({
+  ...message,
+  day: index === 0 || dayLabel(message.at) !== dayLabel(list[index - 1].at) ? dayLabel(message.at) : "",
+})));
+
+// ---- Répondre, directement en bas de la conversation ----
+const draft = ref("");
+const sending = ref(false);
+const sendError = ref("");
+const sentKey = ref(null);
+const canSend = computed(() => draft.value.trim().length >= SUPPORT_MESSAGE_MIN && !sending.value);
+watch(openKey, () => { draft.value = ""; sendError.value = ""; sentKey.value = null; });
+
+// Répondre à la réponse du staff : le message rejoint la même conversation. Répondre à un message du staff (sanction, merci…) :
+// nouveau message au staff qui rappelle ce à quoi on répond.
+const submit = async () => {
+  const entry = opened.value;
+  if (!entry || !canSend.value) return;
+  const message = draft.value.trim();
+  sending.value = true;
+  sendError.value = "";
+  try {
+    if (entry.linked) {
+      await sendMemberReply(entry.id, message, entry.moreThread);
+    } else {
+      const flat = String(entry.quote || "").replace(/\s+/g, " ").trim();
+      const quote = flat ? `En réponse à « ${flat.slice(0, 80)}${flat.length > 80 ? "…" : ""} » :\n\n` : "";
+      // Sanction terminée : la réponse redevient un message ordinaire.
+      const category = entry.replyCategory === "appeal" && !state.value ? "other" : entry.replyCategory || "other";
+      await sendSupportMessage({ category, message: quote + message, pseudo: userStore.user?.pseudo });
+      sentKey.value = entry.key;
+    }
+    draft.value = "";
+  } catch (error) {
+    sendError.value = error?.message || "Impossible d’envoyer ton message. Réessaie dans un instant.";
+  } finally {
+    sending.value = false;
+  }
+};
+
+// Ouvrir un message = l'avoir lu : la pastille disparaît.
+const open = async entry => {
+  openKey.value = entry.key;
+  if (entry.unread) {
+    if (entry.source === "request") markReplySeen(entry.id).catch(() => {});
+    else markStaffMessageRead(uid, entry.id).catch(() => {});
+  }
+  await nextTick();
+  if (window.matchMedia("(max-width: 1000px)").matches) window.scrollTo({ top: 0 });
+};
+const pick = id => { tab.value = id; openKey.value = null; };
 
 // Arrivée depuis une notification (`?open=`) : on ouvre directement le bon onglet et l'échange, une seule fois.
 let arrivedOpen = false;
@@ -65,184 +157,262 @@ watch(entries, list => {
   tab.value = entry.type;
   open(entry);
 });
-
-// Ouvrir un message = l'avoir lu : la pastille rouge disparaît.
-const open = entry => {
-  openKey.value = entry.key;
-  if (!entry.unread) return;
-  if (entry.source === "request") markReplySeen(entry.id).catch(() => {});
-  else markStaffMessageRead(uid, entry.id).catch(() => {});
-};
-const pick = id => { tab.value = id; openKey.value = null; };
-// Répondre à la réponse du staff : le message rejoint la même conversation. Répondre à un message du staff (sanction, merci…) :
-// nouveau message au staff qui rappelle ce à quoi on répond.
-const sendReply = ({ message }) => {
-  const entry = opened.value;
-  if (entry?.linked) return sendMemberReply(entry.id, message, entry.moreThread);
-  const flat = String(entry?.quote || "").replace(/\s+/g, " ").trim();
-  const quote = flat ? `En réponse à « ${flat.slice(0, 80)}${flat.length > 80 ? "…" : ""} » :\n\n` : "";
-  // Sanction terminée : la réponse redevient un message ordinaire.
-  const category = entry?.replyCategory === "appeal" && !state.value ? "other" : entry?.replyCategory || "other";
-  return sendSupportMessage({ category, message: quote + message, pseudo: userStore.user?.pseudo });
-};
 </script>
 
 <template>
   <main class="inbox-page">
     <section class="inbox" :class="{ 'has-open': opened }">
-      <aside class="side">
-        <h1>Staff</h1>
-        <p class="side-note">Tes demandes, les réponses et les messages du staff.</p>
-        <nav class="tabs" aria-label="Trier les messages">
-          <button v-for="entry in TABS" :key="entry.id" type="button" :class="{ on: tab === entry.id }" @click="pick(entry.id)">
-            <span class="ico" aria-hidden="true">{{ entry.icon }}</span>
-            <span class="lbl">{{ entry.label }}</span>
-            <b v-if="unread(entry.id)" class="badge" :aria-label="`${unread(entry.id)} non lu(s)`">{{ unread(entry.id) }}</b>
+      <div class="list-pane">
+        <header class="top">
+          <button type="button" class="round" aria-label="Retour aux paramètres" @click="router.push('/parametres')">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.back" /></svg>
+          </button>
+          <h1>Mes échanges avec le staff</h1>
+        </header>
+
+        <nav class="tabs" aria-label="Catégories">
+          <i :style="{ transform: `translateX(${tabIndex * 100}%)` }" aria-hidden="true"></i>
+          <button v-for="item in TABS" :key="item.id" type="button" :class="{ on: tab === item.id }" @click="pick(item.id)">
+            {{ item.label }}<em v-if="unread(item.id)" :aria-label="`${unread(item.id)} non lu(s)`"></em>
           </button>
         </nav>
-        <button type="button" class="write" @click="router.push('/parametres')">← Retour aux paramètres</button>
-      </aside>
 
-      <div class="list">
-        <div class="list-head">
-          <strong>{{ TABS.find(entry => entry.id === tab).label }}</strong>
-          <span>{{ visible.length }} message{{ visible.length > 1 ? "s" : "" }}</span>
+        <div :key="tab" class="scroll enter">
+          <template v-if="tab === 'sanction'">
+            <template v-if="state">
+              <div class="sanction">
+                <small>{{ banned ? "Compte banni" : "Compte suspendu" }}</small>
+                <template v-if="progress">
+                  <strong class="big">{{ progress.days }} jour{{ progress.days > 1 ? "s" : "" }}</strong>
+                  <p>{{ progress.days > 1 ? "restants" : "restant" }} avant le retour à la normale</p>
+                  <div class="bar" role="img" :aria-label="`Suspension écoulée à ${Math.round(progress.done * 100)} %`"><b :style="{ width: `${Math.max(3, progress.done * 100)}%` }"></b></div>
+                  <div class="range"><span>{{ longDay(progress.start) }}</span><span>{{ longDay(progress.until) }}</span></div>
+                </template>
+                <template v-else>
+                  <strong class="big">Sans fin</strong>
+                  <p>Le staff peut lever le bannissement.</p>
+                </template>
+              </div>
+              <p class="group">Pendant ce temps</p>
+              <ul class="rights">
+                <li v-for="right in RIGHTS" :key="right.label" :class="right.ok ? 'yes' : 'no'">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="right.ok ? ICONS.check : ICONS.cross" /></svg>
+                  <span class="sr">{{ right.ok ? "Possible : " : "Impossible : " }}</span>{{ right.label }}
+                </li>
+              </ul>
+            </template>
+            <div v-else class="calm">
+              <span class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.check" /></svg></span>
+              <strong>Aucune sanction</strong>
+              <span>Tout va bien sur ton compte.</span>
+            </div>
+          </template>
+
+          <button v-if="news" type="button" class="hero" @click="open(news)">
+            <small>Nouvelle réponse du staff</small>
+            <strong>{{ news.title }}</strong>
+            <p>{{ news.thread[news.thread.length - 1].text }}</p>
+            <span>{{ news.canReply ? "Lire et répondre" : "Lire" }}</span>
+          </button>
+
+          <template v-for="group in groups" :key="group.id">
+            <p v-if="group.label" class="group">{{ group.label }}</p>
+            <button v-for="entry in group.list" :key="entry.key" type="button" class="card" :class="{ unread: entry.unread, on: openKey === entry.key }" @click="open(entry)">
+              <span class="row">
+                <span class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS[iconOf(entry)]" /></svg></span>
+                <span class="body"><strong>{{ entry.title }}</strong><span>{{ entry.thread[entry.thread.length - 1].text }}</span></span>
+                <time>{{ shortDate(entry.at) }}</time>
+              </span>
+              <template v-if="entry.stage">
+                <span class="track" aria-hidden="true"><b v-for="(label, index) in STAGES" :key="label" :class="{ done: index < entry.stage }"></b></span>
+                <span class="step"><span>{{ entry.stageLabel }}</span><span v-if="entry.thread.length > 1">{{ entry.thread.length }} messages</span></span>
+              </template>
+            </button>
+          </template>
+
+          <p v-if="!loaded && !visible.length" class="empty">Chargement…</p>
+          <div v-else-if="!visible.length && tab === 'request'" class="empty">
+            <strong>Aucune demande</strong>
+            <span>Pour écrire au staff, va dans Paramètres, puis Aide.</span>
+          </div>
+          <div v-else-if="!visible.length && tab === 'staff'" class="empty">
+            <strong>Aucun message du staff</strong>
+            <span>Ses messages arriveront ici.</span>
+          </div>
         </div>
-        <p v-if="tab === 'sanction'" class="state" :class="state ? 'bad' : 'ok'">
-          {{ state || "Aucune sanction en cours. Tout va bien." }}
-        </p>
-        <p v-if="!visible.length" class="empty">{{ loaded ? "Rien ici pour l’instant." : "Chargement…" }}</p>
-        <button v-for="entry in visible" :key="entry.key" type="button" class="mail" :class="{ unread: entry.unread, on: openKey === entry.key }" @click="open(entry)">
-          <span class="avatar" :class="entry.type" aria-hidden="true">{{ ICONS[entry.type] }}</span>
-          <span class="mail-main">
-            <span class="mail-top"><strong>{{ entry.title }}</strong><time>{{ shortDate(entry.at) }}</time></span>
-            <span class="snip">{{ entry.snippet }}</span>
-            <em class="tag" :class="entry.type">{{ TYPE_LABEL[entry.type] }}</em>
-          </span>
-          <span class="dot" :class="{ show: entry.unread }"></span>
-        </button>
       </div>
 
-      <article v-if="opened" class="detail">
-        <button type="button" class="back" @click="openKey = null">← Retour</button>
-        <header class="detail-head">
-          <span class="avatar big" :class="opened.type" aria-hidden="true">{{ ICONS[opened.type] }}</span>
-          <div><h2>{{ opened.title }}</h2><em class="tag" :class="opened.type">{{ TYPE_LABEL[opened.type] }}</em></div>
+      <article v-if="opened" :key="opened.key" class="detail enter">
+        <header class="top">
+          <button type="button" class="round back" aria-label="Retour" @click="openKey = null">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.back" /></svg>
+          </button>
+          <div><h2>{{ opened.title }}</h2><p>Avec le staff Cerclia</p></div>
         </header>
-        <div v-for="(msg, index) in opened.thread" :key="index" class="bubble" :class="msg.from">
-          <small>{{ msg.from === "me" ? "Toi" : "Le staff" }} · {{ date(msg.at) }}</small>
-          <p>{{ msg.text }}</p>
+
+        <ol v-if="opened.stage" class="stages">
+          <li v-for="(label, index) in STAGES" :key="label" :class="{ done: index < opened.stage }">{{ label }}</li>
+        </ol>
+
+        <div class="thread">
+          <template v-for="(msg, index) in bubbles" :key="index">
+            <p v-if="msg.day" class="day">{{ msg.day }}</p>
+            <div class="msg" :class="msg.from">
+              <span v-if="msg.from === 'staff'" class="who" aria-hidden="true">c</span>
+              <div class="bubble">
+                <span class="sr">{{ msg.from === "me" ? "Toi" : "Le staff" }} :</span>
+                <p>{{ msg.text }}</p>
+                <time>{{ timeLabel(msg.at) }}</time>
+              </div>
+            </div>
+          </template>
         </div>
-        <button v-if="opened.canReply" type="button" class="reply-btn" @click="replyOpen = true">↩ Répondre</button>
-        <p v-if="opened.waitNote" class="wait">{{ opened.waitNote }}</p>
+
+        <footer class="foot">
+          <p v-if="sentKey === opened.key" class="note" role="status">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.check" /></svg>
+            Message envoyé. Tu le retrouves dans « Mes demandes ».
+          </p>
+          <form v-else-if="opened.canReply" @submit.prevent="submit">
+            <div v-if="opened.quickReplies?.length" class="chips">
+              <button v-for="reply in opened.quickReplies" :key="reply" type="button" @click="draft = reply">{{ reply }}</button>
+            </div>
+            <div class="compose">
+              <textarea v-model="draft" rows="1" :maxlength="REPLY_MAX" placeholder="Ta réponse" aria-label="Ta réponse" :disabled="sending"></textarea>
+              <button type="submit" class="send" aria-label="Envoyer" :disabled="!canSend">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.send" /></svg>
+              </button>
+            </div>
+            <p v-if="sendError" class="hint error" role="alert">{{ sendError }}</p>
+            <p v-else-if="draft && !canSend && !sending" class="hint">{{ SUPPORT_MESSAGE_MIN }} caractères minimum</p>
+          </form>
+          <p v-else-if="opened.waitNote || opened.stage === 3" class="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="opened.stage === 3 ? ICONS.check : ICONS.clock" /></svg>
+            {{ opened.waitNote || "Cette discussion est terminée." }}
+          </p>
+        </footer>
       </article>
-      <article v-else class="detail empty-detail"><p>✉<br />Choisis un message pour le lire.</p></article>
+      <article v-else class="detail empty-detail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.talk" /></svg>
+        <p>Choisis un message pour le lire</p>
+      </article>
     </section>
-    <StaffReplyDialog v-if="replyOpen && opened" :quote="opened.quote" :linked="opened.linked" :send="sendReply" @close="replyOpen = false" />
   </main>
 </template>
 
 <style scoped>
-.inbox-page { width: min(100%, 1180px); margin: 0 auto; color: #23332d; font-family: 'DM Sans', sans-serif; }
-.inbox { display: grid; grid-template-columns: 220px minmax(280px, 380px) minmax(0, 1fr); min-height: min(76vh, 760px); overflow: hidden; border: 1px solid #dfe6de; border-radius: 10px; background: #fff; box-shadow: 0 10px 30px rgba(25,56,47,.06); }
-.side { display: flex; flex-direction: column; gap: 6px; padding: 20px 14px; border-right: 1px solid #e6ebe5; background: #f7faf5; }
-.side h1 { margin: 0 6px; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
-.side-note { margin: 0 6px 12px; color: #718078; font-size: 12px; line-height: 1.45; }
-.tabs { display: grid; gap: 2px; }
-.tabs button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 8px; color: #44544b; background: none; font: 600 14px 'DM Sans', sans-serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-/* Survol réservé à la souris : sur téléphone il restait allumé après le toucher. */
-@media (hover: hover) { .tabs button:hover { background: #edf3ea; } }
-.tabs button.on { color: #19382f; background: #e2eed7; }
-.ico { display: grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 6px; color: #4f7a5a; background: #fff; font-size: 13px; }
-.lbl { flex: 1; }
-.badge { padding: 1px 8px; border-radius: 10px; color: #fff; background: #d0594a; font-size: 11px; }
-.write { margin-top: auto; padding: 11px; border: 0; border-radius: 8px; color: #fff; background: #2f5d43; font: 600 14px 'DM Sans', sans-serif; cursor: pointer; }
-.list { overflow-y: auto; border-right: 1px solid #e6ebe5; }
-.list-head { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 18px 10px; color: #19382f; font-size: 15px; }
-.list-head span { color: #8a978e; font-size: 12px; }
-.state { margin: 0 14px 8px; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1.45; }
-.state.ok { color: #3f6a2c; background: #eef7e2; }
-.state.bad { color: #9a3d2d; background: #fbeae6; }
-.empty { margin: 0; padding: 30px 16px; color: #8a978e; font-size: 13px; text-align: center; }
-.mail { display: flex; width: 100%; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 0; border-top: 1px solid #eef1ec; color: inherit; background: #fff; text-align: left; cursor: pointer; }
-.mail:hover { background: #f7faf5; }
-.mail.on { background: #eef6e6; box-shadow: inset 3px 0 0 #4f7a5a; }
-.mail.unread strong, .mail.unread .snip { font-weight: 700; color: #19382f; }
-.avatar { display: grid; flex: none; width: 36px; height: 36px; place-items: center; border-radius: 50%; font: 700 15px 'Space Grotesk', sans-serif; }
-.avatar.big { width: 46px; height: 46px; font-size: 19px; }
-.avatar.request, .tag.request { color: #2f6676; background: #e0f0f5; }
-.avatar.staff, .tag.staff { color: #3f6a2c; background: #e6f3d6; }
-.avatar.sanction, .tag.sanction { color: #9a3d2d; background: #fbe6e0; }
-.dot { flex: none; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: transparent; }
-.dot.show { background: #d0594a; }
-.mail-main { display: grid; min-width: 0; flex: 1; gap: 4px; }
-.mail-top { display: flex; align-items: baseline; gap: 8px; }
-.mail-top strong { font-size: 14px; overflow-wrap: anywhere; }
-.mail-top time { margin-left: auto; flex: none; color: #8a978e; font-size: 11px; }
-.tag { width: fit-content; padding: 1px 8px; border-radius: 10px; font-size: 10px; font-style: normal; font-weight: 700; }
-.snip { color: #66756c; font-size: 13px; overflow-wrap: anywhere; }
-.detail { padding: 26px 32px; overflow-y: auto; }
-.detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e6ebe5; }
-.detail-head h2 { margin: 0 0 4px; color: #19382f; font: 600 20px 'Space Grotesk', sans-serif; }
-.empty-detail { display: grid; place-items: center; color: #9aa79f; font-size: 14px; text-align: center; }
-.empty-detail p { margin: 0; font-size: 34px; line-height: 1.6; }
-.back { display: none; margin-bottom: 12px; padding: 0; border: 0; color: #4f7a5a; background: none; font: 600 14px 'DM Sans', sans-serif; cursor: pointer; }
-.bubble { max-width: 640px; margin-bottom: 14px; padding: 14px 16px; border-radius: 10px; background: #f1f4ef; }
-.bubble.me { margin-left: auto; background: #e8f1f5; }
-.bubble.staff { background: #eaf5dc; }
-.bubble small { color: #5d7a56; font-size: 11px; font-weight: 700; }
-.bubble.me small { color: #4a6f7d; }
-.bubble p { margin: 7px 0 0; color: #23332d; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.reply-btn { margin-top: 4px; padding: 10px 16px; border: 0; border-radius: 8px; color: #19382f; background: #c9ef74; font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
-.wait { margin: 0; color: #8a978e; font-size: 13px; font-style: italic; }
+.inbox-page { --page: #f4f6f1; --card: #fff; --raised: #e9ede5; --line: #e2e7dd; --text: #15251e; --soft: #4b5a52; --muted: #6d7b73; --mine: #c9ef74; --mine-text: #19382f; --accent: #5f9420; --red: #a3402f; --redbg: #fbe9e4; width: min(100%, 1060px); margin: 0 auto; color: var(--text); font-family: 'DM Sans', sans-serif; }
+.inbox { display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); height: min(80svh, 780px); overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--page); }
+.list-pane, .detail { display: flex; min-width: 0; min-height: 0; flex-direction: column; }
+.list-pane { border-right: 1px solid var(--line); }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; }
+.top h1 { margin: 0; color: var(--text); font: 600 20px/1.2 'Space Grotesk', sans-serif; }
+.top h2 { margin: 0; color: var(--text); font: 600 17px/1.2 'Space Grotesk', sans-serif; }
+.top p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.round { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border: 0; border-radius: 12px; color: var(--text); background: var(--card); cursor: pointer; }
+
+.tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 16px 16px; padding: 4px; border-radius: 14px; background: var(--raised); }
+.tabs i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 10px; background: var(--card); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.tabs button { position: relative; min-width: 0; padding: 8px 2px; border: 0; color: var(--muted); background: none; font: 500 12px 'DM Sans', sans-serif; cursor: pointer; }
+.tabs button.on { color: var(--text); font-weight: 600; }
+.tabs em { position: absolute; top: 2px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 20px; }
+.hero { display: block; width: 100%; margin-bottom: 20px; padding: 16px; border: 0; border-radius: 20px; color: #19382f; background: #c9ef74; font: inherit; text-align: left; cursor: pointer; }
+.hero small { display: block; font-size: 12px; }
+.hero strong { display: block; margin: 6px 0 2px; font: 600 18px/1.3 'Space Grotesk', sans-serif; }
+.hero p { display: -webkit-box; overflow: hidden; margin: 0 0 14px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.hero span { display: inline-block; padding: 8px 14px; border-radius: 10px; color: #ecf2ec; background: #19382f; font-size: 13px; font-weight: 600; }
+.group { margin: 0 4px 8px; color: var(--muted); font-size: 12px; }
+.card { display: block; width: 100%; margin-bottom: 10px; padding: 14px; border: 1px solid transparent; border-radius: 18px; color: var(--text); background: var(--card); font: inherit; text-align: left; cursor: pointer; }
+.card.on { border-color: var(--accent); }
+.row { display: flex; align-items: center; gap: 12px; }
+.kind { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 12px; background: var(--raised); }
+.body { display: grid; min-width: 0; flex: 1; }
+.body strong { font-size: 15px; font-weight: 600; }
+.body span { overflow: hidden; color: var(--muted); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.card.unread .body span { color: var(--text); font-weight: 600; }
+.row time { align-self: flex-start; flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 14px; }
+.track b { height: 4px; border-radius: 2px; background: var(--raised); }
+.track b.done { background: var(--accent); }
+.step { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.step span:first-child { color: var(--text); font-weight: 500; }
+
+.sanction { margin-bottom: 16px; padding: 20px; border-radius: 20px; background: var(--redbg); }
+.sanction small { color: var(--red); font-size: 12px; font-weight: 600; }
+.big { display: block; margin-top: 8px; font: 600 40px/1 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.sanction p { margin: 6px 0 0; color: var(--soft); font-size: 13px; }
+.bar { height: 6px; margin: 16px 0 6px; overflow: hidden; border-radius: 3px; background: var(--card); }
+.bar b { display: block; height: 100%; border-radius: 3px; background: var(--red); }
+.range { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.rights { margin: 0 0 20px; padding: 4px 16px; border-radius: 18px; background: var(--card); list-style: none; }
+.rights li { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 14px; }
+.rights li + li { border-top: 1px solid var(--line); }
+.rights .yes svg { color: var(--accent); }
+.rights .no { color: var(--muted); }
+.rights .no svg { color: var(--red); }
+.calm, .empty { display: grid; justify-items: center; gap: 8px; margin: 0; padding: 36px 20px; color: var(--muted); font-size: 14px; text-align: center; }
+.calm strong, .empty strong { color: var(--text); font-weight: 600; }
+.calm .kind { width: 56px; height: 56px; border-radius: 18px; color: #19382f; background: #c9ef74; }
+
+.stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 16px 12px; padding: 12px; border-radius: 16px; background: var(--card); list-style: none; }
+.stages li { display: grid; gap: 6px; color: var(--muted); font-size: 12px; text-align: center; }
+.stages li::before { content: ""; height: 4px; border-radius: 2px; background: var(--raised); }
+.stages li.done { color: var(--text); }
+.stages li.done::before { background: var(--accent); }
+.thread { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 12px; }
+.day { margin: 8px 0 12px; color: var(--muted); font-size: 12px; text-align: center; }
+.msg { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 10px; }
+.msg.me { justify-content: flex-end; }
+.who { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 9px; color: #19382f; background: #c9ef74; font: 600 15px 'Space Grotesk', sans-serif; }
+.bubble { max-width: min(78%, 520px); padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--card); }
+.me .bubble { border-radius: 18px 18px 6px 18px; color: var(--mine-text); background: var(--mine); }
+.bubble p { margin: 0; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble time { display: block; margin-top: 2px; font-size: 11px; opacity: .65; }
+.foot { padding: 10px 12px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.chips button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--card); font: 500 13px 'DM Sans', sans-serif; cursor: pointer; }
+.compose { display: flex; align-items: flex-end; gap: 8px; padding: 6px; border-radius: 18px; background: var(--card); }
+.compose textarea { min-width: 0; max-height: 140px; flex: 1; padding: 9px 10px; border: 0; color: var(--text); background: transparent; font: 15px/1.45 'DM Sans', sans-serif; resize: none; field-sizing: content; }
+.send { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 0; border-radius: 13px; color: #19382f; background: #c9ef74; cursor: pointer; }
+.send:disabled { opacity: .45; cursor: not-allowed; }
+.hint { margin: 6px 6px 0; color: var(--muted); font-size: 12px; }
+.hint.error { color: var(--red); }
+.note { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border-radius: 16px; color: var(--muted); background: var(--card); font-size: 13px; line-height: 1.45; }
+.empty-detail { align-items: center; justify-content: center; gap: 8px; color: var(--muted); }
+.empty-detail svg { width: 32px; height: 32px; }
+.empty-detail p { margin: 0; font-size: 14px; }
+.enter { animation: enter .35s cubic-bezier(.22, 1, .36, 1); }
+@keyframes enter { from { opacity: 0; transform: translateX(12px); } }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none; } .tabs i { transition: none; } }
+
+/* Téléphone et tablette : une seule colonne, la liste ou la conversation. */
 @media (max-width: 1000px) {
-  .inbox { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .side, .list, .detail { min-width: 0; }
-  .side { padding: 14px; border-right: 0; border-bottom: 1px solid #e6ebe5; }
-  .side h1 { margin: 0 0 6px; }
-  .side-note { display: none; }
-  /* Le retour aux paramètres passe en haut, petit, au-dessus du titre. */
-  .write { order: -1; align-self: flex-start; margin: 0 0 8px; padding: 0; color: #2f5d43; background: none; font-size: 14px; }
-  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .tabs button { min-width: 0; padding: 9px 10px; background: #fff; font-size: 13px; }
-  .tabs button.on { background: #e2eed7; }
-  .tabs button:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .lbl { min-width: 0; overflow-wrap: anywhere; }
-  .list { border-right: 0; }
-  .inbox.has-open .list, .inbox.has-open .side, .inbox:not(.has-open) .detail { display: none; }
-  .detail { padding: 18px; }
-  .back { display: block; }
+  .inbox { display: block; height: auto; overflow: visible; border: 0; border-radius: 0; background: transparent; }
+  .list-pane { border-right: 0; }
+  .scroll, .thread { overflow: visible; }
+  .inbox.has-open .list-pane, .inbox:not(.has-open) .detail { display: none; }
+  .detail { min-height: calc(100svh - 180px); }
+  .foot { position: sticky; bottom: 0; background: var(--page); }
+  .top, .tabs, .stages { margin-left: 0; margin-right: 0; }
+  .top { padding-left: 0; padding-right: 0; }
+  .scroll, .thread, .foot { padding-left: 0; padding-right: 0; }
+}
+/* Au-dessus de la barre du bas de l'application. */
+@media (max-width: 760px) {
+  .foot { bottom: calc(66px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1001px) {
+  .back { display: none; }
 }
 </style>
 
 <style>
-html[data-theme="dark"] .inbox-page { color: #dfe8e1; }
-html[data-theme="dark"] .inbox { border-color: #34423a; background: #18211c; box-shadow: none; }
-html[data-theme="dark"] .inbox .side { border-color: #34423a; background: #1d2822; }
-html[data-theme="dark"] .inbox .side h1, html[data-theme="dark"] .inbox .list-head, html[data-theme="dark"] .inbox .detail-head h2 { color: #e7eee8; }
-html[data-theme="dark"] .inbox .tabs button { color: #c5d2c8; }
-@media (hover: hover) { html[data-theme="dark"] .inbox .tabs button:hover { background: #26332b; } }
-html[data-theme="dark"] .inbox .tabs button.on { color: #e7eee8; background: #2d4034; }
-html[data-theme="dark"] .inbox .ico { color: #a9c98f; background: #18211c; }
-html[data-theme="dark"] .inbox .list, html[data-theme="dark"] .inbox .detail-head { border-color: #34423a; }
-html[data-theme="dark"] .inbox .mail { border-color: #26332b; background: #18211c; }
-html[data-theme="dark"] .inbox .mail:hover { background: #202b25; }
-html[data-theme="dark"] .inbox .mail.on { background: #25301f; }
-html[data-theme="dark"] .inbox .mail.unread strong, html[data-theme="dark"] .inbox .mail.unread .snip { color: #f1f6f2; }
-html[data-theme="dark"] .inbox .snip { color: #9fb0a5; }
-html[data-theme="dark"] .inbox .avatar.request, html[data-theme="dark"] .inbox .tag.request { color: #9ed3e3; background: #20343b; }
-html[data-theme="dark"] .inbox .avatar.staff, html[data-theme="dark"] .inbox .tag.staff { color: #b6d99b; background: #2a3a21; }
-html[data-theme="dark"] .inbox .avatar.sanction, html[data-theme="dark"] .inbox .tag.sanction { color: #f0a998; background: #3d2622; }
-html[data-theme="dark"] .inbox .state.ok { color: #b6d99b; background: #25331f; }
-html[data-theme="dark"] .inbox .state.bad { color: #f0a998; background: #3d2622; }
-html[data-theme="dark"] .inbox .bubble { color: #dfe8e1; background: #202b25; }
-html[data-theme="dark"] .inbox .bubble.me { background: #1f323a; }
-html[data-theme="dark"] .inbox .bubble.staff { background: #28381f; }
-html[data-theme="dark"] .inbox .bubble p { color: #dfe8e1; }
-/* Téléphone : les catégories restent foncées, une seule est allumée (celle choisie). */
-@media (max-width: 1000px) {
-  html[data-theme="dark"] .inbox .tabs button { background: #18211c; }
-  html[data-theme="dark"] .inbox .tabs button.on { background: #3a5230; }
-  html[data-theme="dark"] .inbox .write { color: #a9c98f; background: none; }
-}
+/* Mode sombre : mêmes écrans, seules les couleurs changent. */
+html[data-theme="dark"] .inbox-page { --page: #121916; --card: #1c2621; --raised: #26312b; --line: #2f3d35; --text: #ecf2ec; --soft: #a8b5ac; --muted: #8e9c93; --mine: #35502a; --mine-text: #ecf2ec; --accent: #c9ef74; --red: #f2a495; --redbg: #32211d; }
 </style>

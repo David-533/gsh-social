@@ -5,6 +5,19 @@ export const REQUEST_LABELS = { bug: "Bug", question: "Question", report: "Souci
 export const SANCTION_TITLES = { warn: "Avertissement", suspend: "Suspension", ban: "Bannissement", lift: "Sanction levée" };
 export const MESSAGE_KINDS = Object.keys(SANCTION_TITLES);
 
+// Avancement d’une demande en 3 temps (pas de nombre d’étapes fixe : la discussion peut être courte ou longue).
+export const STAGES = ["Envoyée", "En discussion", "Terminée"];
+// Réponses toutes prêtes proposées après une réponse du staff sur un bug.
+export const BUG_REPLIES = ["Ça marche, merci", "J’ai encore le problème"];
+// Jours restants et part déjà écoulée d’une suspension en cours, ou `null` (banni, terminée, pas de sanction).
+export const suspensionProgress = (sanction, now = Date.now()) => {
+  if (!sanction || sanction.kind === "banned") return null;
+  const until = millis(sanction.until);
+  if (until <= now) return null;
+  const start = millis(sanction.createdAt) || now;
+  return { days: Math.ceil((until - now) / 86_400_000), done: Math.min(1, Math.max(0, (now - start) / Math.max(1, until - start))), start, until };
+};
+
 const millis = value => (value?.toMillis ? value.toMillis() : value instanceof Date ? value.getTime() : 0);
 const oneLine = (text, max = 1000) => {
   const flat = String(text || "").replace(/\s+/g, " ").trim();
@@ -28,11 +41,18 @@ export const buildEntries = (requests = [], messages = []) => {
     const lastAt = closed ? item.followUpAt : lastMore ? moreAt(lastMore) : replied ? item.memberReplyAt : answered ? item.replyAt || item.createdAt : item.createdAt;
     const lastText = closed ? item.followUp : lastMore ? lastMore.text : replied ? item.memberReply : answered ? item.reply : "";
     const lastFromMe = !closed && (lastMore ? lastMore.from === "me" : replied);
+    const finished = closed || ended || (item.status === "done" && !lastFromMe);
+    const stage = finished ? 3 : answered || item.status === "progress" ? 2 : 1;
+    const stageLabel = finished ? "Terminée" : stage === 1 ? "En attente du staff" : myTurn ? "À toi de répondre" : "Le staff s’en occupe";
     return {
       key: `request:${item.id}`,
       source: "request",
       id: item.id,
       type: "request",
+      category: item.category,
+      stage,
+      stageLabel,
+      quickReplies: myTurn && item.category === "bug" ? BUG_REPLIES : [],
       title: REQUEST_LABELS[item.category] || "Autre",
       snippet: ended && !answered ? "Discussion close" : !answered ? "En attente de réponse" : lastFromMe ? `Ta réponse : ${oneLine(lastText)}` : `Réponse du staff : ${oneLine(lastText)}`,
       unread: answered && item.replySeen === false,

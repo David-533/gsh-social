@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildEntries, countUnread, filterEntries, sanctionState } from "../src/utils/staffInbox.js";
+import { buildEntries, countUnread, filterEntries, sanctionState, suspensionProgress } from "../src/utils/staffInbox.js";
 
 const at = ms => ({ toMillis: () => ms });
 
@@ -108,4 +108,32 @@ test("une seule explication à la fois : pas de seconde depuis le message de san
   const free = buildEntries([], sanctionMessage)[0];
   assert.equal(free.canReply, true);
   assert.equal(free.replyCategory, "appeal");
+});
+
+test("avancement d'une demande : envoyée, en discussion, terminée, quelle que soit la longueur", () => {
+  const base = { id: "a", category: "bug", message: "Bug", createdAt: at(1) };
+  const stageOf = extra => { const [entry] = buildEntries([{ ...base, ...extra }]); return [entry.stage, entry.stageLabel]; };
+  assert.deepEqual(stageOf({ status: "new" }), [1, "En attente du staff"]);
+  assert.deepEqual(stageOf({ status: "progress" }), [2, "Le staff s’en occupe"]);
+  assert.deepEqual(stageOf({ status: "progress", reply: "R", replyAt: at(2) }), [2, "À toi de répondre"]);
+  const long = Array.from({ length: 8 }, (_, i) => ({ from: i % 2 ? "me" : "staff", text: "x", at: 10 + i }));
+  assert.deepEqual(stageOf({ status: "progress", reply: "R", memberReply: "M", more: long }), [2, "Le staff s’en occupe"]);
+  assert.deepEqual(stageOf({ status: "done", reply: "R", followUp: "Fini" }), [3, "Terminée"]);
+  assert.deepEqual(stageOf({ status: "done", reply: "R" }), [3, "Terminée"]);
+});
+
+test("réponses toutes prêtes : seulement sur un bug, quand c'est au membre de répondre", () => {
+  const base = { id: "a", message: "M", reply: "R", replyAt: at(2), createdAt: at(1), status: "progress" };
+  assert.equal(buildEntries([{ ...base, category: "bug" }])[0].quickReplies.length, 2);
+  assert.equal(buildEntries([{ ...base, category: "question" }])[0].quickReplies.length, 0);
+  assert.equal(buildEntries([{ ...base, category: "bug", memberReply: "ok" }])[0].quickReplies.length, 0);
+});
+
+test("suspension : jours restants et part écoulée", () => {
+  const day = 86_400_000;
+  const progress = suspensionProgress({ kind: "suspended", createdAt: at(day), until: at(31 * day) }, 2 * day);
+  assert.equal(progress.days, 29);
+  assert.ok(progress.done > 0.03 && progress.done < 0.04);
+  assert.equal(suspensionProgress({ kind: "banned" }), null);
+  assert.equal(suspensionProgress({ kind: "suspended", until: at(5) }, 10), null);
 });
