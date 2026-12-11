@@ -563,12 +563,13 @@ html[data-theme="dark"] .profile-page { --pf-page: #07080d; --pf-card: #11131c; 
   .pf-tile { border-radius: 12px; }
   .pf-viewer { padding: 0; }
   .pf-media { display: grid; grid-template-rows: auto auto; align-items: start; justify-content: stretch; }
-  .pf-media > img, .pf-media > video { width: 100%; height: auto; max-width: none; max-height: calc(100svh - 300px); min-width: 0; object-fit: contain; }
+  .pf-media > img, .pf-media > video { width: 100%; height: auto; max-width: none; max-height: none; min-width: 0; object-fit: contain; }
   .pf-media > img, .pf-media > video { grid-row: 2; }
-  .pf-side { width: auto; flex: 1 1 auto; }
-  .pf-panel { display: grid; width: 100%; height: 100%; min-height: 0; max-height: none; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .pf-side { width: auto; flex: 0 0 auto; overflow: visible; }
+  .pf-comments { flex: 0 0 auto; overflow: visible; min-height: 90px; }
+  .pf-panel { display: block; width: 100%; height: 100%; min-height: 0; max-height: none; overflow-y: auto; border-radius: 0; }
   .pf-close { display: none; }
-  .pf-back { grid-row: 1; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: max(6px, env(safe-area-inset-top)) 6px 4px; padding: 0 14px 0 8px; border: 0; border-radius: 22px; color: #fff; background: none; font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
+  .pf-back { grid-row: 1; position: sticky; top: 0; z-index: 3; justify-self: stretch; width: 100%; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: env(safe-area-inset-top) 14px 0 8px; min-height: calc(46px + env(safe-area-inset-top)); border: 0; border-radius: 0; color: #fff; background: #000; font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
   .pf-back svg { width: 20px; height: 20px; }
   .pf-comments { padding: 10px 12px; }
 }
