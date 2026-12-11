@@ -251,25 +251,49 @@ async function submit() {
 .contact-sent p { max-width: 320px; margin: 0 0 8px; color: #5d6d64; font-size: 13px; line-height: 1.5; }
 @keyframes contact-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
 @media (max-width: 480px) { .contact-categories { grid-template-columns: 1fr 1fr; } }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .contact-backdrop { background: rgba(0,0,0,0.70); }
+html[data-theme="dark"] .contact-dialog { color: #f4f6ff; }
+html[data-theme="dark"] .contact-dialog h2 { color: #f4f6ff; }
+html[data-theme="dark"] .contact-dialog header button { color: #c9cee4; }
+html[data-theme="dark"] .contact-intro { color: #c9cee4; }
+html[data-theme="dark"] .contact-categories legend { color: #c9cee4; }
+html[data-theme="dark"] .contact-categories label:hover { border-color: #2a2e40; }
+html[data-theme="dark"] .contact-categories label.active { box-shadow: 0 0 0 3px rgba(139,155,255,0.16); }
+html[data-theme="dark"] .contact-categories small { color: #9097b5; }
+html[data-theme="dark"] .contact-field { color: #c9cee4; }
+html[data-theme="dark"] .contact-field input { border: 1px solid #2a2e40; color: #f4f6ff; }
+html[data-theme="dark"] .contact-shots-title { color: #c9cee4; }
+html[data-theme="dark"] .contact-shots-list img { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .contact-shots-add { border: 1px dashed #2a2e40; color: #aab5ff; }
+html[data-theme="dark"] .contact-who label { color: #c9cee4; }
+html[data-theme="dark"] .contact-who-note { color: #9097b5; }
+html[data-theme="dark"] .contact-who-ok { color: #f4f6ff; }
+html[data-theme="dark"] .contact-suggest small { color: #9097b5; }
+html[data-theme="dark"] .contact-field textarea { border: 1px solid #2a2e40; color: #f4f6ff; }
+html[data-theme="dark"] .contact-count { color: #9097b5; }
+html[data-theme="dark"] .contact-hint { color: #9097b5; }
+html[data-theme="dark"] .contact-ghost { color: #c9cee4; }
+html[data-theme="dark"] .contact-primary { color: #07080d; background: #8b9bff; }
 </style>
 
 <style>
 /* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .contact-dialog { color: #dfe8e1; background: #18211c; }
-html[data-theme="dark"] .contact-dialog h2, html[data-theme="dark"] .contact-sent strong, html[data-theme="dark"] .contact-categories strong { color: #e7eee8; }
-html[data-theme="dark"] .contact-dialog header, html[data-theme="dark"] .contact-dialog footer { border-color: #34423a; }
-html[data-theme="dark"] .contact-intro, html[data-theme="dark"] .contact-sent p { color: #a4b0a7; }
-html[data-theme="dark"] .contact-categories label { border-color: #34423a; background: #202b25; }
-html[data-theme="dark"] .contact-categories label.active { border-color: #6f9a4f; background: #28381f; }
-html[data-theme="dark"] .contact-suggest { border-color: #34423a; background: #202b25; }
-html[data-theme="dark"] .contact-suggest button:hover { background: #28381f; }
-html[data-theme="dark"] .contact-suggest strong { color: #e7eee8; }
-html[data-theme="dark"] .contact-who-ok { color: #a9c98f; }
-html[data-theme="dark"] .contact-field input, html[data-theme="dark"] .contact-field textarea { border-color: #34423a; color: #e7eee8; background: #202b25; }
+html[data-theme="dark"] .contact-dialog { color: #f4f6ff; background: #000000; }
+html[data-theme="dark"] .contact-dialog h2, html[data-theme="dark"] .contact-sent strong, html[data-theme="dark"] .contact-categories strong { color: #f4f6ff; }
+html[data-theme="dark"] .contact-dialog header, html[data-theme="dark"] .contact-dialog footer { border-color: #2a2e40; }
+html[data-theme="dark"] .contact-intro, html[data-theme="dark"] .contact-sent p { color: #9097b5; }
+html[data-theme="dark"] .contact-categories label { border-color: #2a2e40; background: #11131c; }
+html[data-theme="dark"] .contact-categories label.active { border-color: #46519a; background: #232a55; }
+html[data-theme="dark"] .contact-suggest { border-color: #2a2e40; background: #11131c; }
+html[data-theme="dark"] .contact-suggest button:hover { background: #232a55; }
+html[data-theme="dark"] .contact-suggest strong { color: #f4f6ff; }
+html[data-theme="dark"] .contact-who-ok { color: #aab5ff; }
+html[data-theme="dark"] .contact-field input, html[data-theme="dark"] .contact-field textarea { border-color: #2a2e40; color: #f4f6ff; background: #11131c; }
 /* Pendant la saisie : la règle « focus » claire est plus forte, il faut la remplacer ici sinon le fond devient blanc. */
-html[data-theme="dark"] .contact-dialog .contact-field input:focus, html[data-theme="dark"] .contact-dialog .contact-field textarea:focus { border-color: #6fae8f; background: #202b25; }
-html[data-theme="dark"] .contact-tip { color: #f0dfa0; background: #3b3416; }
-html[data-theme="dark"] .contact-ghost { color: #dfe8e1; background: #2a342e; }
-html[data-theme="dark"] .contact-primary { color: #e7eee8; background: #3a513c; }
-html[data-theme="dark"] .contact-sent-icon { color: #e7eee8; background: #3a513c; }
+html[data-theme="dark"] .contact-dialog .contact-field input:focus, html[data-theme="dark"] .contact-dialog .contact-field textarea:focus { border-color: #46519a; background: #11131c; }
+html[data-theme="dark"] .contact-tip { color: #ffc561; background: #36270c; }
+html[data-theme="dark"] .contact-ghost { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .contact-primary { color: #f4f6ff; background: #232a55; }
+html[data-theme="dark"] .contact-sent-icon { color: #f4f6ff; background: #232a55; }
 </style>

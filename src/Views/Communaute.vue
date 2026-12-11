@@ -543,4 +543,27 @@ video.post-image { width: 100%; }
   .viewer-details { max-height: none; }
   .viewer-comments { overflow: visible; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .page-eyebrow { color: #c9cee4; }
+html[data-theme="dark"] .page-heading h1 { color: #f4f6ff; }
+html[data-theme="dark"] .preview-remove { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .publish-btn { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .empty-feed h2 { color: #f4f6ff; }
+html[data-theme="dark"] .empty-feed p { color: #c9cee4; }
+html[data-theme="dark"] .loading-more { color: #9097b5; }
+html[data-theme="dark"] .like-btn { color: #c9cee4; }
+html[data-theme="dark"] .menu-btn { color: #9097b5; }
+html[data-theme="dark"] .menu-btn:hover { color: #f4f6ff; }
+html[data-theme="dark"] .menu-btn[aria-expanded="true"] { color: #f4f6ff; }
+html[data-theme="dark"] .menu-popover { border: 1px solid #2a2e40; box-shadow: 0 10px 30px rgba(0,0,0,0.32); }
+html[data-theme="dark"] .menu-item { color: #f4f6ff; }
+html[data-theme="dark"] .comment-count { color: #c9cee4; }
+html[data-theme="dark"] .comment-count:hover { color: #aab5ff; }
+html[data-theme="dark"] .post-viewer { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .viewer-close { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .viewer-author time { color: #9097b5; }
+html[data-theme="dark"] .viewer-text { color: #f4f6ff; }
+html[data-theme="dark"] .viewer-comment p { color: #c9cee4; }
+html[data-theme="dark"] .viewer-comment p strong { color: #f4f6ff; }
+html[data-theme="dark"] .viewer-form button { color: #07080d; background: #8b9bff; }
 </style>

@@ -151,24 +151,44 @@ watch(() => route.fullPath, close);
 .notif-pop-enter-active, .notif-pop-leave-active { transition: opacity .18s ease, transform .18s ease; }
 .notif-pop-enter-from, .notif-pop-leave-to { opacity: 0; transform: translateY(-6px); }
 @media (prefers-reduced-motion: reduce) { .notif-pop-enter-active, .notif-pop-leave-active, .notif-page-enter-active, .notif-page-leave-active { transition: none; } }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .notif-bell { color: #f4f6ff; }
+html[data-theme="dark"] .notif-bell:hover { background: #1a1d29; }
+html[data-theme="dark"] .notif-bell--on { background: #1a1d29; }
+html[data-theme="dark"] .notif-panel { border: 1px solid #2a2e40; color: #f4f6ff; box-shadow: 0 14px 40px rgba(0,0,0,0.36); }
+html[data-theme="dark"] .notif-back { color: #f4f6ff; }
+html[data-theme="dark"] .notif-back:active { background: #1a1d29; }
+html[data-theme="dark"] .notif-head { border-bottom: 1px solid #2a2e40; }
+html[data-theme="dark"] .notif-head strong { color: #f4f6ff; }
+html[data-theme="dark"] .notif-link { color: #aab5ff; }
+html[data-theme="dark"] .notif-group { color: #9097b5; }
+html[data-theme="dark"] .notif-item--unread { background: #1a1d29; }
+html[data-theme="dark"] .notif-ico { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .notif-ico[data-t="follow"] { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .notif-ico[data-t="staffmsg"] { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .notif-ico[data-t="staff"] { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .notif-txt small { color: #9097b5; }
+html[data-theme="dark"] .notif-dot { background: #46519a; }
+html[data-theme="dark"] .notif-empty strong { color: #f4f6ff; }
+html[data-theme="dark"] .notif-empty p { color: #c9cee4; }
 </style>
 
 <style>
-html[data-theme="dark"] .notif-bell { color: #e7eee8; }
-html[data-theme="dark"] .notif-bell:hover, html[data-theme="dark"] .notif-bell--on { background: #31432d; }
-html[data-theme="dark"] .notif-panel { border-color: #34423a; color: #e7eee8; background: #1b2420; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
-html[data-theme="dark"] .notif-head { border-bottom-color: #34423a; }
-html[data-theme="dark"] .notif-back { color: #e7eee8; }
-html[data-theme="dark"] .notif-back:active { background: #31432d; }
-html[data-theme="dark"] .notif-head strong, html[data-theme="dark"] .notif-empty strong { color: #e7eee8; }
-html[data-theme="dark"] .notif-link { color: #c9ef74; }
-html[data-theme="dark"] .notif-group, html[data-theme="dark"] .notif-txt small { color: #a4b0a7; }
-html[data-theme="dark"] .notif-empty p { color: #a4b0a7; }
-html[data-theme="dark"] .notif-item:hover { background: #222d27; }
-html[data-theme="dark"] .notif-item--unread { background: #243127; }
-html[data-theme="dark"] .notif-ico { color: #e7eee8; background: #31432d; }
-html[data-theme="dark"] .notif-ico[data-t="like"] { color: #ff9aab; background: #4a2630; }
+html[data-theme="dark"] .notif-bell { color: #f4f6ff; }
+html[data-theme="dark"] .notif-bell:hover, html[data-theme="dark"] .notif-bell--on { background: #232a55; }
+html[data-theme="dark"] .notif-panel { border-color: #2a2e40; color: #f4f6ff; background: #11131c; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+html[data-theme="dark"] .notif-head { border-bottom-color: #2a2e40; }
+html[data-theme="dark"] .notif-back { color: #f4f6ff; }
+html[data-theme="dark"] .notif-back:active { background: #232a55; }
+html[data-theme="dark"] .notif-head strong, html[data-theme="dark"] .notif-empty strong { color: #f4f6ff; }
+html[data-theme="dark"] .notif-link { color: #8b9bff; }
+html[data-theme="dark"] .notif-group, html[data-theme="dark"] .notif-txt small { color: #9097b5; }
+html[data-theme="dark"] .notif-empty p { color: #9097b5; }
+html[data-theme="dark"] .notif-item:hover { background: #1a1d29; }
+html[data-theme="dark"] .notif-item--unread { background: #1a1d29; }
+html[data-theme="dark"] .notif-ico { color: #f4f6ff; background: #232a55; }
+html[data-theme="dark"] .notif-ico[data-t="like"] { color: #ff8296; background: #3a1620; }
 html[data-theme="dark"] .notif-ico[data-t="comment"] { background: #243a52; }
-html[data-theme="dark"] .notif-ico[data-t="follow"] { color: #9fe0bf; background: #234236; }
-html[data-theme="dark"] .notif-ico[data-t="group"] { color: #f1c773; background: #4a3a17; }
+html[data-theme="dark"] .notif-ico[data-t="follow"] { color: #5fdca3; background: #0e3023; }
+html[data-theme="dark"] .notif-ico[data-t="group"] { color: #ffc561; background: #36270c; }
 </style>

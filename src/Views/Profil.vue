@@ -515,5 +515,24 @@ const removeMedia = async item => {
 @media (min-width: 701px) and (max-width: 1100px) {
   .profile-summary { padding-inline: 18px; }
 }
-
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .report-profile { color: #9097b5; }
+html[data-theme="dark"] .profile-cover { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .cover-art { background-color: #232a55; }
+html[data-theme="dark"] .edit-profile-action { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .profile-empty-action { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .add-media-action { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .add-media-action:hover { background: #8b9bff; }
+html[data-theme="dark"] .add-media-action.following { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .profile-empty { border: 1px dashed #2a2e40; }
+html[data-theme="dark"] .video-indicator { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .media-viewer { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .viewer-author strong { color: #f4f6ff; }
+html[data-theme="dark"] .viewer-author span { color: #9097b5; }
+html[data-theme="dark"] .viewer-comment p { color: #c9cee4; }
+html[data-theme="dark"] .viewer-comment strong { color: #f4f6ff; }
+html[data-theme="dark"] .media-like { color: #c9cee4; }
+html[data-theme="dark"] .media-comment-form input { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .media-comment-form button { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .media-viewer-close { background: rgba(0,0,0,0.75); }
 </style>

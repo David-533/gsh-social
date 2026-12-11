@@ -469,43 +469,69 @@ async function leave() {
 }
 
 /* Mode sombre */
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .back-button { color: #c9cee4; }
+html[data-theme="dark"] .info-button { color: #c9cee4; }
+html[data-theme="dark"] .group-avatar { background: #8b9bff; }
+html[data-theme="dark"] .group-title strong { color: #f4f6ff; }
+html[data-theme="dark"] .group-title small { color: #9097b5; }
+html[data-theme="dark"] .name-c0 { color: #aab5ff; }
+html[data-theme="dark"] .chat-notice { color: #c9cee4; }
+html[data-theme="dark"] .chat-input > input[type="text"] { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .chat-input > button { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .attach-btn { color: #c9cee4; }
+html[data-theme="dark"] .attach-btn:hover { background: #1a1d29; }
+html[data-theme="dark"] .chat-input .attach-preview button { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .info-photo { background: #8b9bff; }
+html[data-theme="dark"] .rename-form input { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .rename-form button { color: #c9cee4; }
+html[data-theme="dark"] .rename-form button.ok { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .group-info h3 { color: #f4f6ff; }
+html[data-theme="dark"] .group-count { color: #9097b5; }
+html[data-theme="dark"] .group-info h4 { color: #9097b5; }
+html[data-theme="dark"] .group-member span { color: #f4f6ff; }
+html[data-theme="dark"] .group-member em { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .icon-x { color: #9097b5; }
+html[data-theme="dark"] .invite-btn { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .group-note { color: #9097b5; }
+html[data-theme="dark"] .cancel-btn { color: #c9cee4; }
 </style>
 
 <style>
 /* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
 html[data-theme="dark"] .group-title strong,
 html[data-theme="dark"] .group-info h3,
-html[data-theme="dark"] .group-member span { color: #e7eee8; }
-html[data-theme="dark"] .group-avatar { color: #e7eee8; background: #3a513c; }
-html[data-theme="dark"] .rename-form input { border-color: #34423a; color: #e7eee8; background: #202b25; }
-html[data-theme="dark"] .rename-form button { color: #dfe8e1; background: #2a342e; }
-html[data-theme="dark"] .rename-form button.ok { color: #e7eee8; background: #3a513c; }
-html[data-theme="dark"] .info-photo { background: #3a513c; }
-html[data-theme="dark"] .info-photo-actions label, html[data-theme="dark"] .info-photo-actions .link-btn { color: #8fd3a8; }
-html[data-theme="dark"] .info-photo-actions .link-btn.danger { color: #f0a59b; }
-html[data-theme="dark"] .group-info { border-color: #34423a; background: #18211c; }
+html[data-theme="dark"] .group-member span { color: #f4f6ff; }
+html[data-theme="dark"] .group-avatar { color: #f4f6ff; background: #232a55; }
+html[data-theme="dark"] .rename-form input { border-color: #2a2e40; color: #f4f6ff; background: #11131c; }
+html[data-theme="dark"] .rename-form button { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .rename-form button.ok { color: #f4f6ff; background: #232a55; }
+html[data-theme="dark"] .info-photo { background: #232a55; }
+html[data-theme="dark"] .info-photo-actions label, html[data-theme="dark"] .info-photo-actions .link-btn { color: #5fdca3; }
+html[data-theme="dark"] .info-photo-actions .link-btn.danger { color: #ff8296; }
+html[data-theme="dark"] .group-info { border-color: #2a2e40; background: #000000; }
 html[data-theme="dark"] .group-info h4,
 html[data-theme="dark"] .group-count,
 html[data-theme="dark"] .group-note,
-html[data-theme="dark"] .group-title small { color: #a4b0a7; }
-html[data-theme="dark"] .group-member em { color: #e7eee8; background: #3a513c; }
-html[data-theme="dark"] .invite-btn { color: #e7eee8; background: #2a342e; }
+html[data-theme="dark"] .group-title small { color: #9097b5; }
+html[data-theme="dark"] .group-member em { color: #f4f6ff; background: #232a55; }
+html[data-theme="dark"] .invite-btn { color: #f4f6ff; background: #1a1d29; }
 html[data-theme="dark"] .info-button,
-html[data-theme="dark"] .attach-btn { color: #a4b0a7; }
-html[data-theme="dark"] .attach-btn:hover { background: #2a342e; }
-html[data-theme="dark"] .name-c0 { color: #7fd1a0; }
-html[data-theme="dark"] .name-c1 { color: #e6a869; }
+html[data-theme="dark"] .attach-btn { color: #9097b5; }
+html[data-theme="dark"] .attach-btn:hover { background: #1a1d29; }
+html[data-theme="dark"] .name-c0 { color: #5fdca3; }
+html[data-theme="dark"] .name-c1 { color: #ffc561; }
 html[data-theme="dark"] .name-c2 { color: #8fa4ee; }
 html[data-theme="dark"] .name-c3 { color: #ee8fa6; }
 html[data-theme="dark"] .name-c4 { color: #bb97ee; }
-html[data-theme="dark"] .deletion-banner { border-color: #5a2e2a; color: #f3b9b2; background: #3a1f1d; }
-html[data-theme="dark"] .deletion-banner button { border-color: #6a3a35; color: #f3b9b2; background: #2a1715; }
-html[data-theme="dark"] .delete-choices button { border-color: #34423a; color: #dfe8e1; }
-html[data-theme="dark"] .delete-choices button.on { color: #18211c; border-color: #c9ef74; background: #c9ef74; }
-html[data-theme="dark"] .deletion-banner--remind { border-color: #5a4426; color: #f1d9a8; background: #3a2c14; }
-html[data-theme="dark"] .deletion-banner--remind button { border-color: #5a4426; color: #f1d9a8; background: #2a2010; }
+html[data-theme="dark"] .deletion-banner { border-color: #6b2b39; color: #ff8296; background: #3a1620; }
+html[data-theme="dark"] .deletion-banner button { border-color: #6b2b39; color: #ff8296; background: #3a1620; }
+html[data-theme="dark"] .delete-choices button { border-color: #2a2e40; color: #f4f6ff; }
+html[data-theme="dark"] .delete-choices button.on { color: #000000; border-color: #8b9bff; background: #8b9bff; }
+html[data-theme="dark"] .deletion-banner--remind { border-color: #5c4415; color: #ffc561; background: #36270c; }
+html[data-theme="dark"] .deletion-banner--remind button { border-color: #5c4415; color: #ffc561; background: #36270c; }
 html[data-theme="dark"] .deletion-banner--remind button.danger { color: #fff; border-color: #b04437; background: #b04437; }
-html[data-theme="dark"] .group-warning { color: #f3b9b2; background: #3a1f1d; }
-html[data-theme="dark"] .cancel-btn { color: #a4b0a7; }
-html[data-theme="dark"] .chat-input > button { color: #e7eee8; background: #3a513c; }
+html[data-theme="dark"] .group-warning { color: #ff8296; background: #3a1620; }
+html[data-theme="dark"] .cancel-btn { color: #9097b5; }
+html[data-theme="dark"] .chat-input > button { color: #f4f6ff; background: #232a55; }
 </style>

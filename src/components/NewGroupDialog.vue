@@ -150,17 +150,33 @@ async function submit() {
 .ghost { color: #4f5f56; background: #edf1ec; }
 .primary { color: #19382f; background: #c9ef74; }
 .dialog footer button:disabled { opacity: .5; cursor: not-allowed; }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .dialog-backdrop { background: rgba(0,0,0,0.70); }
+html[data-theme="dark"] .dialog { color: #f4f6ff; }
+html[data-theme="dark"] .dialog h2 { color: #f4f6ff; }
+html[data-theme="dark"] .dialog header button { color: #c9cee4; }
+html[data-theme="dark"] .dialog-body > label { color: #c9cee4; }
+html[data-theme="dark"] .dialog-body input[type="text"] { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .people-head { color: #c9cee4; }
+html[data-theme="dark"] .person input { accent-color: #8b9bff; }
+html[data-theme="dark"] .photo-circle { border: 2px dashed #8b9bff; background: #8b9bff; }
+html[data-theme="dark"] .photo-circle.filled { border: 2px solid #8b9bff; }
+html[data-theme="dark"] .photo-text strong { color: #f4f6ff; }
+html[data-theme="dark"] .photo-text small { color: #9097b5; }
+html[data-theme="dark"] .hint { color: #9097b5; }
+html[data-theme="dark"] .ghost { color: #c9cee4; }
+html[data-theme="dark"] .primary { color: #07080d; background: #8b9bff; }
 </style>
 
 <style>
 /* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .dialog { color: #dfe8e1; background: #18211c; }
-html[data-theme="dark"] .dialog h2 { color: #e7eee8; }
-html[data-theme="dark"] .dialog header, html[data-theme="dark"] .dialog footer, html[data-theme="dark"] .people { border-color: #34423a; }
-html[data-theme="dark"] .dialog-body input[type="text"], html[data-theme="dark"] .dialog-body input[type="search"] { border-color: #34423a; color: #e7eee8; background: #202b25; }
-html[data-theme="dark"] .photo-circle { border-color: #4a6a4d; background: #3a513c; }
-html[data-theme="dark"] .photo-text strong { color: #e7eee8; }
-html[data-theme="dark"] .person:hover { background: #1f2a24; }
-html[data-theme="dark"] .ghost { color: #dfe8e1; background: #2a342e; }
-html[data-theme="dark"] .primary { color: #e7eee8; background: #3a513c; }
+html[data-theme="dark"] .dialog { color: #f4f6ff; background: #000000; }
+html[data-theme="dark"] .dialog h2 { color: #f4f6ff; }
+html[data-theme="dark"] .dialog header, html[data-theme="dark"] .dialog footer, html[data-theme="dark"] .people { border-color: #2a2e40; }
+html[data-theme="dark"] .dialog-body input[type="text"], html[data-theme="dark"] .dialog-body input[type="search"] { border-color: #2a2e40; color: #f4f6ff; background: #11131c; }
+html[data-theme="dark"] .photo-circle { border-color: #46519a; background: #232a55; }
+html[data-theme="dark"] .photo-text strong { color: #f4f6ff; }
+html[data-theme="dark"] .person:hover { background: #11131c; }
+html[data-theme="dark"] .ghost { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .primary { color: #f4f6ff; background: #232a55; }
 </style>

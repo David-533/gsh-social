@@ -35,6 +35,6 @@ onBeforeUnmount(() => { stop?.(); clearInterval(timer); });
 </style>
 
 <style>
-html[data-theme="dark"] .sanction-banner { border-color: #6d3a33; color: #f0c4bd; background: #3a1f1c; }
-html[data-theme="dark"] .sanction-banner strong { color: #ffd2cb; }
+html[data-theme="dark"] .sanction-banner { border-color: #6b2b39; color: #ff8296; background: #3a1620; }
+html[data-theme="dark"] .sanction-banner strong { color: #ff8296; }
 </style>

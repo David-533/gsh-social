@@ -122,13 +122,15 @@ onUnmounted(() => {
 .verify-actions .verify-close { padding: 7px 9px; font-size: 14px; line-height: 1; }
 .verify-actions button:disabled { opacity: .6; cursor: default; }
 @media (max-width: 760px) { .verify-banner { flex-direction: column; align-items: flex-start; } }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .verify-banner--ok { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
 </style>
 
 <style>
 /* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .verify-banner { border-color: #5a4f26; color: #f1e6b6; background: #2e2a16; }
-html[data-theme="dark"] .verify-actions button { border-color: #5a4f26; color: #f1e6b6; background: #3a3520; }
-html[data-theme="dark"] .verify-banner--warn { border-color: #7a3a30; color: #f6c9bf; background: #3a1f1a; }
-html[data-theme="dark"] .verify-banner--warn .verify-actions button { border-color: #7a3a30; color: #f6c9bf; background: #4a2620; }
-html[data-theme="dark"] .verify-banner--ok { border-color: #2f5a49; color: #bfe6d3; background: #17302a; }
+html[data-theme="dark"] .verify-banner { border-color: #5c4415; color: #ffc561; background: #36270c; }
+html[data-theme="dark"] .verify-actions button { border-color: #5c4415; color: #ffc561; background: #36270c; }
+html[data-theme="dark"] .verify-banner--warn { border-color: #6b2b39; color: #ff8296; background: #3a1620; }
+html[data-theme="dark"] .verify-banner--warn .verify-actions button { border-color: #6b2b39; color: #ff8296; background: #3a1620; }
+html[data-theme="dark"] .verify-banner--ok { border-color: #1c5a43; color: #5fdca3; background: #0e3023; }
 </style>

@@ -396,9 +396,16 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 @media (min-width: 1001px) {
   .back { display: none; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .hero { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .hero span { background: #8b9bff; }
+html[data-theme="dark"] .calm .kind { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .who { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .send { color: #07080d; background: #8b9bff; }
 </style>
 
 <style>
 /* Mode sombre : mêmes écrans, seules les couleurs changent. */
-html[data-theme="dark"] .inbox-page { --page: #121916; --card: #1c2621; --raised: #26312b; --line: #2f3d35; --text: #ecf2ec; --soft: #a8b5ac; --muted: #8e9c93; --mine: #35502a; --mine-text: #ecf2ec; --accent: #c9ef74; --red: #f2a495; --redbg: #32211d; }
+html[data-theme="dark"] .inbox-page { --page: #07080d; --card: #11131c; --raised: #1a1d29; --line: #2a2e40; --text: #f4f6ff; --soft: #c9cee4; --muted: #9097b5; --mine: #232a55; --mine-text: #f4f6ff; --accent: #8b9bff; --red: #ff8296; --redbg: #3a1620; }
+html[data-theme="dark"] .hero span { color: #f4f6ff; background: #07080d; }
 </style>

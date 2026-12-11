@@ -93,4 +93,9 @@ onUnmounted(() => { clearTimeout(timer); clearTimeout(hideTimer); });
 @keyframes update-drop { from { transform: translateY(-70px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes update-pulse { 0% { box-shadow: 0 0 0 0 rgba(201, 239, 116, .7); } 70% { box-shadow: 0 0 0 8px rgba(201, 239, 116, 0); } 100% { box-shadow: 0 0 0 0 rgba(201, 239, 116, 0); } }
 @media (prefers-reduced-motion: reduce) { .update-pill, .update-done, .update-dot { animation: none; } }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .update-pill { background: #8b9bff; }
+html[data-theme="dark"] .update-dot { background: #8b9bff; }
+html[data-theme="dark"] .update-done { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .update-pill { background: #232a55; }
 </style>

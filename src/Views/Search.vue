@@ -198,4 +198,15 @@ function clearSearch() {
   .search-member-copy small { max-width: 190px; }
   .search-member .visit-profile { min-height: 32px; padding: 0 8px; font-size: 9px; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .page-eyebrow { color: #c9cee4; }
+html[data-theme="dark"] .page-heading h1 { color: #f4f6ff; }
+html[data-theme="dark"] .page-description { color: #c9cee4; }
+html[data-theme="dark"] .search-box { box-shadow: 0 5px 18px rgba(0,0,0,0.08); }
+html[data-theme="dark"] .search-box:focus-within { border-color: #46519a; box-shadow: 0 0 0 3px rgba(139,155,255,0.14); }
+html[data-theme="dark"] .search-box svg { stroke: #c9cee4; }
+html[data-theme="dark"] .search-clear { color: #c9cee4; }
+html[data-theme="dark"] .suggestion-hint { color: #9097b5; }
+html[data-theme="dark"] .search-spinner { border: 2px solid #2a2e40; border-top-color: #46519a; }
+html[data-theme="dark"] .suggestion-profile img { border: 1px solid #2a2e40; }
 </style>

@@ -79,6 +79,13 @@ p { margin: 8px 0; }
 ul { margin: 8px 0; padding-left: 20px; }
 li { margin: 6px 0; }
 a { color: #2f6b4a; }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .privacy-page { color: #f4f6ff; }
+html[data-theme="dark"] .privacy-back { color: #c9cee4; }
+html[data-theme="dark"] h1 { color: #f4f6ff; }
+html[data-theme="dark"] .privacy-date { color: #9097b5; }
+html[data-theme="dark"] h2 { color: #f4f6ff; }
+html[data-theme="dark"] a { color: #aab5ff; }
 </style>
 
 <style>

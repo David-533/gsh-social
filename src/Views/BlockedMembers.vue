@@ -73,10 +73,18 @@ async function unblock(id) {
 .blocked-name { min-width: 0; flex: 1; overflow: hidden; color: #263c31; font-size: 14px; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .blocked-list button { flex: none; padding: 8px 14px; border: 1px solid #dfe6dc; border-radius: 6px; color: #2f503c; background: #eaf2e4; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
 .blocked-list button:disabled { opacity: .6; cursor: wait; }
-html[data-theme="dark"] .blocked-head h1, html[data-theme="dark"] .blocked-name { color: #e6efe9; }
-html[data-theme="dark"] .blocked-head p, html[data-theme="dark"] .blocked-empty { color: #a9b8b0; }
-html[data-theme="dark"] .back { color: #c9ef74; }
-html[data-theme="dark"] .blocked-empty, html[data-theme="dark"] .blocked-list { border-color: #33423a; background: #1b2420; }
-html[data-theme="dark"] .blocked-list li { border-color: #33423a; }
-html[data-theme="dark"] .blocked-list button { border-color: #33423a; color: #e6efe9; background: #222d27; }
+html[data-theme="dark"] .blocked-head h1, html[data-theme="dark"] .blocked-name { color: #f4f6ff; }
+html[data-theme="dark"] .blocked-head p, html[data-theme="dark"] .blocked-empty { color: #c9cee4; }
+html[data-theme="dark"] .back { color: #8b9bff; }
+html[data-theme="dark"] .blocked-empty, html[data-theme="dark"] .blocked-list { border-color: #2a2e40; background: #11131c; }
+html[data-theme="dark"] .blocked-list li { border-color: #2a2e40; }
+html[data-theme="dark"] .blocked-list button { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .blocked-page { color: #f4f6ff; }
+html[data-theme="dark"] .back { color: #aab5ff; }
+html[data-theme="dark"] .blocked-head h1 { color: #f4f6ff; }
+html[data-theme="dark"] .blocked-head p { color: #c9cee4; }
+html[data-theme="dark"] .blocked-empty { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .blocked-list { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .blocked-name { color: #f4f6ff; }
 </style>

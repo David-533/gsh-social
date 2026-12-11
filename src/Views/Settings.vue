@@ -292,4 +292,13 @@ async function logout() {
   .theme-options { width: 100%; }
   .theme-options button { flex: 1; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .eyebrow { color: #c9cee4; }
+html[data-theme="dark"] .action-link { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .logout-action { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .switch span { background: #232a55; }
+html[data-theme="dark"] .switch input:checked + span { background: #8b9bff; }
+html[data-theme="dark"] .switch input:focus-visible + span { outline: 3px solid #46519a; }
+html[data-theme="dark"] .delete-form label { color: #f4f6ff; }
+html[data-theme="dark"] .delete-form input { border: 1px solid #2a2e40; }
 </style>

@@ -28,7 +28,11 @@ defineEmits(["confirm", "cancel"]);
 .block-actions button { padding: 9px 14px; border: 1px solid #dfe6dc; border-radius: 8px; color: #34423a; background: #fff; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
 .block-actions .block-danger { border-color: #a64e43; color: #fff; background: #a64e43; }
 .block-actions button:disabled { opacity: .6; cursor: default; }
-html[data-theme="dark"] .block-dialog { color: #e6efe9; background: #1b2420; }
-html[data-theme="dark"] .block-dialog p { color: #a9b8b0; }
-html[data-theme="dark"] .block-actions button:not(.block-danger) { border-color: #33423a; color: #e6efe9; background: #222d27; }
+html[data-theme="dark"] .block-dialog { color: #f4f6ff; background: #11131c; }
+html[data-theme="dark"] .block-dialog p { color: #c9cee4; }
+html[data-theme="dark"] .block-actions button:not(.block-danger) { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .block-backdrop { background: rgba(0,0,0,0.60); }
+html[data-theme="dark"] .block-dialog { color: #f4f6ff; }
+html[data-theme="dark"] .block-dialog p { color: #c9cee4; }
 </style>

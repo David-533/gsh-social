@@ -117,4 +117,20 @@ onUnmounted(() => {
 .mnt-wall button { margin-top: 10px; padding: 0; border: 0; color: #cfe0d4; background: none; font: 600 12px 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer; }
 @keyframes mnt-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .mnt-gear svg { animation: none; } }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .mnt-admin--green { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .mnt-admin--green i { background: #46519a; }
+html[data-theme="dark"] .mnt-chip { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .mnt-chip b { color: #8b9bff; }
+html[data-theme="dark"] .mnt-chip-dot { background: #8b9bff; }
+html[data-theme="dark"] .mnt-wall { background: linear-gradient(160deg, #8b9bff, #8b9bff); }
+html[data-theme="dark"] .mnt-gear { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .mnt-wall { background: linear-gradient(160deg, #07080d, #232a55); }
+html[data-theme="dark"] .mnt-wall p, html[data-theme="dark"] .mnt-wall button { color: #c9cee4; }
+html[data-theme="dark"] .mnt-chip { color: #f4f6ff; background: #232a55; }
+html[data-theme="dark"] .mnt-chip b { color: #aab5ff; }
+html[data-theme="dark"] .mnt-chip--orange { color: #fff; background: #b9610f; }
+html[data-theme="dark"] .mnt-chip--red { color: #fff; background: #c0362c; }
+html[data-theme="dark"] .mnt-chip--orange b, html[data-theme="dark"] .mnt-chip--red b { color: #fff; }
+html[data-theme="dark"] .mnt-chip--orange .mnt-chip-dot, html[data-theme="dark"] .mnt-chip--red .mnt-chip-dot { background: #fff; }
 </style>

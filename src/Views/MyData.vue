@@ -144,4 +144,10 @@ dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; overflow-wr
   .export-page, .export-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff !important; }
 }
+/* Mode sombre : le haut de la page seulement ; la feuille reste un document blanc, comme à l’impression. */
+html[data-theme="dark"] .toolbar h1 { color: #f4f6ff; }
+html[data-theme="dark"] .toolbar p { color: #9097b5; }
+html[data-theme="dark"] .back, html[data-theme="dark"] .link { color: #aab5ff; }
+html[data-theme="dark"] .primary { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .sheet { color: #23332d; }
 </style>

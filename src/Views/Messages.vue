@@ -429,4 +429,29 @@ onUnmounted(() => { document.removeEventListener("keydown", closeLightbox); clea
   .sidebar-hidden { display: none; }
   .chat-panel { min-height: 380px; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .page-eyebrow { color: #c9cee4; }
+html[data-theme="dark"] .page-heading h1 { color: #f4f6ff; }
+html[data-theme="dark"] .messenger { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .sidebar-heading span { color: #9097b5; }
+html[data-theme="dark"] .new-group { border: 1px dashed #8b9bff; color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .new-group:hover { background: #232a55; }
+html[data-theme="dark"] .group-icon { background: #8b9bff; }
+html[data-theme="dark"] .group-tag { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .group-invite button.primary { color: #07080d; border-color: #8b9bff; background: #8b9bff; }
+html[data-theme="dark"] .chat-header a { color: #f4f6ff; }
+html[data-theme="dark"] .back-button { color: #c9cee4; }
+html[data-theme="dark"] .chat-notice { color: #c9cee4; }
+html[data-theme="dark"] .attach-btn { color: #c9cee4; }
+html[data-theme="dark"] .attach-btn:hover { background: #1a1d29; }
+html[data-theme="dark"] .chat-input .attach-preview button { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .lightbox { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .chat-input button { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .request-actions .primary { background: #8b9bff; }
+html[data-theme="dark"] .chat-input button { background: #8b9bff; }
+html[data-theme="dark"] .chat-input input { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .empty-icon { color: #c9cee4; background: #1a1d29; }
+html[data-theme="dark"] .messages-empty a { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .messages-empty a:hover { background: #8b9bff; }
+html[data-theme="dark"] .message-tabs button:not(.on):not(.active) { color: #9097b5; }
 </style>

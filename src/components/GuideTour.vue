@@ -174,10 +174,28 @@ onBeforeUnmount(() => {
 @keyframes gd-play { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 @keyframes gd-bar { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 
-html[data-theme="dark"] .gd-tip { color: #e7eee8; background: #1b2420; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
-html[data-theme="dark"] .gd-tip h2 { color: #e7eee8; }
-html[data-theme="dark"] .gd-text { color: #c4cfc7; }
-html[data-theme="dark"] .gd-count, html[data-theme="dark"] .gd-skip { color: #a4b0a7; }
-html[data-theme="dark"] .gd-dots i { background: #34423a; }
-html[data-theme="dark"] .gd-prev { color: #e7eee8; background: #2a362f; }
+html[data-theme="dark"] .gd-tip { color: #f4f6ff; background: #11131c; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+html[data-theme="dark"] .gd-tip h2 { color: #f4f6ff; }
+html[data-theme="dark"] .gd-text { color: #c9cee4; }
+html[data-theme="dark"] .gd-count, html[data-theme="dark"] .gd-skip { color: #9097b5; }
+html[data-theme="dark"] .gd-dots i { background: #2a2e40; }
+html[data-theme="dark"] .gd-prev { color: #f4f6ff; background: #1a1d29; }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .gd-spot { box-shadow: 0 0 0 9999px rgba(0,0,0,0.60); outline: 2px solid #8b9bff; }
+html[data-theme="dark"] .gd-ripple { background: #8b9bffe6; }
+html[data-theme="dark"] .gd-tip { color: #f4f6ff; }
+html[data-theme="dark"] .gd-count { color: #9097b5; }
+html[data-theme="dark"] .gd-tip h2 { color: #f4f6ff; }
+html[data-theme="dark"] .gd-text { color: #c9cee4; }
+html[data-theme="dark"] .gd-dots i.done { background: #46519a; }
+html[data-theme="dark"] .gd-dots i.on { background: #46519a; }
+html[data-theme="dark"] .gd-skip { color: #9097b5; }
+html[data-theme="dark"] .gd-prev { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .gd-next { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .gd-photo { background: linear-gradient(#bfe3f5 0%, #232a55 100%); }
+html[data-theme="dark"] .gd-hill--1 { background: #46519a; }
+html[data-theme="dark"] .gd-hill--2 { background: #46519a; }
+html[data-theme="dark"] .gd-video { background: #8b9bff; }
+html[data-theme="dark"] .gd-play { border-color: transparent transparent transparent #8b9bff; }
+html[data-theme="dark"] .gd-bar b { background: #8b9bff; }
 </style>

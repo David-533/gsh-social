@@ -170,4 +170,22 @@ export default {
   .edit-error { padding: 0 15px 10px; }
   .save-profile { flex: 1; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .edit-page { color: #f4f6ff; }
+html[data-theme="dark"] .edit-page .page-eyebrow { color: #c9cee4; }
+html[data-theme="dark"] .edit-page .page-heading h1 { color: #f4f6ff; }
+html[data-theme="dark"] .edit-page .page-description { color: #c9cee4; }
+html[data-theme="dark"] .edit-back-link { color: #c9cee4; }
+html[data-theme="dark"] .edit-form { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .avatar-editor > img { border: 1px solid #2a2e40; }
+html[data-theme="dark"] .photo-select { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .avatar-editor p { color: #9097b5; }
+html[data-theme="dark"] .edit-field { color: #f4f6ff; }
+html[data-theme="dark"] .edit-field input { border: 1px solid #2a2e40; color: #f4f6ff; }
+html[data-theme="dark"] .edit-field textarea { border: 1px solid #2a2e40; color: #f4f6ff; }
+html[data-theme="dark"] .edit-field small { color: #9097b5; }
+html[data-theme="dark"] .cancel-edit { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .save-profile { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .save-profile { border-color: #8b9bff; color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .photo-select, html[data-theme="dark"] .cancel-edit { background: #1a1d29; }
 </style>

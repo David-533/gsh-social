@@ -102,13 +102,23 @@ legend { padding: 0; margin-bottom: 8px; color: #526158; font-size: 12px; }
 .report-done { display: grid; gap: 6px; margin-top: 14px; font-size: 13px; line-height: 1.5; }
 .report-done p { margin: 0; }
 .report-done .report-submit { justify-self: end; margin-top: 10px; }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .report-overlay { background: rgba(0,0,0,0.75); }
+html[data-theme="dark"] .report-dialog { color: #f4f6ff; box-shadow: 0 22px 70px rgba(0,0,0,0.50); }
+html[data-theme="dark"] h2 { color: #f4f6ff; }
+html[data-theme="dark"] .report-close { color: #c9cee4; }
+html[data-theme="dark"] legend { color: #c9cee4; }
+html[data-theme="dark"] .report-cancel { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .report-submit { border: 1px solid #2a2e40; color: #c9cee4; }
+html[data-theme="dark"] .report-submit { border-color: #8b9bff; color: #07080d; background: #8b9bff; }
 </style>
 
 <style>
 /* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .report-dialog { color: #e7eee8; background: #222d27; }
-html[data-theme="dark"] h2 { color: #e7eee8; }
-html[data-theme="dark"] .report-details textarea { border-color: #34423a; color: #e7eee8; background: #141b17; }
-html[data-theme="dark"] .report-cancel { border-color: #34423a; color: #e7eee8; background: #2c3a32; }
-html[data-theme="dark"] .report-close { color: #a4b0a7; background: #34423a; }
+html[data-theme="dark"] .report-dialog { color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] h2 { color: #f4f6ff; }
+html[data-theme="dark"] .report-details textarea { border-color: #2a2e40; color: #f4f6ff; background: #0b0d14; }
+html[data-theme="dark"] .report-cancel { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .report-close { color: #9097b5; background: #2a2e40; }
+html[data-theme="dark"] .report-details span { color: #9097b5; }
 </style>

@@ -98,14 +98,20 @@ onBeforeUnmount(() => {
   .feed-column--inactive { display: none; }
   .feed-column-heading h2 { font-size: 15px; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .page-eyebrow { color: #c9cee4; }
+html[data-theme="dark"] .page-heading h1 { color: #f4f6ff; }
+html[data-theme="dark"] .feed-column-heading { border-bottom: 1px solid #2a2e40; }
+html[data-theme="dark"] .feed-column-heading h2 { color: #f4f6ff; }
+html[data-theme="dark"] .feed-column-heading span { color: #c9cee4; }
 </style>
 
 <style>
 /* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .feed-column-heading { border-color: #34423a; }
-html[data-theme="dark"] .feed-column-heading h2 { color: #e7eee8; }
-html[data-theme="dark"] .feed-column-heading span { color: #a4b0a7; }
-html[data-theme="dark"] .feed-tabs { border-color: #34423a; background: #141b17; }
-html[data-theme="dark"] .feed-tabs button { color: #a4b0a7; }
-html[data-theme="dark"] .feed-tabs button[aria-pressed="true"] { color: #e7eee8; background: #34423a; box-shadow: none; }
+html[data-theme="dark"] .feed-column-heading { border-color: #2a2e40; }
+html[data-theme="dark"] .feed-column-heading h2 { color: #f4f6ff; }
+html[data-theme="dark"] .feed-column-heading span { color: #9097b5; }
+html[data-theme="dark"] .feed-tabs { border-color: #2a2e40; background: #0b0d14; }
+html[data-theme="dark"] .feed-tabs button { color: #9097b5; }
+html[data-theme="dark"] .feed-tabs button[aria-pressed="true"] { color: #f4f6ff; background: #2a2e40; box-shadow: none; }
 </style>

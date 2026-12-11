@@ -218,15 +218,18 @@ onUnmounted(() => {
 
 @keyframes news-shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .news-skeletons span, .news-card-badge { animation: none; transition: none; } }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .chips-fade button { border: 1px solid #2a2e40; color: #f4f6ff; box-shadow: 0 1px 4px rgba(0,0,0,0.30); }
 </style>
 
 <style>
 /* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .theme-chips { background: var(--paper, #141b17); }
-html[data-theme="dark"] .theme-chips button, html[data-theme="dark"] .news-status button { border-color: #34423a; color: #e7eee8; background: #222d27; }
-html[data-theme="dark"] .theme-chips button[aria-pressed="true"] { border-color: #c9ef74; color: #19382f; background: #c9ef74; }
-html[data-theme="dark"] .news-card { border-color: #34423a; color: #e7eee8; }
-html[data-theme="dark"] .news-card-meta, html[data-theme="dark"] .news-status { color: #a4b0a7; }
-html[data-theme="dark"] .news-card-meta b { color: #c9ef74; background: #2c3a32; }
-html[data-theme="dark"] .news-skeletons span { background: #222d27; }
+html[data-theme="dark"] .theme-chips { background: var(--paper, #0b0d14); }
+html[data-theme="dark"] .theme-chips button, html[data-theme="dark"] .news-status button { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .theme-chips button[aria-pressed="true"] { border-color: #8b9bff; color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .news-card { border-color: #2a2e40; color: #f4f6ff; }
+html[data-theme="dark"] .news-card-meta, html[data-theme="dark"] .news-status { color: #9097b5; }
+html[data-theme="dark"] .news-card-meta b { color: #8b9bff; background: #1a1d29; }
+html[data-theme="dark"] .news-skeletons span { background: #1a1d29; }
+html[data-theme="dark"] .chips-fade button { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
 </style>

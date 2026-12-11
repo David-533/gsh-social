@@ -257,5 +257,17 @@ const readAllNotifications = () => {
   .mobile-nav-link { position: relative; }
   .mobile-nav-link .notification-badge { position: absolute; top: 3px; right: calc(50% - 18px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
 }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] .staff-back { color: #07080d; background: #8b9bff; }
+html[data-theme="dark"] .sidebar-label { color: #9097b5; }
+html[data-theme="dark"] .nav-link { color: #c9cee4; }
+html[data-theme="dark"] .nav-link--active { background: #1a1d29; }
+@media (max-width: 760px) { html[data-theme="dark"] .mobile-nav-link { color: #c9cee4; } }
+@media (max-width: 760px) { html[data-theme="dark"] .mobile-nav-link--active svg { color: #aab5ff; } }
+html[data-theme="dark"] .staff-back { color: #aab5ff; background: #11131c; }
+html[data-theme="dark"] .brand-symbol { color: #0c0f1d; background: #c8f45a; }
+html[data-theme="dark"] .nav-link { color: #a9b0cc; }
+html[data-theme="dark"] .nav-link:hover { color: #fff; background: #ffffff14; }
+html[data-theme="dark"] .nav-link.nav-link--active { color: #0c0f1d; background: #fff; }
 </style>
 

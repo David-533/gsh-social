@@ -112,16 +112,20 @@ h1 { margin: 0; color: #19382f; font: 600 24px 'Space Grotesk', sans-serif; }
 .choose-submit { padding: 13px; border: 0; border-radius: 6px; color: #19382f; background: #c9ef74; font: 700 15px 'DM Sans', sans-serif; cursor: pointer; }
 .choose-submit:disabled, .choose-cancel:disabled { opacity: .6; cursor: wait; }
 .choose-cancel { padding: 6px; border: 0; color: #66756c; background: none; font: 600 13px 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer; }
+/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
+html[data-theme="dark"] h1 { color: #f4f6ff; }
+html[data-theme="dark"] .choose-avatar img { background: #1a1d29; }
+html[data-theme="dark"] .choose-submit { color: #07080d; background: #8b9bff; }
 </style>
 
 <style>
-html[data-theme="dark"] .choose-page { color: #e7eee8; background: #121916; }
-html[data-theme="dark"] .choose-card { border-color: #34423a; background: #1b2420; box-shadow: none; }
-html[data-theme="dark"] .choose-card h1 { color: #e7eee8; }
-html[data-theme="dark"] .choose-text, html[data-theme="dark"] .choose-avatar p, html[data-theme="dark"] .choose-cancel { color: #a4b0a7; }
-html[data-theme="dark"] .choose-eyebrow { color: #a9d98a; }
-html[data-theme="dark"] .choose-field { color: #b6c3b9; }
-html[data-theme="dark"] .choose-field input { border-color: #34423a; color: #e7eee8; background: #222d27; }
-html[data-theme="dark"] .choose-photo { border-color: #34423a; color: #e1ece3; background: #2f4237; }
-html[data-theme="dark"] .choose-error { color: #f3b7ab; background: #4a2824; }
+html[data-theme="dark"] .choose-page { color: #f4f6ff; background: #07080d; }
+html[data-theme="dark"] .choose-card { border-color: #2a2e40; background: #11131c; box-shadow: none; }
+html[data-theme="dark"] .choose-card h1 { color: #f4f6ff; }
+html[data-theme="dark"] .choose-text, html[data-theme="dark"] .choose-avatar p, html[data-theme="dark"] .choose-cancel { color: #9097b5; }
+html[data-theme="dark"] .choose-eyebrow { color: #aab5ff; }
+html[data-theme="dark"] .choose-field { color: #c9cee4; }
+html[data-theme="dark"] .choose-field input { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
+html[data-theme="dark"] .choose-photo { border-color: #2a2e40; color: #f4f6ff; background: #232a55; }
+html[data-theme="dark"] .choose-error { color: #ff8296; background: #3a1620; }
 </style>
