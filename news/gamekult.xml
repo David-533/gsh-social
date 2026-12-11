@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 11 Dec 2026 12:40:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 13:31:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/resident-evil-requiem-un-dlc-echoes-of-spencer-et-une-anniversary-edition-blindee-de-bonus-annonces-pour-2027-3050873495.html]]></guid>
+                                            <title><![CDATA[Game awards 2026 - Resident Evil Requiem : un DLC Echoes of Spencer et une Anniversary Edition blindée de bonus annoncés pour 2027]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/resident-evil-requiem-un-dlc-echoes-of-spencer-et-une-anniversary-edition-blindee-de-bonus-annonces-pour-2027-3050873495.html</link>
+                    <pubDate>Fri, 11 Dec 2026 13:31:00 +0100</pubDate>
+                    <description><![CDATA[Capcom ne relâche pas la pression autour de Resident Evil Requiem. Dévoilée aux Game Awards, l'extension narrative Echoes of Spencer débarquera en 2027 aux côtés d'une Anniversary Edition blindée de bonus.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873495/resident-evil-requiem-dlc-echoes-of-spencer-fa1266c5__930_300__0-354-3840-1596.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873495/resident-evil-requiem-dlc-echoes-of-spencer-fa1266c5__800_800__1304-0-3463-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/the-simpsons-hit-run-le-remaster-a-ete-annonce-par-activision-mais-le-game-pass-manque-a-l-appel-3050873494.html]]></guid>
                                             <title><![CDATA[Game awards 2026 - The Simpsons Hit & Run : le remaster a été annoncé par Activision, mais le Game Pass manque à l'appel]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -583,18 +595,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873384/south-of-midnight-la-societe-des-obama-adapte-le-jeu-en-serie-tv-43004dc6__930_300__0-146-1920-767.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873384/south-of-midnight-la-societe-des-obama-adapte-le-jeu-en-serie-tv-43004dc6__800_800__382-0-1461-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/ghost-of-tsushima-legends-devoile-enfin-son-anime-dans-un-premier-apercu-3050873383.html]]></guid>
-                                            <title><![CDATA[Game and watch - Ghost of Tsushima : Legends dévoile enfin son anime dans un premier aperçu]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/ghost-of-tsushima-legends-devoile-enfin-son-anime-dans-un-premier-apercu-3050873383.html</link>
-                    <pubDate>Wed, 09 Dec 2026 10:01:00 +0100</pubDate>
-                    <description><![CDATA[Le premier trailer officiel de l'anime Ghost of Tsushima : Legends vient de tomber, et il pointe vers une adaptation qui tourne le dos aux cartes postales automnales de Sucker Punch Productions. Place à l'encre noire, au sang et au folklore démoniaque, avec une diffusion désormais prévue pour l'horizon 2028.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873383/ghost-of-tsushima-legends-devoile-enfin-son-anime-dans-un-premier-apercu-12608329__930_300__0-229-3344-1303.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873383/ghost-of-tsushima-legends-devoile-enfin-son-anime-dans-un-premier-apercu-12608329__800_800__749-0-2629-1882.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
