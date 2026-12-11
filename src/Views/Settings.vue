@@ -127,10 +127,10 @@ async function logout() {
     <p v-if="successMessage" class="notice notice-success" role="status">{{ successMessage }}</p>
 
     <section v-if="updateAvailable" class="settings-section" aria-labelledby="update-heading">
-      <div class="section-heading"><h2 id="update-heading">Application</h2></div>
+      <div class="section-heading"><h2 id="update-heading">Application <i class="update-dot" aria-hidden="true"></i></h2></div>
       <div class="setting-row">
         <div class="setting-copy"><strong>Mise à jour disponible</strong><p>Envoie d’abord ce que tu es en train d’écrire, puis recharge.</p></div>
-        <button class="action-link" type="button" @click="applyUpdate">Mettre à jour</button>
+        <button class="action-link update-action" type="button" @click="applyUpdate">Mettre à jour<i class="update-dot update-dot--btn" aria-hidden="true"></i></button>
       </div>
     </section>
 
@@ -275,6 +275,10 @@ async function logout() {
 .delete-form label { display: grid; gap: 6px; color: #34473b; font-size: 12px; font-weight: 600; }
 .delete-form input { height: 38px; padding: 0 10px; border: 1px solid #dfe6dc; border-radius: 4px; font: 13px 'DM Sans', sans-serif; box-sizing: border-box; }
 .delete-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.update-dot { display: inline-block; width: 9px; height: 9px; margin-left: 6px; border-radius: 50%; background: #d65b54; vertical-align: middle; }
+.update-action { position: relative; }
+.update-dot--btn { position: absolute; top: -4px; right: -4px; margin: 0; box-shadow: 0 0 0 2px var(--dot-ring, #fff); }
+html[data-theme="dark"] .update-dot--btn { --dot-ring: #11131c; }
 .action-link:disabled, .logout-action:disabled { opacity: .55; cursor: wait; }
 .req-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 6px; border-radius: 10px; color: #fff; background: #d0594a; font-size: 11px; font-weight: 700; line-height: 1.4; text-align: center; vertical-align: 1px; }
 .notice { margin: 0; padding: 12px; border-radius: 4px; font-size: 12px; line-height: 1.5; }

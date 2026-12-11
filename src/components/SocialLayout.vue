@@ -14,6 +14,7 @@ import { subscribeMessageNotifications } from "../services/messageService";
 import { subscribeUserProfile } from "../services/socialService";
 import { unwatchBlocked, watchBlocked } from "../services/blockedMembers";
 import { watchAnnouncements } from "../services/announcementService";
+import { updateAvailable } from "../services/appUpdate";
 import { markAllNotificationsRead, markNotificationRead, subscribeNotifications } from "../services/notificationService";
 
 const route = useRoute();
@@ -133,6 +134,7 @@ const readAllNotifications = () => {
           <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
           <span>{{ link.label }}</span>
           <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
+          <span v-if="link.to === '/parametres' && updateAvailable" class="notification-badge notification-dot" aria-label="Mise à jour disponible"></span>
         </RouterLink>
       </nav>
 
@@ -184,6 +186,7 @@ const readAllNotifications = () => {
         <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
         <span>{{ link.label }}</span>
         <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
+        <span v-if="link.to === '/parametres' && updateAvailable" class="notification-badge notification-dot" aria-label="Mise à jour disponible"></span>
       </RouterLink>
     </nav>
 
@@ -237,6 +240,7 @@ const readAllNotifications = () => {
 .account-copy { display: grid; min-width: 0; flex: 1; gap: 3px; }
 .account-copy strong { overflow: hidden; color: var(--ink); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .account-copy span { color: var(--muted); font-size: 10px; }
+.notification-dot { min-width: 10px; height: 10px; padding: 0; margin-left: auto; }
 .notification-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; padding: 0 5px; border-radius: 9px; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 
 .social-workspace { min-height: 100svh; margin-left: 248px; padding: 36px 34px 60px; }
@@ -256,6 +260,7 @@ const readAllNotifications = () => {
   .mobile-nav-link--active svg { color: #5b7d44; }
   .mobile-nav-link { position: relative; }
   .mobile-nav-link .notification-badge { position: absolute; top: 3px; right: calc(50% - 18px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
+  .mobile-nav-link .notification-dot { top: 7px; right: calc(50% - 14px); min-width: 10px; height: 10px; padding: 0; margin: 0; }
 }
 /* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
 html[data-theme="dark"] .staff-back { color: #07080d; background: #8b9bff; }
