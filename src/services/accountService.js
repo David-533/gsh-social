@@ -1,5 +1,5 @@
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, orderBy, query, where, writeBatch,
+  arrayRemove, collection, collectionGroup, deleteDoc, doc, getDoc, getDocs, orderBy, query, serverTimestamp, updateDoc, where, writeBatch,
 } from "firebase/firestore";
 import {
   deleteUser, EmailAuthProvider, GoogleAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup,
@@ -15,22 +15,40 @@ const serialize = value => {
 
 const readAll = async source => (await getDocs(source)).docs.map(item => ({ id: item.id, ...serialize(item.data()) }));
 
+const withPost = snapshot => snapshot.docs.map(item => ({ id: item.id, postId: item.ref.parent.parent.id, ...serialize(item.data()) }));
+const mine = (name, field, uid) => getDocs(query(collectionGroup(db, name), where(field, "==", uid)));
+const myGroups = (field, uid) => getDocs(query(collection(db, "groups"), where(field, "array-contains", uid)));
+
 // Droit d'accès et de portabilité : tout ce que l'utilisateur peut lire de ses propres données.
+// Les signalements qu'il a envoyés et l'historique de modération ne sont lisibles que par le staff.
 export const exportUserData = async uid => {
   const profile = await getDoc(doc(db, "users", uid));
   const conversations = await readAll(query(collection(db, "conversations"), where("participants", "array-contains", uid)));
   for (const conversation of conversations) {
     conversation.messages = await readAll(query(collection(db, "conversations", conversation.id, "messages"), orderBy("createdAt", "asc")));
   }
+  const groups = (await myGroups("memberIds", uid)).docs.map(item => ({ id: item.id, name: item.data().name }));
+  for (const group of groups) {
+    group.myMessages = await readAll(query(collection(db, "groups", group.id, "messages"), where("senderId", "==", uid)));
+  }
+  const sanction = await getDoc(doc(db, "sanctions", uid));
   return {
     exportedAt: new Date().toISOString(),
     account: { uid, email: auth.currentUser?.email || null },
     profile: profile.exists() ? serialize(profile.data()) : null,
     posts: await readAll(query(collection(db, "posts"), where("authorId", "==", uid))),
+    comments: withPost(await mine("comments", "authorId", uid)),
+    likes: withPost(await mine("likes", "uid", uid)),
+    views: withPost(await mine("views", "uid", uid)),
     following: await readAll(collection(db, "users", uid, "following")),
     followers: await readAll(collection(db, "users", uid, "followers")),
     blocked: await readAll(collection(db, "users", uid, "blocked")),
+    notifications: await readAll(collection(db, "users", uid, "notifications")),
+    staffRequests: await readAll(query(collection(db, "support"), where("uid", "==", uid))),
+    staffMessages: await readAll(collection(db, "users", uid, "staffMessages")),
+    sanction: sanction.exists() ? serialize(sanction.data()) : null,
     conversations,
+    groups,
   };
 };
 
@@ -45,10 +63,52 @@ export const downloadJson = (data, filename) => {
 
 const usernameKey = value => encodeURIComponent(value.trim().toLocaleLowerCase("fr-FR"));
 
-// Droit à l'effacement. Ce qui est supprimé : profil, pseudo réservé, publications, abonnements
-// et blocages, puis le compte de connexion. Ce qui peut subsister (les règles interdisent de le
-// supprimer depuis l'appli) : messages envoyés, commentaires et likes laissés sur d'autres
-// publications. Voir la politique de confidentialité.
+// Une notification déjà absente ne doit pas bloquer la suppression du compte.
+const removeNotification = (recipient, id) => deleteDoc(doc(db, "users", recipient, "notifications", id)).catch(() => {});
+
+// Retire des boîtes des autres les alertes qui portent le pseudo du compte supprimé.
+const removeSentNotifications = async (uid, following, likes, comments) => {
+  const authors = new Map();
+  const authorOf = postId => {
+    if (!authors.has(postId)) {
+      authors.set(postId, getDoc(doc(db, "posts", postId)).then(post => post.data()?.authorId || "").catch(() => ""));
+    }
+    return authors.get(postId);
+  };
+  const forPost = async (item, id) => {
+    const author = await authorOf(item.ref.parent.parent.id);
+    if (author && author !== uid) await removeNotification(author, id);
+  };
+  await Promise.all([
+    ...following.docs.map(item => removeNotification(item.id, `follow_${uid}`)),
+    ...likes.docs.map(item => forPost(item, `like_${item.ref.parent.parent.id}_${uid}`)),
+    ...comments.docs.map(item => forPost(item, `comment_${item.id}`)),
+  ]);
+};
+
+// Quitte les groupes et refuse les invitations. Un groupe dont on est le seul membre est supprimé ;
+// un groupe créé par le compte et qui a d'autres membres reste, pour eux.
+const leaveAllGroups = async uid => {
+  for (const group of (await myGroups("memberIds", uid)).docs) {
+    const { ownerId, memberIds } = group.data();
+    if (ownerId !== uid) {
+      await updateDoc(group.ref, { memberIds: arrayRemove(uid), updatedAt: serverTimestamp() });
+    } else if (memberIds.length === 1) {
+      const messages = await getDocs(collection(db, "groups", group.id, "messages"));
+      for (const message of messages.docs) await deleteDoc(message.ref);
+      await deleteDoc(group.ref);
+    }
+  }
+  for (const group of (await myGroups("invitedIds", uid)).docs) {
+    await updateDoc(group.ref, { invitedIds: arrayRemove(uid), updatedAt: serverTimestamp() });
+  }
+};
+
+// Droit à l'effacement. Ce qui est supprimé : profil, pseudo réservé, publications, commentaires,
+// « J'aime », vues, abonnements dans les deux sens, blocages, notifications, messages au staff,
+// présence dans les groupes, puis le compte de connexion. Ce qui subsiste : les messages envoyés à
+// d'autres membres, les signalements, l'historique de modération et les fichiers chez Cloudinary.
+// Voir la politique de confidentialité.
 export const deleteAccount = async ({ password } = {}) => {
   const user = auth.currentUser;
   if (!user) throw new Error("not-signed-in");
@@ -63,21 +123,33 @@ export const deleteAccount = async ({ password } = {}) => {
 
   const uid = user.uid;
   const profileRef = doc(db, "users", uid);
-  const [profile, posts, following, blocked, notifications, staffMessages] = await Promise.all([
+  const [profile, posts, comments, likes, views, following, followers, blocked, notifications, staffMessages, requests, sanction] = await Promise.all([
     getDoc(profileRef),
     getDocs(query(collection(db, "posts"), where("authorId", "==", uid))),
+    mine("comments", "authorId", uid),
+    mine("likes", "uid", uid),
+    mine("views", "uid", uid),
     getDocs(collection(db, "users", uid, "following")),
+    getDocs(collection(db, "users", uid, "followers")),
     getDocs(collection(db, "users", uid, "blocked")),
     getDocs(collection(db, "users", uid, "notifications")),
     getDocs(collection(db, "users", uid, "staffMessages")),
+    getDocs(query(collection(db, "support"), where("uid", "==", uid))),
+    getDoc(doc(db, "sanctions", uid)),
   ]);
 
+  await removeSentNotifications(uid, following, likes, comments);
+  await leaveAllGroups(uid);
+
+  // Pendant une sanction, les messages au staff sont gardés (les règles refusent de les effacer).
+  const penalty = sanction.data();
+  const sanctioned = Boolean(penalty) && (penalty.kind === "banned" || penalty.until?.toMillis() > Date.now());
+
   const refs = [
-    ...posts.docs.map(item => item.ref),
+    ...[posts, comments, likes, views, blocked, notifications, staffMessages].flatMap(snapshot => snapshot.docs.map(item => item.ref)),
+    ...(sanctioned ? [] : requests.docs.map(item => item.ref)),
     ...following.docs.flatMap(item => [item.ref, doc(db, "users", item.id, "followers", uid)]),
-    ...blocked.docs.map(item => item.ref),
-    ...notifications.docs.map(item => item.ref),
-    ...staffMessages.docs.map(item => item.ref),
+    ...followers.docs.flatMap(item => [item.ref, doc(db, "users", item.id, "following", uid)]),
   ];
   if (profile.exists() && profile.data().pseudo) {
     const reservationRef = doc(db, "usernameReservations", usernameKey(profile.data().pseudo));

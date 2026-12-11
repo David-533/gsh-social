@@ -222,7 +222,8 @@ service cloud.firestore {
         allow read: if signedIn();
         allow create: if owns(uid) && targetUid != uid
           && request.resource.data.uid == targetUid;
-        allow delete: if owns(uid);
+        // La personne suivie peut aussi retirer l'abonnement (suppression de son compte).
+        allow delete: if owns(uid) || owns(targetUid);
       }
 
       match /followers/{followerUid} {
@@ -231,7 +232,7 @@ service cloud.firestore {
           && followerUid != uid
           && request.resource.data.uid == followerUid
           && existsAfter(/databases/$(database)/documents/users/$(followerUid)/following/$(uid));
-        allow delete: if signedIn() && followerUid == request.auth.uid;
+        allow delete: if owns(followerUid) || owns(uid);
       }
 
       // Notifications (cloche) : écrites par l'auteur de l'action dans la boîte du destinataire,
@@ -427,9 +428,11 @@ service cloud.firestore {
           && request.resource.data.name.size() >= 1
           && request.resource.data.name.size() <= 40
           && request.resource.data.updatedAt == request.time));
-      // Seul le créateur peut supprimer le groupe, une fois le délai d'avertissement écoulé.
+      // Seul le créateur peut supprimer le groupe, une fois le délai d'avertissement écoulé
+      // (ou tout de suite s'il en est le seul membre : personne d'autre n'est concerné).
       allow delete: if signedIn() && request.auth.uid == resource.data.ownerId
-        && 'deleteAt' in resource.data && resource.data.deleteAt <= request.time;
+        && (resource.data.memberIds == [request.auth.uid]
+          || ('deleteAt' in resource.data && resource.data.deleteAt <= request.time));
 
       match /messages/{messageId} {
         allow read: if signedIn()
@@ -450,8 +453,9 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if signedIn()
           && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid
-          && 'deleteAt' in get(/databases/$(database)/documents/groups/$(groupId)).data
-          && get(/databases/$(database)/documents/groups/$(groupId)).data.deleteAt <= request.time;
+          && (get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds == [request.auth.uid]
+            || ('deleteAt' in get(/databases/$(database)/documents/groups/$(groupId)).data
+              && get(/databases/$(database)/documents/groups/$(groupId)).data.deleteAt <= request.time));
       }
 
       match /reads/{uid} {
@@ -713,8 +717,21 @@ service cloud.firestore {
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.keys().hasOnly(['uid', 'viewedAt'])
           && !exists(/databases/$(database)/documents/posts/$(postId)/views/$(uid));
-        allow update, delete: if false;
+        allow delete: if owns(uid);
+        allow update: if false;
       }
+    }
+
+    // Chacun retrouve ses propres commentaires, « J'aime » et vues sur toutes les publications
+    // (« Télécharger mes données » et « Supprimer mon compte »), et rien de ceux des autres.
+    match /{path=**}/comments/{commentId} {
+      allow read: if signedIn() && resource.data.authorId == request.auth.uid;
+    }
+    match /{path=**}/likes/{likeId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+    match /{path=**}/views/{viewId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
     // Messages au staff : chacun peut écrire et relire les siens (jamais ceux des autres), un message toutes les 15 secondes au maximum.
@@ -732,7 +749,8 @@ service cloud.firestore {
     // Les admins lisent tout, répondent, changent le statut et suppriment ; chaque membre relit seulement ses propres messages.
     match /support/{messageId} {
       allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
-      allow delete: if isAdmin();
+      // Le membre efface ses messages en supprimant son compte, sauf pendant une sanction.
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid && !sanctioned());
       allow update: if (isAdmin() && (onlyStatusChange() || validReply() || validFollowUp() || validAskMore())) || ownerMarksReplySeen() || ownerReplies() || ownerRepliesMore();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'email', 'category', 'message', 'aboutPseudo', 'screenshots', 'createdAt'])

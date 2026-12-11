@@ -195,7 +195,7 @@ async function logout() {
       <div class="setting-row">
         <div class="setting-copy">
           <strong>Supprimer mon compte</strong>
-          <p>Action définitive : ton profil, tes publications et tes abonnements sont effacés. Les messages déjà envoyés restent visibles pour leurs destinataires.</p>
+          <p>Action définitive : ton profil, tes publications, tes commentaires, tes « J’aime », tes abonnements et tes messages au staff sont effacés. Les messages déjà envoyés restent visibles pour leurs destinataires.</p>
           <form v-if="deleteOpen" class="delete-form" @submit.prevent="removeAccount">
             <label v-if="hasPassword">Confirme avec ton mot de passe
               <input v-model="deletePassword" type="password" autocomplete="current-password" required />

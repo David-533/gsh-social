@@ -1,4 +1,5 @@
 import { compressImage } from "../utils/imageCompression";
+import { stripVideoMetadata } from "../utils/videoMetadata";
 
 const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
@@ -15,7 +16,8 @@ export const uploadToCloudinary = async (file, resourceType) => {
   return result.secure_url;
 };
 
-export const uploadVideo = file => uploadToCloudinary(file, "video");
+// La position GPS et les informations du téléphone sont retirées avant l’envoi.
+export const uploadVideo = async file => uploadToCloudinary(await stripVideoMetadata(file), "video");
 
 // Photo : envoyée à Cloudinary, qui la sert à la bonne taille et dans le format le plus léger
 // (f_auto, q_auto), bien plus nette que la même image stockée dans Firestore. Si Cloudinary est

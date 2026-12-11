@@ -54,7 +54,6 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Google Firebase</strong> (authentification et base de données) : héberge ton compte, ton profil, tes publications et tes messages.</li>
         <li><strong>Cloudinary</strong> : héberge les photos et les vidéos que tu publies.</li>
         <li><strong>GitHub Pages</strong> : héberge le site.</li>
-        <li><strong>Google Fonts</strong> : fournit les polices de l’application, ce qui lui permet de voir ton adresse IP.</li>
         <li><strong>Sources d’actualités</strong> (France 24, Le Monde et autres médias) : le fil affiche les titres de leurs articles (sans leurs images), et ouvrir un article te mène sur leur site.</li>
       </ul>
       <p>Certains de ces prestataires peuvent traiter des données en dehors de l’Union européenne.</p>
@@ -67,14 +66,14 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Combien de temps</h2>
-      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, la liste des comptes que tu suis et que tu bloques, tes notifications, les messages que le staff t’a envoyés et ton pseudo sont effacés. Les signalements, les messages au staff et l’historique de modération sont conservés le temps de traiter les demandes et de protéger la communauté. Leur effacement n’est pas encore automatique : tu peux le demander via le contact ci-dessus, nous te répondrons sous un mois.</p>
-      <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), les commentaires, « J’aime » et vues laissés sur les publications d’autres membres, ton identifiant dans les listes de groupes et d’abonnés, ainsi que tes messages au staff (avec ton adresse e-mail). Les photos et vidéos hébergées chez Cloudinary peuvent aussi y rester après la suppression d’une publication ou de ton compte : écris-nous pour demander leur retrait.</p>
+      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes commentaires, « J’aime » et vues, tes abonnements (dans les deux sens), tes blocages, tes notifications, tes messages au staff et ses réponses, ta présence dans les groupes et ton pseudo sont effacés. Les signalements, l’historique de modération et, tant que ton compte existe, les messages au staff sont conservés le temps de traiter les demandes et de protéger la communauté. Leur effacement n’est pas encore automatique : tu peux le demander via le contact ci-dessus, nous te répondrons sous un mois.</p>
+      <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés à d’autres membres ou dans un groupe (ils restent visibles pour leurs destinataires), un groupe que tu as créé tant qu’il a d’autres membres, les signalements et l’historique de modération, et, si ton compte est suspendu ou banni au moment de la suppression, tes messages au staff. Les photos et vidéos hébergées chez Cloudinary peuvent aussi y rester après la suppression d’une publication ou de ton compte : écris-nous pour demander leur retrait.</p>
     </section>
 
     <section>
       <h2>Tes droits</h2>
       <ul>
-        <li><strong>Accès et portabilité :</strong> Paramètres → « Télécharger mes données ».</li>
+        <li><strong>Accès et portabilité :</strong> Paramètres → « Télécharger mes données ». Les signalements que tu as envoyés et les décisions de modération te concernant te sont communiqués sur demande.</li>
         <li><strong>Rectification :</strong> Paramètres → « Modifier » ton profil.</li>
         <li><strong>Effacement :</strong> Paramètres → « Supprimer mon compte ».</li>
         <li><strong>Opposition, limitation ou question :</strong> écris-nous via le contact ci-dessus.</li>

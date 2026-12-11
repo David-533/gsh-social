@@ -13,6 +13,8 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "cors": "^2.8.5",
     "dotenv": "^18.0.10",
     "express": "^5.2.1",
