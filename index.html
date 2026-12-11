@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <link rel="icon" href="/gsh-social/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#edf1ec">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Barres du téléphone (heure en haut, boutons en bas) : à la couleur du thème dès le chargement. -->
+    <script>
+      try {
+        if (localStorage.getItem("sio:theme") === "dark") document.querySelector('meta[name="theme-color"]').content = "#000000";
+      } catch (e) { /* stockage indisponible */ }
+    </script>
     <link rel="manifest" href="/gsh-social/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/gsh-social/icon-192.png">
     <meta name="description" content="Cerclia, ton espace pour retrouver ta communauté.">
@@ -52,7 +58,7 @@
         else sessionStorage.setItem("sio:splash-seen", "1");
       } catch (e) { /* stockage indisponible : l'animation se joue quand même */ }
     </script>
-    <script type="module" crossorigin src="/gsh-social/assets/index-DXjrrOSf.js"></script>
+    <script type="module" crossorigin src="/gsh-social/assets/index-mEulM0Xy.js"></script>
     <link rel="stylesheet" crossorigin href="/gsh-social/assets/index-DmpksXp6.css">
   </head>
   <body>
