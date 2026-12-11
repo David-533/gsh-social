@@ -206,7 +206,8 @@ const googleError = code => {
 const finishGoogleLogin = async user => {
   // Première connexion avec Google : la personne choisit d'abord son pseudo.
   if (!(await profileExists(user.uid))) {
-    await router.push("/choisir-pseudo");
+    // La case « 15 ans » déjà cochée à l’inscription n’est pas redemandée.
+    await router.push({ path: "/choisir-pseudo", query: isRegister.value && ageAccepted.value ? { age: "ok" } : {} });
     return;
   }
   const profile = await ensureUserProfile(user);

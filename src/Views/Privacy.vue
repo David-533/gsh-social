@@ -11,7 +11,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
   <main class="privacy-page">
     <RouterLink class="privacy-back" :to="backPath">← Retour</RouterLink>
     <h1>Politique de confidentialité</h1>
-    <p class="privacy-date">Dernière mise à jour : 7 décembre 2026</p>
+    <p class="privacy-date">Dernière mise à jour : 11 décembre 2026</p>
 
     <section>
       <h2>Qui es-tu en train d’utiliser ?</h2>
@@ -31,10 +31,11 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Contenus :</strong> publications (texte, photos, vidéos), commentaires, « J’aime » et vues de tes publications.</li>
         <li><strong>Relations :</strong> les membres que tu suis, qui te suivent, et ceux que tu bloques.</li>
         <li><strong>Groupes :</strong> le nom du groupe, la liste de ses membres et les messages échangés (textes et photos). Un groupe est privé : seuls ses membres peuvent le lire, et on n’y entre que sur invitation, acceptée, d’un abonné mutuel du créateur du groupe. Quand tu quittes un groupe, tes anciens messages y restent visibles pour ses membres.</li>
-        <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres, textes et photos compris. Les textes ne sont lisibles que par les deux participants. Les photos sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir.</li>
+        <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres, textes et photos compris. Les textes ne sont pas visibles par les autres membres ni dans l’espace staff de l’application. Ils ne sont toutefois pas chiffrés de bout en bout : l’éditeur, qui administre la base de données, et son hébergeur peuvent techniquement y accéder (cela vaut aussi pour les messages de groupe). Les photos sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir.</li>
         <li><strong>Notifications :</strong> la cloche de l’application garde les dernières alertes te concernant (quelqu’un a aimé ou commenté ta publication, s’est abonné à toi ou t’a invité dans un groupe), avec le pseudo de la personne et un extrait du commentaire.</li>
         <li><strong>Messages au staff :</strong> quand tu utilises « Contacter le staff », ton message, le sujet choisi, ton pseudo, ton adresse e-mail et ton identifiant, ainsi que, si tu les ajoutes, le pseudo de la personne concernée et jusqu’à 3 captures d’écran. Les captures sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir. Ne montre que ce qui est nécessaire et cache les informations privées. Seul le staff peut lire ton message ; tu retrouves tes demandes et les réponses dans « Mes échanges avec le staff ».</li>
         <li><strong>Signalements :</strong> si tu signales un contenu, ton identifiant, le contenu concerné, le motif et tes précisions.</li>
+        <li><strong>Modération :</strong> les messages que le staff t’envoie et, en cas d’avertissement, de suspension ou de bannissement, le motif, la date et l’historique des décisions.</li>
       </ul>
       <p>Nous n’utilisons ni publicité, ni outil de mesure d’audience, ni cookie de suivi.</p>
     </section>
@@ -42,8 +43,8 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
     <section>
       <h2>À quoi servent ces données</h2>
       <ul>
-        <li>Faire fonctionner le service : te connecter, afficher ton profil, tes publications et tes messages.</li>
-        <li>Assurer la sécurité et la modération : limiter les abus, traiter les signalements.</li>
+        <li>Faire fonctionner le service : te connecter, afficher ton profil, tes publications et tes messages. Base légale : l’exécution du service que tu demandes en créant ton compte (article 6.1.b du RGPD).</li>
+        <li>Assurer la sécurité et la modération : limiter les abus, traiter les signalements. Base légale : notre intérêt légitime à protéger les membres et l’application (article 6.1.f du RGPD).</li>
       </ul>
     </section>
 
@@ -61,13 +62,13 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Ce qui reste sur ton appareil</h2>
-      <p>L’application enregistre dans ton navigateur ta session (si tu laisses « Rester connecté » coché), ton adresse e-mail pour la préremplir à ta prochaine visite (jamais ton mot de passe), ton thème clair ou sombre et quelques réglages. Ce ne sont pas des cookies de suivi, et tu peux les effacer en te déconnectant ou en vidant les données du site.</p>
+      <p>L’application enregistre dans ton navigateur ta session (si tu laisses « Rester connecté » coché), ton adresse e-mail pour la préremplir à ta prochaine visite (jamais ton mot de passe, et elle reste après la déconnexion), ton thème clair ou sombre et quelques réglages. Ce ne sont pas des cookies de suivi, La déconnexion efface ta session ; pour effacer le reste, vide les données du site dans ton navigateur.</p>
     </section>
 
     <section>
       <h2>Combien de temps</h2>
-      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, tes abonnements, tes notifications et ton pseudo sont effacés. Les signalements et les messages au staff sont gardés 12 mois au maximum, le temps de les traiter.</p>
-      <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), ainsi que les commentaires et « J’aime » laissés sur les publications d’autres membres. Les photos et vidéos hébergées chez Cloudinary peuvent aussi y rester après la suppression d’une publication ou de ton compte : écris-nous pour demander leur retrait.</p>
+      <p>Tes données sont conservées tant que ton compte existe. Quand tu le supprimes, ton profil, tes publications, la liste des comptes que tu suis et que tu bloques, tes notifications, les messages que le staff t’a envoyés et ton pseudo sont effacés. Les signalements, les messages au staff et l’historique de modération sont conservés le temps de traiter les demandes et de protéger la communauté. Leur effacement n’est pas encore automatique : tu peux le demander via le contact ci-dessus, nous te répondrons sous un mois.</p>
+      <p><strong>Ce qui peut subsister après la suppression :</strong> les messages que tu as envoyés (ils restent visibles pour leurs destinataires), les commentaires, « J’aime » et vues laissés sur les publications d’autres membres, ton identifiant dans les listes de groupes et d’abonnés, ainsi que tes messages au staff (avec ton adresse e-mail). Les photos et vidéos hébergées chez Cloudinary peuvent aussi y rester après la suppression d’une publication ou de ton compte : écris-nous pour demander leur retrait.</p>
     </section>
 
     <section>

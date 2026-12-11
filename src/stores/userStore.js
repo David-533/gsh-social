@@ -17,13 +17,13 @@ const accountStorageId = account => {
   return encodeURIComponent(identity);
 };
 
-const COMMUNITY_KEY = "sio:community:members";
-
 // Anciens comptes locaux : ils stockaient des mots de passe en clair dans le navigateur.
 // L'authentification passe maintenant uniquement par Firebase, on supprime ces données.
 const purgeLegacyCredentials = () => {
   try {
     localStorage.removeItem("users");
+    // Ancien annuaire local (contenait des adresses e-mail), plus utilisé.
+    localStorage.removeItem("sio:community:members");
     const current = JSON.parse(localStorage.getItem("user"));
     if (current && "password" in current) {
       delete current.password;
@@ -73,7 +73,6 @@ export const useUserStore = defineStore("user", {
           following: 0,
         });
       }
-      this.publishCurrentProfile();
     },
 
     getUserData(collection, fallback) {
@@ -98,56 +97,6 @@ export const useUserStore = defineStore("user", {
 
     deleteMediaInteractions(mediaId, ownerId = this.getAccountStorageId()) {
       localStorage.removeItem(`sio:media-interactions:${encodeURIComponent(ownerId)}:${mediaId}`);
-    },
-
-    getCommunityMembers() {
-      const members = readStoredValue(COMMUNITY_KEY, []);
-      return Array.isArray(members) ? members.filter(member => member?.id) : [];
-    },
-
-    publishCurrentProfile() {
-      if (!this.user) return;
-      const profile = this.getProfile();
-      const members = this.getCommunityMembers();
-      const memberId = accountStorageId(this.user);
-      const index = members.findIndex(member => member.id === memberId);
-      const member = {
-        id: memberId,
-        pseudo: profile.pseudo,
-        email: this.user.email || "",
-        photo: profile.photo || DEFAULT_PROFILE_PHOTO,
-        bio: profile.bio || "",
-        following: members[index]?.following || [],
-      };
-      if (index >= 0) members[index] = member;
-      else members.push(member);
-      localStorage.setItem(COMMUNITY_KEY, JSON.stringify(members));
-    },
-
-    toggleFollow(memberId) {
-      const currentId = accountStorageId(this.user);
-      if (!this.user || memberId === currentId) return;
-      const members = this.getCommunityMembers();
-      const currentIndex = members.findIndex(member => member.id === currentId);
-      if (currentIndex < 0) return;
-      const following = new Set(members[currentIndex].following || []);
-      if (following.has(memberId)) following.delete(memberId);
-      else following.add(memberId);
-      members[currentIndex] = { ...members[currentIndex], following: [...following] };
-      localStorage.setItem(COMMUNITY_KEY, JSON.stringify(members));
-    },
-
-    getFollowCounts() {
-      return this.getFollowCountsFor(accountStorageId(this.user));
-    },
-
-    getFollowCountsFor(memberId) {
-      const members = this.getCommunityMembers();
-      const currentMember = members.find(member => member.id === memberId);
-      return {
-        following: currentMember?.following?.length || 0,
-        followers: members.filter(member => member.id !== memberId && member.following?.includes(memberId)).length,
-      };
     },
 
     setUserData(collection, value) {
@@ -242,7 +191,6 @@ export const useUserStore = defineStore("user", {
         });
       });
       this.setPosts(posts);
-      this.publishCurrentProfile();
     },
 
     logout() {

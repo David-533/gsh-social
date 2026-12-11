@@ -1,13 +1,16 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { signOut } from "firebase/auth";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { auth } from "../firebase";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { ensureUserProfile, updateUserProfile, uploadProfilePhoto } from "../services/socialService";
 
 // Première connexion avec Google : la personne choisit son pseudo (et peut changer sa photo) avant d'entrer dans l'appli.
 const router = useRouter();
+// Âge minimum : déjà confirmé si la personne vient de la page d’inscription.
+const askAge = useRoute().query.age !== "ok";
+const ageAccepted = ref(!askAge);
 const userStore = useUserStore();
 const pseudo = ref("");
 const photo = ref(DEFAULT_PROFILE_PHOTO);
@@ -40,6 +43,7 @@ const submit = async () => {
   const chosen = pseudo.value.trim();
   if (busy.value || !user) return;
   if (chosen.length < 3) { error.value = "Le pseudo doit contenir au moins 3 caractères."; return; }
+  if (!ageAccepted.value) { error.value = "Coche la case pour confirmer que tu as 15 ans ou plus."; return; }
   busy.value = true;
   error.value = "";
   try {
@@ -87,6 +91,11 @@ const cancel = async () => {
         <input id="choose-pseudo" v-model="pseudo" type="text" minlength="3" maxlength="32" autocomplete="nickname" placeholder="Ex. alex martin" required />
       </label>
 
+      <label v-if="askAge" class="choose-age">
+        <input v-model="ageAccepted" type="checkbox" />
+        <span>J’ai 15 ans ou plus et j’accepte les <RouterLink to="/conditions" target="_blank">conditions d’utilisation</RouterLink> et la <RouterLink to="/confidentialite" target="_blank">politique de confidentialité</RouterLink>.</span>
+      </label>
+
       <p v-if="error" class="choose-error" role="alert">{{ error }}</p>
       <button class="choose-submit" type="submit" :disabled="busy">{{ busy ? "Création…" : "Continuer" }}</button>
       <button class="choose-cancel" type="button" :disabled="busy" @click="cancel">Annuler</button>
@@ -108,6 +117,9 @@ h1 { margin: 0; color: #19382f; font: 600 24px 'Space Grotesk', sans-serif; }
 .choose-field { display: grid; gap: 6px; color: #405c47; font-size: 13px; font-weight: 700; }
 .choose-field input { height: 46px; padding: 0 14px; border: 1px solid #d5ddd5; border-radius: 5px; color: #17241f; background: #fff; font: 15px 'DM Sans', sans-serif; outline: none; }
 .choose-field input:focus { border-color: #4b826d; box-shadow: 0 0 0 3px rgba(75,130,109,.13); }
+.choose-age { display: flex; align-items: flex-start; gap: 10px; color: #66756c; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.choose-age input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; accent-color: #4b826d; }
+.choose-age a { color: #405c47; font-weight: 700; }
 .choose-error { margin: 0; padding: 10px 12px; border-radius: 6px; color: #8a3a2e; background: #fde7e2; font-size: 13px; }
 .choose-submit { padding: 13px; border: 0; border-radius: 6px; color: #19382f; background: #c9ef74; font: 700 15px 'DM Sans', sans-serif; cursor: pointer; }
 .choose-submit:disabled, .choose-cancel:disabled { opacity: .6; cursor: wait; }
@@ -123,6 +135,9 @@ html[data-theme="dark"] .choose-page { color: #f4f6ff; background: #07080d; }
 html[data-theme="dark"] .choose-card { border-color: #2a2e40; background: #11131c; box-shadow: none; }
 html[data-theme="dark"] .choose-card h1 { color: #f4f6ff; }
 html[data-theme="dark"] .choose-text, html[data-theme="dark"] .choose-avatar p, html[data-theme="dark"] .choose-cancel { color: #9097b5; }
+html[data-theme="dark"] .choose-age { color: #9097b5; }
+html[data-theme="dark"] .choose-age a { color: #aab5ff; }
+html[data-theme="dark"] .choose-age input { accent-color: #8b9bff; }
 html[data-theme="dark"] .choose-eyebrow { color: #aab5ff; }
 html[data-theme="dark"] .choose-field { color: #c9cee4; }
 html[data-theme="dark"] .choose-field input { border-color: #2a2e40; color: #f4f6ff; background: #1a1d29; }
