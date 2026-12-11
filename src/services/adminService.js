@@ -230,3 +230,14 @@ export const liftSanction = async (uid, adminId, itemKey = "") => {
   await logDecision(uid, "lift", "Sanction levée", itemKey, adminId);
   await sendStaffMessage(uid, "Le staff a levé ta sanction : tu peux de nouveau publier, commenter et écrire. Merci de ta compréhension.", adminId, "", "lift");
 };
+
+const documents = snapshot => snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+
+// Onglet « Membres » : les comptes (500 au maximum), puis les sanctions suivies en direct.
+export const getMembers = async () => documents(await getDocs(query(collection(db, "users"), limit(500))));
+export const subscribeSanctions = (callback, onError) => onSnapshot(collection(db, "sanctions"), snapshot => callback(documents(snapshot)), onError);
+
+// Date d'inscription d'un membre, pour la colonne « personne » d'un cas.
+export const getMemberJoined = async uid => {
+  try { return (await getDoc(doc(db, "users", uid))).data()?.createdAt?.toMillis?.() || 0; } catch { return 0; }
+};

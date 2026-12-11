@@ -9,8 +9,9 @@ import { useRouter } from "vue-router";
 import { signOut } from "firebase/auth";
 import { useUserStore } from "../stores/userStore";
 import { auth } from "../firebase";
-import { applySanction, retractSanction, findMemberByPseudo, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendAskMore, sendFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
-import { SECTIONS, STATUS_LABELS, buildPeople, countNew, reportItem, supportItem } from "../utils/adminItems";
+import { applySanction, retractSanction, findMemberByPseudo, getMemberJoined, getMemberPseudo, getModerationHistory, liftSanction, markReportNotified, resolvePostLink, sendAskMore, sendFollowUp, sendReply, sendStaffMessage, setItemStatus, subscribeDecidedCases, subscribeReports, subscribeSanction, subscribeSupportMessages } from "../services/adminService";
+import { STATUS_LABELS, buildPeople, countNew, firstSectionToHandle, matchesFilter, reportItem, supportItem } from "../utils/adminItems";
+import { joinedText } from "../utils/members";
 
 const router = useRouter();
 // La vignette des membres n’existe pas ici : c’est l’espace admin qui surveille les nouvelles versions.
@@ -21,11 +22,41 @@ async function logout() {
   userStore.logout();
   await router.push("/login");
 }
-const tab = ref("Bug");
+const PAGES = [{ id: "inbox", label: "À traiter", icon: "inbox" }, { id: "members", label: "Membres", icon: "users" }, { id: "site", label: "Le site", icon: "site" }];
+// Les catégories de la file : chaque message ou signalement arrive dans la sienne.
+const TYPES = [
+  { id: "Signalements", label: "Signalements", icon: "flag", tone: "red" },
+  { id: "Sanctionnés", label: "Sanctionnés", icon: "shield", tone: "amber" },
+  { id: "Bug", label: "Bugs", icon: "bug", tone: "blue" },
+  { id: "Question", label: "Questions", icon: "ask", tone: "green" },
+  { id: "Autre", label: "Autres", icon: "other", tone: "grey" },
+];
+const ICONS = {
+  inbox: '<path d="M4 4h16v16H4zM4 13h5l1 3h4l1-3h5"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M16 5a3.5 3.5 0 0 1 0 6.5M18 15c2 .8 3 2.5 3 5"/>',
+  site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/>',
+  out: '<path d="M15 17l5-5-5-5M20 12H9M12 4H5v16h7"/>',
+  flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  bug: '<path d="M12 7a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4zM9 7a3 3 0 0 1 6 0M4 12h4M16 12h4M5 19l3-3M19 19l-3-3"/>',
+  ask: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  other: '<path d="M4 5h16v11H9l-5 4z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+};
+// Réponses prêtes : elles remplissent la zone d'écriture, que l'on peut encore modifier avant d'envoyer.
+const QUICK = {
+  Bug: [["On regarde", "merci de nous l’avoir signalé, nous regardons ça."], ["C’est corrigé", "bonne nouvelle : c’est corrigé, tu peux réessayer."]],
+  Question: [["Je vérifie", "bonne question, je vérifie et je te réponds vite."], ["Avec plaisir", "avec plaisir, n’hésite pas si tu as une autre question."]],
+  Signalements: [["Merci", "merci de nous avoir prévenus."], ["On s’en occupe", "nous avons regardé la situation et nous allons agir."]],
+  Sanctionnés: [["J’ai bien lu", "merci d’avoir pris le temps de t’expliquer, j’ai bien lu ton message."], ["Sanction maintenue", "après relecture, la sanction reste en place jusqu’à la date prévue."]],
+  Autre: [["Merci", "merci pour ton message."]],
+};
+const MOTIFS = ["Propos insultants", "Contenu choquant", "Spam"];
+const page = ref("inbox");
+const tab = ref("Signalements");
 const filter = ref("new");
-// Noms affichés des sections (les clés restent au singulier dans les données).
-const SECTION_NAMES = { Bug: "Bugs", Question: "Questions", Signalements: "Signalements", Autre: "Autres", Historique: "Historiques", Annonces: "Annonces", Maintenance: "Maintenance" };
-const sectionName = section => SECTION_NAMES[section] || section;
+const search = ref("");
+const searchInput = ref(null);
 const selectedKey = ref(null);
 // Sur téléphone : la liste d'abord, puis le cas sur sa propre page (sur ordinateur, les deux restent côte à côte).
 const detailOpen = ref(false);
@@ -62,9 +93,13 @@ const displayStatus = item => {
 };
 const items = computed(() => rawItems.value.map(item => { const status = displayStatus(item); return status === item.status ? item : { ...item, status }; }));
 watch(rawItems, value => { value.forEach(item => { if (pendingStatus[item.key] === item.status) delete pendingStatus[item.key]; }); });
-const list = computed(() => items.value.filter(item => item.section === tab.value && (filter.value === "all" || item.status === filter.value)));
+const list = computed(() => {
+  const term = search.value.trim().toLocaleLowerCase("fr-FR");
+  return items.value.filter(item => item.section === tab.value && matchesFilter(item, filter.value) && item.pseudo.toLocaleLowerCase("fr-FR").includes(term));
+});
 const selected = computed(() => items.value.find(item => item.key === selectedKey.value) || null);
 const count = section => countNew(items.value, section);
+const totalNew = computed(() => TYPES.reduce((total, type) => total + count(type.id), 0));
 
 const flash = text => {
   toast.value = text;
@@ -73,13 +108,18 @@ const flash = text => {
 };
 const warnOpen = ref(false);
 const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; detailOpen.value = false; warnOpen.value = false; };
-const selectedPersonId = ref(null);
+// La personne dont la fiche est ouverte dans « Membres » : { uid, name, joined }.
+const member = ref(null);
+const selectedPersonId = computed(() => member.value?.uid || null);
+// Tant qu'on n'a rien choisi, la page s'ouvre sur la première catégorie qui a quelque chose à traiter.
+let chosen = false;
 const selectTab = next => {
+  chosen = true;
   tab.value = next;
   selectFirst();
-  selectedPersonId.value = next === "Historique" ? people.value[0]?.uid ?? null : null;
 };
-const pickPerson = person => { selectedPersonId.value = person.uid; detailOpen.value = true; window.scrollTo({ top: 0 }); };
+const openPage = next => { page.value = next; search.value = ""; detailOpen.value = false; };
+const pickMember = person => { member.value = person; detailOpen.value = true; window.scrollTo({ top: 0 }); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
 // Quand le cas ouvert sort du filtre affiché (passé « En cours » ou « Traité »), le panneau passe au cas suivant.
 watch(list, value => { if (selectedKey.value && !value.some(item => item.key === selectedKey.value)) selectFirst(); });
@@ -146,7 +186,7 @@ const closeDiscussion = async () => {
   try { await setItemStatus(item.kind, item.id, "done"); } catch { delete pendingStatus[item.key]; toast.value = ""; fail(); }
 };
 // La plainte de la victime : le signalement sur lequel la sanction en cours a été décidée, pour comparer avec les explications.
-// Le reste (motif, anciennes décisions, autres signalements) se lit dans Historiques.
+// Le reste (motif, anciennes décisions, autres signalements) se lit dans la fiche (Membres).
 const senderHistory = ref([]);
 const victimReport = computed(() => {
   if (!isAppeal.value) return null;
@@ -168,11 +208,13 @@ const sanctionOver = computed(() => {
   return describeSanction(senderSanction.value) ? "" : "Sanction terminée";
 });
 onBeforeUnmount(() => stopSenderSanction?.());
-const openPersonFile = uid => {
-  selectTab("Historique");
-  selectedPersonId.value = uid;
+const openPersonFile = async (uid, name) => {
+  openPage("members");
+  member.value = { uid, name, joined: 0 };
   detailOpen.value = true;
   window.scrollTo({ top: 0 });
+  const joined = await getMemberJoined(uid);
+  if (member.value?.uid === uid) member.value = { ...member.value, joined };
 };
 watch(() => (isAppeal.value ? selected.value.userId : ""), async uid => {
   senderHistory.value = [];
@@ -187,7 +229,7 @@ watch(() => (isAppeal.value ? selected.value.userId : ""), async uid => {
 const reply = async () => {
   const item = selected.value;
   const text = replyText.value.trim();
-  if (!item || item.kind !== "staff" || !text || sending.value) return;
+  if (!item || item.kind !== "staff" || text.length < 3 || sending.value || item.reply) return;
   sending.value = true;
   try {
     // Un bug reste « En cours » après la première réponse, jusqu'au message « c'est corrigé ».
@@ -311,7 +353,7 @@ const describeSanction = value => {
   return until > Date.now() ? `Suspendu jusqu’au ${new Date(until).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : null;
 };
 
-// ---- Historique : les personnes signalées et leur fiche ----
+// ---- Les personnes signalées ou sanctionnées, et leur fiche ----
 const sanctionedIds = ref([]);
 const people = computed(() => {
   const reported = buildPeople(items.value, names);
@@ -319,9 +361,11 @@ const people = computed(() => {
   const others = sanctionedIds.value.filter(uid => !known.has(uid)).map(uid => ({ uid, name: names[uid] || "Membre", count: 0, reports: [], last: "", level: "progress", summary: "Sanction depuis un message au staff" }));
   return [...reported, ...others];
 });
-// Sur l'onglet Historique, la première personne est ouverte dès que la liste est prête.
-watch(people, list => { if (tab.value === "Historique" && !selectedPersonId.value && list.length) selectedPersonId.value = list[0].uid; });
-const selectedPerson = computed(() => people.value.find(person => person.uid === selectedPersonId.value) || null);
+const selectedPerson = computed(() => {
+  if (!member.value) return null;
+  const known = people.value.find(person => person.uid === member.value.uid);
+  return { count: 0, reports: [], ...known, uid: member.value.uid, name: known?.name && known.name !== "Membre" ? known.name : member.value.name };
+});
 const personSanction = ref(null);
 const personHistory = ref([]);
 let stopPersonSanction = null;
@@ -361,6 +405,8 @@ watch(() => selected.value?.key, async () => {
     loadHistory();
   }
 }, { immediate: true });
+// Le pseudo du signalé peut arriver après l'ouverture du cas.
+watch(() => selected.value?.targetName, name => { if (name && selected.value?.kind === "report" && target.value) target.value = { ...target.value, pseudo: name }; });
 onBeforeUnmount(() => stopSanction?.());
 
 const openModal = kind => { modal.value = kind; reason.value = ""; };
@@ -383,7 +429,7 @@ const confirmSanction = async () => {
 const retractOpen = ref(false);
 const retractId = ref("");
 const apology = ref("");
-// La personne visée : celle de la fiche ouverte dans « Historiques ».
+// La personne visée : celle de la fiche ouverte dans « Membres ».
 const subject = computed(() => {
   const person = selectedPerson.value;
   return person ? { uid: person.uid, pseudo: person.name, history: personHistory.value, sanction: personSanction.value } : null;
@@ -448,6 +494,58 @@ const lift = async () => {
   } catch { fail(); } finally { busyModal.value = false; }
 };
 
+// La colonne « personne » d'un cas : le signalé pour un signalement, la personne qui écrit pour un message.
+const panelUid = computed(() => selected.value?.userId || "");
+const panelName = computed(() => (selected.value?.kind === "report" ? selected.value.targetName || "Membre" : selected.value?.pseudo || "Membre"));
+const panelSanction = ref(null);
+const panelJoined = ref(0);
+let stopPanel = null;
+watch(panelUid, async uid => {
+  stopPanel?.(); stopPanel = null;
+  panelSanction.value = null; panelJoined.value = 0;
+  if (!uid) return;
+  stopPanel = subscribeSanction(uid, value => { panelSanction.value = value; });
+  const joined = await getMemberJoined(uid);
+  if (panelUid.value === uid) panelJoined.value = joined;
+});
+onBeforeUnmount(() => stopPanel?.());
+const reportsOf = uid => items.value.filter(item => item.kind === "report" && item.userId === uid).length;
+
+const quickReplies = computed(() => QUICK[selected.value?.section] || []);
+const useQuick = (zone, text) => {
+  const full = `${hello()}, ${text}`;
+  if (zone === "reply") replyText.value = full; else drafts.extra = full;
+};
+const sendExtra = () => {
+  if (selected.value) sendMessage({ slot: showExtra.value === "close" ? "extra" : "ask", uid: selected.value.userId });
+};
+
+// Clavier : ↑ ↓ changent de message, « / » va à la recherche, Échap ferme une fenêtre. (Ctrl + Entrée envoie depuis la zone d'écriture.)
+const onKey = event => {
+  if (event.key === "Escape") { modal.value = null; retractOpen.value = false; zoomShot.value = ""; return; }
+  if (page.value !== "inbox" || modal.value || zoomShot.value || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+  if (event.key === "/") { event.preventDefault(); searchInput.value?.focus(); return; }
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  const index = list.value.findIndex(item => item.key === selectedKey.value);
+  const next = list.value[index + (event.key === "ArrowDown" ? 1 : -1)];
+  if (!next) return;
+  event.preventDefault();
+  selectedKey.value = next.key; replyText.value = ""; warnOpen.value = false;
+};
+onMounted(() => window.addEventListener("keydown", onKey));
+onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
+watch(search, () => { if (page.value === "inbox") selectFirst(); });
+
+const received = { support: false, reports: false };
+const onData = () => {
+  if (!chosen && received.support && received.reports) {
+    chosen = true;
+    tab.value = firstSectionToHandle(items.value, TYPES.map(type => type.id));
+    selectFirst();
+  } else if (!selectedKey.value) selectFirst();
+};
+
 onMounted(() => {
   const onError = () => { loading.value = false; error.value = "Lecture impossible. Ton compte n’est pas déclaré admin."; };
   unsubscribers = [
@@ -457,8 +555,8 @@ onMounted(() => {
       sanctionedIds.value = uids;
       loadNames(uids.map(uid => ({ targetOwnerId: uid })));
     }, () => {}),
-    subscribeSupportMessages(docs => { supportDocs.value = docs; loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
-    subscribeReports(docs => { reportDocs.value = docs; loadNames(docs); loading.value = false; if (!selectedKey.value && tab.value !== "Historique") selectFirst(); }, onError),
+    subscribeSupportMessages(docs => { received.support = true; supportDocs.value = docs; loading.value = false; onData(); }, onError),
+    subscribeReports(docs => { received.reports = true; reportDocs.value = docs; loadNames(docs); loading.value = false; onData(); }, onError),
   ];
 });
 onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toastTimer); });
@@ -467,241 +565,269 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 <template>
   <div class="adm" :class="{ 'adm--case': detailOpen }">
     <aside class="adm-side">
-      <div class="adm-brand"><span>c</span> Cerclia <em>Admin</em></div>
-      <button type="button" class="adm-back" @click="logout">Se déconnecter</button>
+      <div class="adm-brand"><span>c</span> Cerclia</div>
       <nav>
-        <button v-for="section in SECTIONS" :key="section" type="button" :class="['sec-' + section, { on: tab === section }]" @click="selectTab(section)"><span class="dot"></span>{{ sectionName(section) }} <b v-if="count(section)">{{ count(section) }}</b></button>
-        <button type="button" :class="['sec-Historique', { on: tab === 'Historique' }]" @click="selectTab('Historique')"><span class="dot"></span>Historiques</button>
-        <button type="button" :class="['sec-Membres', { on: tab === 'Membres' }]" @click="selectTab('Membres')"><span class="dot"></span>Membres</button>
-        <button type="button" :class="['sec-Annonces', { on: tab === 'Annonces' }]" @click="selectTab('Annonces')"><span class="dot"></span>Annonces</button>
-        <button type="button" :class="['sec-Maintenance', { on: tab === 'Maintenance' }]" @click="selectTab('Maintenance')"><span class="dot"></span>Maintenance</button>
-        <button type="button" :class="['sec-MiseAJour', { on: tab === 'Mise à jour' }]" @click="selectTab('Mise à jour')"><span class="dot"></span>Mise à jour<span v-if="updateAvailable" class="adm-new" aria-label="Nouvelle version"></span></button>
+        <button v-for="entry in PAGES" :key="entry.id" type="button" :class="{ on: page === entry.id }" @click="openPage(entry.id)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS[entry.icon]"></svg>{{ entry.label }}
+          <b v-if="entry.id === 'inbox' && totalNew">{{ totalNew }}</b>
+          <em v-if="entry.id === 'site' && updateAvailable" aria-label="Nouvelle version"></em>
+        </button>
       </nav>
+      <button type="button" class="adm-logout" @click="logout"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.out"></svg>Se déconnecter</button>
     </aside>
 
     <main class="adm-main">
-      <header>
-        <h1>{{ sectionName(tab) }}</h1>
-        <div v-if="tab !== 'Historique' && tab !== 'Membres' && tab !== 'Annonces' && tab !== 'Maintenance' && tab !== 'Mise à jour'" class="adm-filters">
-          <button v-for="f in ['new', 'progress', 'done']" :key="f" type="button" :class="{ on: filter === f }" @click="selectFilter(f)">{{ STATUS_LABELS[f] }}</button>
-        </div>
+      <header class="adm-head">
+        <h1>{{ PAGES.find(entry => entry.id === page).label }}</h1>
+        <template v-if="page === 'inbox'">
+          <label class="adm-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.search"></svg>
+            <input ref="searchInput" v-model="search" type="search" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" />
+            <kbd>/</kbd>
+          </label>
+          <div class="adm-filters">
+            <button v-for="f in ['new', 'progress', 'done']" :key="f" type="button" :class="{ on: filter === f }" @click="selectFilter(f)">{{ STATUS_LABELS[f] }}</button>
+          </div>
+        </template>
       </header>
 
       <p v-if="error" class="adm-error" role="alert">{{ error }}</p>
 
-      <AdminAnnouncements v-if="tab === 'Annonces'" />
-      <AdminMaintenance v-else-if="tab === 'Maintenance'" />
-      <AdminMembers v-else-if="tab === 'Membres'" />
-      <AdminUpdate v-else-if="tab === 'Mise à jour'" />
-      <div v-else-if="tab === 'Historique'" class="adm-grid">
-        <ul class="adm-list">
-          <li v-for="person in people" :key="person.uid">
-            <button type="button" :class="{ on: person.uid === selectedPersonId }" @click="pickPerson(person)">
-              <span class="row1"><strong>{{ person.name }}</strong><span class="chip" :class="person.level">{{ person.count ? person.count + " signalement" + (person.count > 1 ? "s" : "") : "Sanction" }}</span></span>
-              <span v-if="person.last" class="row2">Dernier : {{ person.last }}</span>
-              <span class="row3">{{ person.summary }}</span>
-            </button>
-          </li>
-          <li v-if="loading" class="adm-empty">Chargement…</li>
-          <li v-else-if="!people.length" class="adm-empty">Aucune personne signalée ou sanctionnée pour l’instant ✓</li>
-        </ul>
+      <div v-if="page === 'site'" class="adm-site">
+        <section><h2>Annonce</h2><AdminAnnouncements /></section>
+        <section><h2>Maintenance</h2><AdminMaintenance /></section>
+        <section><h2>Mise à jour</h2><AdminUpdate /></section>
+      </div>
 
-        <section v-if="selectedPerson" class="adm-detail">
+      <div v-else-if="page === 'members'" class="adm-members">
+        <AdminMembers :people="people" :selected="member?.uid || ''" @pick="pickMember" @first="member = $event" />
+        <section v-if="selectedPerson" class="adm-box adm-file">
           <button type="button" class="adm-case-back" @click="backToList">← Retour à la liste</button>
-          <div class="d-head">
-            <div><h2>{{ selectedPerson.name }}</h2><p v-if="!selectedPerson.count">{{ selectedPerson.summary }}</p></div>
-            <span v-if="describeSanction(personSanction)" class="chip banned">{{ describeSanction(personSanction) }}</span>
+          <span class="adm-avatar">{{ (selectedPerson.name || "?")[0].toUpperCase() }}</span>
+          <h2>{{ selectedPerson.name }}</h2>
+          <p class="adm-muted">{{ joinedText(member.joined) }}</p>
+          <router-link class="adm-link" :to="'/profil/' + selectedPerson.uid">Voir le profil</router-link>
+          <div class="fact">
+            <small>En ce moment</small>
+            <template v-if="describeSanction(personSanction)">
+              <span class="badge bad">{{ describeSanction(personSanction) }}</span>
+              <p><strong>{{ personSanction.kind === "banned" ? "Bannissement" : "Suspension" }}</strong> : « {{ personSanction.reason }} »</p>
+              <div class="adm-actions">
+                <button type="button" class="btn main" :disabled="busyModal" @click="lift">Lever la sanction</button>
+                <button v-if="retractable.length" type="button" class="btn" @click="openRetract">C’était une erreur</button>
+              </div>
+            </template>
+            <span v-else class="badge ok">Aucune sanction en cours</span>
           </div>
-          <div class="d-links"><router-link class="r-mail" :to="'/profil/' + selectedPerson.uid">Voir le profil</router-link></div>
-          <div v-if="describeSanction(personSanction) || retractable.length" class="why">
-            <h3 class="d-section">En ce moment</h3>
-            <p v-if="describeSanction(personSanction)"><strong>{{ personSanction.kind === "banned" ? "Bannissement" : "Suspension" }}</strong> : « {{ personSanction.reason }} »</p>
-            <p v-else>Aucune sanction en cours ✓</p>
-            <div v-if="describeSanction(personSanction)" class="d-actions">
-              <button type="button" class="ghost" :disabled="busyModal" @click="lift">Lever la sanction</button>
-              <button v-if="retractable.length" type="button" class="ghost" @click="openRetract">Retirer une sanction (erreur)</button>
-            </div>
-          </div>
-          <details v-if="selectedPerson.count" :key="'reports-' + selectedPerson.uid" class="h-more">
-            <summary>Signalements reçus <span>({{ selectedPerson.count }})</span></summary>
-            <ul class="h-list">
-              <li v-for="report in selectedPerson.reports" :key="report.key">
-                <span class="h-date">{{ report.date }}</span>
-                <span class="h-what">{{ report.text.replace(/^Motif : /, "").split(".")[0] }} <em>par {{ report.reporterName || "un membre" }}</em></span>
-              </li>
-            </ul>
+          <details v-if="selectedPerson.count" :key="'reports-' + selectedPerson.uid">
+            <summary>Signalements reçus ({{ selectedPerson.count }})</summary>
+            <p v-for="report in selectedPerson.reports" :key="report.key"><span>{{ report.date }}</span>{{ report.text.replace(/^Motif : /, "").split(".")[0] }}, par {{ report.reporterName || "un membre" }}</p>
           </details>
-          <details v-if="pastSanctions.length" :key="'past-' + selectedPerson.uid" class="h-more">
-            <summary>Anciennes sanctions <span>({{ pastSanctions.length }})</span></summary>
-            <ul class="h-list">
-              <li v-for="entry in pastSanctions" :key="entry.id"><span class="h-date">{{ logDate(entry.createdAt) }}</span><span class="h-what">{{ LOG_LABELS[entry.kind] }}<template v-if="entry.reason"> : {{ entry.reason }}</template> <em v-if="entry.end">· {{ entry.end }}</em></span></li>
-            </ul>
+          <details v-if="pastSanctions.length" :key="'past-' + selectedPerson.uid">
+            <summary>Anciennes sanctions ({{ pastSanctions.length }})</summary>
+            <p v-for="entry in pastSanctions" :key="entry.id"><span>{{ logDate(entry.createdAt) }}</span>{{ LOG_LABELS[entry.kind] }}<template v-if="entry.reason"> : {{ entry.reason }}</template><template v-if="entry.end"> · {{ entry.end }}</template></p>
             <!-- Sans sanction en cours, la correction d'une erreur passée reste possible ici, sans bouton en évidence. -->
-            <button v-if="!describeSanction(personSanction) && retractable.length" type="button" class="r-mail r-btn" @click="openRetract">Une de ces sanctions était une erreur ?</button>
+            <button v-if="!describeSanction(personSanction) && retractable.length" type="button" class="adm-link" @click="openRetract">Une de ces sanctions était une erreur ?</button>
           </details>
         </section>
-        <section v-else class="adm-detail adm-empty">Sélectionne une personne dans la liste.</section>
       </div>
 
-      <div v-else class="adm-grid">
-        <ul class="adm-list">
-          <li v-for="item in list" :key="item.key">
-            <button type="button" :class="{ on: item.key === selectedKey }" @click="pick(item)">
-              <span class="row1"><strong>{{ item.pseudo }}</strong><span class="chip" :class="item.status">{{ STATUS_LABELS[item.status] }}</span></span>
-              <span v-if="item.needsReply" class="reply-tag">↩ Réponse du membre</span>
-              <span class="row2"><i>{{ item.category }}</i> · {{ item.date }}</span>
-              <span class="row3">{{ item.text }}</span>
-            </button>
-          </li>
-          <li v-if="loading" class="adm-empty">Chargement…</li>
-          <li v-else-if="!list.length" class="adm-empty">Rien ici. Tout est à jour ✓</li>
-        </ul>
+      <template v-else>
+        <div class="adm-tiles">
+          <button v-for="type in TYPES" :key="type.id" type="button" :class="['tile', { on: tab === type.id }]" :aria-pressed="tab === type.id" @click="selectTab(type.id)">
+            <span :class="['ic', type.tone]"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS[type.icon]"></svg></span>
+            <strong :class="{ hot: count(type.id) }">{{ count(type.id) }}</strong>
+            <span class="tile-name">{{ type.label }}</span>
+          </button>
+        </div>
 
-        <section v-if="selected" class="adm-detail">
-          <button type="button" class="adm-case-back" @click="backToList">← Retour à la liste</button>
-          <div class="d-head">
-            <div><h2>{{ selected.pseudo }}</h2><p>{{ selected.email }}</p></div>
-            <span class="chip" :class="selected.status">{{ STATUS_LABELS[selected.status] }}</span>
-          </div>
-          <p class="d-meta"><i>{{ selected.category }}</i> · {{ selected.date }}<template v-if="selected.kind === 'staff'"> · via le formulaire</template><template v-else> · signalement d’un membre</template></p>
-          <p v-if="isAppeal && sanctionOver" class="lifted">✓ {{ sanctionOver }}</p>
-          <div v-if="isAppeal && selected.userId" class="why">
-            <h3 class="d-section">La plainte de la victime</h3>
-            <template v-if="victimReport">
-              <p>{{ victimWords }}</p>
-              <small>{{ victimReport.reporterName || "un membre" }} · {{ victimReport.date }}</small>
-            </template>
-            <p v-else>Aucune plainte liée à cette sanction.</p>
-            <button type="button" class="r-mail r-btn" @click="openPersonFile(selected.userId)">Voir sa fiche dans Historiques →</button>
-          </div>
-          <p class="d-text">{{ selected.text }}</p>
-          <ul v-if="selected.screenshots?.length" class="d-shots" aria-label="Captures d’écran jointes">
-            <li v-for="(url, index) in selected.screenshots" :key="url"><button type="button" @click="zoomShot = url"><img :src="url" :alt="'Capture d’écran ' + (index + 1)" loading="lazy" /></button></li>
+        <div v-if="loading || !list.length" class="adm-box adm-empty">
+          <strong>{{ loading ? "Chargement…" : search ? "Aucun pseudo ne correspond" : filter === "new" ? "Rien à traiter ici ✓" : "Aucun message ici" }}</strong>
+          <span v-if="!loading">{{ search ? "Efface la recherche pour tout revoir." : "Les chiffres des cases montrent où il y a du nouveau." }}</span>
+        </div>
+
+        <div v-else class="adm-cols">
+          <ul class="adm-box adm-queue">
+            <li v-for="item in list" :key="item.key">
+              <button type="button" :class="{ on: item.key === selectedKey }" @click="pick(item)">
+                <span class="q-top"><strong>{{ item.pseudo }}</strong><time>{{ item.date }}</time></span>
+                <span v-if="item.needsReply" class="badge bad">↩ Réponse du membre</span>
+                <span class="q-text">{{ item.text }}</span>
+              </button>
+            </li>
           </ul>
-          <div class="d-links">
-            <button v-if="selected.kind === 'report' && selected.targetType === 'post'" type="button" class="r-mail r-btn" @click="openPost(selected)">Voir la publication signalée</button>
-            <router-link v-if="selected.kind === 'report' && selected.userId" class="r-mail" :to="'/profil/' + selected.userId">Voir le profil du signalé</router-link>
-            <router-link v-if="selected.kind === 'staff' && selected.aboutPseudo && targetLookup === 'found' && target" class="r-mail" :to="'/profil/' + target.uid">Voir le profil du signalé ({{ target.pseudo }})</router-link>
-          </div>
 
-          <div v-if="selected.kind === 'staff'" class="d-block">
-            <h3 class="d-section">Répondre</h3>
-            <div v-if="selected.reply" class="r-bubble">
-              <small>Ta réponse · {{ selected.replyDate }} · visible dans « Mes échanges avec le staff » de {{ selected.pseudo }}</small>
-              <p>{{ selected.reply }}</p>
-            </div>
-            <div v-if="selected.memberReply" class="r-bubble r-bubble--member">
-              <small>Réponse de {{ selected.pseudo }} · {{ selected.memberReplyDate }}</small>
-              <p>{{ selected.memberReply }}</p>
-            </div>
-            <div v-for="(entry, index) in selected.more" :key="index" :class="['r-bubble', { 'r-bubble--member': entry.from === 'me' }]">
-              <small>{{ entry.from === "me" ? "Réponse de " + selected.pseudo : "Ta demande d’infos" }} · {{ entry.date }}</small>
-              <p>{{ entry.text }}</p>
-            </div>
-            <div v-if="selected.followUp" class="r-bubble">
-              <small>Ton message de suite · {{ selected.followUpDate }} · reçu par {{ selected.pseudo }}</small>
-              <p>{{ selected.followUp }}</p>
-            </div>
-            <template v-if="!selected.reply && !appealClosed">
-              <label class="m-field">Message pour {{ selected.pseudo }}
-                <textarea v-model="replyText" rows="3" maxlength="1000" :placeholder="replyExample"></textarea>
-              </label>
-              <div class="r-actions">
-                <button type="button" class="primary" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }}</button>
-              </div>
-              <p class="m-note">Elle arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. {{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu'à ce que tu préviennes que c’est corrigé." : "Le message passe en « Traité »." }}</p>
-            </template>
-            <template v-else-if="selected.userId && !selected.followUp && !appealClosed && (selected.section === 'Bug' || selected.memberReply)">
-              <p v-if="selected.waitingMember" class="m-note">En attente de la réponse de {{ selected.pseudo }}. Le cas reste « En cours ».</p>
-              <div v-if="!showExtra" class="r-choice">
-                <button v-if="selected.memberReply && !selected.waitingMember" type="button" class="r-more" @click="showExtra = 'ask'">+ Demander plus d’infos à {{ selected.pseudo }}</button>
-                <button v-if="selected.memberReply && !selected.waitingMember && !isAppeal" type="button" class="r-more" @click="openWork">+ Prévenir qu’on s’en occupe</button>
-                <button v-if="isAppeal && followChoice" type="button" class="r-more" @click="closeDiscussion">Clore la discussion</button>
-                <button v-if="!isAppeal" type="button" class="r-more" @click="showExtra = 'close'">{{ selected.memberReply ? "+ Répondre et clore le cas" : "+ Prévenir " + selected.pseudo + " que c’est corrigé" }}</button>
-              </div>
-              <template v-else>
-                <label class="m-field">{{ showExtra === "work" ? "Ton message pour " + selected.pseudo : showExtra === "ask" ? "Ta demande d’infos pour " + selected.pseudo : selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
-                  <textarea v-model="drafts.extra" rows="3" maxlength="1000" :placeholder="extraExample"></textarea>
-                </label>
-                <div class="r-actions">
-                  <button type="button" class="primary" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra' || sendingTo === 'ask'" @click="sendMessage({ slot: showExtra === 'close' ? 'extra' : 'ask', uid: selected.userId })">{{ sendingTo === "extra" || sendingTo === "ask" ? "Envoi…" : "Envoyer" }}</button>
-                  <button type="button" class="ghost" @click="showExtra = ''">Annuler</button>
+          <template v-if="selected">
+            <section class="adm-box adm-work">
+              <header>
+                <button type="button" class="adm-case-back" @click="backToList">← Liste</button>
+                <div>
+                  <h2>{{ selected.pseudo }}</h2>
+                  <p>{{ selected.category }} · {{ selected.date }} · {{ selected.kind === "staff" ? "via le formulaire" : "signalement d’un membre" }}</p>
                 </div>
-                <p class="m-note">{{ showExtra !== "close" ? "Il arrive dans la même conversation, avec une notification. Le cas reste « En cours » : " + selected.pseudo + " peut répondre une fois, puis tu pourras reposer une question ou clore." : "Il arrive dans « Mes échanges avec le staff » de la personne, avec une notification dans la cloche. Il apparaît dans la même conversation que sa demande. Le cas passe en « Traité »." }}</p>
-              </template>
-            </template>
-          </div>
+                <span :class="['badge', selected.status === 'done' ? 'ok' : selected.status === 'progress' ? 'wait' : 'bad']">{{ STATUS_LABELS[selected.status] }}</span>
+              </header>
 
-          <div v-if="recipients.length" class="d-block">
-            <h3 class="d-section">Prévenir les personnes</h3>
-            <div v-for="recipient in recipients" :key="recipient.slot" class="d-sub">
-              <p v-if="recipient.done" class="r-done r-done--line">✓ {{ recipient.doneLabel }}</p>
-              <template v-else>
-                <label class="m-field">{{ recipient.label }}
-                  <textarea v-model="drafts[recipient.slot]" rows="4" maxlength="1000" :placeholder="draftExample(recipient.slot)"></textarea>
-                </label>
-                <div class="r-actions">
-                  <button type="button" class="primary" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : "Envoyer" }}</button>
+              <div class="thread">
+                <p v-if="isAppeal && sanctionOver" class="badge ok">✓ {{ sanctionOver }}</p>
+                <div v-if="isAppeal && selected.userId" class="quote">
+                  <small>La plainte de la victime</small>
+                  <template v-if="victimReport">
+                    <p>{{ victimWords }}</p>
+                    <small>{{ victimReport.reporterName || "un membre" }} · {{ victimReport.date }}</small>
+                  </template>
+                  <p v-else>Aucune plainte liée à cette sanction.</p>
+                  <button type="button" class="adm-link" @click="openPersonFile(selected.userId, selected.pseudo)">Voir sa fiche dans Membres →</button>
                 </div>
+
+                <div class="bubble">{{ selected.text }}</div>
+                <ul v-if="selected.screenshots?.length" class="shots" aria-label="Captures d’écran jointes">
+                  <li v-for="(url, index) in selected.screenshots" :key="url"><button type="button" @click="zoomShot = url"><img :src="url" :alt="'Capture d’écran ' + (index + 1)" loading="lazy" /></button></li>
+                </ul>
+                <button v-if="selected.kind === 'report' && selected.targetType === 'post'" type="button" class="adm-link" @click="openPost(selected)">Voir la publication signalée</button>
+
+                <template v-if="selected.kind === 'staff'">
+                  <div v-if="selected.reply" class="bubble me">
+                    <small>Ta réponse · {{ selected.replyDate }}</small>{{ selected.reply }}
+                  </div>
+                  <div v-if="selected.memberReply" class="bubble">
+                    <small>Réponse de {{ selected.pseudo }} · {{ selected.memberReplyDate }}</small>{{ selected.memberReply }}
+                  </div>
+                  <div v-for="(entry, index) in selected.more" :key="index" :class="['bubble', { me: entry.from !== 'me' }]">
+                    <small>{{ entry.from === "me" ? "Réponse de " + selected.pseudo : "Ta demande d’infos" }} · {{ entry.date }}</small>{{ entry.text }}
+                  </div>
+                  <div v-if="selected.followUp" class="bubble me">
+                    <small>Ton message de suite · {{ selected.followUpDate }}</small>{{ selected.followUp }}
+                  </div>
+                </template>
+
+                <div v-if="recipients.length" class="people-forms">
+                  <h3>Prévenir les personnes</h3>
+                  <template v-for="recipient in recipients" :key="recipient.slot">
+                    <p v-if="recipient.done" class="badge ok">✓ {{ recipient.doneLabel }}</p>
+                    <div v-else>
+                      <label class="m-field">{{ recipient.label }}
+                        <textarea v-model="drafts[recipient.slot]" rows="3" maxlength="1000" :placeholder="draftExample(recipient.slot)" @keydown.ctrl.enter.prevent="sendMessage(recipient)"></textarea>
+                      </label>
+                      <button type="button" class="btn main" :disabled="drafts[recipient.slot].trim().length < 3 || sendingTo === recipient.slot" @click="sendMessage(recipient)">{{ sendingTo === recipient.slot ? "Envoi…" : "Envoyer" }}</button>
+                    </div>
+                  </template>
+                  <p class="m-note">Ces messages arrivent dans « Mes échanges avec le staff », avec une notification dans la cloche.</p>
+                </div>
+              </div>
+
+              <div class="foot">
+                <template v-if="selected.kind === 'staff'">
+                  <template v-if="!selected.reply && !appealClosed">
+                    <div class="chips"><button v-for="[label, text] in quickReplies" :key="label" type="button" @click="useQuick('reply', text)">{{ label }}</button></div>
+                    <textarea v-model="replyText" rows="2" maxlength="1000" :aria-label="'Message pour ' + selected.pseudo" :placeholder="replyExample" @keydown.ctrl.enter.prevent="reply"></textarea>
+                    <div class="adm-actions">
+                      <button type="button" class="btn main" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }} <kbd>Ctrl ↵</kbd></button>
+                    </div>
+                    <p class="m-note">{{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu’à ce que tu préviennes que c’est corrigé." : "La personne la reçoit dans « Mes échanges avec le staff »." }}</p>
+                  </template>
+                  <template v-else-if="selected.userId && !selected.followUp && !appealClosed && (selected.section === 'Bug' || selected.memberReply)">
+                    <p v-if="selected.waitingMember" class="m-note">En attente de la réponse de {{ selected.pseudo }}. Le cas reste « En cours ».</p>
+                    <div v-if="!showExtra" class="adm-actions">
+                      <button v-if="selected.memberReply && !selected.waitingMember" type="button" class="btn" @click="showExtra = 'ask'">Demander plus d’infos</button>
+                      <button v-if="selected.memberReply && !selected.waitingMember && !isAppeal" type="button" class="btn" @click="openWork">Prévenir qu’on s’en occupe</button>
+                      <button v-if="isAppeal && followChoice" type="button" class="btn main" @click="closeDiscussion">Clore la discussion</button>
+                      <button v-if="!isAppeal" type="button" class="btn main" @click="showExtra = 'close'">{{ selected.memberReply ? "Répondre et clore le cas" : "Prévenir que c’est corrigé" }}</button>
+                    </div>
+                    <template v-else>
+                      <div class="chips"><button v-for="[label, text] in quickReplies" :key="label" type="button" @click="useQuick('extra', text)">{{ label }}</button></div>
+                      <label class="m-field">{{ showExtra === "work" ? "Ton message pour " + selected.pseudo : showExtra === "ask" ? "Ta demande d’infos pour " + selected.pseudo : selected.memberReply ? "Ta réponse à " + selected.pseudo : "Message « c’est corrigé » pour " + selected.pseudo }}
+                        <textarea v-model="drafts.extra" rows="2" maxlength="1000" :placeholder="extraExample" @keydown.ctrl.enter.prevent="sendExtra"></textarea>
+                      </label>
+                      <div class="adm-actions">
+                        <button type="button" class="btn main" :disabled="drafts.extra.trim().length < 3 || sendingTo === 'extra' || sendingTo === 'ask'" @click="sendExtra">{{ sendingTo === "extra" || sendingTo === "ask" ? "Envoi…" : "Envoyer" }} <kbd>Ctrl ↵</kbd></button>
+                        <button type="button" class="btn" @click="showExtra = ''">Annuler</button>
+                      </div>
+                      <p class="m-note">{{ showExtra !== "close" ? "Le cas reste « En cours » : " + selected.pseudo + " peut répondre une fois." : "Le cas passe en « Traité »." }}</p>
+                    </template>
+                  </template>
+                </template>
+
+                <div class="bar">
+                <div v-if="target && selected.status !== 'done'" class="decide">
+                  <small>Décision sur {{ target.pseudo }}</small>
+                  <button type="button" class="btn" @click="openModal('dismiss')">Classer sans suite</button>
+                  <button type="button" class="btn" @click="openModal('warn')">Avertir</button>
+                  <button type="button" class="btn danger" @click="openModal('suspend')">Suspendre</button>
+                  <button type="button" class="btn danger" @click="openModal('ban')">Bannir</button>
+                </div>
+
+                <p v-if="appealClosed" class="m-note wide">Discussion close : la personne ne peut plus répondre dans ce message.</p>
+                <template v-if="selected.status === 'new' || selected.status === 'done' || canMarkDone || (isAppeal && !appealClosed && !followChoice)">
+                  <button v-if="isAppeal && !appealClosed && !followChoice" type="button" class="btn" @click="closeDiscussion">Clore la discussion</button>
+                  <button v-if="selected.status === 'new'" type="button" class="btn" @click="setStatus('progress')">Mettre « En cours »</button>
+                  <button v-if="canMarkDone" type="button" class="btn main" @click="setStatus('done')">Marquer comme traité</button>
+                  <button v-if="selected.status === 'done'" type="button" class="btn" @click="setStatus('progress')">Rouvrir</button>
+                </template>
+                </div>
+                <p v-if="selected.status !== 'done' && missingNow.length" class="warning">Avant de marquer « Traité », il reste à {{ joinSteps(missingNow) }}.</p>
+              </div>
+            </section>
+
+            <section class="adm-box adm-person">
+              <template v-if="panelUid">
+                <span class="adm-avatar">{{ panelName[0].toUpperCase() }}</span>
+                <h3>{{ panelName }}</h3>
+                <p class="adm-muted">{{ selected.kind === "report" ? "Personne signalée" : selected.email }}</p>
+                <p class="adm-muted">{{ joinedText(panelJoined) }}</p>
+                <div class="fact">
+                  <small>Compte</small>
+                  <span :class="['badge', describeSanction(panelSanction) ? 'bad' : 'ok']">{{ describeSanction(panelSanction) || "Aucune sanction" }}</span>
+                </div>
+                <div class="fact"><small>Signalements reçus</small><strong>{{ reportsOf(panelUid) }}</strong></div>
+                <button type="button" class="adm-link" @click="openPersonFile(panelUid, panelName)">Voir sa fiche</button>
+                <router-link class="adm-link" :to="'/profil/' + panelUid">Voir le profil</router-link>
               </template>
-            </div>
-            <p class="m-note">Ces messages arrivent dans « Mes échanges avec le staff » (Paramètres, Aide), avec une notification dans la cloche.</p>
-          </div>
-          <p v-if="selected.kind === 'staff' && selected.section === 'Signalements' && !selected.aboutPseudo" class="m-note">Aucune personne n’est indiquée dans ce message : pas de sanction possible depuis ici.</p>
-          <p v-if="selected.aboutPseudo" class="m-note">Personne concernée, d’après le message : <strong>{{ selected.aboutPseudo }}</strong><template v-if="targetLookup === 'loading'"> · recherche…</template><template v-else-if="targetLookup === 'missing'"> · <em>aucun membre avec ce pseudo : vérifie l’orthographe.</em></template></p>
-          <div v-if="target" class="d-target">
-            <div class="t-head">
-              <span class="t-avatar">{{ (target.pseudo || "?")[0].toUpperCase() }}</span>
-              <div><strong>{{ target.pseudo }}</strong><small>Personne concernée</small></div>
-            </div>
-            <div v-if="history.length" class="t-history">
-              <h3>Historique</h3>
-              <ul><li v-for="entry in history" :key="entry.id"><span>{{ logDate(entry.createdAt) }}</span>{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> — {{ entry.reason }}</template></li></ul>
-            </div>
-            <p v-if="otherReports" class="t-seen" :class="otherReports >= 3 ? 't-seen--many' : 't-seen--some'">Déjà signalée {{ otherReports }} autre{{ otherReports > 1 ? "s" : "" }} fois : voir l’onglet Historique</p>
-            <div v-if="selected.status !== 'done'" class="t-actions">
-              <template v-if="selected.status !== 'done'">
-                <button type="button" class="ghost" @click="openModal('dismiss')">Classer sans suite</button>
-                <button type="button" class="ghost" @click="openModal('warn')">Avertir</button>
-                <button type="button" class="warn" @click="openModal('suspend')">Suspendre</button>
-                <button type="button" class="danger-btn" @click="openModal('ban')">Bannir</button>
-              </template>
-            </div>
-          </div>
-          <p v-if="appealClosed" class="m-note">Discussion close : la personne ne peut plus répondre dans ce message.</p>
-          <div v-if="selected.status === 'new' || canMarkDone || (isAppeal && !appealClosed && !followChoice)" class="d-actions">
-            <button v-if="isAppeal && !appealClosed && !followChoice" type="button" class="primary" @click="closeDiscussion">Clore la discussion</button>
-            <button v-if="selected.status === 'new'" type="button" class="ghost" @click="setStatus('progress')">En cours</button>
-            <button v-if="canMarkDone" type="button" class="primary" @click="setStatus('done')">Marquer comme traité</button>
-          </div>
-          <p v-if="selected.status !== 'done' && missingNow.length" class="d-warn">Pour pouvoir marquer ce cas comme traité, il reste à {{ joinSteps(missingNow) }}.</p>
-        </section>
-        <section v-else class="adm-detail adm-empty">Sélectionne un message dans la liste.</section>
-      </div>
+              <p v-else class="adm-muted">Compte inconnu.</p>
+
+              <p v-if="selected.kind === 'staff' && selected.section === 'Signalements' && !selected.aboutPseudo" class="m-note">Aucune personne n’est indiquée dans ce message : pas de sanction possible depuis ici.</p>
+              <div v-if="selected.aboutPseudo" class="fact">
+                <small>Personne concernée, d’après le message</small>
+                <strong>{{ selected.aboutPseudo }}</strong>
+                <p v-if="targetLookup === 'loading'">Recherche…</p>
+                <p v-else-if="targetLookup === 'missing'">Aucun membre avec ce pseudo : vérifie l’orthographe.</p>
+                <router-link v-else-if="target" class="adm-link" :to="'/profil/' + target.uid">Voir le profil du signalé</router-link>
+              </div>
+              <p v-if="otherReports" class="warning">{{ target.pseudo }} : déjà {{ otherReports }} autre{{ otherReports > 1 ? "s" : "" }} signalement{{ otherReports > 1 ? "s" : "" }}</p>
+              <details v-if="history.length" :key="'log-' + selected.key">
+                <summary>Historique de {{ target.pseudo }} ({{ history.length }})</summary>
+                <p v-for="entry in history" :key="entry.id"><span>{{ logDate(entry.createdAt) }}</span>{{ LOG_LABELS[entry.kind] || entry.kind }}<template v-if="entry.reason"> : {{ entry.reason }}</template></p>
+              </details>
+            </section>
+          </template>
+        </div>
+      </template>
     </main>
+
     <div v-if="modal && target" class="adm-backdrop" @click.self="modal = null">
       <form class="adm-modal" @submit.prevent="confirmSanction">
         <header><h2>{{ SANCTION_LABELS[modal] }} {{ target.pseudo }}</h2><button type="button" aria-label="Fermer" @click="modal = null">×</button></header>
-        <div v-if="modal === 'suspend'" class="m-durations"><button v-for="d in ['24 heures', '7 jours', '30 jours']" :key="d" type="button" :class="{ on: duration === d }" @click="duration = d">{{ d }}</button></div>
+        <div v-if="modal === 'suspend'" class="m-choices"><button v-for="d in ['24 heures', '7 jours', '30 jours']" :key="d" type="button" :class="{ on: duration === d }" @click="duration = d">{{ d }}</button></div>
         <p v-if="modal === 'ban'" class="m-alert">Le bannissement est sans date de fin : la personne ne pourra plus publier, commenter ni écrire (tu pourras lever la sanction).</p>
         <p v-if="modal === 'suspend'" class="m-note">Pendant la suspension, la personne peut lire l’appli mais ne peut plus publier, commenter ni écrire. Elle voit un bandeau avec le motif.</p>
         <p v-if="modal === 'dismiss'" class="m-note">Rien n’est envoyé à la personne. La décision est seulement ajoutée à l’historique.</p>
+        <div v-if="modal !== 'dismiss'" class="chips"><button v-for="motif in MOTIFS" :key="motif" type="button" @click="reason = motif">{{ motif }}</button></div>
         <label class="m-field">{{ modal === "warn" ? "Message envoyé à la personne" : modal === "dismiss" ? "Note pour l’historique" : "Motif (envoyé à la personne)" }}
           <textarea v-model="reason" rows="3" maxlength="500" placeholder="Ex. : propos insultants envers un autre membre"></textarea>
         </label>
-        <div class="m-actions"><button type="button" class="ghost" @click="modal = null">Annuler</button><button type="submit" :class="modal === 'ban' ? 'danger-solid' : 'primary'" :disabled="reason.trim().length < 5 || busyModal">{{ busyModal ? "Envoi…" : "Confirmer" }}</button></div>
+        <div class="m-actions"><button type="button" class="btn" @click="modal = null">Annuler</button><button type="submit" :class="['btn', modal === 'ban' ? 'danger' : 'main']" :disabled="reason.trim().length < 5 || busyModal">{{ busyModal ? "Envoi…" : "Confirmer" }}</button></div>
       </form>
     </div>
     <div v-if="retractOpen && subject" class="adm-backdrop" @click.self="retractOpen = false">
       <form class="adm-modal" @submit.prevent="confirmRetract">
         <header><h2>Retirer une sanction de {{ subject.pseudo }}</h2><button type="button" aria-label="Fermer" @click="retractOpen = false">×</button></header>
         <p class="m-note">À utiliser quand la sanction était une erreur. Elle disparaît de la boîte de la personne (et de la cloche), son compte est débloqué si besoin, et le message d’excuses ci-dessous lui est envoyé. L’historique du staff garde la trace.</p>
-        <div class="m-durations m-pick"><button v-for="entry in retractable" :key="entry.id" type="button" :class="{ on: retractId === entry.id }" @click="pickRetract(entry.id)">{{ LOG_LABELS[entry.kind] }} · {{ logDate(entry.createdAt) }}</button></div>
+        <div class="m-choices"><button v-for="entry in retractable" :key="entry.id" type="button" :class="{ on: retractId === entry.id }" @click="pickRetract(entry.id)">{{ LOG_LABELS[entry.kind] }} · {{ logDate(entry.createdAt) }}</button></div>
         <p v-if="retractEntry && retractEntry.reason" class="m-note">Motif de l’époque : {{ retractEntry.reason }}</p>
         <label class="m-field">Message d’excuses (envoyé à la personne)
           <textarea v-model="apology" rows="5" maxlength="1000"></textarea>
         </label>
-        <div class="m-actions"><button type="button" class="ghost" @click="retractOpen = false">Annuler</button><button type="submit" class="primary" :disabled="apology.trim().length < 10 || !retractEntry || busyModal">{{ busyModal ? "Envoi…" : "Retirer et envoyer les excuses" }}</button></div>
+        <div class="m-actions"><button type="button" class="btn" @click="retractOpen = false">Annuler</button><button type="submit" class="btn main" :disabled="apology.trim().length < 10 || !retractEntry || busyModal">{{ busyModal ? "Envoi…" : "Retirer et envoyer les excuses" }}</button></div>
       </form>
     </div>
     <div v-if="zoomShot" class="adm-backdrop adm-zoom" @click="zoomShot = ''">
@@ -712,242 +838,181 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
   </div>
 </template>
 
-<style scoped>
-.adm { display: grid; grid-template-rows: minmax(0, 1fr); height: 100svh; overflow: hidden; grid-template-columns: 236px 1fr; color: #23332d; background: #f3f6f1; font-family: 'DM Sans', sans-serif; }
-.adm-side { display: flex; flex-direction: column; gap: 22px; min-height: 0; overflow-y: auto; padding: 22px 16px; color: #dfe8e1; background: #19382f; }
-.adm-brand { font: 700 16px 'Space Grotesk', sans-serif; letter-spacing: .02em; }
-.adm-brand span { display: inline-grid; width: 26px; height: 26px; margin-right: 6px; place-items: center; border-radius: 4px; color: #19382f; background: #c9ef74; }
-.adm-brand em { margin-left: 4px; padding: 2px 7px; border-radius: 10px; color: #19382f; background: #c9ef74; font: 700 10px 'DM Sans', sans-serif; text-transform: uppercase; font-style: normal; }
-.adm-side nav { display: grid; gap: 4px; }
-.adm-side nav button { display: flex; align-items: center; justify-content: flex-start; padding: 10px 12px; border: 0; border-radius: 6px; color: #cfe0d4; background: transparent; font: 600 13px 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
-.adm-side nav button.on { color: #19382f; background: #c9ef74; }
-.adm-side nav b { min-width: 20px; margin-left: auto; padding: 1px 6px; border-radius: 10px; color: #fff; background: #d0594a; font-size: 11px; text-align: center; }
-.adm-side nav .dot { display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; }
-.adm-side nav .sec-Bug .dot { background: #e5776a; }
-.adm-side nav .sec-Question .dot { background: #6fa3e0; }
-.adm-side nav .sec-Signalements .dot { background: #f0bd4f; }
-.adm-side nav .sec-Autre .dot { background: #9fd07a; }
-.adm-side nav .sec-Sanctionnés .dot { background: #e98a7c; }
-.adm-side nav .sec-Historique .dot { background: #b79af0; }
-.adm-side nav .sec-Annonces .dot { background: #6fd0c2; }
-.adm-side nav .sec-Maintenance .dot { background: #e8a53a; }
-.adm-side nav .sec-Membres .dot { background: #f08fc0; }
-.adm-side nav .sec-MiseAJour .dot { background: #c9ef74; }
-.adm-side nav button.on .dot { box-shadow: 0 0 0 1px rgba(25,56,47,.35); }
-.adm-new { width: 10px; height: 10px; margin-left: 8px; flex: none; border-radius: 50%; background: #e5533f; }
-.adm-back { order: 3; margin-top: auto; padding: 9px 10px; border: 1px solid #e77b5d; border-radius: 6px; color: #ffb3a0; background: transparent; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
-.adm-main { min-height: 0; overflow-y: auto; padding: 26px 30px; }
-.adm-main header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-h1 { margin: 0; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
-.adm-case-back { display: none; }
-.adm-filters { display: flex; gap: 4px; padding: 3px; border: 1px solid #dfe6dc; border-radius: 6px; background: #fff; }
-.adm-filters button { padding: 7px 12px; border: 0; border-radius: 4px; color: #617267; background: transparent; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
-.adm-filters button.on { color: #19382f; background: #c9ef74; }
-.adm-error { margin: 0 0 14px; padding: 10px 12px; border-radius: 6px; color: #8a3a2e; background: #fde7e2; font-size: 13px; }
-.adm-grid { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 18px; align-items: start; }
-.adm-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.adm-list button { display: grid; width: 100%; gap: 4px; padding: 12px 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fff; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; font-family: inherit; }
-.adm-list button:hover { border-color: #b7c9b3; }
-.adm-list button.on { border-color: #7fae5a; box-shadow: 0 0 0 3px rgba(127,174,90,.16); }
-.row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
-.row2 { color: #7d8b81; font-size: 11px; }
-.row2 i { color: #4f7a5a; font-style: normal; font-weight: 700; }
-.row3 { display: -webkit-box; overflow: hidden; color: #5d6d64; font-size: 12px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.chip { padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
-.chip.new { color: #8a3a2e; background: #fde7e2; }
-.reply-tag { width: fit-content; padding: 2px 8px; border-radius: 10px; color: #8a3a2e; background: #fde7e2; font-size: 11px; font-weight: 700; }
-.r-bubble.r-bubble--member { background: #e8f1f5; }
-.chip.progress { color: #7a5a12; background: #fff1c9; }
-.chip.done { color: #1f5a45; background: #dff1e7; }
-.adm-detail { padding: 22px; border: 1px solid #e1e8df; border-radius: 8px; background: #fff; }
-.d-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.d-head h2 { margin: 0; color: #19382f; font: 600 18px 'Space Grotesk', sans-serif; }
-.d-head p { margin: 3px 0 0; color: #7d8b81; font-size: 12px; }
-.d-meta { margin: 14px 0 0; color: #7d8b81; font-size: 12px; }
-.d-meta i { color: #4f7a5a; font-style: normal; font-weight: 700; }
-.d-text { margin: 10px 0 0; padding: 14px; border-radius: 6px; background: #f6f9f3; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.d-shots { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
-.d-shots button { display: block; width: 96px; height: 96px; padding: 0; border: 1px solid #dfe6dc; border-radius: 6px; overflow: hidden; background: #f3f6f1; cursor: zoom-in; }
-.d-shots img { width: 100%; height: 100%; object-fit: cover; }
-.adm-zoom { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: zoom-out; }
-.adm-zoom img { max-width: min(96vw, 900px); max-height: 82svh; border-radius: 8px; object-fit: contain; background: #fff; }
-.adm-zoom a { color: #dfe8e1; font-size: 13px; }
-.d-block { display: grid; gap: 10px; margin-top: 18px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
-.t-seen { margin: 10px 0 0; font-size: 12px; font-weight: 700; }
-.t-seen--some { color: #8a6a1a; }
-.t-seen--many { color: #b3392b; }
-.h-list { display: grid; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; }
-.h-list li { display: grid; grid-template-columns: 78px 1fr auto; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid #edf1ea; font-size: 13px; line-height: 1.4; }
-.h-date { color: #8a978e; font-size: 12px; }
-.h-what em { color: #8a978e; font-style: normal; font-size: 12px; }
-.d-section { margin: 0; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; }
-.why { margin-top: 14px; padding: 14px 16px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; font-size: 13px; line-height: 1.5; }
-.why p { margin: 6px 0 0; }
-.why small { display: block; margin-top: 4px; color: #8a978e; font-size: 12px; }
-.why > button { margin-top: 10px; }
-.lifted { margin: 12px 0 0; color: #2f6b4a; font-size: 13px; font-weight: 700; }
-.why .d-actions { margin-top: 12px; }
-.h-more { margin-top: 14px; border-top: 1px solid #edf1ea; }
-.h-more summary { padding: 12px 0 4px; color: #19382f; font: 600 14px 'Space Grotesk', sans-serif; cursor: pointer; }
-.h-more summary span { color: #8a978e; font-weight: 400; }
-.d-sub { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #e6ebe5; }
-.d-sub:first-of-type { padding-top: 0; border-top: 0; }
-.r-choice { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.r-more { justify-self: start; padding: 0; border: 0; background: none; color: #2f6b4a; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
-.d-reply { display: grid; gap: 10px; margin-top: 16px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
-.r-bubble { padding: 12px 14px; border-radius: 8px; background: #eaf5dc; }
-.r-bubble small { color: #5d7a56; font-size: 11px; }
-.r-bubble p { margin: 6px 0 0; color: #23332d; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
-.m-field { display: grid; gap: 6px; color: #66776c; font-size: 12px; font-weight: 700; }
-.m-field textarea { padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 6px; background: #f8faf7; font: 14px/1.5 'DM Sans', sans-serif; resize: vertical; }
-.m-note { margin: 0; color: #7d8b81; font-size: 12px; line-height: 1.5; }
-.r-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
-.r-done--line { margin: 0; font-size: 13px; }
-.r-done { margin-right: auto; color: #1f5a45; font-size: 12px; font-weight: 700; }
-.r-btn { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
-.r-actions button { padding: 10px 14px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
-.r-actions button:disabled { opacity: .5; cursor: not-allowed; }
-.d-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
-.r-mail { color: #2f6b4a; font-size: 12px; font-weight: 700; text-decoration: none; }
-.r-mail:hover { text-decoration: underline; }
-.d-warn { margin: 10px 0 0; color: #b3392b; font-size: 13px; font-weight: 700; line-height: 1.45; }
-.d-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.d-actions button { padding: 10px 14px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
-.ghost { color: #4f5f56; background: #edf1ec; }
-.primary { color: #19382f; background: #c9ef74; }
-.adm-empty { padding: 28px; color: #7d8b81; font-size: 13px; text-align: center; }
-.d-target { margin-top: 16px; padding: 14px; border: 1px solid #e1e8df; border-radius: 8px; background: #fbfcfa; }
-.t-head { display: flex; align-items: center; gap: 12px; }
-.t-head div { display: grid; flex: 1; }
-.t-head small { color: #7d8b81; font-size: 11px; }
-.t-avatar { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; color: #19382f; background: #c9ef74; font: 700 16px 'Space Grotesk', sans-serif; }
-.chip.banned { color: #8a3a2e; background: #fde7e2; }
-.t-reason { margin-top: 8px; }
-.t-history { margin-top: 14px; }
-.t-history h3 { margin: 0 0 6px; color: #66776c; font-size: 12px; }
-.t-history ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; color: #4f5f56; font-size: 12px; }
-.t-history li span { margin-right: 8px; color: #8a978e; }
-.t-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e6ebe5; }
-.t-actions button { padding: 9px 13px; border: 0; border-radius: 5px; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
-.t-actions button:disabled { opacity: .5; cursor: not-allowed; }
-.warn { color: #7a5a12; background: #fff1c9; }
-.danger-btn { color: #a64e43; background: #fdeeea; }
-.adm-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(10,18,13,.55); }
-.adm-modal { display: grid; gap: 14px; width: min(100%, 440px); padding: 18px; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
-.adm-modal header { display: flex; align-items: center; justify-content: space-between; margin: 0; }
-.adm-modal h2 { margin: 0; color: #19382f; font: 600 17px 'Space Grotesk', sans-serif; }
-.adm-modal header button { border: 0; background: none; color: #68766f; font-size: 22px; cursor: pointer; }
-.m-alert { margin: 0; padding: 10px 12px; border-radius: 6px; color: #8a3a2e; background: #fde7e2; font-size: 12px; line-height: 1.5; }
-.m-durations { display: flex; gap: 8px; }
-.m-pick { flex-wrap: wrap; }
-.m-durations button { flex: 1; padding: 10px; border: 1px solid #dfe6dc; border-radius: 6px; color: #4f5f56; background: #f8faf7; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
-.m-durations button.on { border-color: #7fae5a; color: #19382f; background: #f1f9e4; box-shadow: 0 0 0 3px rgba(127,174,90,.16); }
-.m-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.m-actions button { padding: 10px 16px; border: 0; border-radius: 5px; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
-.m-actions button:disabled { opacity: .5; cursor: not-allowed; }
-.danger-solid { color: #fff; background: #c0493a; }
-.adm-toast { position: fixed; z-index: 300; right: 22px; bottom: 22px; max-width: min(420px, calc(100vw - 32px)); line-height: 1.4; padding: 12px 16px; border-radius: 6px; color: #fff; background: #19382f; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-@media (max-width: 860px) {
-  /* Sur téléphone, c'est la page entière qui défile. */
-  .adm { grid-template-columns: 1fr; grid-template-rows: none; align-content: start; height: auto; min-height: 100svh; overflow: visible; }
-  .adm-side { overflow: visible; }
-  .adm-main { overflow: visible; }
-  .adm-grid { grid-template-columns: 1fr; }
-  .adm-side { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; gap: 22px 10px; padding: 16px 14px 18px; }
-  .row3 { display: block; overflow: visible; -webkit-line-clamp: unset; }
-  .adm-back { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 7px 10px; white-space: nowrap; }
-  .adm-side nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; }
-  .adm-side nav { flex-wrap: wrap; overflow: visible; }
-  .adm-side nav button { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 9px 7px; font-size: 12px; white-space: nowrap; }
-  .h-list li { grid-template-columns: 1fr auto; }
-  .h-date { grid-column: 1 / -1; }
-  .adm-side nav .dot { width: 7px; height: 7px; margin-right: 5px; }
-  .adm-side nav b { min-width: 16px; margin-left: 4px; padding: 0 4px; font-size: 10px; }
-  .adm-main { padding: 18px 14px; }
-  /* Une seule chose à l'écran : la liste, ou le cas ouvert sur sa propre page. */
-  .adm:not(.adm--case) .adm-detail { display: none; }
-  .adm--case .adm-side, .adm--case .adm-main > header, .adm--case .adm-list { display: none; }
-  .adm--case .adm-main { padding-top: 12px; }
-  .adm-case-back { display: inline-flex; margin-bottom: 12px; padding: 9px 12px; border: 0; border-radius: 6px; color: #19382f; background: #e6efe0; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
-  /* Le titre de la section au-dessus, les filtres dessous, pareil pour toutes les sections. */
-  .adm-main header { flex-direction: column; align-items: stretch; gap: 10px; }
-  .adm-filters { justify-content: space-between; }
-  .adm-filters button { flex: 1 1 auto; padding: 8px 6px; }
-}
+<style>
+/* L'espace admin est toujours sombre, avec le bleu comme couleur principale. Les blocs « Le site » et « Membres » reprennent ces couleurs. */
+.adm { --bg: #07080d; --card: #11131c; --raised: #1a1d29; --line: #2a2e40; --text: #f4f6ff; --soft: #c9cee4; --muted: #9097b5; --accent: #8b9bff; --on: #07080d; --tint: #232a55; --red: #ff8296; --redbg: #3a1620; --amber: #ffc561; --amberbg: #36270c; --green: #5fdca3; --greenbg: #0e3023; color-scheme: dark; }
 </style>
 
-<style>
-/* Mode sombre de l'espace admin (le style de base est clair). */
-html[data-theme="dark"] .adm { color:#e7eee8; background:#121916 }
-html[data-theme="dark"] .adm-side { background:#16241f }
-html[data-theme="dark"] .adm h1,
-html[data-theme="dark"] .adm .d-head h2,
-html[data-theme="dark"] .adm .d-section,
-html[data-theme="dark"] .adm .adm-main header h1 { color:#e7eee8 }
-html[data-theme="dark"] .adm .adm-filters { border-color:#34423a; background:#1b2420 }
-html[data-theme="dark"] .adm .adm-filters button { color:#a4b0a7 }
-html[data-theme="dark"] .adm .adm-filters button.on { color:#19382f; background:#c9ef74 }
-html[data-theme="dark"] .adm .adm-error { color:#f3b7ab; background:#4a2824 }
-html[data-theme="dark"] .adm .adm-list button { border-color:#34423a; color:#e7eee8; background:#1b2420 }
-html[data-theme="dark"] .adm .adm-list button:hover { border-color:#587a63 }
-html[data-theme="dark"] .adm .adm-list button.on { border-color:#7fae5a; box-shadow:0 0 0 3px rgba(127,174,90,.22) }
-html[data-theme="dark"] .adm .row2,
-html[data-theme="dark"] .adm .d-head p,
-html[data-theme="dark"] .adm .d-meta,
-html[data-theme="dark"] .adm .m-note,
-html[data-theme="dark"] .adm .adm-empty,
-html[data-theme="dark"] .adm .t-head small,
-html[data-theme="dark"] .adm .t-history h3 { color:#a4b0a7 }
-html[data-theme="dark"] .adm .row2 i,
-html[data-theme="dark"] .adm .d-meta i,
-html[data-theme="dark"] .adm .r-more,
-html[data-theme="dark"] .adm .r-mail { color:#a9d98a }
-html[data-theme="dark"] .adm .row3,
-html[data-theme="dark"] .adm .t-history ul { color:#c5d2c8 }
-html[data-theme="dark"] .adm .chip.new,
-html[data-theme="dark"] .adm .reply-tag,
-html[data-theme="dark"] .adm .chip.banned { color:#f3b0a2; background:#4a2824 }
-html[data-theme="dark"] .adm .chip.progress { color:#f0d58a; background:#4a3d17 }
-html[data-theme="dark"] .adm .chip.done { color:#a8e0c4; background:#1f3f31 }
-html[data-theme="dark"] .adm .adm-detail { border-color:#34423a; background:#1b2420 }
-html[data-theme="dark"] .adm .d-text { color:#e7eee8; background:#222d27 }
-html[data-theme="dark"] .adm .d-shots button { border-color:#34423a; background:#222d27 }
-html[data-theme="dark"] .adm .d-block,
-html[data-theme="dark"] .adm .d-reply,
-html[data-theme="dark"] .adm .d-target { border-color:#34423a; background:#202a25 }
-html[data-theme="dark"] .adm .d-sub,
-html[data-theme="dark"] .adm .t-actions { border-color:#2f3d35 }
-html[data-theme="dark"] .adm .h-list li { border-color:#2f3d35 }
-html[data-theme="dark"] .adm .why { border-color:#34423a; background:#202a25 }
-html[data-theme="dark"] .adm .h-more { border-color:#2f3d35 }
-html[data-theme="dark"] .adm .lifted { color:#a9d98f }
-html[data-theme="dark"] .adm .h-more summary { color:#e7eee8 }
-html[data-theme="dark"] .adm .h-date,
-html[data-theme="dark"] .adm .h-what em,
-html[data-theme="dark"] .adm .t-history li span { color:#8fa096 }
-html[data-theme="dark"] .adm .r-bubble { background:#28381f }
-html[data-theme="dark"] .adm .r-bubble.r-bubble--member { background:#1f323a }
-html[data-theme="dark"] .adm .r-bubble small { color:#a9c98f }
-html[data-theme="dark"] .adm .r-bubble p { color:#e7eee8 }
-html[data-theme="dark"] .adm .m-field { color:#b6c3b9 }
-html[data-theme="dark"] .adm .m-field textarea,
-html[data-theme="dark"] .adm-backdrop .m-field textarea,
-html[data-theme="dark"] .adm-backdrop textarea { border-color:#34423a; color:#e7eee8; background:#222d27 }
-html[data-theme="dark"] .adm .r-done { color:#a8e0c4 }
-html[data-theme="dark"] .adm .d-warn,
-html[data-theme="dark"] .adm .t-seen--many { color:#ff9c8b }
-html[data-theme="dark"] .adm .t-seen--some { color:#e8c56a }
-html[data-theme="dark"] .adm .ghost,
-html[data-theme="dark"] .adm-backdrop .ghost { color:#e1ece3; background:#2f4237 }
-html[data-theme="dark"] .adm .primary,
-html[data-theme="dark"] .adm-backdrop .primary { color:#19382f; background:#c9ef74 }
-html[data-theme="dark"] .adm .warn { color:#f0d58a; background:#4a3d17 }
-html[data-theme="dark"] .adm .danger-btn { color:#f3b0a2; background:#4a2824 }
-html[data-theme="dark"] .adm .adm-case-back { color:#e7eee8; background:#26332b }
-html[data-theme="dark"] .adm-backdrop .adm-modal { color:#e7eee8; background:#1b2420 }
-html[data-theme="dark"] .adm-backdrop .adm-modal h2 { color:#e7eee8 }
-html[data-theme="dark"] .adm-backdrop .adm-modal header button { color:#a4b0a7 }
-html[data-theme="dark"] .adm-backdrop .m-alert { color:#f3b7ab; background:#4a2824 }
-html[data-theme="dark"] .adm-backdrop .m-durations button { border-color:#34423a; color:#c5d2c8; background:#222d27 }
-html[data-theme="dark"] .adm-backdrop .m-durations button.on { border-color:#7fae5a; color:#e7eee8; background:#25331f }
+<style scoped>
+.adm { display: grid; grid-template-columns: 212px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100svh; overflow: hidden; color: var(--text); background: var(--bg); font: 14px/1.5 'DM Sans', sans-serif; }
+button, input, textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+h1 { margin: 0; font: 600 26px/1.2 'Space Grotesk', sans-serif; }
+h2, h3 { margin: 0; font: 600 17px/1.3 'Space Grotesk', sans-serif; overflow-wrap: anywhere; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.adm-side { display: flex; min-height: 0; flex-direction: column; gap: 24px; overflow-y: auto; padding: 20px 12px; color: #a9b0cc; background: #000; }
+.adm-brand { display: flex; align-items: center; gap: 10px; margin: 0 8px; color: #fff; font: 600 18px 'Space Grotesk', sans-serif; }
+.adm-brand span { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; color: #0c0f1d; background: #c8f45a; }
+.adm-side nav { display: grid; gap: 4px; }
+.adm-side button { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; color: inherit; background: none; text-align: left; }
+.adm-side button:hover { color: #fff; background: #ffffff14; }
+.adm-side nav button.on { color: #0c0f1d; background: #fff; font-weight: 600; }
+.adm-side b { margin-left: auto; padding: 0 7px; border-radius: 8px; color: #fff; background: #e5384f; font-size: 12px; }
+.adm-side em { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: #e5384f; }
+.adm-side .adm-logout { margin-top: auto; }
+
+.adm-main { display: flex; min-width: 0; min-height: 0; flex-direction: column; gap: 14px; padding: 20px 24px; }
+.adm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.adm-search { display: flex; width: 280px; height: 38px; margin-left: auto; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); background: var(--card); }
+.adm-search:focus-within { border-color: var(--accent); }
+.adm-search input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--text); background: none; }
+kbd { padding: 0 5px; border: 1px solid currentColor; border-radius: 5px; font: 11px/16px 'DM Sans', sans-serif; opacity: .6; }
+.adm-filters { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
+.adm-filters button { height: 30px; padding: 0 12px; border: 0; border-radius: 8px; color: var(--muted); background: none; }
+.adm-filters button.on { color: var(--on); background: var(--accent); font-weight: 600; }
+.adm-error { padding: 10px 12px; border-radius: 10px; color: var(--red); background: var(--redbg); }
+
+.adm-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tile { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid transparent; border-radius: 14px; color: var(--text); background: var(--card); text-align: left; }
+.tile.on { border-color: var(--accent); background: var(--tint); }
+.tile strong { color: var(--muted); font: 600 26px/1 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.tile strong.hot { color: var(--red); }
+.tile-name { overflow: hidden; color: var(--soft); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.ic { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 10px; }
+.ic.red { color: var(--red); background: var(--redbg); }
+.ic.amber { color: var(--amber); background: var(--amberbg); }
+.ic.blue { color: var(--accent); background: var(--tint); }
+.ic.green { color: var(--green); background: var(--greenbg); }
+.ic.grey { color: var(--muted); background: var(--raised); }
+
+.adm-box { min-width: 0; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.adm-empty { display: grid; flex: 1; place-content: center; justify-items: center; gap: 6px; padding: 28px; color: var(--muted); text-align: center; }
+.adm-empty strong { color: var(--text); font: 600 20px 'Space Grotesk', sans-serif; }
+.adm-cols { display: grid; flex: 1; min-height: 0; grid-template-columns: 290px minmax(0, 1fr) 250px; grid-template-rows: minmax(0, 1fr); gap: 12px; }
+.adm-queue button { display: grid; width: 100%; gap: 4px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); color: var(--text); background: none; text-align: left; }
+.adm-queue button:hover { background: var(--raised); }
+.adm-queue button.on { background: var(--tint); box-shadow: inset 3px 0 0 var(--accent); }
+.q-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+.q-top strong { overflow-wrap: anywhere; font-weight: 600; }
+.q-top time { color: var(--muted); font-size: 12px; }
+.q-text { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.badge { width: fit-content; padding: 2px 9px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.badge.ok { color: var(--green); background: var(--greenbg); }
+.badge.bad { color: var(--red); background: var(--redbg); }
+.badge.wait { color: var(--amber); background: var(--amberbg); }
+
+.adm-work { display: flex; flex-direction: column; overflow: hidden; }
+.adm-work > header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.adm-work > header div { min-width: 0; flex: 1; }
+.adm-work > header p { color: var(--muted); font-size: 13px; }
+.thread { display: flex; min-height: 90px; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; overflow-y: auto; padding: 18px; }
+.thread > * { flex: none; }
+.bubble { max-width: 80%; padding: 12px 16px; border-radius: 16px 16px 16px 5px; background: var(--raised); font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.me { align-self: flex-end; border-radius: 16px 16px 5px 16px; color: var(--on); background: var(--accent); }
+.bubble small { display: block; margin-bottom: 2px; font-size: 12px; opacity: .75; white-space: normal; }
+.quote { display: grid; width: 100%; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--amberbg); overflow-wrap: anywhere; }
+.quote small { color: var(--soft); font-size: 12px; }
+.shots { display: flex; flex-wrap: wrap; gap: 8px; }
+.shots button { display: block; width: 96px; height: 96px; overflow: hidden; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); cursor: zoom-in; }
+.shots img { width: 100%; height: 100%; object-fit: cover; }
+.people-forms { display: grid; width: 100%; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.people-forms > div { display: grid; justify-items: end; gap: 8px; }
+.people-forms .m-field { width: 100%; }
+
+.foot { display: flex; flex: 0 1 auto; flex-direction: column; max-height: 68%; gap: 8px; overflow-y: auto; padding: 12px 18px 14px; border-top: 1px solid var(--line); }
+.foot > * { flex: none; }
+.foot:not(:has(button, p)) { display: none; }
+textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--bg); resize: vertical; }
+textarea::placeholder, input::placeholder { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--soft); background: none; font-size: 13px; }
+.chips button:hover { border-color: var(--accent); color: var(--text); }
+.adm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar:not(:has(*)) { display: none; }
+.decide { display: contents; }
+.decide small, .wide { width: 100%; color: var(--muted); font-size: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: none; font-weight: 500; }
+.btn.main { border-color: var(--accent); color: var(--on); background: var(--accent); font-weight: 600; }
+.btn.danger { border-color: var(--redbg); color: var(--red); background: var(--redbg); }
+.warning { color: var(--red); font-size: 13px; font-weight: 600; }
+.m-note { color: var(--muted); font-size: 12px; }
+.m-field { display: grid; gap: 5px; color: var(--soft); font-size: 13px; }
+.adm-link { width: fit-content; padding: 0; border: 0; color: var(--accent); background: none; font-weight: 600; text-decoration: none; }
+.adm-link:hover { text-decoration: underline; }
+
+.adm-person, .adm-file { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; }
+.adm-person > *, .adm-file > * { flex: none; }
+.adm-avatar { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 16px; color: var(--on); background: var(--accent); font: 600 22px 'Space Grotesk', sans-serif; }
+.adm-muted { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.fact { display: grid; width: 100%; justify-items: start; gap: 6px; padding: 12px; border-radius: 12px; background: var(--raised); overflow-wrap: anywhere; }
+.fact small { color: var(--muted); font-size: 12px; }
+details { width: 100%; padding-top: 10px; border-top: 1px solid var(--line); }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin-top: 8px; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
+details p span { display: block; color: var(--muted); font-size: 12px; }
+details .adm-link { margin-top: 10px; font-size: 13px; }
+
+.adm-members { display: grid; flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: minmax(0, 1fr); gap: 12px; }
+.adm-site { display: grid; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; overflow-y: auto; }
+.adm-site > section { display: grid; min-width: 0; gap: 10px; }
+.adm-case-back { display: none; }
+
+.adm-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow-y: auto; padding: 16px; background: rgba(0,0,0,.7); }
+.adm-modal { display: grid; width: min(100%, 460px); gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.adm-modal header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.adm-modal header button { border: 0; color: var(--muted); background: none; font-size: 22px; }
+.m-alert { padding: 10px 12px; border-radius: 10px; color: var(--red); background: var(--redbg); font-size: 13px; }
+.m-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.m-choices button { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--soft); background: none; font-weight: 600; }
+.m-choices button.on { border-color: var(--accent); color: var(--text); background: var(--tint); }
+.m-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.adm-zoom { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: zoom-out; }
+.adm-zoom img { max-width: min(96vw, 900px); max-height: 82svh; border-radius: 12px; object-fit: contain; }
+.adm-zoom a { color: var(--text); }
+.adm-toast { position: fixed; z-index: 300; bottom: 20px; left: 50%; width: max-content; max-width: min(460px, calc(100vw - 32px)); transform: translateX(-50%); padding: 11px 16px; border-radius: 12px; color: #07080d; background: #f4f6ff; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+
+@media (max-width: 1300px) {
+  .adm-site { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1150px) {
+  .tile-name { display: none; }
+  .tile { justify-content: center; }
+  .adm-cols { grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 130px); }
+  .adm-queue { grid-row: 1 / 3; }
+}
+@media (max-width: 860px) {
+  /* Sur téléphone, c'est la page entière qui défile, avec une seule chose à l'écran : la liste, ou le cas ouvert. */
+  .adm { display: block; height: auto; min-height: 100svh; overflow: visible; }
+  .adm-side { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 14px; overflow: visible; }
+  .adm-side .adm-logout { grid-column: 2; grid-row: 1; margin: 0; }
+  .adm-side nav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .adm-side nav button { justify-content: center; gap: 6px; padding: 0 6px; }
+  .adm-side nav svg { display: none; }
+  .adm-side b, .adm-side em { margin-left: 0; }
+  .adm-main { padding: 14px; }
+  .adm-search { width: 100%; margin: 0; }
+  .adm-search kbd, .btn kbd { display: none; }
+  .adm-filters { width: 100%; }
+  .adm-filters button { flex: 1; }
+  .adm-tiles { gap: 6px; }
+  .tile { flex-direction: column; gap: 6px; padding: 8px 2px; }
+  .tile-name { display: block; max-width: 100%; font-size: 9.5px; letter-spacing: -.02em; }
+  .people-forms textarea { min-height: 150px; }
+  .adm-cols, .adm-members, .adm-site { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; overflow: visible; }
+  .adm-box { overflow: visible; }
+  .adm-queue { grid-row: auto; }
+  .adm:not(.adm--case) .adm-work, .adm:not(.adm--case) .adm-person, .adm:not(.adm--case) .adm-file { display: none; }
+  .adm--case .adm-side, .adm--case .adm-head, .adm--case .adm-tiles, .adm--case .adm-queue, .adm--case .adm-members > :deep(.mbr) { display: none; }
+  .adm--case .adm-case-back { display: inline-flex; padding: 8px 11px; border: 0; border-radius: 10px; color: var(--text); background: var(--raised); font-weight: 600; }
+  .adm-work > header { flex-wrap: wrap; padding: 12px; }
+  .thread { min-height: 0; overflow: visible; padding: 12px; }
+  .bubble { max-width: 90%; }
+  .foot { max-height: none; overflow: visible; padding: 12px; }
+}
 </style>

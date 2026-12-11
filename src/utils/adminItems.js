@@ -119,3 +119,14 @@ export const buildPeople = (items, names = {}) => {
     };
   }).sort((a, b) => b.count - a.count || b.lastTime - a.lastTime);
 };
+
+// Filtre de la file « À traiter ». Une réponse du membre revient dans « Nouveau » : elle attend le staff,
+// et le chiffre de la case correspond ainsi à ce qu'on voit dans la liste.
+export const matchesFilter = (item, filter) => {
+  if (filter === "new") return item.status === "new" || Boolean(item.needsReply);
+  if (filter === "progress") return item.status === "progress" && !item.needsReply;
+  return item.status === filter;
+};
+
+// À l'ouverture : la première catégorie qui a quelque chose à traiter (dans l'ordre des cases).
+export const firstSectionToHandle = (items, order) => order.find(section => countNew(items, section)) || order[0];

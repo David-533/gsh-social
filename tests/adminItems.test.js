@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildPeople, countNew, formatAdminDate, reportItem, supportItem } from "../src/utils/adminItems.js";
+import { buildPeople, countNew, firstSectionToHandle, formatAdminDate, matchesFilter, reportItem, supportItem } from "../src/utils/adminItems.js";
 
 const now = new Date(2026, 5, 10, 15, 0);
 
@@ -134,4 +134,15 @@ test("supportItem : demande d'infos en attente du membre, puis réponse à regar
   assert.equal(answered.waitingMember, false);
   assert.equal(answered.needsReply, true);
   assert.equal(answered.more.length, 2);
+});
+
+test("le filtre « Nouveau » montre aussi les réponses des membres, comme le chiffre des cases", () => {
+  const replied = supportItem({ id: "r", category: "bug", status: "progress", reply: "x", memberReply: "y" }, now);
+  const fresh = supportItem({ id: "n", category: "question" }, now);
+  assert.equal(matchesFilter(replied, "new"), true);
+  assert.equal(matchesFilter(replied, "progress"), false);
+  assert.equal(matchesFilter(fresh, "new"), true);
+  assert.equal(matchesFilter(fresh, "done"), false);
+  assert.equal(firstSectionToHandle([fresh, replied], ["Signalements", "Bug", "Question"]), "Bug");
+  assert.equal(firstSectionToHandle([], ["Signalements", "Bug"]), "Signalements");
 });

@@ -113,28 +113,22 @@ onUnmounted(() => stop?.());
 </template>
 
 <style scoped>
-.mnt { display: grid; align-content: start; gap: 14px; min-height: 0; overflow-y: auto; color: #233b30; }
-.mnt-card { display: grid; gap: 12px; max-width: 720px; padding: 16px; border: 1px solid #dfe6dc; border-radius: 8px; background: #fff; }
-.mnt label { display: grid; gap: 5px; color: #53625b; font-size: 12px; font-weight: 700; }
-.mnt input, .mnt textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #dfe6dc; border-radius: 6px; color: #233b30; background: #fff; font: 400 13px 'DM Sans', sans-serif; resize: vertical; }
-.mnt input::placeholder, .mnt textarea::placeholder { color: #9aa79f; }
-.mnt button { padding: 10px 16px; border: 1px solid #dfe6dc; border-radius: 6px; color: #34423a; background: #fff; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
-.mnt button:disabled { opacity: .55; cursor: default; }
+.mnt { display: grid; align-content: start; gap: 12px; color: var(--text); }
+.mnt-card { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.mnt label { display: grid; gap: 5px; color: var(--soft); font-size: 13px; }
+.mnt input, .mnt textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--bg); font: 400 14px 'DM Sans', sans-serif; resize: vertical; }
+.mnt input::placeholder, .mnt textarea::placeholder { color: var(--muted); }
+.mnt button { padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: none; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
+.mnt button:disabled { opacity: .5; cursor: default; }
 .mnt-chips, .mnt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .mnt-chips button { padding: 6px 12px; border-radius: 999px; font-size: 12px; }
-.mnt-chips button[aria-pressed="true"] { border-color: #19382f; color: #c9ef74; background: #19382f; }
-.mnt .mnt-start { border-color: #e8a53a; color: #2c1d00; background: #e8a53a; }
-.mnt .mnt-cut { border-color: #f0bdb6; color: #a64e43; }
-.mnt .mnt-reopen { justify-self: start; border-color: #c9ef74; color: #19382f; background: #c9ef74; }
-.mnt-help { margin: 0; color: #7d8b81; font-size: 12px; }
-.mnt-confirm { display: grid; gap: 10px; padding: 12px; border: 1px solid #f3d49a; border-radius: 8px; color: #6e4a08; background: #fff8ea; font-size: 12px; line-height: 1.5; }
-.mnt-state { max-width: 720px; margin: 0; padding: 12px 14px; border-radius: 8px; color: #1f5a45; background: #dff1e7; font-size: 13px; font-weight: 700; }
-.mnt-state--on { color: #6e4a08; background: #fff0d6; }
-.mnt-error { max-width: 720px; margin: 0; padding: 10px 12px; border-radius: 6px; color: #8a3328; background: #fbe3e0; font-size: 13px; }
-html[data-theme="dark"] .mnt { color: #e6efe9; }
-html[data-theme="dark"] .mnt-card { border-color: #33423a; background: #1b2420; }
-html[data-theme="dark"] .mnt label { color: #a9b8b0; }
-html[data-theme="dark"] .mnt input, html[data-theme="dark"] .mnt textarea, html[data-theme="dark"] .mnt button { border-color: #33423a; color: #e6efe9; background: #222d27; }
-html[data-theme="dark"] .mnt .mnt-start { border-color: #e8a53a; color: #2c1d00; background: #e8a53a; }
-html[data-theme="dark"] .mnt .mnt-reopen, html[data-theme="dark"] .mnt-chips button[aria-pressed="true"] { border-color: #c9ef74; color: #19382f; background: #c9ef74; }
+.mnt-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--on); background: var(--accent); }
+.mnt .mnt-start { border-color: var(--accent); color: var(--on); background: var(--accent); }
+.mnt .mnt-cut { border-color: var(--redbg); color: var(--red); background: var(--redbg); }
+.mnt .mnt-reopen { justify-self: start; border-color: var(--accent); color: var(--on); background: var(--accent); }
+.mnt-help { margin: 0; color: var(--muted); font-size: 12px; }
+.mnt-confirm { display: grid; gap: 10px; padding: 12px; border-radius: 10px; color: var(--amber); background: var(--amberbg); font-size: 13px; line-height: 1.5; }
+.mnt-state { margin: 0; padding: 12px 14px; border-radius: 12px; color: var(--green); background: var(--greenbg); font-size: 13px; font-weight: 700; }
+.mnt-state--on { color: var(--amber); background: var(--amberbg); }
+.mnt-error { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--red); background: var(--redbg); font-size: 13px; }
 </style>

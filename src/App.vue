@@ -1,9 +1,14 @@
 <script setup>
-import { onMounted } from "vue";
+import { onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import SocialLayout from "./components/SocialLayout.vue";
+import { adminSession } from "./data/adminSession";
+import { theme } from "./utils/theme";
 
 const route = useRoute();
+
+// Le compte admin est toujours en mode sombre (il n'a pas de réglage de thème). Les membres gardent leur choix.
+watch(adminSession, admin => { document.documentElement.dataset.theme = admin ? "dark" : theme.value; }, { immediate: true });
 
 // Verrouille le portrait quand le navigateur le permet (appli installée sur l'écran d'accueil).
 onMounted(() => { try { screen.orientation?.lock?.("portrait").catch(() => {}); } catch { /* non supporté */ } });

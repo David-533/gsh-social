@@ -96,36 +96,30 @@ onUnmounted(() => stop?.());
 </template>
 
 <style scoped>
-.ann { display: grid; align-content: start; gap: 14px; min-height: 0; overflow-y: auto; color: #233b30; }
-.ann-card { display: grid; gap: 12px; max-width: 720px; padding: 16px; border: 1px solid #dfe6dc; border-radius: 8px; background: #fff; }
-.ann label { display: grid; gap: 5px; color: #53625b; font-size: 12px; font-weight: 700; }
-.ann input, .ann textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #dfe6dc; border-radius: 6px; color: #233b30; background: #fff; font: 400 13px 'DM Sans', sans-serif; resize: vertical; }
-.ann input::placeholder, .ann textarea::placeholder { color: #9aa79f; }
+.ann { display: grid; align-content: start; gap: 12px; color: var(--text); }
+.ann-card { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.ann label { display: grid; gap: 5px; color: var(--soft); font-size: 13px; }
+.ann input, .ann textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--bg); font: 400 14px 'DM Sans', sans-serif; resize: vertical; }
+.ann input::placeholder, .ann textarea::placeholder { color: var(--muted); }
 .ann fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
-.ann legend, .ann-label { margin: 0 0 7px; padding: 0; color: #53625b; font-size: 12px; font-weight: 700; }
+.ann legend, .ann-label { margin: 0 0 7px; padding: 0; color: var(--soft); font-size: 13px; }
 .ann-color { padding: 7px 12px; border: 1px solid var(--an-bd); border-radius: 999px; color: var(--an-fg); background: var(--an-bg); font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
 .ann-color[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
 .ann-color[aria-pressed="true"]::before { content: "✓ "; }
 .ann-label { margin: 0; }
-.ann-preview { padding: 11px 14px; border: 1px solid var(--an-bd); border-radius: 6px; color: var(--an-fg); background: var(--an-bg); font-size: 13px; overflow-wrap: anywhere; }
+.ann-preview { padding: 11px 14px; border: 1px solid var(--an-bd); border-radius: 10px; color: var(--an-fg); background: var(--an-bg); font-size: 13px; overflow-wrap: anywhere; }
 .ann-preview span { color: var(--an-sub); }
-.ann-publish { justify-self: start; padding: 10px 18px; border: 0; border-radius: 6px; color: #19382f; background: #c9ef74; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
-.ann-publish:disabled { opacity: .55; cursor: default; }
-.ann-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid #e8ede6; }
+.ann-publish { justify-self: start; height: 38px; padding: 0 18px; border: 0; border-radius: 10px; color: var(--on); background: var(--accent); font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
+.ann-publish:disabled { opacity: .5; cursor: default; }
+.ann-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ann-dot { width: 14px; height: 14px; flex: none; border: 1px solid var(--an-bd); border-radius: 50%; background: var(--an-bg); }
-.ann-copy { display: grid; flex: 1 1 200px; min-width: 0; gap: 2px; font-size: 13px; overflow-wrap: anywhere; }
-.ann-copy small { color: #7d8b81; font-size: 11px; }
-.ann-tag { padding: 3px 9px; border-radius: 10px; color: #6a7a72; background: #eceeeb; font-size: 11px; font-weight: 700; }
-.ann-tag--live { color: #1f5a45; background: #dff1e7; }
-.ann-item button { padding: 7px 11px; border: 1px solid #dfe6dc; border-radius: 6px; color: #34423a; background: #fff; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
-.ann-item .ann-delete { color: #a64e43; }
-.ann-msg { max-width: 720px; margin: 0; padding: 10px 12px; border-radius: 6px; color: #1f5a45; background: #dff1e7; font-size: 13px; }
-.ann-msg--error { color: #8a3328; background: #fbe3e0; }
-.ann-empty { margin: 0; color: #7d8b81; font-size: 13px; }
-html[data-theme="dark"] .ann { color: #e6efe9; }
-html[data-theme="dark"] .ann-card { border-color: #33423a; background: #1b2420; }
-html[data-theme="dark"] .ann label, html[data-theme="dark"] .ann legend, html[data-theme="dark"] .ann-label { color: #a9b8b0; }
-html[data-theme="dark"] .ann input, html[data-theme="dark"] .ann textarea, html[data-theme="dark"] .ann-item button { border-color: #33423a; color: #e6efe9; background: #222d27; }
-html[data-theme="dark"] .ann-item { border-color: #33423a; }
-html[data-theme="dark"] .ann-item .ann-delete { color: #f0a399; }
+.ann-copy { display: grid; flex: 1 1 180px; min-width: 0; gap: 2px; font-size: 13px; overflow-wrap: anywhere; }
+.ann-copy small { color: var(--muted); font-size: 12px; }
+.ann-tag { padding: 2px 9px; border-radius: 8px; color: var(--muted); background: var(--raised); font-size: 12px; font-weight: 600; }
+.ann-tag--live { color: var(--green); background: var(--greenbg); }
+.ann-item button { padding: 7px 11px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: none; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+.ann-item .ann-delete { color: var(--red); }
+.ann-msg { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--green); background: var(--greenbg); font-size: 13px; }
+.ann-msg--error { color: var(--red); background: var(--redbg); }
+.ann-empty { margin: 0; color: var(--muted); font-size: 13px; }
 </style>

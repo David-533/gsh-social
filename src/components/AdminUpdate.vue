@@ -27,12 +27,9 @@ function update() {
 </template>
 
 <style scoped>
-.upd { color: #233b30; }
-.upd-card { display: grid; justify-items: start; gap: 8px; max-width: 720px; padding: 16px; border: 1px solid #dfe6dc; border-radius: 8px; background: #fff; font-size: 13px; }
-.upd-card p { margin: 0; color: #68756e; }
-.upd-card button { padding: 10px 18px; border: 0; border-radius: 6px; color: #19382f; background: #c9ef74; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
-.upd-card button:disabled { opacity: .55; cursor: default; }
-html[data-theme="dark"] .upd { color: #e6efe9; }
-html[data-theme="dark"] .upd-card { border-color: #33423a; background: #1b2420; }
-html[data-theme="dark"] .upd-card p { color: #a9b8b0; }
+.upd { color: var(--text); }
+.upd-card { display: grid; justify-items: start; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); font-size: 13px; }
+.upd-card p { margin: 0; color: var(--muted); }
+.upd-card button { height: 38px; padding: 0 18px; border: 0; border-radius: 10px; color: var(--on); background: var(--accent); font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
+.upd-card button:disabled { opacity: .5; cursor: default; }
 </style>

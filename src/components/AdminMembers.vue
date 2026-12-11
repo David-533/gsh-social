@@ -1,68 +1,121 @@
 <script setup>
 // Les comptes inscrits (hors staff). Aucun suivi : on ne montre ni présence ni dernière visite.
-import { computed, onMounted, ref } from "vue";
-import { collection, getDocs, limit, query } from "firebase/firestore";
-import { db } from "../firebase";
-import { getStaffIds } from "../services/adminService";
-import { joinedText, memberRows } from "../utils/members";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { getMembers, getStaffIds, subscribeSanctions } from "../services/adminService";
+import { memberRows } from "../utils/members";
 
-const data = ref(null);
+const props = defineProps({
+  // Personnes signalées ou sanctionnées ({ uid, name, count }).
+  people: { type: Array, default: () => [] },
+  selected: { type: String, default: "" },
+});
+const emit = defineEmits(["pick", "first"]);
+
+const users = ref(null);
+const staff = ref(new Set());
+const sanctions = ref(new Map());
 const search = ref("");
+const sort = ref("reports");
 const error = ref("");
+let stop = null;
 
-const rows = computed(() => data.value ? memberRows(data.value.users, data.value.staff, data.value.sanctions, search.value) : []);
-const total = computed(() => data.value ? memberRows(data.value.users, data.value.staff, data.value.sanctions).length : 0);
-const docs = snapshot => snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+const reportCount = computed(() => new Map(props.people.map(person => [person.uid, person.count])));
+const accounts = computed(() => users.value ? memberRows(users.value, staff.value, sanctions.value) : []);
+const rows = computed(() => {
+  const term = search.value.trim().toLocaleLowerCase("fr-FR");
+  const known = new Set(accounts.value.map(member => member.id));
+  // Un compte supprimé garde sa fiche : ses signalements et sanctions restent consultables.
+  const gone = users.value ? props.people.filter(person => !known.has(person.uid) && !staff.value.has(person.uid)).map(person => ({ id: person.uid, pseudo: person.name, photo: "", joined: 0, sanction: "" })) : [];
+  const list = [...accounts.value, ...gone]
+    .map(member => ({ ...member, reports: reportCount.value.get(member.id) || 0 }))
+    .filter(member => member.pseudo.toLocaleLowerCase("fr-FR").includes(term));
+  if (sort.value === "name") return list.sort((a, b) => a.pseudo.localeCompare(b.pseudo, "fr"));
+  if (sort.value === "joined") return list.sort((a, b) => b.joined - a.joined);
+  return list.sort((a, b) => b.reports - a.reports || Number(Boolean(b.sanction)) - Number(Boolean(a.sanction)) || b.joined - a.joined);
+});
+const joined = time => time ? new Date(time).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "Inconnue";
+const pick = member => emit("pick", { uid: member.id, name: member.pseudo, joined: member.joined, photo: member.photo });
+// À l'arrivée, la première fiche s'ouvre toute seule (sur ordinateur, elle est à côté du tableau).
+watch(rows, list => { if (!props.selected && list.length) emit("first", { uid: list[0].id, name: list[0].pseudo, joined: list[0].joined, photo: list[0].photo }); }, { immediate: true });
 
 onMounted(async () => {
-  try {
-    const [users, sanctions, staff] = await Promise.all([
-      getDocs(query(collection(db, "users"), limit(500))),
-      getDocs(collection(db, "sanctions")),
-      getStaffIds(),
-    ]);
-    data.value = { users: docs(users), sanctions: new Map(docs(sanctions).map(item => [item.id, item])), staff };
-  } catch (failure) {
+  const fail = failure => {
     console.error("Members error", failure);
     error.value = "Impossible de lire les comptes. Vérifie ta connexion et réessaie.";
-  }
+  };
+  stop = subscribeSanctions(list => { sanctions.value = new Map(list.map(item => [item.id, item])); }, fail);
+  try {
+    const [list, ids] = await Promise.all([getMembers(), getStaffIds()]);
+    staff.value = ids;
+    users.value = list;
+  } catch (failure) { fail(failure); }
 });
+onBeforeUnmount(() => stop?.());
 </script>
 
 <template>
   <div class="mbr">
+    <div class="mbr-tools">
+      <span v-if="users">{{ accounts.length }} compte{{ accounts.length > 1 ? "s" : "" }}</span>
+      <input v-model="search" type="search" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" />
+    </div>
     <p v-if="error" class="mbr-error" role="alert">{{ error }}</p>
-    <p v-else-if="!data" class="mbr-count">Chargement…</p>
-    <template v-else>
-      <p class="mbr-count">{{ total }} compte{{ total > 1 ? "s" : "" }}</p>
-      <input v-model="search" type="search" class="mbr-search" placeholder="Chercher un pseudo…" aria-label="Chercher un pseudo" />
-      <ul>
-        <li v-for="member in rows" :key="member.id">
-          <img v-if="member.photo" :src="member.photo" alt="" />
-          <span v-else class="mbr-initial" aria-hidden="true">{{ member.pseudo[0].toUpperCase() }}</span>
-          <div><strong>{{ member.pseudo }}</strong><small>{{ joinedText(member.joined) }}</small></div>
-          <span v-if="member.sanction" class="mbr-tag">{{ member.sanction }}</span>
-        </li>
-      </ul>
-      <p v-if="!rows.length" class="mbr-count">{{ search ? "Aucun compte avec ce pseudo." : "Aucun membre pour l’instant." }}</p>
-    </template>
+    <p v-else-if="!users" class="mbr-empty">Chargement…</p>
+    <p v-else-if="!rows.length" class="mbr-empty">{{ search ? "Aucun compte avec ce pseudo." : "Aucun membre pour l’instant." }}</p>
+    <div v-else class="mbr-table">
+      <table>
+        <thead>
+          <tr>
+            <th><button type="button" :class="{ on: sort === 'name' }" @click="sort = 'name'">Pseudo</button></th>
+            <th class="mbr-joined"><button type="button" :class="{ on: sort === 'joined' }" @click="sort = 'joined'">Inscription</button></th>
+            <th><button type="button" :class="{ on: sort === 'reports' }" @click="sort = 'reports'">Signalements</button></th>
+            <th>Compte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="member in rows" :key="member.id" :class="{ on: member.id === selected }" @click="pick(member)">
+            <td>
+              <button type="button" class="mbr-name">
+                <img v-if="member.photo" :src="member.photo" alt="" />
+                <span v-else aria-hidden="true">{{ member.pseudo[0].toUpperCase() }}</span>
+                <strong>{{ member.pseudo }}</strong>
+              </button>
+            </td>
+            <td class="mbr-joined">{{ joined(member.joined) }}</td>
+            <td :class="{ 'mbr-many': member.reports >= 3 }">{{ member.reports || "Aucun" }}</td>
+            <td><span :class="['badge', member.sanction ? 'bad' : 'ok']">{{ member.sanction || "Actif" }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.mbr { display: grid; align-content: start; gap: 10px; min-height: 0; overflow-y: auto; color: #233b30; }
-.mbr > * { width: 100%; max-width: 720px; }
-.mbr ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.mbr li { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 8px; background: #fff; }
-.mbr img, .mbr-initial { width: 36px; height: 36px; flex: none; border-radius: 50%; object-fit: cover; }
-.mbr-initial { display: grid; place-items: center; background: #cfe0d4; font-weight: 700; }
-.mbr li div { display: grid; flex: 1; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
-.mbr li small { color: #7d8b81; font-size: 11px; }
-.mbr-tag { padding: 3px 9px; border-radius: 10px; color: #8a3328; background: #fbe3e0; font-size: 11px; font-weight: 700; }
-.mbr-count { margin: 0; color: #7d8b81; font-size: 13px; }
-.mbr-search { box-sizing: border-box; padding: 9px 11px; border: 1px solid #dfe6dc; border-radius: 6px; color: #233b30; background: #fff; font: 400 13px 'DM Sans', sans-serif; }
-.mbr-error { margin: 0; padding: 10px 12px; border-radius: 6px; color: #8a3328; background: #fbe3e0; font-size: 13px; }
-html[data-theme="dark"] .mbr { color: #e6efe9; }
-html[data-theme="dark"] .mbr li, html[data-theme="dark"] .mbr-search { border-color: #33423a; color: #e6efe9; background: #1b2420; }
-html[data-theme="dark"] .mbr-initial { color: #19382f; }
+.mbr { display: flex; min-width: 0; min-height: 0; flex-direction: column; gap: 10px; }
+.mbr-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+.mbr-tools input { width: min(280px, 100%); height: 38px; margin-left: auto; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--card); font: inherit; }
+.mbr-table { min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-size: 12px; }
+th button { padding: 0; border: 0; color: inherit; background: none; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+th button.on { color: var(--text); }
+th button.on::after { content: " ↓"; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--raised); }
+tbody tr.on { background: var(--tint); }
+.mbr-name { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; color: var(--text); background: none; font: inherit; cursor: pointer; overflow-wrap: anywhere; text-align: left; }
+.mbr-name img, .mbr-name span { width: 32px; height: 32px; flex: none; border-radius: 10px; object-fit: cover; }
+.mbr-name span { display: grid; place-items: center; color: var(--on); background: var(--accent); font-weight: 700; }
+.mbr-many { color: var(--red); font-weight: 700; }
+.badge { padding: 2px 9px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge.ok { color: var(--green); background: var(--greenbg); }
+.badge.bad { color: var(--red); background: var(--redbg); }
+.mbr-empty, .mbr-error { margin: 0; padding: 28px; border-radius: 16px; color: var(--muted); background: var(--card); text-align: center; }
+.mbr-error { color: var(--red); background: var(--redbg); }
+@media (max-width: 860px) {
+  .mbr-joined { display: none; }
+  th, td { padding: 10px 8px; }
+}
 </style>
