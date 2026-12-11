@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 11 Dec 2026 11:11:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 12:40:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/the-simpsons-hit-run-le-remaster-a-ete-annonce-par-activision-mais-le-game-pass-manque-a-l-appel-3050873494.html]]></guid>
+                                            <title><![CDATA[Game awards 2026 - The Simpsons Hit & Run : le remaster a été annoncé par Activision, mais le Game Pass manque à l'appel]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/the-simpsons-hit-run-le-remaster-a-ete-annonce-par-activision-mais-le-game-pass-manque-a-l-appel-3050873494.html</link>
+                    <pubDate>Fri, 11 Dec 2026 12:40:00 +0100</pubDate>
+                    <description><![CDATA[Après des mois de théories et de rumeurs, le retour de The Simpsons : Hit &amp; Run est finalement devenu réalité aux Game Awards 2026. Ce remaster sera même disponible l'été prochain, non loin de la sortie du film Les Simpson contre le futur.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873494/the-simpsons-hit-run-le-remaster-a-ete-annonce-par-activision-mais-le-game-pass-manque-a-l-appel-810f012a__930_300__0-189-1920-811.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873494/the-simpsons-hit-run-le-remaster-a-ete-annonce-par-activision-mais-le-game-pass-manque-a-l-appel-810f012a__800_800__713-103-1690-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/resident-evil-fragments-capcom-degaine-une-anthologie-animee-3050873493.html]]></guid>
                                             <title><![CDATA[Game and watch / game awards 2026 - Resident Evil Fragments : Capcom dégaine une anthologie animée ]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -584,20 +595,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873383/ghost-of-tsushima-legends-devoile-enfin-son-anime-dans-un-premier-apercu-12608329__930_300__0-229-3344-1303.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873383/ghost-of-tsushima-legends-devoile-enfin-son-anime-dans-un-premier-apercu-12608329__800_800__749-0-2629-1882.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/la-legende-de-thor-six-ans-apres-sa-sortie-la-mega-drive-heritait-encore-d-une-pepite-du-jeu-d-aventure-3050867331.html]]></guid>
-                                            <title><![CDATA[Mémoire cash - La Légende de Thor : six ans après sa sortie, la Mega Drive héritait encore d'une pépite du jeu d'aventure]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/la-legende-de-thor-six-ans-apres-sa-sortie-la-mega-drive-heritait-encore-d-une-pepite-du-jeu-d-aventure-3050867331.html</link>
-                    <pubDate>Wed, 09 Dec 2026 09:00:00 +0100</pubDate>
-                    <description><![CDATA[C'est entendu, la Mega Drive n'a jamais vraiment eu son moment Zelda, malgré les tendres souvenirs laissés par l'inoubliable LandStalker et le méritant Soleil. Et c'est finalement au moment où plus personne n'attendait la Mega Drive sur le terrain de l'action-aventure que le studio Ancient, qui avait déjà porté la console au firmament avec Streets of Rage 2, sortait de son chapeau une ultime aventure qui confortera un peu plus la relation entre les Segalopins et leur console de cœur.
-
-
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867331/la-legende-de-thor-quand-la-mega-drive-nous-regalait-jusqu-au-bout-e10acab3__930_300__0-196-2560-1022.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867331/la-legende-de-thor-quand-la-mega-drive-nous-regalait-jusqu-au-bout-e10acab3__800_800__447-0-1887-1440.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

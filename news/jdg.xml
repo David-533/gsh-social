@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Fri, 11 Dec 2026 08:59:58 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 11:49:27 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,54 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Vous n&#8217;avez pas encore la fibre, votre Freebox est désormais disponibles en 5G</title>
+		<link>https://www.journaldugeek.com/2026/12/11/les-freebox-desormais-disponibles-en-5g/</link>
+					<comments>https://www.journaldugeek.com/2026/12/11/les-freebox-desormais-disponibles-en-5g/#respond</comments>
+		
+		<dc:creator><![CDATA[Olivier]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 11:48:16 +0000</pubDate>
+				<category><![CDATA[Conso]]></category>
+		<category><![CDATA[Free]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662839</guid>
+
+					<description><![CDATA[Free a trouvé de quoi faire patienter les foyers qui attendent la fibre. Depuis le 8 décembre, l’opérateur propose quatre de ses Freebox avec un modem extérieur qui capte la 4G ou la 5G. Le kit est fourni sans supplément et, le jour où la fibre arrive à l’adresse de l’abonné, celui-ci peut garder sa box et son forfait.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/free-5g-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/free-5g-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/free-5g-1280x853.jpg" type="image/jpeg" length="1426100" />
+	</item>
+		<item>
+		<title>Ce bouton présent sur votre box internet est une porte ouverte aux pirates, l&#8217;ANSSI recommande de le désactiver tout de suite&#160;!</title>
+		<link>https://www.journaldugeek.com/2026/12/11/ce-bouton-present-sur-votre-box-internet-est-une-porte-ouverte-aux-pirates-lanssi-recommande-de-le-desactiver-tout-de-suite/</link>
+					<comments>https://www.journaldugeek.com/2026/12/11/ce-bouton-present-sur-votre-box-internet-est-une-porte-ouverte-aux-pirates-lanssi-recommande-de-le-desactiver-tout-de-suite/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 11:33:38 +0000</pubDate>
+				<category><![CDATA[Conso]]></category>
+		<category><![CDATA[Telecom]]></category>
+		<category><![CDATA[ANSSI]]></category>
+		<category><![CDATA[Box Internet]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[Sécurité informatique]]></category>
+		<category><![CDATA[Wi-Fi]]></category>
+		<category><![CDATA[WPS]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663183</guid>
+
+					<description><![CDATA[Sur la plupart des box internet, un petit bouton WPS permet de connecter un appareil au Wi-Fi sans taper le mot de passe. L'ANSSI, l'agence nationale de la sécurité des systèmes d'information, recommande pourtant de désactiver systématiquement cette fonction, à cause d'une faille connue depuis 2011 qui permet de retrouver la clé Wi-Fi.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/bouton-wps-box-internet-securite-wifi-anssi-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/bouton-wps-box-internet-securite-wifi-anssi-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/bouton-wps-box-internet-securite-wifi-anssi-1280x853.jpg" type="image/jpeg" length="368862" />
+	</item>
+		<item>
 		<title>Navigo à 1 027&#160;€ par an&#160;: combien vaut-il de trajets pour le rentabiliser&#160;?</title>
 		<link>https://www.journaldugeek.com/2026/12/11/navigo-a-1-027-e-par-an-combien-vaut-il-de-trajets-pour-le-rentabiliser/</link>
 					<comments>https://www.journaldugeek.com/2026/12/11/navigo-a-1-027-e-par-an-combien-vaut-il-de-trajets-pour-le-rentabiliser/#respond</comments>
@@ -674,51 +722,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Gemini_Generated_Image_ap59j8ap59j8ap59-1280x960.jpeg" medium="image" type="image/jpeg" width="1280" height="960" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Gemini_Generated_Image_ap59j8ap59j8ap59-1280x960.jpeg" width="1280" height="960" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Gemini_Generated_Image_ap59j8ap59j8ap59-1280x960.jpeg" type="image/jpeg" length="458965" />
-	</item>
-		<item>
-		<title>Avengers Doomsday&#160;: à moins d&#8217;une semaine de la sortie, on a encore du nouveau au casting&#160;!</title>
-		<link>https://www.journaldugeek.com/2026/12/10/avengers-doomsday-a-moins-dune-semaine-de-la-sortie-on-a-encore-du-nouveau-au-casting/</link>
-					<comments>https://www.journaldugeek.com/2026/12/10/avengers-doomsday-a-moins-dune-semaine-de-la-sortie-on-a-encore-du-nouveau-au-casting/#respond</comments>
-		
-		<dc:creator><![CDATA[Allan Blanvillain]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 12:00:28 +0000</pubDate>
-				<category><![CDATA[Cinéma]]></category>
-		<category><![CDATA[Avengers : Doomsday]]></category>
-		<category><![CDATA[Marvel]]></category>
-		<category><![CDATA[MCU]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662876</guid>
-
-					<description><![CDATA[La promotion de Marvel Studios est un vrai rouleau-compresseur et à chaque jour, on a droit à une vidéo, un extrait, ou une révélation sur Avengers Doomsday. Aujourd'hui, c'est le casting qui continue de s'agrandir.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Avengers-Doomsday-_-a-moins-dune-semaine-de-la-sortie-on-a-encore-du-nouveau-au-casting--1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Avengers-Doomsday-_-a-moins-dune-semaine-de-la-sortie-on-a-encore-du-nouveau-au-casting--1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Avengers-Doomsday-_-a-moins-dune-semaine-de-la-sortie-on-a-encore-du-nouveau-au-casting--1280x853.jpg" type="image/jpeg" length="234109" />
-	</item>
-		<item>
-		<title>Mobland&#160;: c&#8217;est confirmé, ces cinq personnages ne seront pas dans la saison 3&#160;! (Et c&#8217;est bien dommage)</title>
-		<link>https://www.journaldugeek.com/2026/12/10/mobland-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-et-cest-bien-dommage/</link>
-					<comments>https://www.journaldugeek.com/2026/12/10/mobland-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-et-cest-bien-dommage/#respond</comments>
-		
-		<dc:creator><![CDATA[Allan Blanvillain]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 11:30:31 +0000</pubDate>
-				<category><![CDATA[Série]]></category>
-		<category><![CDATA[mobland]]></category>
-		<category><![CDATA[Tom Hardy]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662863</guid>
-
-					<description><![CDATA[Mobland saison 3 est actuellement en production en compagnie de Tom Hardy, Pierce Brosnan et Helen Mirren. Mais cinq membres du casting manqueront à l'appel !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Mobland-_-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-Et-cest-bien-dommage-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Mobland-_-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-Et-cest-bien-dommage-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Mobland-_-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-Et-cest-bien-dommage-1280x853.jpg" type="image/jpeg" length="155720" />
 	</item>
 	</channel>
 </rss>
