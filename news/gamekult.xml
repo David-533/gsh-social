@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 11 Dec 2026 19:03:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 20:01:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/game-awards-2026-le-studio-de-big-walk-appelle-au-boycott-d-xbox-microsoft-repond-3050873503.html]]></guid>
+                                            <title><![CDATA[Game awards 2026 - Game Awards 2026 : le studio de Big Walk appelle au boycott d'Xbox, Microsoft répond]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/game-awards-2026-le-studio-de-big-walk-appelle-au-boycott-d-xbox-microsoft-repond-3050873503.html</link>
+                    <pubDate>Fri, 11 Dec 2026 20:01:00 +0100</pubDate>
+                    <description><![CDATA[Grand succès coopératif de l'année 2026, Big Walk est reparti des Game Awards avec les trophées du meilleur jeu multijoueur et du meilleur jeu « pour un impact social ». À cette occasion, le studio House House a pris la parole pour appeler à la libération de la Palestine et au boycott d'Xbox. Microsoft a réagi à cette allocution ultra-médiatisée.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873503/game-awards-2026-le-studio-de-big-walk-appelle-au-boycott-d-xbox-microsoft-repond-5d6747e5__930_300__0-531-2560-1357.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873503/game-awards-2026-le-studio-de-big-walk-appelle-au-boycott-d-xbox-microsoft-repond-5d6747e5__800_800__135-326-1162-1353.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/forza-horizon-6-racers-paradise-brule-la-gomme-a-okinawa-et-ca-arrive-le-jour-de-la-sortie-ps5-3050873501.html]]></guid>
                                             <title><![CDATA[Game awards 2026 - Forza Horizon 6 : Racers Paradise brûle la gomme à Okinawa, et ça arrive le jour de la sortie PS5]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -583,18 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873389/star-wars-galactic-racer-des-pilotes-gratuits-et-des-bolides-de-the-mandalorian-au-menu-246e49e5__930_300__0-222-1920-842.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873389/star-wars-galactic-racer-des-pilotes-gratuits-et-des-bolides-de-the-mandalorian-au-menu-246e49e5__800_800__607-0-1688-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/sonic-4-une-premiere-bande-annonce-qui-promet-des-tas-de-voyages-dans-le-temps-3050873393.html]]></guid>
-                                            <title><![CDATA[Game and watch - Sonic 4 : une première bande-annonce qui promet des tas de voyages dans le temps]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/sonic-4-une-premiere-bande-annonce-qui-promet-des-tas-de-voyages-dans-le-temps-3050873393.html</link>
-                    <pubDate>Wed, 09 Dec 2026 15:19:00 +0100</pubDate>
-                    <description><![CDATA[En trois films, Sonic a réussi à rapporter plus d'un milliard de dollars au box-office. Rien de surprenant donc à voir Paramount remettre le couvert avec SEGA pour un quatrième volet, qui arrivera dès 2027 au cinéma.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873393/sonic-4-le-herisson-bleu-remet-les-gaz-dans-une-toute-premiere-bande-annonce-68289c55__930_300__0-303-2192-1009.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873393/sonic-4-le-herisson-bleu-remet-les-gaz-dans-une-toute-premiere-bande-annonce-68289c55__800_800__0-0-2192-2193.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
