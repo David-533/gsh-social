@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Fri, 11 Dec 2026 15:06:43 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 15:10:38 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,28 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Anthropic ajoute 2 nouveautés majeures à Claude</title>
+		<link>https://www.01net.com/actualites/anthropic-ajoute-2-nouveautes-majeures-a-claude.html</link>
+					<comments>https://www.01net.com/actualites/anthropic-ajoute-2-nouveautes-majeures-a-claude.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 16:08:36 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388097</guid>
+
+					<description><![CDATA[Un agent qui avance sur vos dossiers pendant que vous dormez, puis une vitrine d'applications à copier en un clic : Anthropic vient d'enchaîner deux lancements coup sur coup. La France, elle, reste sur le quai.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/11/claude-opus-4.5-anthropic-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/claude-opus-4.5-anthropic-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/11/claude-opus-4.5-anthropic-2-1344x896.jpg" type="image/jpeg" length="399519" />
+	</item>
+		<item>
 		<title>Nouvelle hausse de prix chez Orange&#160;: des abonnés vont payer 36&#160;€ de plus par an</title>
 		<link>https://www.01net.com/actualites/nouvelle-hausse-de-prix-chez-orange-des-abonnes-vont-payer-36-e-de-plus-par-an.html</link>
 					<comments>https://www.01net.com/actualites/nouvelle-hausse-de-prix-chez-orange-des-abonnes-vont-payer-36-e-de-plus-par-an.html#respond</comments>
@@ -645,29 +667,6 @@ Le gendarme de la vie privée pointe du doigt de nombreux manquements. Le fisc a
 		<media:content url="https://www.01net.com/app/uploads/2026/12/01net-Awards-Lecteur-Meilleur-Aspirateur-Robot-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/01net-Awards-Lecteur-Meilleur-Aspirateur-Robot-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/01net-Awards-Lecteur-Meilleur-Aspirateur-Robot-1344x896.jpg" type="image/jpeg" length="430226" />
-	</item>
-		<item>
-		<title>10&#160;000 nits sur un smartphone&#160;: Samsung frappe fort, mais pas pour ses Galaxy</title>
-		<link>https://www.01net.com/actualites/10-000-nits-sur-un-smartphone-samsung-frappe-fort-mais-pas-pour-ses-galaxy.html</link>
-					<comments>https://www.01net.com/actualites/10-000-nits-sur-un-smartphone-samsung-frappe-fort-mais-pas-pour-ses-galaxy.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 13:01:06 +0000</pubDate>
-				<category><![CDATA[Smartphones]]></category>
-		<category><![CDATA[samsung display]]></category>
-		<category><![CDATA[Samsung Galaxy]]></category>
-		<category><![CDATA[Vivo]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387925</guid>
-
-					<description><![CDATA[Samsung Display a présenté une dalle OLED pour smartphone capable d'atteindre une luminosité de pointe de 10 000 nits. Le premier smartphone à en bénéficier sera l'iQOO 16, tandis que les futurs Galaxy S27 Pro et Ultra devraient se limiter à 3 000 nits.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/11/DSC00664-07-Samsung-Galaxy-A18-4G-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/DSC00664-07-Samsung-Galaxy-A18-4G-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/11/DSC00664-07-Samsung-Galaxy-A18-4G-1344x896.jpg" type="image/jpeg" length="1406467" />
 	</item>
 	</channel>
 </rss>
