@@ -27,6 +27,28 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>«&#160;Sincèrement tristes&#160;» : pourquoi Cloudflare coupe son DNS en Belgique</title>
+		<link>https://www.01net.com/actualites/sincerement-tristes-pourquoi-cloudflare-coupe-son-dns-en-belgique.html</link>
+					<comments>https://www.01net.com/actualites/sincerement-tristes-pourquoi-cloudflare-coupe-son-dns-en-belgique.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 17:11:52 +0000</pubDate>
+				<category><![CDATA[Politique & Droits]]></category>
+		<category><![CDATA[Cloudflare]]></category>
+		<category><![CDATA[piratage sportif]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388160</guid>
+
+					<description><![CDATA[Dans trois semaines, l'un des résolveurs DNS les plus utilisés au monde cessera de répondre aux internautes belges. Cloudflare préfère couper 1.1.1.1 plutôt que filtrer les matchs piratés. La France, elle, observe la scène de très près.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva192012803-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva192012803-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva192012803-1344x896.jpg" type="image/jpeg" length="147449" />
+	</item>
+		<item>
 		<title>Cette fonctionnalité de ChatGPT disparaît aujourd&#8217;hui, et Gemini fait pareil dans six jours</title>
 		<link>https://www.01net.com/actualites/cette-fonctionnalite-de-chatgpt-disparait-aujourdhui-et-gemini-fait-pareil-dans-six-jours.html</link>
 					<comments>https://www.01net.com/actualites/cette-fonctionnalite-de-chatgpt-disparait-aujourdhui-et-gemini-fait-pareil-dans-six-jours.html#respond</comments>
@@ -648,28 +670,6 @@ Le gendarme de la vie privée pointe du doigt de nombreux manquements. Le fisc a
 		<media:content url="https://www.01net.com/app/uploads/2026/12/harman-kardon-fnac-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/harman-kardon-fnac-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/harman-kardon-fnac-1344x896.jpg" type="image/jpeg" length="92072" />
-	</item>
-		<item>
-		<title>Norton veut changer la façon dont vous utilisez son VPN avec cette nouvelle fonctionnalité</title>
-		<link>https://www.01net.com/actualites/norton-veut-changer-la-facon-dont-vous-utilisez-son-vpn-avec-cette-nouvelle-fonctionnalite.html</link>
-					<comments>https://www.01net.com/actualites/norton-veut-changer-la-facon-dont-vous-utilisez-son-vpn-avec-cette-nouvelle-fonctionnalite.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 14:01:35 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[Norton]]></category>
-		<category><![CDATA[VPN]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387734</guid>
-
-					<description><![CDATA[Norton VPN lance Content Anywhere, une fonctionnalité qui change automatiquement la localisation VPN en fonction des sites web visités et de leurs restrictions géographiques. Disponible sans surcoût sur Windows, Mac, iOS et Android, elle vise à simplifier la navigation sans compromettre la confidentialité des utilisateurs.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Norton-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Norton-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Norton-1344x896.jpg" type="image/jpeg" length="64954" />
 	</item>
 	</channel>
 </rss>
