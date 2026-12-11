@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Fri, 11 Dec 2026 17:15:00 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 17:35:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,34 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>« J&#8217;ai cru à une attaque » : un développeur déniche par hasard des consignes cachées que GitLab adressait aux agents IA du monde entier</title>
+		<link>https://www.numerama.com/cyberguerre/2399673-jai-cru-a-une-attaque-un-developpeur-deniche-par-hasard-des-consignes-cachees-que-gitlab-adressait-aux-agents-ia-du-monde-entier.html</link>
+					<comments>https://www.numerama.com/cyberguerre/2399673-jai-cru-a-une-attaque-un-developpeur-deniche-par-hasard-des-consignes-cachees-que-gitlab-adressait-aux-agents-ia-du-monde-entier.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 17:35:00 +0000</pubDate>
+				<category><![CDATA[Cyberguerre]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Open source]]></category>
+		<category><![CDATA[Sécurité informatique B2B]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[Gitlab]]></category>
+		<category><![CDATA[injection de prompts]]></category>
+		<guid>https://www.numerama.com/cyberguerre/2399673-jai-cru-a-une-attaque-un-developpeur-deniche-par-hasard-des-consignes-cachees-que-gitlab-adressait-aux-agents-ia-du-monde-entier.html</guid>
+
+					<description><![CDATA[
+Depuis juillet 2026, chaque page de ticket GitLab contient un texte invisible destiné aux agents d'intelligence artificielle. Un développeur l'a découvert par hasard, et l'éditeur a commencé à revoir sa copie.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-45.png?resize=1200,675&key=e9165c28" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+Depuis juillet 2026, chaque page de ticket GitLab contient un texte invisible destiné aux agents d'intelligence artificielle. Un développeur l'a découvert par hasard, et l'éditeur a commencé à revoir sa copie.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/cyberguerre/2399673-jai-cru-a-une-attaque-un-developpeur-deniche-par-hasard-des-consignes-cachees-que-gitlab-adressait-aux-agents-ia-du-monde-entier.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>À 26 milliards de km, la Nasa sauve Voyager 1 en ressortant de vieilles archives de 1981</title>
 		<link>https://www.numerama.com/sciences/2399747-a-26-milliards-de-km-la-nasa-sauve-voyager-1-en-ressortant-de-vieilles-archives-de-1981.html</link>
 					<comments>https://www.numerama.com/sciences/2399747-a-26-milliards-de-km-la-nasa-sauve-voyager-1-en-ressortant-de-vieilles-archives-de-1981.html#respond</comments>
@@ -38,7 +66,7 @@
 					<description><![CDATA[
 La sonde Voyager 1 renvoie de nouveau des données vers la Terre après 24 jours d'interruption, a annoncé la Nasa. Pour la dépanner, les ingénieurs se sont servis d'archives datant de 1981.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/voyager-1-nasa.jpg?resize=1200,675&key=813d5d43" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/voyager-1-nasa.jpg?resize=1200,675&key=813d5d43" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 La sonde Voyager 1 renvoie de nouveau des données vers la Terre après 24 jours d'interruption, a annoncé la Nasa. Pour la dépanner, les ingénieurs se sont servis d'archives datant de 1981.
 </p>]]></content:encoded>
 					
@@ -407,35 +435,6 @@ Comme à leur habitude, Disney et Marvel Studios ont préparé l'arrivée d'Aven
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2398983-toutes-les-scenes-post-generique-importantes-avant-de-voir-avengers-doomsday.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Secret Level saison 2 : date, jeux, épisodes… tout ce qu&#8217;on sait</title>
-		<link>https://www.numerama.com/pop-culture/2399077-secret-level-saison-2-date-jeux-episodes-tout-ce-quon-sait.html</link>
-					<comments>https://www.numerama.com/pop-culture/2399077-secret-level-saison-2-date-jeux-episodes-tout-ce-quon-sait.html#respond</comments>
-		
-		<dc:creator><![CDATA[Julien Lausson]]></dc:creator>
-		<pubDate>Fri, 11 Dec 2026 12:31:00 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[Streaming]]></category>
-		<category><![CDATA[SVOD]]></category>
-		<category><![CDATA[Amazon Prime Video]]></category>
-		<category><![CDATA[Animation]]></category>
-		<category><![CDATA[Secret Level]]></category>
-		<guid>https://www.numerama.com/pop-culture/2399077-secret-level-saison-2-date-jeux-episodes-tout-ce-quon-sait.html</guid>
-
-					<description><![CDATA[
-Deux ans après une première saison remarquée, Secret Level revient sur Prime Video à l'été 2027. Au programme : dix nouveaux épisodes, dix nouveaux jeux, de Halo à Pong. Voici tout ce que l'on sait sur la saison 2 de l'anthologie animée de Tim Miller.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/secret-level.jpg?resize=1200,675&key=d2deae9c" class="attachment-full size-full" alt="secret level" decoding="async" loading="lazy" /></p><p>
-Deux ans après une première saison remarquée, Secret Level revient sur Prime Video à l'été 2027. Au programme : dix nouveaux épisodes, dix nouveaux jeux, de Halo à Pong. Voici tout ce que l'on sait sur la saison 2 de l'anthologie animée de Tim Miller.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2399077-secret-level-saison-2-date-jeux-episodes-tout-ce-quon-sait.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
