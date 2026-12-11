@@ -91,6 +91,7 @@
         <div class="pf-media">
           <img v-if="selectedMedia.type === 'image'" :src="selectedMedia.mediaUrl" alt="Photo agrandie" />
           <video v-else :src="selectedMedia.mediaUrl" controls autoplay playsinline></video>
+          <button class="pf-back" type="button" aria-label="Retour au profil" @click="selectedMedia = null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Profil</span></button>
         </div>
         <aside class="pf-side">
           <header class="pf-author">
@@ -522,6 +523,7 @@ html[data-theme="dark"] .profile-page { --pf-page: #07080d; --pf-card: #11131c; 
 .pf-author div { display: grid; min-width: 0; flex: 1; }
 .pf-author strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .pf-author span { color: var(--pf-muted); font-size: 11px; }
+.pf-back { display: none; }
 .pf-close { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; padding: 0; border: 0; border-radius: 10px; color: var(--pf-text); background: var(--pf-raised); cursor: pointer; }
 .pf-comments { display: grid; flex: 1; align-content: start; gap: 10px; min-height: 0; overflow-y: auto; padding: 12px 14px; }
 .pf-nocomment { margin: 0; color: var(--pf-muted); font-size: 12px; line-height: 1.6; }
@@ -558,8 +560,11 @@ html[data-theme="dark"] .profile-page { --pf-page: #07080d; --pf-card: #11131c; 
   .pf-short { display: inline; }
   .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
   .pf-tile { border-radius: 8px; }
-  .pf-viewer { padding: 8px; }
-  .pf-panel { width: 100%; height: min(90svh, 760px); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(220px, 40%); }
+  .pf-viewer { padding: 0; }
+  .pf-panel { width: 100%; height: 100%; max-height: none; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(210px, 38%); }
+  .pf-close { display: none; }
+  .pf-back { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 20px; color: #fff; background: rgba(0,0,0,.55); font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
+  .pf-back svg { width: 20px; height: 20px; }
   .pf-comments { padding: 10px 12px; }
 }
 @media (min-width: 701px) and (max-width: 1100px) {
