@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Fri, 11 Dec 2026 08:26:32 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 08:59:58 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,29 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Navigo à 1 027&#160;€ par an&#160;: combien vaut-il de trajets pour le rentabiliser&#160;?</title>
+		<link>https://www.journaldugeek.com/2026/12/11/navigo-a-1-027-e-par-an-combien-vaut-il-de-trajets-pour-le-rentabiliser/</link>
+					<comments>https://www.journaldugeek.com/2026/12/11/navigo-a-1-027-e-par-an-combien-vaut-il-de-trajets-pour-le-rentabiliser/#respond</comments>
+		
+		<dc:creator><![CDATA[Amandine Jonniaux]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 11:00:58 +0000</pubDate>
+				<category><![CDATA[Conso]]></category>
+		<category><![CDATA[Ville du Futur]]></category>
+		<category><![CDATA[ile-de-france mobilités]]></category>
+		<category><![CDATA[navigo]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663143</guid>
+
+					<description><![CDATA[Le pass annuel franchit les 1 000 € en 2027. Pour que l'abonnement vaille son prix, le trajet domicile-travail ne suffit plus toujours, surtout avec le télétravail]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2024/02/navigoJO-1403x935.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2024/02/navigoJO-1403x935.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2024/02/navigoJO-1403x935.jpg" type="image/jpeg" length="171463" />
+	</item>
+		<item>
 		<title>GTA 6, IA, Coupe du monde et six seven +&#160;: Google dévoile ses trends 2026</title>
 		<link>https://www.journaldugeek.com/2026/12/11/gta-6-ia-coupe-du-monde-et-six-seven-google-devoile-ses-trends-2026/</link>
 					<comments>https://www.journaldugeek.com/2026/12/11/gta-6-ia-coupe-du-monde-et-six-seven-google-devoile-ses-trends-2026/#respond</comments>
@@ -696,28 +719,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Mobland-_-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-Et-cest-bien-dommage-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Mobland-_-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-Et-cest-bien-dommage-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Mobland-_-cest-confirme-ces-cinq-personnages-ne-seront-pas-dans-la-saison-3-Et-cest-bien-dommage-1280x853.jpg" type="image/jpeg" length="155720" />
-	</item>
-		<item>
-		<title>Ce jeu indé va être adapté par les Obama, et c&#8217;est tout à fait logique</title>
-		<link>https://www.journaldugeek.com/2026/12/10/ce-jeu-inde-va-etre-adapte-par-les-obama-et-cest-tout-a-fait-logique/</link>
-					<comments>https://www.journaldugeek.com/2026/12/10/ce-jeu-inde-va-etre-adapte-par-les-obama-et-cest-tout-a-fait-logique/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 11:00:35 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[adaptation]]></category>
-		<category><![CDATA[Jeux indépendants]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662869</guid>
-
-					<description><![CDATA[South of Midnight est un des meilleurs jeux sortis en 2025 et il s'offre déjà une adaptation produite par la famille Obama. Merci monsieur le président.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/south-of-midnight-adaptation-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/south-of-midnight-adaptation-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/south-of-midnight-adaptation-1280x853.jpg" type="image/jpeg" length="152943" />
 	</item>
 	</channel>
 </rss>
