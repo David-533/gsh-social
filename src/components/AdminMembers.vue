@@ -82,7 +82,7 @@ onBeforeUnmount(() => stop?.());
               </button>
             </td>
             <td class="mbr-joined">{{ joined(member.joined) }}</td>
-            <td :class="{ 'mbr-many': member.reports >= 3 }">{{ member.reports || "Aucun" }}</td>
+            <td :class="{ 'mbr-many': member.reports >= 3 }">{{ member.reports || "Aucun" }}<span class="mbr-unit"> signalement{{ member.reports > 1 ? "s" : "" }}</span></td>
             <td><span :class="['badge', member.sanction ? 'bad' : 'ok']">{{ member.sanction || "Actif" }}</span></td>
           </tr>
         </tbody>
@@ -114,8 +114,26 @@ tbody tr.on { background: var(--tint); }
 .badge.bad { color: var(--red); background: var(--redbg); }
 .mbr-empty, .mbr-error { margin: 0; padding: 28px; border-radius: 16px; color: var(--muted); background: var(--card); text-align: center; }
 .mbr-error { color: var(--red); background: var(--redbg); }
+.mbr-unit { display: none; }
 @media (max-width: 860px) {
-  .mbr-joined { display: none; }
-  th, td { padding: 10px 8px; }
+  /* Sur téléphone : une carte par membre, les titres de colonnes deviennent des boutons de tri. */
+  .mbr-tools input { width: 100%; height: 42px; margin: 0; border-color: transparent; border-radius: 13px; }
+  .mbr-table { overflow: visible; border: 0; background: none; }
+  table, thead, tbody { display: block; }
+  thead tr { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  th { position: static; padding: 0; border: 0; background: none; }
+  th:last-child { display: none; }
+  th button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 20px; }
+  th button.on { border-color: var(--accent); background: var(--tint); }
+  th button.on::after { content: ""; }
+  tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-bottom: 8px; padding: 12px; border-radius: 16px; background: var(--card); }
+  tbody tr.on, tbody tr:hover { background: var(--card); }
+  td { display: block; padding: 0; border: 0; }
+  td:first-child { grid-column: 1; grid-row: 1; }
+  td:last-child { grid-column: 2; grid-row: 1; }
+  td:nth-child(3) { grid-column: 1 / -1; padding-left: 42px; color: var(--muted); font-size: 12px; }
+  td.mbr-many { color: var(--red); }
+  td.mbr-joined { display: none; }
+  .mbr-unit { display: inline; }
 }
 </style>

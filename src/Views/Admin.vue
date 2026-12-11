@@ -53,6 +53,10 @@ const QUICK = {
 };
 const MOTIFS = ["Propos insultants", "Contenu choquant", "Spam"];
 const page = ref("inbox");
+// Sur téléphone : la feuille ouverte en bas ("person" ou "decide") et l'onglet affiché dans « Le site ».
+const sheet = ref("");
+const sitePart = ref("Annonce");
+const SITE_PARTS = ["Annonce", "Maintenance", "Mise à jour"];
 const tab = ref("Signalements");
 const filter = ref("new");
 const search = ref("");
@@ -107,7 +111,7 @@ const flash = text => {
   toastTimer = setTimeout(() => { toast.value = ""; }, 4000);
 };
 const warnOpen = ref(false);
-const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; detailOpen.value = false; warnOpen.value = false; };
+const selectFirst = () => { selectedKey.value = list.value[0]?.key ?? null; replyText.value = ""; detailOpen.value = false; warnOpen.value = false; sheet.value = ""; };
 // La personne dont la fiche est ouverte dans « Membres » : { uid, name, joined }.
 const member = ref(null);
 const selectedPersonId = computed(() => member.value?.uid || null);
@@ -118,13 +122,13 @@ const selectTab = next => {
   tab.value = next;
   selectFirst();
 };
-const openPage = next => { page.value = next; search.value = ""; detailOpen.value = false; };
+const openPage = next => { page.value = next; search.value = ""; detailOpen.value = false; sheet.value = ""; };
 const pickMember = person => { member.value = person; detailOpen.value = true; window.scrollTo({ top: 0 }); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
 // Quand le cas ouvert sort du filtre affiché (passé « En cours » ou « Traité »), le panneau passe au cas suivant.
 watch(list, value => { if (selectedKey.value && !value.some(item => item.key === selectedKey.value)) selectFirst(); });
-const pick = item => { selectedKey.value = item.key; replyText.value = ""; warnOpen.value = false; detailOpen.value = true; window.scrollTo({ top: 0 }); };
-const backToList = () => { detailOpen.value = false; };
+const pick = item => { selectedKey.value = item.key; replyText.value = ""; warnOpen.value = false; sheet.value = ""; detailOpen.value = true; window.scrollTo({ top: 0 }); };
+const backToList = () => { detailOpen.value = false; sheet.value = ""; };
 
 const loadNames = docs => {
   docs.forEach(data => [data.targetOwnerId, data.reporterId].forEach(async uid => {
@@ -409,7 +413,7 @@ watch(() => selected.value?.key, async () => {
 watch(() => selected.value?.targetName, name => { if (name && selected.value?.kind === "report" && target.value) target.value = { ...target.value, pseudo: name }; });
 onBeforeUnmount(() => stopSanction?.());
 
-const openModal = kind => { modal.value = kind; reason.value = ""; };
+const openModal = kind => { sheet.value = ""; modal.value = kind; reason.value = ""; };
 const confirmSanction = async () => {
   const item = selected.value;
   if (!item || !target.value || busyModal.value || reason.value.trim().length < 5) return;
@@ -522,7 +526,7 @@ const sendExtra = () => {
 
 // Clavier : ↑ ↓ changent de message, « / » va à la recherche, Échap ferme une fenêtre. (Ctrl + Entrée envoie depuis la zone d'écriture.)
 const onKey = event => {
-  if (event.key === "Escape") { modal.value = null; retractOpen.value = false; zoomShot.value = ""; return; }
+  if (event.key === "Escape") { sheet.value = ""; modal.value = null; retractOpen.value = false; zoomShot.value = ""; return; }
   if (page.value !== "inbox" || modal.value || zoomShot.value || event.ctrlKey || event.metaKey || event.altKey) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
   if (event.key === "/") { event.preventDefault(); searchInput.value?.focus(); return; }
@@ -563,7 +567,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 </script>
 
 <template>
-  <div class="adm" :class="{ 'adm--case': detailOpen }">
+  <div class="adm" :class="{ 'adm--case': detailOpen, 'adm--inbox': page === 'inbox' }">
     <aside class="adm-side">
       <div class="adm-brand"><span>c</span> Cerclia</div>
       <nav>
@@ -578,7 +582,13 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 
     <main class="adm-main">
       <header class="adm-head">
-        <h1>{{ PAGES.find(entry => entry.id === page).label }}</h1>
+        <div class="adm-title">
+          <div>
+            <h1>{{ PAGES.find(entry => entry.id === page).label }}</h1>
+            <span class="adm-sub">{{ page === "inbox" ? (totalNew ? totalNew + (totalNew > 1 ? " nouveaux" : " nouveau") : "Rien de nouveau") : page === "members" ? "Les comptes inscrits" : "Ce que voient les membres" }}</span>
+          </div>
+          <button type="button" class="adm-out" aria-label="Se déconnecter" @click="logout"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.out"></svg></button>
+        </div>
         <template v-if="page === 'inbox'">
           <label class="adm-search">
             <svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.search"></svg>
@@ -593,10 +603,13 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 
       <p v-if="error" class="adm-error" role="alert">{{ error }}</p>
 
+      <div v-if="page === 'site'" class="adm-site-tabs">
+        <button v-for="part in SITE_PARTS" :key="part" type="button" :class="{ on: sitePart === part }" :aria-pressed="sitePart === part" @click="sitePart = part">{{ part }}<em v-if="part === 'Mise à jour' && updateAvailable" aria-label="Nouvelle version"></em></button>
+      </div>
       <div v-if="page === 'site'" class="adm-site">
-        <section><h2>Annonce</h2><AdminAnnouncements /></section>
-        <section><h2>Maintenance</h2><AdminMaintenance /></section>
-        <section><h2>Mise à jour</h2><AdminUpdate /></section>
+        <section :class="{ on: sitePart === 'Annonce' }"><h2>Annonce</h2><AdminAnnouncements /></section>
+        <section :class="{ on: sitePart === 'Maintenance' }"><h2>Maintenance</h2><AdminMaintenance /></section>
+        <section :class="{ on: sitePart === 'Mise à jour' }"><h2>Mise à jour</h2><AdminUpdate /></section>
       </div>
 
       <div v-else-if="page === 'members'" class="adm-members">
@@ -650,6 +663,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <ul class="adm-box adm-queue">
             <li v-for="item in list" :key="item.key">
               <button type="button" :class="{ on: item.key === selectedKey }" @click="pick(item)">
+                <span class="adm-av" aria-hidden="true">{{ (item.targetName || item.pseudo)[0].toUpperCase() }}</span>
                 <span class="q-top"><strong>{{ item.pseudo }}</strong><time>{{ item.date }}</time></span>
                 <span v-if="item.needsReply" class="badge bad">↩ Réponse du membre</span>
                 <span class="q-text">{{ item.text }}</span>
@@ -667,6 +681,16 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
                 </div>
                 <span :class="['badge', selected.status === 'done' ? 'ok' : selected.status === 'progress' ? 'wait' : 'bad']">{{ STATUS_LABELS[selected.status] }}</span>
               </header>
+
+              <button v-if="panelUid" type="button" class="adm-fiche" @click="sheet = 'person'">
+                <span class="adm-av" aria-hidden="true">{{ panelName[0].toUpperCase() }}</span>
+                <span>
+                  <strong>Fiche de {{ panelName }}</strong>
+                  <small :class="{ hot: otherReports || describeSanction(panelSanction) }">{{ describeSanction(panelSanction) || "Aucune sanction" }} · {{ reportsOf(panelUid) }} signalement{{ reportsOf(panelUid) > 1 ? "s" : "" }}<template v-if="selected.aboutPseudo"> · concerne {{ selected.aboutPseudo }}</template></small>
+                </span>
+                <span aria-hidden="true">›</span>
+              </button>
+              <button v-else type="button" class="adm-fiche" @click="sheet = 'person'"><span></span><span><strong>Informations</strong><small>Compte inconnu</small></span><span aria-hidden="true">›</span></button>
 
               <div class="thread">
                 <p v-if="isAppeal && sanctionOver" class="badge ok">✓ {{ sanctionOver }}</p>
@@ -720,9 +744,11 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
                 <template v-if="selected.kind === 'staff'">
                   <template v-if="!selected.reply && !appealClosed">
                     <div class="chips"><button v-for="[label, text] in quickReplies" :key="label" type="button" @click="useQuick('reply', text)">{{ label }}</button></div>
-                    <textarea v-model="replyText" rows="2" maxlength="1000" :aria-label="'Message pour ' + selected.pseudo" :placeholder="replyExample" @keydown.ctrl.enter.prevent="reply"></textarea>
-                    <div class="adm-actions">
-                      <button type="button" class="btn main" :disabled="replyText.trim().length < 3 || sending" @click="reply">{{ sending ? "Envoi…" : "Envoyer la réponse" }} <kbd>Ctrl ↵</kbd></button>
+                    <div class="compose">
+                      <textarea v-model="replyText" rows="2" maxlength="1000" :aria-label="'Message pour ' + selected.pseudo" :placeholder="replyExample" @keydown.ctrl.enter.prevent="reply"></textarea>
+                      <div class="adm-actions">
+                        <button type="button" class="btn main" aria-label="Envoyer la réponse" :disabled="replyText.trim().length < 3 || sending" @click="reply"><span class="txt-send">{{ sending ? "Envoi…" : "Envoyer la réponse" }} <kbd>Ctrl ↵</kbd></span><svg class="ico-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z" /></svg></button>
+                      </div>
                     </div>
                     <p class="m-note">{{ selected.section === "Bug" ? "Le bug reste « En cours » jusqu’à ce que tu préviennes que c’est corrigé." : "La personne la reçoit dans « Mes échanges avec le staff »." }}</p>
                   </template>
@@ -749,7 +775,8 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
                 </template>
 
                 <div class="bar">
-                <div v-if="target && selected.status !== 'done'" class="decide">
+                <button v-if="target && selected.status !== 'done'" type="button" class="btn adm-decide" @click="sheet = 'decide'">Décision…</button>
+                <div v-if="target && selected.status !== 'done'" :class="['decide', { open: sheet === 'decide' }]">
                   <small>Décision sur {{ target.pseudo }}</small>
                   <button type="button" class="btn" @click="openModal('dismiss')">Classer sans suite</button>
                   <button type="button" class="btn" @click="openModal('warn')">Avertir</button>
@@ -769,7 +796,8 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
               </div>
             </section>
 
-            <section class="adm-box adm-person">
+            <div v-if="sheet" class="adm-shade" @click="sheet = ''"></div>
+            <section :class="['adm-box', 'adm-person', { open: sheet === 'person' }]">
               <template v-if="panelUid">
                 <span class="adm-avatar">{{ panelName[0].toUpperCase() }}</span>
                 <h3>{{ panelName }}</h3>
@@ -844,6 +872,8 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 /* Dans l’espace admin, on fait défiler sans voir de barre. */
 .adm, .adm *, html:has(.adm) { scrollbar-width: none; }
 .adm::-webkit-scrollbar, .adm *::-webkit-scrollbar, html:has(.adm)::-webkit-scrollbar { display: none; }
+/* Sur téléphone, les champs et les cartes ne dépassent jamais de l’écran. */
+@media (max-width: 860px) { .adm, .adm * { box-sizing: border-box; } }
 </style>
 
 <style scoped>
@@ -989,33 +1019,99 @@ details .adm-link { margin-top: 10px; font-size: 13px; }
   .adm-cols { grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 130px); }
   .adm-queue { grid-row: 1 / 3; }
 }
+/* ---- Téléphone : menu en bas, catégories en pastilles, message ouvert comme une messagerie ---- */
+.adm-title { display: contents; }
+.compose { display: contents; }
+.adm-sub, .adm-out, .adm-av, .adm-fiche, .adm-decide, .adm-shade, .adm-site-tabs, .ico-send { display: none; }
+
 @media (max-width: 860px) {
-  /* Sur téléphone, c'est la page entière qui défile, avec une seule chose à l'écran : la liste, ou le cas ouvert. */
+  /* La liste fait défiler la page ; le menu reste en bas. */
   .adm { display: block; height: auto; min-height: 100svh; overflow: visible; }
-  .adm-side { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 14px; overflow: visible; }
-  .adm-side .adm-logout { grid-column: 2; grid-row: 1; margin: 0; }
-  .adm-side nav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .adm-side nav button { justify-content: center; gap: 6px; padding: 0 6px; }
-  .adm-side nav svg { display: none; }
-  .adm-side b, .adm-side em { margin-left: 0; }
-  .adm-main { padding: 14px; }
-  .adm-search { width: 100%; margin: 0; }
+  .adm-side { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; overflow: visible; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .adm-brand, .adm-side .adm-logout { display: none; }
+  .adm-side nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .adm-side nav button { position: relative; flex-direction: column; justify-content: center; gap: 3px; padding: 4px; font-size: 11px; }
+  .adm-side nav button.on { color: var(--text); background: none; }
+  .adm-side nav button.on svg { color: var(--accent); }
+  .adm-side nav svg { width: 22px; height: 22px; }
+  .adm-side b { position: absolute; top: 0; left: calc(50% + 6px); margin: 0; }
+  .adm-side em { position: absolute; top: 4px; left: calc(50% + 10px); margin: 0; }
+
+  .adm-main { gap: 10px; padding: 14px 14px 96px; }
+  .adm-head { display: contents; }
+  .adm-title { display: flex; align-items: center; gap: 10px; }
+  .adm-title > div { min-width: 0; flex: 1; }
+  .adm-title h1 { font-size: 22px; }
+  .adm-sub { display: block; color: var(--muted); font-size: 12px; }
+  .adm-out { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border: 0; border-radius: 12px; color: var(--text); background: var(--card); }
+  .adm-error { order: 1; }
+
+  .adm-filters { order: 1; width: 100%; border: 0; border-radius: 13px; }
+  .adm-filters button { height: 36px; flex: 1; border-radius: 10px; }
+  .adm-tiles { order: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tile { flex-direction: row; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 20px; color: var(--soft); background: none; }
+  .tile.on { color: var(--text); }
+  .tile .ic, .tile strong:not(.hot) { display: none; }
+  .tile-name { display: block; font-size: 13px; }
+  .tile strong { order: 2; padding: 1px 6px; border-radius: 8px; background: var(--redbg); font: 700 11px/16px 'DM Sans', sans-serif; }
+  .adm-search { order: 3; width: 100%; height: 42px; margin: 0; border-color: transparent; border-radius: 13px; }
   .adm-search kbd, .btn kbd { display: none; }
-  .adm-filters { width: 100%; }
-  .adm-filters button { flex: 1; }
-  .adm-tiles { gap: 6px; }
-  .tile { flex-direction: column; gap: 6px; padding: 8px 2px; }
-  .tile-name { display: block; max-width: 100%; font-size: 9.5px; letter-spacing: -.02em; }
-  .people-forms textarea { min-height: 150px; }
-  .adm-cols, .adm-members, .adm-site { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; overflow: visible; }
+  .adm-empty, .adm-cols, .adm-members, .adm-site, .adm-site-tabs { order: 4; }
+  .adm-empty { min-height: 220px; border: 0; background: none; }
+
+  .adm-cols, .adm-members { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; overflow: visible; }
   .adm-box { overflow: visible; }
-  .adm-queue { grid-row: auto; }
+  .adm-queue { display: grid; grid-row: auto; gap: 8px; border: 0; background: none; }
+  .adm-queue button { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; padding: 12px; border: 0; border-radius: 16px; background: var(--card); }
+  .adm-queue button.on { background: var(--card); box-shadow: none; }
+  .adm-queue button > :not(.adm-av) { grid-column: 2; }
+  .adm-av { display: grid; grid-column: 1; grid-row: 1 / span 3; width: 40px; height: 40px; align-self: start; place-items: center; border-radius: 13px; color: var(--on); background: var(--accent); font-weight: 700; }
+  .q-text { -webkit-line-clamp: 1; }
+
   .adm:not(.adm--case) .adm-work, .adm:not(.adm--case) .adm-person, .adm:not(.adm--case) .adm-file { display: none; }
-  .adm--case .adm-side, .adm--case .adm-head, .adm--case .adm-tiles, .adm--case .adm-queue, .adm--case .adm-members > :deep(.mbr) { display: none; }
-  .adm--case .adm-case-back { display: inline-flex; padding: 8px 11px; border: 0; border-radius: 10px; color: var(--text); background: var(--raised); font-weight: 600; }
-  .adm-work > header { flex-wrap: wrap; padding: 12px; }
-  .thread { min-height: 0; overflow: visible; padding: 12px; }
+  .adm--case .adm-side, .adm--case .adm-title, .adm--case .adm-head, .adm--case .adm-search, .adm--case .adm-filters, .adm--case .adm-tiles, .adm--case .adm-queue, .adm--case .adm-members > :deep(.mbr) { display: none; }
+  .adm--case .adm-main { padding-bottom: 14px; }
+  .adm--case .adm-case-back { display: inline-flex; flex: none; padding: 8px 11px; border: 0; border-radius: 12px; color: var(--text); background: var(--card); font-weight: 600; }
+
+  /* Un message ouvert : il occupe tout l'écran, la réponse reste en bas. */
+  .adm--case.adm--inbox { display: flex; height: 100svh; height: 100dvh; min-height: 0; flex-direction: column; overflow: hidden; }
+  .adm--inbox.adm--case .adm-main { flex: 1; min-height: 0; gap: 0; padding: 0; }
+  .adm--inbox.adm--case .adm-cols { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: 0; }
+  .adm--inbox.adm--case .adm-work { display: flex; flex: 1; min-height: 0; overflow: hidden; border: 0; border-radius: 0; background: none; }
+  .adm-work > header { gap: 10px; padding: 14px 14px 10px; border: 0; }
+  .adm-work > header .adm-case-back { font-size: 0; }
+  .adm-work > header .adm-case-back::before { content: "←"; font-size: 17px; }
+  .adm-fiche { display: flex; flex: none; align-items: center; gap: 10px; margin: 0 14px 4px; padding: 10px 12px; border: 0; border-radius: 16px; color: var(--text); background: var(--card); text-align: left; }
+  .adm-fiche .adm-av { grid-row: auto; flex: none; align-self: center; }
+  .adm-fiche > span:nth-child(2) { display: grid; min-width: 0; flex: 1; }
+  .adm-fiche small { color: var(--muted); font-size: 12px; }
+  .adm-fiche small.hot { color: var(--red); }
+  .thread { min-height: 0; padding: 10px 14px; }
   .bubble { max-width: 90%; }
-  .foot { max-height: none; overflow: visible; padding: 12px; }
+  .people-forms textarea { min-height: 150px; }
+  .foot { max-height: 55%; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .compose { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+  .compose textarea { resize: none; }
+  .compose .btn { width: 46px; height: 46px; padding: 0; border-radius: 14px; }
+  .compose .txt-send { display: none; }
+  .compose .ico-send { display: block; }
+  .bar .btn { flex: 1 1 40%; }
+  .decide { display: none; }
+  .adm-decide { display: inline-flex; }
+
+  /* Feuilles qui montent du bas : la fiche de la personne et la décision. */
+  .adm-shade { position: fixed; z-index: 40; inset: 0; display: block; background: rgba(0,0,0,.65); }
+  .adm--inbox .adm-person { display: none; }
+  .adm--inbox .adm-person.open, .decide.open { position: fixed; z-index: 41; right: 0; bottom: 0; left: 0; display: flex; max-height: 80dvh; flex-direction: column; gap: 8px; overflow-y: auto; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 22px 22px 0 0; background: var(--card); }
+  .decide.open > * { flex: none; }
+  .decide.open .btn { min-height: 46px; }
+
+  .adm-site-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--card); }
+  .adm-site-tabs button { position: relative; flex: 1; height: 36px; border: 0; border-radius: 10px; color: var(--muted); background: none; }
+  .adm-site-tabs button.on { color: var(--on); background: var(--accent); font-weight: 700; }
+  .adm-site-tabs em { position: absolute; top: 5px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: #e5384f; }
+  .adm-site { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .adm-site > section:not(.on), .adm-site h2 { display: none; }
+  .adm-toast { bottom: 88px; }
 }
 </style>
