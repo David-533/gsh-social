@@ -16,6 +16,10 @@ let stop;
 
 const example = computed(() => COLORS.find(item => item.id === color.value));
 const list = computed(() => docs.value ? adminList(docs.value) : []);
+// Seule l'annonce en ligne est dépliée ; les autres sont repliées sur une ligne chacune.
+const live = computed(() => list.value.filter(item => item.online));
+const old = computed(() => list.value.filter(item => !item.online));
+const frenchDate = value => value.split("-").reverse().join("/");
 const canPublish = computed(() => docs.value && title.value.trim() && text.value.trim() && !busy.value);
 
 async function run(action, done) {
@@ -81,16 +85,25 @@ onUnmounted(() => stop?.());
     </form>
 
     <section class="ann-card">
-      <p class="ann-label">Annonces</p>
       <p v-if="docs === null" class="ann-empty">Chargement…</p>
       <p v-else-if="!list.length" class="ann-empty">Aucune annonce.</p>
-      <div v-for="item in list" :key="item.id" class="ann-item">
-        <span :class="['ann-dot', 'announce', `announce--${item.color}`]"></span>
-        <div class="ann-copy"><strong>{{ item.title }}</strong><small>{{ item.text }}</small><small v-if="item.endsAt">Jusqu’au {{ item.endsAt.split("-").reverse().join("/") }}</small></div>
-        <span :class="['ann-tag', { 'ann-tag--live': item.online }]">{{ item.online ? "En ligne" : "Arrêtée" }}</span>
-        <button type="button" :disabled="busy" @click="toggle(item)">{{ item.online ? "Arrêter" : "Remettre" }}</button>
-        <button type="button" class="ann-delete" :disabled="busy" @click="remove(item)">{{ confirmId === item.id ? "Confirmer" : "Supprimer" }}</button>
-      </div>
+      <template v-else>
+        <p v-if="!live.length" class="ann-empty">Aucune annonce en ligne.</p>
+        <div v-for="item in live" :key="item.id" :class="['ann-live', 'announce', `announce--${item.color}`]">
+          <div class="ann-copy"><strong>{{ item.title }}</strong><span>{{ item.text }}</span><small v-if="item.endsAt">En ligne jusqu’au {{ frenchDate(item.endsAt) }}</small><small v-else>En ligne</small></div>
+          <button type="button" :disabled="busy" @click="toggle(item)">Arrêter</button>
+          <button type="button" class="ann-delete" :disabled="busy" aria-label="Supprimer" @click="remove(item)">{{ confirmId === item.id ? "Confirmer" : "✕" }}</button>
+        </div>
+        <details v-if="old.length">
+          <summary>Anciennes annonces ({{ old.length }})</summary>
+          <div v-for="item in old" :key="item.id" class="ann-item">
+            <span :class="['ann-dot', 'announce', `announce--${item.color}`]"></span>
+            <strong :title="item.text">{{ item.title }}</strong>
+            <button type="button" :disabled="busy" @click="toggle(item)">Remettre</button>
+            <button type="button" class="ann-delete" :disabled="busy" aria-label="Supprimer" @click="remove(item)">{{ confirmId === item.id ? "Confirmer" : "✕" }}</button>
+          </div>
+        </details>
+      </template>
     </section>
   </div>
 </template>
@@ -111,14 +124,17 @@ onUnmounted(() => stop?.());
 .ann-preview span { color: var(--an-sub); }
 .ann-publish { justify-self: start; height: 38px; padding: 0 18px; border: 0; border-radius: 10px; color: var(--on); background: var(--accent); font: 700 14px 'DM Sans', sans-serif; cursor: pointer; }
 .ann-publish:disabled { opacity: .5; cursor: default; }
-.ann-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
-.ann-dot { width: 14px; height: 14px; flex: none; border: 1px solid var(--an-bd); border-radius: 50%; background: var(--an-bg); }
-.ann-copy { display: grid; flex: 1 1 180px; min-width: 0; gap: 2px; font-size: 13px; overflow-wrap: anywhere; }
-.ann-copy small { color: var(--muted); font-size: 12px; }
-.ann-tag { padding: 2px 9px; border-radius: 8px; color: var(--muted); background: var(--raised); font-size: 12px; font-weight: 600; }
-.ann-tag--live { color: var(--green); background: var(--greenbg); }
-.ann-item button { padding: 7px 11px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: none; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
-.ann-item .ann-delete { color: var(--red); }
+.ann-live { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--an-bd); border-radius: 10px; color: var(--an-fg); background: var(--an-bg); }
+.ann-copy { display: grid; flex: 1; min-width: 0; font-size: 13px; }
+.ann-copy span, .ann-copy strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ann-copy span, .ann-copy small { color: var(--an-sub); }
+.ann-copy small { font-size: 11px; }
+details summary { color: var(--soft); font-size: 13px; font-weight: 700; cursor: pointer; }
+.ann-item { display: flex; align-items: center; gap: 10px; padding-top: 9px; margin-top: 9px; border-top: 1px solid var(--line); }
+.ann-item strong { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.ann-dot { width: 10px; height: 10px; flex: none; border: 1px solid var(--an-bd); border-radius: 50%; background: var(--an-fg); }
+.ann-live button, .ann-item button { flex: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--card); font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+.ann-live .ann-delete, .ann-item .ann-delete { color: var(--red); }
 .ann-msg { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--green); background: var(--greenbg); font-size: 13px; }
 .ann-msg--error { color: var(--red); background: var(--redbg); }
 .ann-empty { margin: 0; color: var(--muted); font-size: 13px; }

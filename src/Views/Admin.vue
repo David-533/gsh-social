@@ -841,6 +841,9 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 <style>
 /* L'espace admin est toujours sombre, avec le bleu comme couleur principale. Les blocs « Le site » et « Membres » reprennent ces couleurs. */
 .adm { --bg: #07080d; --card: #11131c; --raised: #1a1d29; --line: #2a2e40; --text: #f4f6ff; --soft: #c9cee4; --muted: #9097b5; --accent: #8b9bff; --on: #07080d; --tint: #232a55; --red: #ff8296; --redbg: #3a1620; --amber: #ffc561; --amberbg: #36270c; --green: #5fdca3; --greenbg: #0e3023; color-scheme: dark; }
+/* Dans l’espace admin, on fait défiler sans voir de barre. */
+.adm, .adm *, html:has(.adm) { scrollbar-width: none; }
+.adm::-webkit-scrollbar, .adm *::-webkit-scrollbar, html:has(.adm)::-webkit-scrollbar { display: none; }
 </style>
 
 <style scoped>
