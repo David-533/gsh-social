@@ -331,7 +331,7 @@ const sendMessage = async recipient => {
 // Renvoie vers la publication signalée (fil de la communauté ou profil de son auteur).
 const openPost = async item => {
   const link = await resolvePostLink(item.targetId, item.userId);
-  if (link) router.push(link); else flash("Cette publication n’existe plus.");
+  if (link) { const target = router.resolve(link); router.push({ path: target.path, query: { ...target.query, staff: "1" } }); } else flash("Cette publication n’existe plus.");
 };
 
 // ---- Sanctionner la personne concernée (signalée, ou nommée dans un message « souci avec quelqu'un ») ----
@@ -577,6 +577,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <em v-if="entry.id === 'site' && updateAvailable" aria-label="Nouvelle version"></em>
         </button>
       </nav>
+      <button type="button" class="adm-logout adm-member" @click="router.push('/home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Mon espace membre</button>
       <button type="button" class="adm-logout" @click="logout"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.out"></svg>Se déconnecter</button>
     </aside>
 
@@ -588,6 +589,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
             <h1>{{ PAGES.find(entry => entry.id === page).label }}</h1>
             <span class="adm-sub">{{ page === "inbox" ? (totalNew ? totalNew + (totalNew > 1 ? " nouveaux" : " nouveau") : "Rien de nouveau") : page === "members" ? "Les comptes inscrits" : "Ce que voient les membres" }}</span>
           </div>
+          <button type="button" class="adm-out" aria-label="Mon espace membre" @click="router.push('/home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
           <button type="button" class="adm-out" aria-label="Se déconnecter" @click="logout"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.out"></svg></button>
         </div>
         <template v-if="page === 'inbox'">
@@ -620,7 +622,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
           <span class="adm-avatar">{{ (selectedPerson.name || "?")[0].toUpperCase() }}</span>
           <h2>{{ selectedPerson.name }}</h2>
           <p class="adm-muted">{{ joinedText(member.joined) }}</p>
-          <router-link class="adm-link" :to="'/profil/' + selectedPerson.uid">Voir le profil</router-link>
+          <router-link class="adm-link" :to="{ path: '/profil/' + selectedPerson.uid, query: { staff: '1' } }">Voir le profil</router-link>
           <div class="fact">
             <small>En ce moment</small>
             <template v-if="describeSanction(personSanction)">
@@ -810,7 +812,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
                 </div>
                 <div class="fact"><small>Signalements reçus</small><strong>{{ reportsOf(panelUid) }}</strong></div>
                 <button type="button" class="adm-link" @click="openPersonFile(panelUid, panelName)">Voir sa fiche</button>
-                <router-link class="adm-link" :to="'/profil/' + panelUid">Voir le profil</router-link>
+                <router-link class="adm-link" :to="{ path: '/profil/' + panelUid, query: { staff: '1' } }">Voir le profil</router-link>
               </template>
               <p v-else class="adm-muted">Compte inconnu.</p>
 
@@ -820,7 +822,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
                 <strong>{{ selected.aboutPseudo }}</strong>
                 <p v-if="targetLookup === 'loading'">Recherche…</p>
                 <p v-else-if="targetLookup === 'missing'">Aucun membre avec ce pseudo : vérifie l’orthographe.</p>
-                <router-link v-else-if="target" class="adm-link" :to="'/profil/' + target.uid">Voir le profil du signalé</router-link>
+                <router-link v-else-if="target" class="adm-link" :to="{ path: '/profil/' + target.uid, query: { staff: '1' } }">Voir le profil du signalé</router-link>
               </div>
               <p v-if="otherReports" class="warning">{{ target.pseudo }} : déjà {{ otherReports }} autre{{ otherReports > 1 ? "s" : "" }} signalement{{ otherReports > 1 ? "s" : "" }}</p>
               <details v-if="history.length" :key="'log-' + selected.key">
@@ -901,6 +903,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .adm-side b { margin-left: auto; padding: 0 7px; border-radius: 8px; color: #fff; background: #e5384f; font-size: 12px; }
 .adm-side em { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: #e5384f; }
 .adm-side .adm-logout { margin-top: auto; }
+.adm-side .adm-member + .adm-logout { margin-top: 0; }
 
 .adm-main { display: flex; min-width: 0; min-height: 0; flex-direction: column; gap: 14px; padding: 20px 24px; }
 .adm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -1031,7 +1034,7 @@ details .adm-link { margin-top: 10px; font-size: 13px; }
   /* La liste fait défiler la page ; le menu reste en bas. */
   .adm { display: block; height: auto; min-height: 100svh; overflow: visible; }
   .adm-side { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; overflow: visible; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-  .adm-side .adm-brand, .adm-side .adm-logout { display: none; }
+  .adm-side .adm-brand, .adm-side .adm-logout, .adm-side .adm-member { display: none; }
   .adm-brand-mob { display: flex; margin: 0 0 12px; }
   .adm-side nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .adm-side nav button { position: relative; flex-direction: column; justify-content: center; gap: 3px; padding: 4px; font-size: 11px; }

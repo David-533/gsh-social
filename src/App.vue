@@ -7,8 +7,9 @@ import { theme } from "./utils/theme";
 
 const route = useRoute();
 
-// Le compte admin est toujours en mode sombre (il n'a pas de réglage de thème). Les membres gardent leur choix.
-watch(adminSession, admin => { document.documentElement.dataset.theme = admin ? "dark" : theme.value; }, { immediate: true });
+// L’espace admin (et la vue « juge un signalement ») est toujours en mode sombre. Le reste de l’appli suit le thème choisi, admin compris.
+const forceDark = () => adminSession.value && (route.name === "Admin" || route.query.staff === "1");
+watch([adminSession, () => route.name, () => route.query.staff, theme], () => { document.documentElement.dataset.theme = forceDark() ? "dark" : theme.value; }, { immediate: true });
 
 // Verrouille le portrait quand le navigateur le permet (appli installée sur l'écran d'accueil).
 onMounted(() => { try { screen.orientation?.lock?.("portrait").catch(() => {}); } catch { /* non supporté */ } });

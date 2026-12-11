@@ -19,6 +19,9 @@ import { markAllNotificationsRead, markNotificationRead, subscribeNotifications 
 
 const route = useRoute();
 const router = useRouter();
+// Vue « juge un signalement » : l’admin regarde un profil ou une publication depuis l’espace admin (lien avec ?staff=1).
+// Partout ailleurs, le compte admin se sert de l’appli comme un membre.
+const staff = computed(() => adminSession.value && route.query.staff === "1");
 const userStore = useUserStore();
 const profile = computed(() => userStore.getProfile());
 const displayName = computed(() => profile.value.pseudo || "Utilisateur");
@@ -54,7 +57,7 @@ const isActive = path => route.path === path || (path === "/profil" && route.pat
 
 onMounted(() => {
   // Compte admin : pas de côté membre, donc ni cloche, ni messages, ni guide.
-  if (!userStore.user?.uid || adminSession.value) return;
+  if (!userStore.user?.uid || staff.value) return;
   watchBlocked(userStore.user.uid);
   stopAnnouncements = watchAnnouncements();
   // La vignette « Mon compte » lit une copie gardée sur l'appareil : on la rafraîchit depuis la base,
@@ -102,8 +105,8 @@ const readAllNotifications = () => {
 </script>
 
 <template>
-  <div :class="['social-shell', { 'social-shell--staff': adminSession }]">
-    <RouterLink v-if="adminSession" class="staff-back" to="/admin">← Retour à l’admin</RouterLink>
+  <div :class="['social-shell', { 'social-shell--staff': staff }]">
+    <RouterLink v-if="staff" class="staff-back" to="/admin">← Retour à l’admin</RouterLink>
 
     <template v-else>
     <aside class="desktop-sidebar">
@@ -160,15 +163,15 @@ const readAllNotifications = () => {
     </template>
 
     <main class="social-workspace">
-      <AnnouncementBar v-if="!adminSession" />
+      <AnnouncementBar v-if="!staff" />
       <div class="workspace-inner">
-        <EmailVerifyBanner v-if="!adminSession" />
-        <SanctionBanner v-if="!adminSession" />
+        <EmailVerifyBanner v-if="!staff" />
+        <SanctionBanner v-if="!staff" />
         <slot />
       </div>
     </main>
 
-    <nav v-if="!adminSession" class="mobile-nav" aria-label="Navigation principale">
+    <nav v-if="!staff" class="mobile-nav" aria-label="Navigation principale">
       <RouterLink
         v-for="link in links"
         :key="link.to"
