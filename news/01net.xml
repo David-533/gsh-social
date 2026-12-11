@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Fri, 11 Dec 2026 10:59:30 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 11:04:45 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,26 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>«&#160;Boycottez Xbox et le Game Pass&#160;» : en plein direct des Game Awards, ce développeur appelle à soutenir la Palestine</title>
+		<link>https://www.01net.com/actualites/boycottez-xbox-et-le-game-pass-en-plein-direct-des-game-awards-ce-developpeur-appelle-a-soutenir-la-palestine.html</link>
+					<comments>https://www.01net.com/actualites/boycottez-xbox-et-le-game-pass-en-plein-direct-des-game-awards-ce-developpeur-appelle-a-soutenir-la-palestine.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 11:28:59 +0000</pubDate>
+				<category><![CDATA[Gaming]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388072</guid>
+
+					<description><![CDATA[Habituellement très lisses et axés sur l'industrie, les Game Awards ont été le théâtre d’une prise de parole politique remarquée avec l’appel au boycott de Xbox et du Game Pass lancé sur scène par un développeur primé. Une séquence engagée en faveur de la Palestine qui marque sans doute un tournant dans la tolérance des organisateurs face aux discours militants.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Free-palestine-GOTY-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Free-palestine-GOTY-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Free-palestine-GOTY-1344x756.jpg" type="image/jpeg" length="339369" />
+	</item>
+		<item>
 		<title>YouTube ressuscite ses vieilles icônes sur smartphone, mais tout le monde n&#8217;y aura pas droit</title>
 		<link>https://www.01net.com/actualites/youtube-ressuscite-vieilles-icones-smartphone-mais-tout-monde-aura-pas-droit.html</link>
 					<comments>https://www.01net.com/actualites/youtube-ressuscite-vieilles-icones-smartphone-mais-tout-monde-aura-pas-droit.html#respond</comments>
@@ -646,26 +666,6 @@ Le gendarme de la vie privée pointe du doigt de nombreux manquements. Le fisc a
 		<media:content url="https://www.01net.com/app/uploads/2022/11/tf1-canal-plus-1024x682.jpg" medium="image" type="image/jpeg" width="1024" height="682" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2022/11/tf1-canal-plus-1024x682.jpg" width="1024" height="682" />
 		<enclosure url="https://www.01net.com/app/uploads/2022/11/tf1-canal-plus-1024x682.jpg" type="image/jpeg" length="65333" />
-	</item>
-		<item>
-		<title>À cause de l&#8217;IA, le Galaxy S27 ferait machine arrière sur un point crucial</title>
-		<link>https://www.01net.com/actualites/a-cause-de-lia-le-galaxy-s27-ferait-machine-arriere-sur-un-point-crucial.html</link>
-					<comments>https://www.01net.com/actualites/a-cause-de-lia-le-galaxy-s27-ferait-machine-arriere-sur-un-point-crucial.html#respond</comments>
-		
-		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 09:56:07 +0000</pubDate>
-				<category><![CDATA[Smartphones]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387899</guid>
-
-					<description><![CDATA[Pour tenter d'endiguer la flambée des prix de ses futurs smartphones, Samsung envisagerait un étonnant retour en arrière en réintroduisant une version 128 Go sur le prochain Galaxy S27.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/08/Galaxy-S27-Pro-leak-2-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/08/Galaxy-S27-Pro-leak-2-1344x896.jpeg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/08/Galaxy-S27-Pro-leak-2-1344x896.jpeg" type="image/jpeg" length="118781" />
 	</item>
 	</channel>
 </rss>
