@@ -22,6 +22,29 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Des chercheurs viennent de créer une peau artificielle qui permet aux robots de ressentir le monde presque comme les humains</title>
+		<link>https://www.journaldugeek.com/2026/12/11/chercheurs-viennent-peau-artificielle-robots-ressentir-monde-comme-humains/</link>
+					<comments>https://www.journaldugeek.com/2026/12/11/chercheurs-viennent-peau-artificielle-robots-ressentir-monde-comme-humains/#respond</comments>
+		
+		<dc:creator><![CDATA[Camille Coirault]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 18:02:27 +0000</pubDate>
+				<category><![CDATA[Robots]]></category>
+		<category><![CDATA[Science]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[robotique]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663123</guid>
+
+					<description><![CDATA[Aujourd'hui, les meilleurs robots humanoïdes peuvent taper des saltos ou soulever des caisses de 20 kilos sans broncher, mais appréhendent toujours un objet à travers une simple suite de chiffres. En s'inspirant des terminaisons nerveuses de notre peau, une équipe de chercheurs a mis au point un revêtement électronique souple qui pourrait leur permettre de percevoir le contact d'une façon bien plus proche de la nôtre.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Peau-robot-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Peau-robot-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Peau-robot-1280x853.jpg" type="image/jpeg" length="409256" />
+	</item>
+		<item>
 		<title>Test Ninja MultiPot XL&#160;: votre rice cooker peut prendre sa retraite</title>
 		<link>https://www.journaldugeek.com/test/test-ninja-multipot-xl-votre-rice-cooker-peut-prendre-sa-retraite/</link>
 					<comments>https://www.journaldugeek.com/test/test-ninja-multipot-xl-votre-rice-cooker-peut-prendre-sa-retraite/#respond</comments>
@@ -686,29 +709,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/edits-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/edits-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/edits-1280x853.jpg" type="image/jpeg" length="1453349" />
-	</item>
-		<item>
-		<title>The Game Awards 2026&#160;: le résumé complet de la cérémonie (annonces, gagnants…)</title>
-		<link>https://www.journaldugeek.com/2026/12/11/the-game-awards-2026-le-resume-complet-de-la-ceremonie-annonces-gagnants/</link>
-					<comments>https://www.journaldugeek.com/2026/12/11/the-game-awards-2026-le-resume-complet-de-la-ceremonie-annonces-gagnants/#respond</comments>
-		
-		<dc:creator><![CDATA[Chris Klippel]]></dc:creator>
-		<pubDate>Fri, 11 Dec 2026 01:00:49 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[A la une]]></category>
-		<category><![CDATA[jeux vidéo]]></category>
-		<category><![CDATA[The Game Awards]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50662977</guid>
-
-					<description><![CDATA[Suivez dès maintenant la cérémonie des Game Awards 2026 avec toutes les nouvelles annonces, les gagnants et le fameux jeu de l'année !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/resume-the-game-awards-2026-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/resume-the-game-awards-2026-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/resume-the-game-awards-2026-1280x853.jpg" type="image/jpeg" length="850109" />
 	</item>
 	</channel>
 </rss>
