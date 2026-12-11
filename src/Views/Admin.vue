@@ -3,7 +3,7 @@ import AdminAnnouncements from "../components/AdminAnnouncements.vue";
 import AdminMaintenance from "../components/AdminMaintenance.vue";
 import AdminMembers from "../components/AdminMembers.vue";
 import AdminUpdate from "../components/AdminUpdate.vue";
-import { updateAvailable, watchForUpdate } from "../services/appUpdate";
+import { checkForUpdate, updateAvailable, watchForUpdate } from "../services/appUpdate";
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { signOut } from "firebase/auth";
@@ -122,13 +122,13 @@ const selectTab = next => {
   tab.value = next;
   selectFirst();
 };
-const openPage = next => { page.value = next; search.value = ""; detailOpen.value = false; sheet.value = ""; };
+const openPage = next => { checkForUpdate(); page.value = next; search.value = ""; detailOpen.value = false; sheet.value = ""; };
 const pickMember = person => { member.value = person; detailOpen.value = true; window.scrollTo({ top: 0 }); };
 const selectFilter = next => { filter.value = next; selectFirst(); };
 // Quand le cas ouvert sort du filtre affiché (passé « En cours » ou « Traité »), le panneau passe au cas suivant.
 watch(list, value => { if (selectedKey.value && !value.some(item => item.key === selectedKey.value)) selectFirst(); });
 const pick = item => { selectedKey.value = item.key; replyText.value = ""; warnOpen.value = false; sheet.value = ""; detailOpen.value = true; window.scrollTo({ top: 0 }); };
-const backToList = () => { detailOpen.value = false; sheet.value = ""; };
+const backToList = () => { checkForUpdate(); detailOpen.value = false; sheet.value = ""; };
 
 const loadNames = docs => {
   docs.forEach(data => [data.targetOwnerId, data.reporterId].forEach(async uid => {
@@ -1039,7 +1039,7 @@ details .adm-link { margin-top: 10px; font-size: 13px; }
   .adm-side nav button.on svg { color: var(--accent); }
   .adm-side nav svg { width: 22px; height: 22px; }
   .adm-side b { position: absolute; top: 0; left: calc(50% + 6px); margin: 0; }
-  .adm-side em { position: absolute; top: 4px; left: calc(50% + 10px); margin: 0; }
+  .adm-side em { position: absolute; top: 2px; left: calc(50% + 9px); width: 11px; height: 11px; margin: 0; border: 2px solid #000; }
 
   .adm-main { gap: 10px; padding: 14px 14px 96px; }
   .adm-head { display: contents; }

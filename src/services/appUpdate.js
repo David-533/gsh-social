@@ -42,6 +42,9 @@ export function watchForUpdate() {
   document.addEventListener("visibilitychange", onVisible);
   // Sur ordinateur, revenir sur la fenêtre ne change pas toujours la visibilité de l’onglet.
   window.addEventListener("focus", check);
+  // Sur téléphone, l’appli remise au premier plan ou le réseau retrouvé ne passent pas toujours par les deux précédents.
+  window.addEventListener("pageshow", check);
+  window.addEventListener("online", check);
 }
 
 export async function applyUpdate() {
