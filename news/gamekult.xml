@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 11 Dec 2026 16:35:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 17:28:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/shift-up-et-unbound-annoncent-trois-jeux-dont-un-realise-par-shinji-mikami-3050873500.html]]></guid>
+                                            <title><![CDATA[Game awards 2026 - Shift Up et Unbound annoncent trois jeux, dont un réalisé par Shinji Mikami]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/shift-up-et-unbound-annoncent-trois-jeux-dont-un-realise-par-shinji-mikami-3050873500.html</link>
+                    <pubDate>Fri, 11 Dec 2026 17:28:00 +0100</pubDate>
+                    <description><![CDATA[Comme on le savait déjà, le grand Shinji Mikami n'a pas dit son dernier mot. S'il n'a plus occupé de poste créatif depuis la sortie de The Evil Within en 2014, le vétéran de Capcom est de retour aux affaires et vient de mettre un titre (ou plutôt un nom de code) sur son prochain projet : Project Sanguis.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873500/shift-up-et-unbound-annoncent-trois-jeux-dont-un-realise-par-shinji-mikami-d5e535b2__930_300__0-179-1920-801.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873500/shift-up-et-unbound-annoncent-trois-jeux-dont-un-realise-par-shinji-mikami-d5e535b2__800_800__490-0-1570-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/deja-fort-de-8-millions-de-ventes-street-fighter-6-accueillera-tifa-en-janvier-2027-3050873497.html]]></guid>
                                             <title><![CDATA[Game awards 2026 - Déjà fort de 8 millions de ventes, Street Fighter 6 accueillera Tifa en janvier 2027]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -582,17 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873388/stranger-than-heaven-14-minutes-de-video-pour-comprendre-l-histoire-du-jeu-et-une-grosse-annonce-le-17-decembre-049bf92a__930_300__0-367-3840-1602.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873388/stranger-than-heaven-14-minutes-de-video-pour-comprendre-l-histoire-du-jeu-et-une-grosse-annonce-le-17-decembre-049bf92a__800_800__779-333-2469-2023.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/malgre-la-purge-des-studios-de-vr-chez-meta-camouflaj-batman-arkham-shadow-renait-de-ses-cendres-3050873387.html]]></guid>
-                                            <title><![CDATA[Malgré la purge des studios de VR chez Meta, Camouflaj (Batman : Arkham Shadow) renaît de ses cendres]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/malgre-la-purge-des-studios-de-vr-chez-meta-camouflaj-batman-arkham-shadow-renait-de-ses-cendres-3050873387.html</link>
-                    <pubDate>Wed, 09 Dec 2026 14:19:00 +0100</pubDate>
-                    <description><![CDATA[Pour la réalité virtuelle, 2026 a été une véritable année noire, ponctuée par le fermeture de nombreux studios, dont l'écurie interne de Meta. Cependant, le studio Camouflaj (Batman : Arkham Shadow) a réussi à survivre et revient aujourd'hui en indépendant.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873387/b4a993a4__930_300__0-114-1920-734.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873387/b4a993a4__800_800__423-0-1504-1080.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

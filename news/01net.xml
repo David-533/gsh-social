@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Fri, 11 Dec 2026 15:10:38 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 15:57:19 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,29 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Cette fonctionnalité de ChatGPT disparaît aujourd&#8217;hui, et Gemini fait pareil dans six jours</title>
+		<link>https://www.01net.com/actualites/cette-fonctionnalite-de-chatgpt-disparait-aujourdhui-et-gemini-fait-pareil-dans-six-jours.html</link>
+					<comments>https://www.01net.com/actualites/cette-fonctionnalite-de-chatgpt-disparait-aujourdhui-et-gemini-fait-pareil-dans-six-jours.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 16:17:06 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[Gemini]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388198</guid>
+
+					<description><![CDATA[Les GPT personnalisés de ChatGPT tirent leur révérence ce 11 décembre. OpenAI les remplace par des plugins, mais tout ne passera pas d'un format à l'autre.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/logo-chatgpt-ecran-smartphone-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/logo-chatgpt-ecran-smartphone-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/logo-chatgpt-ecran-smartphone-1344x896.jpg" type="image/jpeg" length="95238" />
+	</item>
+		<item>
 		<title>Anthropic ajoute 2 nouveautés majeures à Claude</title>
 		<link>https://www.01net.com/actualites/anthropic-ajoute-2-nouveautes-majeures-a-claude.html</link>
 					<comments>https://www.01net.com/actualites/anthropic-ajoute-2-nouveautes-majeures-a-claude.html#respond</comments>
@@ -647,26 +670,6 @@ Le gendarme de la vie privée pointe du doigt de nombreux manquements. Le fisc a
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Norton-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Norton-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Norton-1344x896.jpg" type="image/jpeg" length="64954" />
-	</item>
-		<item>
-		<title>01net Awards 2026&#160;: le Dyson R3 Nurovi Spot+Scrub UV, meilleur aspirateur robot selon les lecteurs</title>
-		<link>https://www.01net.com/actualites/01net-awards-2026-dyson-r3-nurovi-spot-scrub-uv-meilleur-aspirateur-robot-prix-des-lecteurs.html</link>
-		
-		<dc:creator><![CDATA[En partenariat avec Dyson ]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 14:00:59 +0000</pubDate>
-				<category><![CDATA[Actualités]]></category>
-		<category><![CDATA[Maison connectée]]></category>
-		<category><![CDATA[Aspirateurs Robots]]></category>
-		<category><![CDATA[Dyson]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1386232</guid>
-
-					<description><![CDATA[01net Awards 2026 : le Dyson R3 Nurovi Spot+Scrub UV remporte le Prix des lecteurs du meilleur aspirateur robot. Zoom sur son scanner de taches à UV.]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/01net-Awards-Lecteur-Meilleur-Aspirateur-Robot-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/01net-Awards-Lecteur-Meilleur-Aspirateur-Robot-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/01net-Awards-Lecteur-Meilleur-Aspirateur-Robot-1344x896.jpg" type="image/jpeg" length="430226" />
 	</item>
 	</channel>
 </rss>
