@@ -514,9 +514,8 @@ html[data-theme="dark"] .profile-page { --pf-page: #07080d; --pf-card: #11131c; 
 
 .pf-viewer { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; background: rgba(0,0,0,.8); }
 .pf-panel { display: grid; width: min(100%, 1120px); height: min(82svh, 760px); grid-template-columns: minmax(0, 1fr) 340px; overflow: hidden; border-radius: 22px; color: var(--pf-text); background: var(--pf-card); }
-.pf-media { display: grid; min-width: 0; min-height: 0; place-items: center; background: #0b0d0c; }
-.pf-media > img, .pf-media > video { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-.pf-media > video { width: 100%; height: 100%; }
+.pf-media { position: relative; min-width: 0; min-height: 0; background: #0b0d0c; }
+.pf-media > img, .pf-media > video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .pf-side { display: flex; min-width: 0; min-height: 0; flex-direction: column; }
 .pf-author { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--pf-line); }
 .pf-author img { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; object-fit: cover; }
