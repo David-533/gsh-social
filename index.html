@@ -20,8 +20,9 @@
     </script>
     <!-- Animation d'ouverture : le logo apparaît, puis le nom en sort vers la droite. Une seule fois par
          ouverture (pas à chaque actualisation), et jamais si l'appareil demande moins d'animations. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap">
     <style>
+      /* Police de l’animation, servie par l’application (disponible avant le reste). */
+      @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('/gsh-social/assets/space-grotesk-latin-700-normal-RjhwGPKo.woff2') format('woff2'); }
       #splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: #19382f; color: #fff; font: 700 44px/1.2 'Space Grotesk', sans-serif; animation: splash-out .45s ease 2s forwards; }
       #splash .splash-mark { display: grid; flex: none; place-items: center; width: 64px; height: 64px; color: #19382f; background: #c9ef74; font-size: 46px; line-height: 1; animation: splash-pop .45s cubic-bezier(.3, 1.5, .5, 1) both; }
       #splash .splash-clip { overflow: hidden; max-width: 0; animation: splash-open .7s cubic-bezier(.6, 0, .2, 1) .6s forwards; }
@@ -51,8 +52,8 @@
         else sessionStorage.setItem("sio:splash-seen", "1");
       } catch (e) { /* stockage indisponible : l'animation se joue quand même */ }
     </script>
-    <script type="module" crossorigin src="/gsh-social/assets/index-BRmV09Eo.js"></script>
-    <link rel="stylesheet" crossorigin href="/gsh-social/assets/index-CDDJepBk.css">
+    <script type="module" crossorigin src="/gsh-social/assets/index-BNwMjc86.js"></script>
+    <link rel="stylesheet" crossorigin href="/gsh-social/assets/index-BHCM0APt.css">
   </head>
   <body>
     <div id="splash" aria-hidden="true">
