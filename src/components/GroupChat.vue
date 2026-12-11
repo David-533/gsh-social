@@ -3,6 +3,8 @@ import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { photoThumbnail } from "../services/cloudinary";
 import DeletionCalendar from "./DeletionCalendar.vue";
+import FindMembersButton from "./FindMembersButton.vue";
+import { useRouter } from "vue-router";
 import { withDays } from "../utils/messageTime";
 import { GROUP_MAX_MEMBERS, getMutualFollowers, inviteToGroup, GROUP_DELETE_MAX_DAYS, GROUP_DELETE_MIN_HOURS, GROUP_NAME_MAX, cancelGroupDeletion, deleteGroup, leaveGroup, markGroupRead, removeFromGroup, removeGroupPhoto, renameGroup, scheduleGroupDeletion, updateGroupPhoto, sendGroupMessage, subscribeGroupMessages } from "../services/groupService";
 
@@ -14,6 +16,7 @@ const props = defineProps({
 });
 const emit = defineEmits(["close", "left", "zoom"]);
 const userStore = useUserStore();
+const router = useRouter();
 
 const messages = ref([]);
 const text = ref("");
@@ -24,6 +27,7 @@ const errorMessage = ref("");
 const showInfo = ref(false);
 const candidates = ref([]);
 const loadingCandidates = ref(false);
+const candidatesLoaded = ref(false);
 const confirmLeave = ref(false);
 const confirmDelete = ref(false);
 const editingName = ref(false);
@@ -126,12 +130,16 @@ async function send() {
 
 async function openInfo() {
   showInfo.value = !showInfo.value;
-  if (showInfo.value && isOwner.value && !candidates.value.length && !loadingCandidates.value) {
-    loadingCandidates.value = true;
-    try { candidates.value = await getMutualFollowers(props.currentUid); }
-    catch (error) { showError(error); }
-    finally { loadingCandidates.value = false; }
-  }
+  if (showInfo.value) await loadCandidates();
+}
+
+// On ne dit « personne à inviter » qu'une fois la liste vraiment chargée.
+async function loadCandidates() {
+  if (!isOwner.value || candidates.value.length || loadingCandidates.value) return;
+  loadingCandidates.value = true;
+  try { candidates.value = await getMutualFollowers(props.currentUid); candidatesLoaded.value = true; }
+  catch (error) { showError(error); }
+  finally { loadingCandidates.value = false; }
 }
 
 async function invite(uid) {
@@ -165,6 +173,7 @@ function startChangingDate() {
   changingDate.value = true;
   deleteChoice.value = 1;
   showInfo.value = true;
+  loadCandidates();
 }
 
 function startRename() {
@@ -361,8 +370,8 @@ async function leave() {
         <h4>Inviter</h4>
         <p v-if="!canInvite" class="mc-note">Le groupe est complet.</p>
         <p v-else-if="loadingCandidates" class="mc-note">Chargement…</p>
-        <p v-else-if="!available.length" class="mc-note">Personne à inviter. Seuls tes abonnés mutuels peuvent l’être.</p>
-        <div v-else class="mc-card">
+        <FindMembersButton v-else-if="candidatesLoaded && !available.length" @click="router.push('/recherche')" />
+        <div v-else-if="available.length" class="mc-card">
           <div v-for="item in available" :key="item.id" class="mc-member">
             <img :src="item.photo || DEFAULT_PROFILE_PHOTO" alt="" />
             <span>{{ item.pseudo }}</span>
