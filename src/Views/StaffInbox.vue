@@ -149,8 +149,9 @@ const sendReply = ({ message }) => {
 .side h1 { margin: 0 6px; color: #19382f; font: 600 22px 'Space Grotesk', sans-serif; }
 .side-note { margin: 0 6px 12px; color: #718078; font-size: 12px; line-height: 1.45; }
 .tabs { display: grid; gap: 2px; }
-.tabs button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 8px; color: #44544b; background: none; font: 600 14px 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
-.tabs button:hover { background: #edf3ea; }
+.tabs button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 8px; color: #44544b; background: none; font: 600 14px 'DM Sans', sans-serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Survol réservé à la souris : sur téléphone il restait allumé après le toucher. */
+@media (hover: hover) { .tabs button:hover { background: #edf3ea; } }
 .tabs button.on { color: #19382f; background: #e2eed7; }
 .ico { display: grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 6px; color: #4f7a5a; background: #fff; font-size: 13px; }
 .lbl { flex: 1; }
@@ -220,7 +221,7 @@ html[data-theme="dark"] .inbox { border-color: #34423a; background: #18211c; box
 html[data-theme="dark"] .inbox .side { border-color: #34423a; background: #1d2822; }
 html[data-theme="dark"] .inbox .side h1, html[data-theme="dark"] .inbox .list-head, html[data-theme="dark"] .inbox .detail-head h2 { color: #e7eee8; }
 html[data-theme="dark"] .inbox .tabs button { color: #c5d2c8; }
-html[data-theme="dark"] .inbox .tabs button:hover { background: #26332b; }
+@media (hover: hover) { html[data-theme="dark"] .inbox .tabs button:hover { background: #26332b; } }
 html[data-theme="dark"] .inbox .tabs button.on { color: #e7eee8; background: #2d4034; }
 html[data-theme="dark"] .inbox .ico { color: #a9c98f; background: #18211c; }
 html[data-theme="dark"] .inbox .list, html[data-theme="dark"] .inbox .detail-head { border-color: #34423a; }
@@ -238,4 +239,10 @@ html[data-theme="dark"] .inbox .bubble { color: #dfe8e1; background: #202b25; }
 html[data-theme="dark"] .inbox .bubble.me { background: #1f323a; }
 html[data-theme="dark"] .inbox .bubble.staff { background: #28381f; }
 html[data-theme="dark"] .inbox .bubble p { color: #dfe8e1; }
+/* Téléphone : les catégories restent foncées, une seule est allumée (celle choisie). */
+@media (max-width: 1000px) {
+  html[data-theme="dark"] .inbox .tabs button { background: #18211c; }
+  html[data-theme="dark"] .inbox .tabs button.on { background: #3a5230; }
+  html[data-theme="dark"] .inbox .write { color: #a9c98f; background: none; }
+}
 </style>
