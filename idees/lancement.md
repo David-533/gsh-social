@@ -23,7 +23,7 @@ Quelques personnes que tu connais, retours directs. Rien d'obligatoire de plus q
 - [ ] Relire les textes légaux (Mentions légales, Conditions, Confidentialité).
 - [ ] Revérifier les conditions d'utilisation des sources du fil d'actualité.
 - [ ] Mettre en place des sauvegardes de la base (aucune pour l'instant).
-- [ ] Pendant la phase de test, décider si on ajoute `noindex` (empêche Google de référencer l'appli).
+- [x] Phase de test : `noindex, nofollow` dans `index.html` et `public/robots.txt` (Disallow). **À RETIRER au lancement public**, sinon Google ne référencera jamais l’appli.
 - [ ] Supprimer l'ancien compte admin de test dans Firebase Authentication (il n'a plus de badge).
 - [x] Appli installable sur Android (portrait bloqué, plein écran) : fait. Chrome, menu ⋮, « Installer l'application ». Sur iPhone, Apple ne permet pas le blocage de la rotation pour un site.
 - [x] Photo de la page de connexion (`src/assets/connexion.jpg`) : remplacée par « Eiffel Tower sunset, 3 July 2015 » de Joe deSousa, **licence CC0 vérifiée sur Wikimedia Commons** (usage libre, même commercial, sans obligation de citer). Page : https://commons.wikimedia.org/wiki/File:Eiffel_Tower_sunset,_3_July_2015.jpg . L'ancienne photo (coucher de soleil sur la tour) n'avait pas de source certaine : retirée. Règle pour toute autre image : licence CC0 / Unsplash / Pexels / Pixabay, ou une photo à toi, avec la source notée ici. Jamais une image prise au hasard sur Google.

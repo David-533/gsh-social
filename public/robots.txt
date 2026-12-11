@@ -1,0 +1,3 @@
+# Phase de test : pas de référencement. À modifier au lancement public.
+User-agent: *
+Disallow: /
