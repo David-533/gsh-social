@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, browserLocalPersistence, browserSessionPersistence, getRedirectResult, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, updateProfile } from "firebase/auth";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
@@ -32,6 +32,11 @@ if (justRegistered) localStorage.removeItem(REMEMBERED_EMAIL_KEY);
 const rememberedEmail = props.mode === "login" && !justRegistered ? (localStorage.getItem(REMEMBERED_EMAIL_KEY) || "") : "";
 const email = ref("");
 const emailPrefilled = ref(false);
+// Le clavier du téléphone insère l’adresse suggérée sans effacer ce qui reste (ex. « @gmail.com »).
+// Résultat : deux « @ ». On garde alors seulement la première adresse.
+watch(email, value => {
+  if (value.split("@").length > 2) email.value = value.split("@").slice(0, 2).join("@");
+});
 // Décochée après une inscription : le nouveau compte ne doit hériter d’aucun choix précédent.
 // Sinon, on reprend le dernier choix fait sur cet appareil (cochée tant qu’on n’y a pas touché).
 const REMEMBER_CHOICE_KEY = "sio:remember-me";
