@@ -569,7 +569,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 <template>
   <div class="adm" :class="{ 'adm--case': detailOpen, 'adm--inbox': page === 'inbox' }">
     <aside class="adm-side">
-      <div class="adm-brand"><span>c</span> Cerclia</div>
+      <div class="adm-brand"><span>c</span> Cerclia <small class="adm-tag">Admin</small></div>
       <nav>
         <button v-for="entry in PAGES" :key="entry.id" type="button" :class="{ on: page === entry.id }" @click="openPage(entry.id)">
           <svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS[entry.icon]"></svg>{{ entry.label }}
@@ -584,6 +584,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
       <header class="adm-head">
         <div class="adm-title">
           <div>
+            <div class="adm-brand adm-brand-mob"><span>c</span> Cerclia <small class="adm-tag">Admin</small></div>
             <h1>{{ PAGES.find(entry => entry.id === page).label }}</h1>
             <span class="adm-sub">{{ page === "inbox" ? (totalNew ? totalNew + (totalNew > 1 ? " nouveaux" : " nouveau") : "Rien de nouveau") : page === "members" ? "Les comptes inscrits" : "Ce que voient les membres" }}</span>
           </div>
@@ -891,6 +892,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .adm-side { display: flex; min-height: 0; flex-direction: column; gap: 24px; overflow-y: auto; padding: 20px 12px; color: #a9b0cc; background: #000; }
 .adm-brand { display: flex; align-items: center; gap: 10px; margin: 0 8px; color: #fff; font: 600 18px 'Space Grotesk', sans-serif; }
 .adm-brand span { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; color: #0c0f1d; background: #c8f45a; }
+.adm-tag { padding: 2px 7px; border-radius: 10px; color: #0c0f1d; background: #c8f45a; font: 700 10px 'DM Sans', sans-serif; text-transform: uppercase; }
+.adm-brand-mob { display: none; }
 .adm-side nav { display: grid; gap: 4px; }
 .adm-side button { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; color: inherit; background: none; text-align: left; }
 .adm-side button:hover { color: #fff; background: #ffffff14; }
@@ -1028,7 +1031,8 @@ details .adm-link { margin-top: 10px; font-size: 13px; }
   /* La liste fait défiler la page ; le menu reste en bas. */
   .adm { display: block; height: auto; min-height: 100svh; overflow: visible; }
   .adm-side { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; overflow: visible; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-  .adm-brand, .adm-side .adm-logout { display: none; }
+  .adm-side .adm-brand, .adm-side .adm-logout { display: none; }
+  .adm-brand-mob { display: flex; margin: 0 0 12px; }
   .adm-side nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .adm-side nav button { position: relative; flex-direction: column; justify-content: center; gap: 3px; padding: 4px; font-size: 11px; }
   .adm-side nav button.on { color: var(--text); background: none; }
@@ -1039,7 +1043,7 @@ details .adm-link { margin-top: 10px; font-size: 13px; }
 
   .adm-main { gap: 10px; padding: 14px 14px 96px; }
   .adm-head { display: contents; }
-  .adm-title { display: flex; align-items: center; gap: 10px; }
+  .adm-title { display: flex; align-items: flex-start; gap: 10px; }
   .adm-title > div { min-width: 0; flex: 1; }
   .adm-title h1 { font-size: 22px; }
   .adm-sub { display: block; color: var(--muted); font-size: 12px; }
