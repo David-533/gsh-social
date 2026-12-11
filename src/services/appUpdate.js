@@ -4,7 +4,8 @@ import { reloadUrl } from "../utils/reloadUrl.js";
 // L'appli compare son numéro de version (le commit envoyé sur GitHub) à celui publié dans version.json.
 // Ce numéro ne change pas quand le site est reconstruit seulement pour rafraîchir les actualités.
 const CURRENT = __APP_VERSION__;
-const CHECK_EVERY = 15 * 60 * 1000;
+// Appli ouverte à l’écran : on regarde toutes les 30 secondes, pour que la pastille arrive sans fermer l’appli.
+const CHECK_EVERY = 30 * 1000;
 const SEEN_KEY = "sio:app-version";
 
 export const updateAvailable = ref(false);
@@ -18,6 +19,8 @@ async function check() {
     if (!response.ok) return;
     const { version } = await response.json();
     if (!version) return;
+    // Une version encore plus récente réaffiche la pastille, même si la précédente avait été laissée de côté.
+    if (latest && version !== latest) updateDismissed.value = false;
     latest = version;
     updateAvailable.value = version !== CURRENT;
   } catch { /* hors ligne : on réessaiera plus tard */ }
@@ -35,7 +38,7 @@ const onVisible = () => {
 export function watchForUpdate() {
   if (import.meta.env.DEV || timer) return;
   check();
-  timer = setInterval(check, CHECK_EVERY);
+  timer = setInterval(() => { if (document.visibilityState === "visible") check(); }, CHECK_EVERY);
   document.addEventListener("visibilitychange", onVisible);
   // Sur ordinateur, revenir sur la fenêtre ne change pas toujours la visibilité de l’onglet.
   window.addEventListener("focus", check);

@@ -31,14 +31,6 @@ const ICONS = {
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
 };
 const iconOf = entry => (entry.type === "sanction" || entry.category === "appeal" ? "shield" : entry.category === "bug" ? "bug" : entry.category === "question" ? "question" : "talk");
-const RIGHTS = [
-  { ok: true, label: "Lire les publications" },
-  { ok: true, label: "Aimer et suivre" },
-  { ok: true, label: "Écrire au staff" },
-  { ok: false, label: "Publier et commenter" },
-  { ok: false, label: "Envoyer des messages et créer un groupe" },
-];
-
 const requests = ref([]);
 const messages = ref([]);
 const sanction = ref(null);
@@ -179,28 +171,21 @@ watch(entries, list => {
 
         <div :key="tab" class="scroll enter">
           <template v-if="tab === 'sanction'">
-            <template v-if="state">
-              <div class="sanction">
+            <div v-if="state" class="sanction">
+              <div class="sanction-top">
                 <small>{{ banned ? "Compte banni" : "Compte suspendu" }}</small>
-                <template v-if="progress">
-                  <strong class="big">{{ progress.days }} jour{{ progress.days > 1 ? "s" : "" }}</strong>
-                  <p>{{ progress.days > 1 ? "restants" : "restant" }} avant le retour à la normale</p>
-                  <div class="bar" role="img" :aria-label="`Suspension écoulée à ${Math.round(progress.done * 100)} %`"><b :style="{ width: `${Math.max(3, progress.done * 100)}%` }"></b></div>
-                  <div class="range"><span>{{ longDay(progress.start) }}</span><span>{{ longDay(progress.until) }}</span></div>
-                </template>
-                <template v-else>
-                  <strong class="big">Sans fin</strong>
-                  <p>Le staff peut lever le bannissement.</p>
-                </template>
+                <strong v-if="progress">{{ progress.days }} jour{{ progress.days > 1 ? "s" : "" }} {{ progress.days > 1 ? "restants" : "restant" }}</strong>
+                <strong v-else>Sans fin</strong>
               </div>
-              <p class="group">Pendant ce temps</p>
-              <ul class="rights">
-                <li v-for="right in RIGHTS" :key="right.label" :class="right.ok ? 'yes' : 'no'">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="right.ok ? ICONS.check : ICONS.cross" /></svg>
-                  <span class="sr">{{ right.ok ? "Possible : " : "Impossible : " }}</span>{{ right.label }}
-                </li>
-              </ul>
-            </template>
+              <template v-if="progress">
+                <div class="bar" role="img" :aria-label="`Suspension écoulée à ${Math.round(progress.done * 100)} %`"><b :style="{ width: `${Math.max(3, progress.done * 100)}%` }"></b></div>
+                <div class="range"><span>{{ longDay(progress.start) }}</span><span>{{ longDay(progress.until) }}</span></div>
+              </template>
+              <dl class="rights">
+                <div class="yes"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.check" /></svg>Possible</dt><dd>Lire, aimer, suivre, écrire au staff</dd></div>
+                <div class="no"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.cross" /></svg>Bloqué</dt><dd>Publier, commenter, messages, groupes</dd></div>
+              </dl>
+            </div>
             <div v-else class="calm">
               <span class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.check" /></svg></span>
               <strong>Aucune sanction</strong>
@@ -343,18 +328,19 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 .step { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; color: var(--muted); font-size: 12px; }
 .step span:first-child { color: var(--text); font-weight: 500; }
 
-.sanction { margin-bottom: 16px; padding: 20px; border-radius: 20px; background: var(--redbg); }
+.sanction { margin-bottom: 16px; padding: 14px 16px; border-radius: 16px; background: var(--redbg); }
+.sanction-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .sanction small { color: var(--red); font-size: 12px; font-weight: 600; }
-.big { display: block; margin-top: 8px; font: 600 40px/1 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
-.sanction p { margin: 6px 0 0; color: var(--soft); font-size: 13px; }
-.bar { height: 6px; margin: 16px 0 6px; overflow: hidden; border-radius: 3px; background: var(--card); }
+.sanction-top strong { font: 600 18px 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.bar { height: 5px; margin: 10px 0 4px; overflow: hidden; border-radius: 3px; background: var(--card); }
 .bar b { display: block; height: 100%; border-radius: 3px; background: var(--red); }
-.range { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
-.rights { margin: 0 0 20px; padding: 4px 16px; border-radius: 18px; background: var(--card); list-style: none; }
-.rights li { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 14px; }
-.rights li + li { border-top: 1px solid var(--line); }
+.range { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.rights { display: grid; gap: 4px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.45; }
+.rights div { display: flex; align-items: center; gap: 8px; }
+.rights dt { display: flex; width: 76px; flex: none; align-items: center; gap: 4px; font-weight: 600; }
+.rights dd { margin: 0; color: var(--soft); }
+.rights svg { width: 14px; height: 14px; }
 .rights .yes svg { color: var(--accent); }
-.rights .no { color: var(--muted); }
 .rights .no svg { color: var(--red); }
 .calm, .empty { display: grid; justify-items: center; gap: 8px; margin: 0; padding: 36px 20px; color: var(--muted); font-size: 14px; text-align: center; }
 .calm strong, .empty strong { color: var(--text); font-weight: 600; }
