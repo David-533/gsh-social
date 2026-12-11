@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Fri, 11 Dec 2026 15:54:35 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 16:04:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -90,9 +90,9 @@
 			<slash:comments>0</slash:comments>
 		
 		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/dunesday-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/dunesday-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/dunesday-1280x853.jpg" type="image/jpeg" length="224221" />
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/dunesday-1-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/dunesday-1-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/dunesday-1-1280x853.jpg" type="image/jpeg" length="1825650" />
 	</item>
 		<item>
 		<title>Vous cherchez encore un cadeau geek&#160;? Voici notre grosse sélection des meilleures idées pour Noël 2026</title>
@@ -286,7 +286,7 @@
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/bouton-wps-box-internet-securite-wifi-anssi-1280x853.jpg" type="image/jpeg" length="368862" />
 	</item>
 		<item>
-		<title>Navigo à 1 027&#160;€ par an&#160;: combien vaut-il de trajets pour le rentabiliser&#160;?</title>
+		<title>Navigo à 1 027&#160;€ par an&#160;: combien faut-il de trajets pour le rentabiliser&#160;?</title>
 		<link>https://www.journaldugeek.com/2026/12/11/navigo-a-1-027-e-par-an-combien-vaut-il-de-trajets-pour-le-rentabiliser/</link>
 					<comments>https://www.journaldugeek.com/2026/12/11/navigo-a-1-027-e-par-an-combien-vaut-il-de-trajets-pour-le-rentabiliser/#respond</comments>
 		
