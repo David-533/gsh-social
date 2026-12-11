@@ -53,7 +53,6 @@ const entries = computed(() => buildEntries(requests.value, messages.value));
 const visible = computed(() => filterEntries(entries.value, tab.value));
 const opened = computed(() => entries.value.find(entry => entry.key === openKey.value) || null);
 const unread = id => countUnread(entries.value, id);
-const tabIndex = computed(() => TABS.findIndex(item => item.id === tab.value));
 
 // « Mes demandes » : la réponse pas encore lue en grand, puis les demandes en cours, puis les terminées.
 const news = computed(() => (tab.value === "request" ? visible.value.find(entry => entry.unread) || null : null));
@@ -163,7 +162,6 @@ watch(entries, list => {
         </header>
 
         <nav class="tabs" aria-label="Catégories">
-          <i :style="{ transform: `translateX(${tabIndex * 100}%)` }" aria-hidden="true"></i>
           <button v-for="item in TABS" :key="item.id" type="button" :class="{ on: tab === item.id }" @click="pick(item.id)">
             {{ item.label }}<em v-if="unread(item.id)" :aria-label="`${unread(item.id)} non lu(s)`"></em>
           </button>
@@ -300,11 +298,10 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 .top p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
 .round { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border: 0; border-radius: 12px; color: var(--text); background: var(--card); cursor: pointer; }
 
-.tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 16px 16px; padding: 4px; border-radius: 14px; background: var(--raised); }
-.tabs i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 10px; background: var(--card); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
-.tabs button { position: relative; min-width: 0; padding: 8px 2px; border: 0; color: var(--muted); background: none; font: 500 clamp(10px, 3.1vw, 12px) 'DM Sans', sans-serif; white-space: nowrap; cursor: pointer; }
-.tabs button.on { color: var(--text); font-weight: 600; }
-.tabs em { position: absolute; top: 2px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.tabs { display: flex; justify-content: space-between; gap: 4px; margin: 0 16px 16px; padding: 3px; border-radius: 12px; background: var(--raised); }
+.tabs button { position: relative; min-width: 0; padding: 6px 9px; border: 0; border-radius: 9px; color: var(--muted); background: none; font: 500 clamp(10px, 3.1vw, 12px) 'DM Sans', sans-serif; white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.tabs button.on { color: var(--text); background: var(--card); font-weight: 600; }
+.tabs em { position: absolute; top: 1px; right: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
 .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 20px; }
 .hero { display: block; width: 100%; margin-bottom: 20px; padding: 16px; border: 0; border-radius: 20px; color: #19382f; background: #c9ef74; font: inherit; text-align: left; cursor: pointer; }
@@ -375,7 +372,7 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 .empty-detail p { margin: 0; font-size: 14px; }
 .enter { animation: enter .35s cubic-bezier(.22, 1, .36, 1); }
 @keyframes enter { from { opacity: 0; transform: translateX(12px); } }
-@media (prefers-reduced-motion: reduce) { .enter { animation: none; } .tabs i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none; } .tabs button { transition: none; } }
 
 /* Téléphone et tablette : une seule colonne, la liste ou la conversation. */
 @media (max-width: 1000px) {
