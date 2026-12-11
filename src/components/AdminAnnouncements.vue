@@ -91,16 +91,16 @@ onUnmounted(() => stop?.());
         <p v-if="!live.length" class="ann-empty">Aucune annonce en ligne.</p>
         <div v-for="item in live" :key="item.id" :class="['ann-live', 'announce', `announce--${item.color}`]">
           <div class="ann-copy"><strong>{{ item.title }}</strong><span>{{ item.text }}</span><small v-if="item.endsAt">En ligne jusqu’au {{ frenchDate(item.endsAt) }}</small><small v-else>En ligne</small></div>
-          <button type="button" :disabled="busy" @click="toggle(item)">Arrêter</button>
-          <button type="button" class="ann-delete" :disabled="busy" aria-label="Supprimer" @click="remove(item)">{{ confirmId === item.id ? "Confirmer" : "✕" }}</button>
+          <button type="button" class="ann-stop" :disabled="busy" @click="toggle(item)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>Arrêter</button>
+          <button type="button" class="ann-delete" :class="{ 'ann-confirm': confirmId === item.id }" :disabled="busy" aria-label="Supprimer" @click="remove(item)"><template v-if="confirmId === item.id">Confirmer</template><svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <details v-if="old.length">
           <summary>Anciennes annonces ({{ old.length }})</summary>
           <div v-for="item in old" :key="item.id" class="ann-item">
             <span :class="['ann-dot', 'announce', `announce--${item.color}`]"></span>
             <strong :title="item.text">{{ item.title }}</strong>
-            <button type="button" :disabled="busy" @click="toggle(item)">Remettre</button>
-            <button type="button" class="ann-delete" :disabled="busy" aria-label="Supprimer" @click="remove(item)">{{ confirmId === item.id ? "Confirmer" : "✕" }}</button>
+            <button type="button" class="ann-again" :disabled="busy" @click="toggle(item)">Remettre</button>
+            <button type="button" class="ann-delete" :class="{ 'ann-confirm': confirmId === item.id }" :disabled="busy" aria-label="Supprimer" @click="remove(item)"><template v-if="confirmId === item.id">Confirmer</template><svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           </div>
         </details>
       </template>
@@ -133,8 +133,19 @@ details summary { color: var(--soft); font-size: 13px; font-weight: 700; cursor:
 .ann-item { display: flex; align-items: center; gap: 10px; padding-top: 9px; margin-top: 9px; border-top: 1px solid var(--line); }
 .ann-item strong { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
 .ann-dot { width: 10px; height: 10px; flex: none; border: 1px solid var(--an-bd); border-radius: 50%; background: var(--an-fg); }
-.ann-live button, .ann-item button { flex: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--card); font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
-.ann-live .ann-delete, .ann-item .ann-delete { color: var(--red); }
+.ann-live button, .ann-item button { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 999px; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; transition: transform .12s ease, filter .12s ease; }
+.ann-live button:hover:not(:disabled), .ann-item button:hover:not(:disabled) { filter: brightness(1.12); }
+.ann-live button:active:not(:disabled), .ann-item button:active:not(:disabled) { transform: scale(.96); }
+.ann-live button:disabled, .ann-item button:disabled { opacity: .5; cursor: default; }
+.ann-live button svg, .ann-item button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+.ann-live button.ann-stop svg { fill: currentColor; stroke: none; }
+/* Sur le bandeau coloré : « Arrêter » en inversé (très lisible), la croix en rond discret. */
+.ann-live .ann-stop { color: var(--an-bg); background: var(--an-fg); }
+.ann-live .ann-delete { width: 32px; padding: 0; color: var(--an-fg); background: color-mix(in srgb, var(--an-fg) 16%, transparent); }
+/* Anciennes annonces : « Remettre » en bleu, la croix en rouge. */
+.ann-item .ann-again { color: var(--accent); background: var(--tint); }
+.ann-item .ann-delete { width: 32px; padding: 0; color: var(--red); background: var(--redbg); }
+.ann-live .ann-delete.ann-confirm, .ann-item .ann-delete.ann-confirm { width: auto; padding: 0 12px; }
 .ann-msg { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--green); background: var(--greenbg); font-size: 13px; }
 .ann-msg--error { color: var(--red); background: var(--redbg); }
 .ann-empty { margin: 0; color: var(--muted); font-size: 13px; }
