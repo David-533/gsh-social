@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Fri, 11 Dec 2026 18:19:50 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 12 Dec 2026 10:00:05 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,32 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Conduire “sans papiers”, c&#8217;est possible en 2027, voici comment faire</title>
+		<link>https://www.journaldugeek.com/2026/12/12/conduire-sans-papiers-cest-possible-depuis-cette-date/</link>
+		
+		<dc:creator><![CDATA[Raphaël A]]></dc:creator>
+		<pubDate>Sat, 12 Dec 2026 10:00:05 +0000</pubDate>
+				<category><![CDATA[Automobile]]></category>
+		<category><![CDATA[Conso]]></category>
+		<category><![CDATA[Application mobile]]></category>
+		<category><![CDATA[France]]></category>
+		<category><![CDATA[Identité numérique]]></category>
+		<category><![CDATA[législation]]></category>
+		<category><![CDATA[mobilité]]></category>
+		<category><![CDATA[numérique]]></category>
+		<category><![CDATA[Permis de conduire]]></category>
+		<category><![CDATA[smartphone]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50617858</guid>
+
+					<description><![CDATA[Plus besoin de sortir le permis rose lors d'un contrôle. Avec France Identité, carte d'identité et permis tiennent dans le téléphone, et l'application s'apprête à devenir votre portefeuille d'identité européen.]]></description>
+		
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/05/permis-conduire-numerique-smartphone-france-1280x853.jpeg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/05/permis-conduire-numerique-smartphone-france-1280x853.jpeg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/05/permis-conduire-numerique-smartphone-france-1280x853.jpeg" type="image/jpeg" length="333530" />
+	</item>
+		<item>
 		<title>Que sait-on du remake de Resident Evil Veronica depuis les Game Awards&#160;?</title>
 		<link>https://www.journaldugeek.com/2026/12/11/que-sait-on-du-remake-de-resident-evil-veronica-depuis-les-game-awards/</link>
 					<comments>https://www.journaldugeek.com/2026/12/11/que-sait-on-du-remake-de-resident-evil-veronica-depuis-les-game-awards/#respond</comments>
@@ -687,29 +713,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/iphone-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/iphone-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/iphone-1280x853.jpg" type="image/jpeg" length="1359530" />
-	</item>
-		<item>
-		<title>GTA 6&#160;: consécration pour Rockstar Games aux Game Awards, 8 prix dont le jeu de l&#8217;année 2026</title>
-		<link>https://www.journaldugeek.com/2026/12/11/gta-6-consecration-pour-rockstar-games-aux-game-awards-8-prix-dont-le-jeu-de-lannee-2026/</link>
-					<comments>https://www.journaldugeek.com/2026/12/11/gta-6-consecration-pour-rockstar-games-aux-game-awards-8-prix-dont-le-jeu-de-lannee-2026/#respond</comments>
-		
-		<dc:creator><![CDATA[Chris Klippel]]></dc:creator>
-		<pubDate>Fri, 11 Dec 2026 06:03:43 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[GTA]]></category>
-		<category><![CDATA[GTA 6]]></category>
-		<category><![CDATA[The Game Awards]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663081</guid>
-
-					<description><![CDATA[Sans réelle surprise, GTA 6 repart avec le titre du jeu de l'année et pas moins de huit récompenses au cours des Game Awards 2026.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-jeu-de-lannee-2026-game-awards-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-jeu-de-lannee-2026-game-awards-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/gta-6-jeu-de-lannee-2026-game-awards-1280x853.jpg" type="image/jpeg" length="683855" />
 	</item>
 	</channel>
 </rss>
