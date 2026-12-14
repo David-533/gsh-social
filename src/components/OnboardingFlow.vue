@@ -2,7 +2,7 @@
 // Questions de départ, en plein écran : genres aimés, façon de regarder, lecture. Tout est facultatif.
 // Les réponses restent sur l'appareil (voir prefsService) et servent à choisir ce qu'on propose.
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { GENRES, fetchGenreCovers } from "../services/animeService";
+import { GENRES, STYLES, fetchGenreCovers } from "../services/animeService";
 import { prefs, savePrefs } from "../services/prefsService";
 
 const emit = defineEmits(["done"]);
@@ -28,11 +28,13 @@ const READS = [
   { id: "none", emoji: "🎬", title: "Surtout des animés", text: "Je ne lis pas vraiment" },
 ];
 
-const toggle = (list, id) => { list.value = list.value.includes(id) ? list.value.filter(item => item !== id) : [...list.value, id]; };
+// Dans le gabarit, Vue donne le tableau et non la référence : on passe donc le nom de la liste.
+const lists = { genres, how, reads };
+const toggle = (name, id) => { const list = lists[name]; list.value = list.value.includes(id) ? list.value.filter(item => item !== id) : [...list.value, id]; };
 const toggleRead = id => {
   if (id === "none") { reads.value = reads.value.includes("none") ? [] : ["none"]; return; }
   reads.value = reads.value.filter(item => item !== "none");
-  toggle(reads, id);
+  toggle("reads", id);
 };
 
 const finish = (keep = true) => {
@@ -61,7 +63,16 @@ onBeforeUnmount(() => { clearTimeout(timer); controller?.abort(); });
           <h2>Tu aimes quoi ?</h2>
           <p class="cz-ob-sub">Touche les genres qui te parlent. On te proposera des animés et des mangas dans ce style.</p>
           <div class="cz-tiles">
-            <button v-for="(label, key) in GENRES" :key="key" type="button" class="cz-tile" :aria-pressed="genres.includes(key)" @click="toggle(genres, key)">
+            <button v-for="(label, key) in GENRES" :key="key" type="button" class="cz-tile" :style="covers[key] ? { '--img': 'url(' + covers[key] + ')' } : null" :aria-pressed="genres.includes(key)" @click="toggle('genres', key)">
+              <img v-if="covers[key]" :src="covers[key]" alt="" loading="lazy" decoding="async" />
+              <span>{{ label }}</span>
+              <u aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></u>
+            </button>
+          </div>
+          <h3 class="cz-ob-h3">Et le style ?</h3>
+          <p class="cz-ob-sub">Shōnen : action et dépassement de soi, surtout pour ados. Shōjo : sentiments et romance, ados. Seinen : plus sombre et mature, adultes. Josei : vie et amours d’adultes. Kodomo : pour les enfants. Isekai : héros projeté dans un autre monde.</p>
+          <div class="cz-tiles">
+            <button v-for="(label, key) in STYLES" :key="key" type="button" class="cz-tile" :style="covers[key] ? { '--img': 'url(' + covers[key] + ')' } : null" :aria-pressed="genres.includes(key)" @click="toggle('genres', key)">
               <img v-if="covers[key]" :src="covers[key]" alt="" loading="lazy" decoding="async" />
               <span>{{ label }}</span>
               <u aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></u>
@@ -78,7 +89,7 @@ onBeforeUnmount(() => { clearTimeout(timer); controller?.abort(); });
           <h2>Quel fan es-tu ?</h2>
           <p class="cz-ob-sub">Choisis ce qui te ressemble, tu peux en prendre plusieurs.</p>
           <div class="cz-opts">
-            <button v-for="option in HOW" :key="option.id" type="button" class="cz-opt" :aria-pressed="how.includes(option.id)" @click="toggle(how, option.id)">
+            <button v-for="option in HOW" :key="option.id" type="button" class="cz-opt" :aria-pressed="how.includes(option.id)" @click="toggle('how', option.id)">
               <span class="cz-opt-e" aria-hidden="true">{{ option.emoji }}</span>
               <span>{{ option.title }}<small>{{ option.text }}</small></span>
             </button>

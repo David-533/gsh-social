@@ -28,10 +28,24 @@ export const GENRES = {
   Supernatural: "Surnaturel",
   Thriller: "Thriller",
 };
-export const genreLabel = genre => GENRES[genre] || genre;
+// Styles (le public visé par l'œuvre) : ce sont des étiquettes d'AniList, pas des genres. Clé = "tag:" + nom.
+export const STYLES = {
+  "tag:Shounen": "Shōnen",
+  "tag:Seinen": "Seinen",
+  "tag:Shoujo": "Shōjo",
+  "tag:Josei": "Josei",
+  "tag:Kids": "Kodomo",
+  "tag:Isekai": "Isekai",
+};
+const TAG_PREFIX = "tag:";
+export const genreLabel = genre => GENRES[genre] || STYLES[genre] || genre;
+// Vrai si la série correspond à un goût (un genre, ou un style qui passe par les étiquettes).
+export const matchesTaste = (item, key) => (key.startsWith(TAG_PREFIX)
+  ? Boolean(item.tags?.some(tag => tag.name === key.slice(TAG_PREFIX.length)))
+  : Boolean(item.genres?.includes(key)));
 
-const ANIME_FIELDS = "id title{romaji} coverImage{large} bannerImage genres averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
-const MANGA_FIELDS = "id title{romaji} coverImage{large} bannerImage genres averageScore chapters volumes description(asHtml:false)";
+const ANIME_FIELDS = "id title{romaji} coverImage{large} bannerImage genres tags{name} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
+const MANGA_FIELDS = "id title{romaji} coverImage{large} bannerImage genres tags{name} averageScore chapters volumes description(asHtml:false)";
 
 const readCache = (key, ttl) => {
   try {
@@ -77,20 +91,35 @@ export const fetchHome = async (genres = [], signal) => {
   const key = `sio:anime:home:${[...genres].sort().join(",")}`;
   const cached = readCache(key, TTL);
   if (cached) return cached;
-  const genreFilter = genres.length ? `genre_in:${JSON.stringify(genres)},` : "";
+  // Chez AniList, plusieurs genres dans une seule demande veulent dire « tous à la fois ». Pour « l'un ou l'autre »,
+  // on fait une demande par goût (6 au maximum) puis on mélange les résultats.
+  const filters = genres.slice(0, 6).map(key => (key.startsWith(TAG_PREFIX) ? `tag:${JSON.stringify(key.slice(TAG_PREFIX.length))},` : `genre:${JSON.stringify(key)},`));
+  if (!filters.length) filters.push("");
+  const share = count => (filters.length > 1 ? Math.max(8, Math.ceil(count / filters.length) + 3) : count);
   const common = 'isAdult:false,countryOfOrigin:"JP"';
+  const section = (name, count, type, status, sort, fields) => filters.map((filter, index) =>
+    `${name}${index}:Page(perPage:${share(count)}){media(type:${type},${filter}${status}sort:${sort},${common}){${fields}}}`).join("\n");
   const data = await request(`{
     week:Page(perPage:50){media(type:ANIME,status:RELEASING,sort:POPULARITY_DESC,${common}){${ANIME_FIELDS}}}
-    pick:Page(perPage:24){media(type:ANIME,${genreFilter}status:RELEASING,sort:POPULARITY_DESC,${common}){${ANIME_FIELDS}}}
-    old:Page(perPage:20){media(type:ANIME,${genreFilter}status:FINISHED,sort:SCORE_DESC,${common}){${ANIME_FIELDS}}}
-    manga:Page(perPage:24){media(type:MANGA,${genreFilter}sort:TRENDING_DESC,${common}){${MANGA_FIELDS}}}
+    ${section("pick", 24, "ANIME", "status:RELEASING,", "POPULARITY_DESC", ANIME_FIELDS)}
+    ${section("old", 20, "ANIME", "status:FINISHED,", "SCORE_DESC", ANIME_FIELDS)}
+    ${section("manga", 24, "MANGA", "", "TRENDING_DESC", MANGA_FIELDS)}
   }`, signal);
+  const merge = name => {
+    const seen = new Set();
+    const lists = filters.map((_, index) => data[`${name}${index}`].media);
+    const out = [];
+    for (let position = 0; lists.some(list => position < list.length); position += 1) {
+      lists.forEach(list => { const item = list[position]; if (item && !seen.has(item.id)) { seen.add(item.id); out.push(item); } });
+    }
+    return out;
+  };
   const tag = kind => item => ({ ...item, kind });
   const result = {
     week: releasesThisWeek(data.week.media).map(tag("anime")),
-    pick: data.pick.media.map(tag("anime")),
-    classics: data.old.media.map(tag("anime")),
-    manga: data.manga.media.map(tag("manga")),
+    pick: merge("pick").map(tag("anime")),
+    classics: merge("old").map(tag("anime")),
+    manga: merge("manga").map(tag("manga")),
   };
   writeCache(key, result);
   return result;
@@ -98,10 +127,11 @@ export const fetchHome = async (genres = [], signal) => {
 
 // Une image par genre pour les questions de départ : on prend à chaque fois une série différente.
 export const fetchGenreCovers = async signal => {
-  const cached = readCache("sio:anime:covers", COVER_TTL);
+  const cached = readCache("sio:anime:covers2", COVER_TTL);
   if (cached) return cached;
-  const keys = Object.keys(GENRES);
-  const query = `{${keys.map((genre, index) => `g${index}:Page(perPage:8){media(type:ANIME,genre:${JSON.stringify(genre)},sort:POPULARITY_DESC,isAdult:false){id bannerImage coverImage{large}}}`).join("")}}`;
+  const keys = [...Object.keys(GENRES), ...Object.keys(STYLES)];
+  const filterFor = key => (key.startsWith(TAG_PREFIX) ? `tag:${JSON.stringify(key.slice(TAG_PREFIX.length))}` : `genre:${JSON.stringify(key)}`);
+  const query = `{${keys.map((key, index) => `g${index}:Page(perPage:8){media(type:ANIME,${filterFor(key)},sort:POPULARITY_DESC,isAdult:false){id bannerImage coverImage{large}}}`).join("")}}`;
   const data = await request(query, signal);
   const used = new Set();
   const covers = {};
@@ -113,7 +143,7 @@ export const fetchGenreCovers = async signal => {
       covers[genre] = pick.bannerImage || pick.coverImage.large;
     }
   });
-  writeCache("sio:anime:covers", covers);
+  writeCache("sio:anime:covers2", covers);
   return covers;
 };
 

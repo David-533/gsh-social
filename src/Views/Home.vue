@@ -6,7 +6,7 @@ import { useRouter } from "vue-router";
 import CountdownText from "../components/CountdownText.vue";
 import NewsStream from "../components/NewsStream.vue";
 import OnboardingFlow from "../components/OnboardingFlow.vue";
-import { fetchHome, genreLabel, SOURCE_NAME } from "../services/animeService";
+import { fetchHome, genreLabel, matchesTaste, SOURCE_NAME } from "../services/animeService";
 import { subscribeMyCircles } from "../services/circleService";
 import { loadPrefs, onboardingOpen, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
@@ -46,7 +46,7 @@ const hero = computed(() => {
   return withBanner.length ? withBanner : week.slice(0, 3);
 });
 const dayList = computed(() => (data.value?.week || []).filter(item => dayKey(item.nextAiringEpisode.airingAt * 1000) === day.value));
-const byGenre = list => (filter.value === "all" ? list : list.filter(item => item.genres?.includes(filter.value)));
+const byGenre = list => (filter.value === "all" ? list : list.filter(item => matchesTaste(item, filter.value)));
 const picks = computed(() => byGenre(data.value?.pick || []));
 const classics = computed(() => byGenre(data.value?.classics || []));
 const mangas = computed(() => byGenre(data.value?.manga || []));

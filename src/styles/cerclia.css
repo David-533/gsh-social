@@ -79,7 +79,7 @@ html[data-theme="dark"] .cz-aura i { opacity: .3; }
 .cz-day em { color: var(--cz-muted); font-size: 9.5px; font-style: normal; font-weight: 600; text-transform: none; }
 .cz-day[aria-pressed="true"] { border-color: transparent; background: var(--cz-grad); color: #fff; box-shadow: 0 8px 20px var(--cz-glow); transform: translateY(-3px); }
 .cz-day[aria-pressed="true"] b, .cz-day[aria-pressed="true"] em { color: #fff; }
-.cz-tl { position: relative; display: grid; gap: 10px; margin-top: 4px; padding-left: 26px; }
+.cz-tl { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 4px; padding-left: 26px; }
 .cz-tl::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: linear-gradient(var(--cz-g1), var(--cz-g2), transparent); }
 .cz-ep { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--cz-line); border-radius: 20px; background: var(--cz-glass); backdrop-filter: blur(10px); text-align: left; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
 .cz-ep:hover { transform: translateX(4px); box-shadow: 0 10px 26px var(--cz-shadow); }
@@ -150,13 +150,16 @@ html[data-theme="dark"] .cz-aura i { opacity: .3; }
 .cz-prog i::after { content: ""; display: block; width: 0; height: 100%; background: var(--cz-grad); transition: width .5s ease; }
 .cz-prog i[data-on]::after { width: 100%; }
 .cz-ob h2 { margin: 0 0 6px; font: 700 28px/1.1 'Space Grotesk', sans-serif; }
+.cz-ob-h3 { margin: 22px 0 4px; font: 700 20px/1.1 'Space Grotesk', sans-serif; }
 .cz-ob-sub { margin: 0 0 18px; color: var(--cz-soft); font-size: 14px; }
 .cz-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
-.cz-tile { position: relative; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 18px; background: var(--cz-chip); color: #fff; text-align: left; cursor: pointer; transition: transform .2s ease, border-color .2s ease; }
-.cz-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.cz-tile:hover img { transform: scale(1.06); }
+.cz-tile { position: relative; aspect-ratio: 2.3 / 1; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 18px; background: var(--cz-chip); color: #fff; text-align: left; cursor: pointer; transition: transform .2s ease, border-color .2s ease; }
+/* L'image entière reste visible (rien n'est coupé) ; le fond flou prolonge ses bords. */
+.cz-tile::before { content: ""; position: absolute; inset: -12px; background: var(--img, none) center / cover; filter: blur(14px) brightness(.8); }
+.cz-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .5s ease; }
+.cz-tile:hover img { transform: scale(1.04); }
 .cz-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 4, 20, .85), rgba(8, 4, 20, .1)); }
-.cz-tile span { position: absolute; left: 11px; bottom: 9px; z-index: 1; font: 700 14px 'Space Grotesk', sans-serif; }
+.cz-tile span { position: absolute; left: 11px; bottom: 7px; z-index: 1; font: 700 14px 'Space Grotesk', sans-serif; }
 .cz-tile u { position: absolute; top: 9px; right: 9px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cz-grad); opacity: 0; transform: scale(.3); transition: opacity .25s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .cz-tile u svg { width: 14px; height: 14px; stroke-width: 3; }
 .cz-tile[aria-pressed="true"] { border-color: var(--cz-g1); transform: scale(.97); box-shadow: 0 0 0 3px var(--cz-glow); }

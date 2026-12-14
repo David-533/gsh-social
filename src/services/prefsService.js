@@ -12,7 +12,7 @@ let currentUid = "";
 const storageKey = uid => `sio:${uid}:prefs`;
 
 const clean = value => ({
-  genres: Array.isArray(value?.genres) ? value.genres.filter(item => typeof item === "string").slice(0, 16) : [],
+  genres: Array.isArray(value?.genres) ? value.genres.filter(item => typeof item === "string").slice(0, 30) : [],
   how: Array.isArray(value?.how) ? value.how.filter(item => typeof item === "string").slice(0, 8) : [],
   reads: Array.isArray(value?.reads) ? value.reads.filter(item => typeof item === "string").slice(0, 8) : [],
   done: value?.done === true,

@@ -2,7 +2,7 @@
 // « Mes cercles » (ceux que j'ai rejoints) et « Découvrir » (à rejoindre, selon mes goûts).
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { fetchHome, genreLabel } from "../services/animeService";
+import { fetchHome, genreLabel, matchesTaste } from "../services/animeService";
 import { circleIdFor, joinCircle, subscribeMyCircles } from "../services/circleService";
 import { loadPrefs, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
@@ -26,7 +26,7 @@ let controller;
 
 const joinedIds = computed(() => new Set(mine.value.map(circle => circle.id)));
 const shown = computed(() => suggestions.value.filter(item => !joinedIds.value.has(circleIdFor(item.kind, item.id))
-  && (genre.value === "all" || item.genres?.includes(genre.value))));
+  && (genre.value === "all" || matchesTaste(item, genre.value))));
 const chips = computed(() => (prefs.value.genres.length ? prefs.value.genres : ["Action", "Fantasy", "Romance", "Comedy", "Sports", "Mystery"]));
 
 const open = (kind, id) => router.push({ name: "Cercle", params: { kind, mediaId: id } });
