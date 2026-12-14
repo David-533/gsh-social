@@ -8,7 +8,7 @@ import NewsStream from "../components/NewsStream.vue";
 import OnboardingFlow from "../components/OnboardingFlow.vue";
 import { fetchHome, genreLabel, SOURCE_NAME } from "../services/animeService";
 import { subscribeMyCircles } from "../services/circleService";
-import { loadPrefs, prefs } from "../services/prefsService";
+import { loadPrefs, onboardingOpen, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
 import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
 import { airingHour, countByDay, dayKey, nextDays, plainSummary } from "../utils/releases";
@@ -29,7 +29,10 @@ const day = ref("");
 const filter = ref("all");
 const slide = ref(0);
 const selected = ref(null);
-const showQuestions = ref(false);
+// Les préférences sont lues tout de suite : les questions s’affichent dès le premier rendu, sans que le menu apparaisse.
+loadPrefs(userStore.user?.uid);
+const showQuestions = ref(!prefs.value.done);
+watch(showQuestions, open => { onboardingOpen.value = open; }, { immediate: true });
 const myCircles = ref([]);
 let controller;
 let slideTimer;
@@ -102,14 +105,13 @@ const mainGenre = item => genreLabel(item.genres?.find(genre => prefs.value.genr
 
 onMounted(() => {
   const uid = userStore.user?.uid;
-  loadPrefs(uid);
-  showQuestions.value = !prefs.value.done;
   load();
   startSlides();
   document.addEventListener("keydown", onKey);
   if (uid) stopCircles = subscribeMyCircles(uid, list => { myCircles.value = list; }, () => { myCircles.value = []; });
 });
 onBeforeUnmount(() => {
+  onboardingOpen.value = false;
   controller?.abort();
   clearInterval(slideTimer);
   stopCircles?.();

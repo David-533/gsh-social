@@ -3,6 +3,9 @@
 import { ref } from "vue";
 
 const EMPTY = { genres: [], how: [], reads: [], done: false };
+// Vrai tant que les questions du début sont affichées : le menu reste caché.
+export const onboardingOpen = ref(false);
+
 export const prefs = ref({ ...EMPTY });
 let currentUid = "";
 

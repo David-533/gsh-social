@@ -15,6 +15,7 @@ import { subscribeUserProfile } from "../services/socialService";
 import { unwatchBlocked, watchBlocked } from "../services/blockedMembers";
 import { watchAnnouncements } from "../services/announcementService";
 import { updateAvailable } from "../services/appUpdate";
+import { onboardingOpen } from "../services/prefsService";
 import { markAllNotificationsRead, markNotificationRead, subscribeNotifications } from "../services/notificationService";
 
 const route = useRoute();
@@ -105,7 +106,7 @@ const readAllNotifications = () => {
 </script>
 
 <template>
-  <div :class="['social-shell', { 'social-shell--staff': staff }]">
+  <div :class="['social-shell', { 'social-shell--staff': staff, 'social-shell--focus': onboardingOpen }]">
     <RouterLink v-if="staff" class="staff-back" to="/admin">← Retour à l’admin</RouterLink>
 
     <template v-else>
@@ -193,7 +194,7 @@ const readAllNotifications = () => {
       </RouterLink>
     </nav>
 
-    <GuideTour v-if="guideOpen" @close="closeGuide" />
+    <GuideTour v-if="guideOpen && !onboardingOpen" @close="closeGuide" />
     <UpdatePill />
     <MaintenanceGate />
   </div>
@@ -229,6 +230,8 @@ const readAllNotifications = () => {
 .brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
 .brand-dot { color: #e77b5d; }
 .staff-back { position: fixed; inset: 0 0 auto; z-index: 30; padding: 15px 18px; color: #c9ef74; background: #19382f; font: 700 14px 'DM Sans', sans-serif; text-decoration: none; }
+.social-shell--focus .desktop-sidebar, .social-shell--focus .mobile-header, .social-shell--focus .mobile-nav { display: none !important; }
+.social-shell--focus .social-workspace { margin-left: 0 !important; padding-top: 0 !important; }
 .social-shell--staff .social-workspace { margin-left: 0 !important; padding-top: 70px; padding-bottom: 30px; }
 /* Pour juger un signalement, l'admin regarde : il ne publie pas, ne suit pas, n'écrit pas. */
 .social-shell--staff :deep(.composer), .social-shell--staff :deep(.add-media-action), .social-shell--staff :deep(.edit-profile-action), .social-shell--staff :deep(.report-profile), .social-shell--staff :deep(.media-like), .social-shell--staff :deep(.media-comment-form), .social-shell--staff :deep(.viewer-form) { display: none !important; }

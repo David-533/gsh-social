@@ -140,6 +140,9 @@ html[data-theme="dark"] .cz-aura i { opacity: .3; }
 
 /* Questions de départ (plein écran) */
 .cz-ob { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; padding: 26px; overflow-y: auto; background: var(--cz-bg); }
+.cz-ob-brand { display: flex; align-items: center; gap: 10px; width: min(980px, 100%); margin: 0 auto 18px; font: 700 22px/1 'Space Grotesk', sans-serif; }
+.cz-ob-brand img { width: 34px; height: 34px; border-radius: 9px; }
+.cz-ob-brand i { color: #e77b5d; font-style: normal; }
 .cz-ob-in { width: min(980px, 100%); margin: 0 auto; display: flex; flex: 1; flex-direction: column; animation: cz-glide .9s cubic-bezier(.22, .8, .3, 1) both; }
 @keyframes cz-glide { from { opacity: 0; transform: translateY(22px); } }
 .cz-prog { display: flex; gap: 6px; margin-bottom: 22px; }

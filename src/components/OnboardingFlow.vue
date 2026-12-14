@@ -6,6 +6,7 @@ import { GENRES, fetchGenreCovers } from "../services/animeService";
 import { prefs, savePrefs } from "../services/prefsService";
 
 const emit = defineEmits(["done"]);
+const logo = `${import.meta.env.BASE_URL}icon-192.png`;
 
 const step = ref(1); // 1 genres, 2 façon de regarder, 3 lecture, 4 « c'est prêt »
 const genres = ref([...prefs.value.genres]);
@@ -51,6 +52,7 @@ onBeforeUnmount(() => { clearTimeout(timer); controller?.abort(); });
 
 <template>
   <div class="cz cz-ob" role="dialog" aria-modal="true" aria-label="Quelques questions pour personnaliser ton accueil">
+    <div class="cz-ob-brand" aria-hidden="true"><img :src="logo" alt="" /><span>Animecle<i>.</i></span></div>
     <div :key="step" class="cz-ob-in">
       <template v-if="step < 4">
         <div class="cz-prog" aria-hidden="true"><i v-for="n in 3" :key="n" :data-on="step >= n ? '' : null"></i></div>
