@@ -11,6 +11,7 @@ import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/600.css";
 import "@fontsource/space-grotesk/700.css";
 import "./styles/theme.css";
+import "./styles/cerclia.css";
 import "./utils/theme";
 
 createApp(App)

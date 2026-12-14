@@ -272,7 +272,7 @@ const extraExample = computed(() => {
   return selected.value?.memberReply ? `${hello()}, merci pour ces précisions. C’est réglé, tu peux réessayer. Bonne journée !` : `${hello()}, bonne nouvelle : le bug est corrigé, tu peux réessayer. Merci de nous l’avoir signalé !`;
 });
 const reporterTemplate = item => `Bonjour${item.reporterName ? " " + item.reporterName : ""}, merci d’avoir pris le temps de nous écrire : ça nous aide à garder le cercle agréable pour tout le monde. Nous avons regardé la situation et nous avons agi. Si ça continue, ou si tu as besoin d’en parler, écris-nous, on est là pour t’écouter.`;
-const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, nous t’écrivons car un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : "ton profil"}. Nous voulons que le cercle reste un endroit agréable pour tout le monde, et nous comptons sur toi pour ça. Si tu penses qu’il y a un malentendu ou si tu veux en parler, écris-nous depuis Paramètres, Aide : nous t’écouterons.`;
+const targetTemplate = item => `Bonjour${item.targetName ? " " + item.targetName : ""}, nous t’écrivons car un signalement a été fait à propos de ${item.targetType === "post" ? "l’une de tes publications" : item.targetType === "circle" ? "l’un de tes messages dans un cercle" : "ton profil"}. Nous voulons que le cercle reste un endroit agréable pour tout le monde, et nous comptons sur toi pour ça. Si tu penses qu’il y a un malentendu ou si tu veux en parler, écris-nous depuis Paramètres, Aide : nous t’écouterons.`;
 watch(() => [selected.value?.key, selected.value?.reporterName, selected.value?.targetName], () => {
   const item = selected.value;
   drafts.extra = "";

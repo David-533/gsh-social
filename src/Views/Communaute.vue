@@ -1,12 +1,22 @@
 <template>
-  <main class="social-page community-page">
-    <header class="page-heading">
+  <main class="social-page community-page cz">
+    <div class="cz-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="cz-title">
       <div>
-        <p class="page-eyebrow">TON CERCLE, EN DIRECT</p>
+        <p>TON CERCLE, EN DIRECT</p>
         <h1>Communauté</h1>
       </div>
     </header>
 
+    <div class="cz-tabs" role="group" aria-label="Choisir une section">
+      <button type="button" :aria-pressed="tab === 'mine'" @click="tab = 'mine'">Mes cercles</button>
+      <button type="button" :aria-pressed="tab === 'discover'" @click="tab = 'discover'">Découvrir</button>
+      <button type="button" :aria-pressed="tab === 'posts'" @click="tab = 'posts'">Publications</button>
+    </div>
+
+    <CirclesTab v-if="tab !== 'posts'" :mode="tab" @discover="tab = 'discover'" />
+
+    <div v-show="tab === 'posts'" class="posts-tab">
     <form class="composer" @submit.prevent="submitPost">
       <img :src="userPhoto" :alt="`Photo de ${userPseudo}`" class="composer-pic" />
       <div class="composer-body">
@@ -74,6 +84,7 @@
       <div ref="sentinel" class="feed-sentinel" aria-hidden="true"></div>
       <p v-if="loadingMore" class="loading-more">Chargement…</p>
     </section>
+    </div>
 
     <div v-if="openedPost" class="post-viewer" role="dialog" aria-modal="true" aria-label="Publication et commentaires" @click.self="closePost">
       <div class="viewer-panel" :class="{ 'viewer-panel--media': openedPost.mediaUrl }">
@@ -116,6 +127,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import CirclesTab from "../components/CirclesTab.vue";
 import ReportDialog from "../components/ReportDialog.vue";
 import { photoThumbnail } from "../services/cloudinary";
 import { VIDEO_TOO_LONG_MESSAGE, checkVideoFile } from "../utils/videoPolicy";
@@ -253,6 +265,9 @@ const startFeed = () => {
 // Si elle est plus bas dans le fil, on charge la suite jusqu'à la trouver.
 const route = useRoute();
 const router = useRouter();
+// Sections : mes cercles, découvrir, publications. Venu de la cloche (?post=…), on ouvre directement les publications.
+const tab = ref(route.query.post ? "posts" : route.query.tab === "discover" ? "discover" : "mine");
+watch(() => route.query.post, value => { if (value) tab.value = "posts"; });
 const focusedPostId = ref("");
 let focusTimer;
 const clearPostQuery = () => {

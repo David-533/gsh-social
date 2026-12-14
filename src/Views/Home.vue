@@ -1,117 +1,278 @@
+<script setup>
+// Accueil : les sorties de la semaine, ce qui plaît selon tes goûts, tes cercles et les actus.
+// Données d'animés et de mangas : AniList (une seule demande, gardée 10 minutes).
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useRouter } from "vue-router";
+import CountdownText from "../components/CountdownText.vue";
+import NewsStream from "../components/NewsStream.vue";
+import OnboardingFlow from "../components/OnboardingFlow.vue";
+import { fetchHome, genreLabel, SOURCE_NAME } from "../services/animeService";
+import { subscribeMyCircles } from "../services/circleService";
+import { loadPrefs, prefs } from "../services/prefsService";
+import { useUserStore } from "../stores/userStore";
+import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
+import { airingHour, countByDay, dayKey, nextDays, plainSummary } from "../utils/releases";
+
+const router = useRouter();
+const userStore = useUserStore();
+
+const TABS = [
+  { id: "all", label: "Tout" },
+  { id: "anime", label: "Animés" },
+  { id: "manga", label: "Mangas" },
+  { id: "news", label: "Actus" },
+];
+const tab = ref("all");
+const data = ref(null);
+const failure = ref("");
+const day = ref("");
+const filter = ref("all");
+const slide = ref(0);
+const selected = ref(null);
+const showQuestions = ref(false);
+const myCircles = ref([]);
+let controller;
+let slideTimer;
+let stopCircles;
+
+const days = computed(() => nextDays(7));
+const counts = computed(() => (data.value ? countByDay(data.value.week) : {}));
+const hero = computed(() => {
+  const week = data.value?.week || [];
+  const withBanner = week.filter(item => item.bannerImage).slice(0, 5);
+  return withBanner.length ? withBanner : week.slice(0, 3);
+});
+const dayList = computed(() => (data.value?.week || []).filter(item => dayKey(item.nextAiringEpisode.airingAt * 1000) === day.value));
+const byGenre = list => (filter.value === "all" ? list : list.filter(item => item.genres?.includes(filter.value)));
+const picks = computed(() => byGenre(data.value?.pick || []));
+const classics = computed(() => byGenre(data.value?.classics || []));
+const mangas = computed(() => byGenre(data.value?.manga || []));
+const hasTastes = computed(() => prefs.value.genres.length > 0);
+const showAnime = computed(() => tab.value === "all" || tab.value === "anime");
+const showManga = computed(() => tab.value === "all" || tab.value === "manga");
+const failureText = computed(() => (failure.value === "rate"
+  ? "Trop de demandes pour le moment. Attends quelques secondes puis réessaie."
+  : "Impossible de charger les sorties (hors connexion ?)."));
+
+const pickDay = () => {
+  const first = data.value?.week[0];
+  day.value = first && days.value.some(item => item.key === dayKey(first.nextAiringEpisode.airingAt * 1000))
+    ? dayKey(first.nextAiringEpisode.airingAt * 1000)
+    : days.value[0].key;
+};
+
+const load = async () => {
+  controller?.abort();
+  controller = new AbortController();
+  failure.value = "";
+  data.value = null;
+  try {
+    data.value = await fetchHome(prefs.value.genres, controller.signal);
+    slide.value = 0;
+    pickDay();
+  } catch (error) {
+    if (error?.name === "AbortError") return;
+    failure.value = error?.rateLimited ? "rate" : "offline";
+  }
+};
+
+// Le bandeau change tout seul, sauf si la personne demande moins d'animations ou si l'onglet est caché.
+const startSlides = () => {
+  clearInterval(slideTimer);
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  slideTimer = setInterval(() => {
+    if (document.hidden || hero.value.length < 2) return;
+    slide.value = (slide.value + 1) % hero.value.length;
+  }, 6000);
+};
+const goSlide = index => { slide.value = index; startSlides(); };
+
+const openCircle = item => {
+  selected.value = null;
+  router.push({ name: "Cercle", params: { kind: item.kind, mediaId: item.id } });
+};
+const openMyCircle = circle => router.push({ name: "Cercle", params: { kind: circle.kind, mediaId: circle.mediaId } });
+const onQuestionsDone = () => { showQuestions.value = false; filter.value = "all"; load(); };
+const onKey = event => { if (event.key === "Escape") selected.value = null; };
+const summary = item => plainSummary(item.description) || "Pas de résumé disponible.";
+const meta = item => item.kind === "manga"
+  ? [item.chapters && `${item.chapters} chap.`, item.volumes && `${item.volumes} tomes`].filter(Boolean)
+  : [item.episodes && `${item.episodes} ép.`].filter(Boolean);
+const mainGenre = item => genreLabel(item.genres?.find(genre => prefs.value.genres.includes(genre)) || item.genres?.[0] || "");
+
+onMounted(() => {
+  const uid = userStore.user?.uid;
+  loadPrefs(uid);
+  showQuestions.value = !prefs.value.done;
+  load();
+  startSlides();
+  document.addEventListener("keydown", onKey);
+  if (uid) stopCircles = subscribeMyCircles(uid, list => { myCircles.value = list; }, () => { myCircles.value = []; });
+});
+onBeforeUnmount(() => {
+  controller?.abort();
+  clearInterval(slideTimer);
+  stopCircles?.();
+  document.removeEventListener("keydown", onKey);
+});
+watch(tab, () => { filter.value = "all"; });
+</script>
+
 <template>
-  <main ref="page" class="social-page feed-page" :style="{ '--announce-extra': announcementVisible ? '36px' : '0px', '--feed-max': feedMax }">
-    <header class="page-heading">
+  <main class="social-page cz cz-home">
+    <div class="cz-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <header class="cz-title">
       <div>
-        <p class="page-eyebrow">TON CERCLE, EN DIRECT</p>
-        <h1>Fil d’actualité</h1>
+        <p>TON ACCUEIL</p>
+        <h1>Ce qui sort, et ceux qui en parlent</h1>
       </div>
+      <button v-if="prefs.done" type="button" class="cz-btn cz-btn--sm" @click="showQuestions = true">Mes goûts</button>
     </header>
 
-    <div class="feed-tabs" role="group" aria-label="Choisir un fil">
-      <button type="button" :aria-pressed="activeFeed === 'news'" @click="activeFeed = 'news'">Actualité</button>
-      <button type="button" :aria-pressed="activeFeed === 'entertainment'" @click="activeFeed = 'entertainment'">Divertissement</button>
+    <div class="cz-tabs" role="group" aria-label="Choisir ce qu'on affiche">
+      <button v-for="item in TABS" :key="item.id" type="button" :aria-pressed="tab === item.id" @click="tab = item.id">{{ item.label }}</button>
     </div>
 
-    <div class="feed-columns">
-      <section class="feed-column feed-scroll" :class="{ 'feed-column--inactive': activeFeed !== 'news' }" aria-labelledby="actualite-heading">
-        <div class="feed-column-heading"><h2 id="actualite-heading">Actualité</h2><span>Pour toi</span></div>
-        <NewsStream :themes="newsThemes" />
-      </section>
-      <section class="feed-column feed-scroll entertainment-column" :class="{ 'feed-column--inactive': activeFeed !== 'entertainment' }" aria-labelledby="entertainment-heading">
-        <div class="feed-column-heading"><h2 id="entertainment-heading">Divertissement</h2><span>Pour toi</span></div>
-        <NewsStream :themes="entertainmentThemes" />
-      </section>
+    <template v-if="tab === 'news'">
+      <div class="cz-sec"><h2>Actualité</h2><span>Pour toi</span></div>
+      <NewsStream :themes="newsThemes" />
+      <div class="cz-sec"><h2>Divertissement</h2><span>Pour toi</span></div>
+      <NewsStream :themes="entertainmentThemes" />
+    </template>
+
+    <template v-else>
+      <div v-if="failure" class="cz-msg" role="alert" style="margin-top: 14px">
+        {{ failureText }}<br />
+        <button type="button" class="cz-btn cz-btn--go cz-btn--sm" @click="load">Réessayer</button>
+      </div>
+
+      <div v-else-if="!data" aria-busy="true" aria-label="Chargement">
+        <div class="cz-sk" style="height: 320px; margin-top: 12px; border-radius: 28px"></div>
+        <div class="cz-sk" style="height: 26px; width: 40%; margin: 24px 0 12px"></div>
+        <div class="cz-sk" style="height: 80px"></div>
+      </div>
+
+      <template v-else>
+        <section v-if="showAnime && hero.length" class="cz-hero" aria-label="Prochains épisodes">
+          <div v-for="(item, index) in hero" :key="item.id" class="cz-slide" :class="{ 'cz-slide--on': index === slide }" :aria-hidden="index !== slide">
+            <img :src="item.bannerImage || item.coverImage.large" alt="" :loading="index ? 'lazy' : 'eager'" decoding="async" />
+            <div class="cz-slide-in">
+              <span class="cz-badge"><i></i>Prochain épisode</span>
+              <h2>{{ item.title.romaji }}</h2>
+              <p>Épisode {{ item.nextAiringEpisode.episode }} dans <CountdownText :at="item.nextAiringEpisode.airingAt" /></p>
+              <div class="cz-cta">
+                <button type="button" class="cz-btn cz-btn--go" :tabindex="index === slide ? 0 : -1" @click="openCircle(item)">En parler</button>
+                <button type="button" class="cz-btn" :tabindex="index === slide ? 0 : -1" @click="selected = item">Voir la fiche</button>
+              </div>
+            </div>
+          </div>
+          <div class="cz-dots">
+            <button v-for="(item, index) in hero" :key="item.id" type="button" :aria-current="index === slide" :aria-label="`Série ${index + 1}`" @click="goSlide(index)"></button>
+          </div>
+        </section>
+
+        <section aria-labelledby="mes-cercles">
+          <div class="cz-sec"><h2 id="mes-cercles">Tes cercles</h2><RouterLink to="/communaute" class="cz-link">{{ myCircles.length ? "Tout voir" : "Trouver un cercle" }}</RouterLink></div>
+          <div class="cz-stories">
+            <button v-for="circle in myCircles" :key="circle.id" type="button" class="cz-story" @click="openMyCircle(circle)">
+              <span class="cz-ring"><i :style="{ backgroundImage: `url('${circle.cover}')` }"></i></span>
+              <span>{{ circle.title }}</span>
+            </button>
+            <button type="button" class="cz-story" @click="router.push('/communaute')">
+              <span class="cz-ring cz-ring--add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></span>
+              <span>Rejoindre</span>
+            </button>
+          </div>
+        </section>
+
+        <template v-if="showAnime">
+          <div class="cz-sec"><h2>Cette semaine</h2><span>{{ data.week.length }} sorties</span></div>
+          <div class="cz-days" role="group" aria-label="Choisir un jour">
+            <button v-for="item in days" :key="item.key" type="button" class="cz-day" :aria-pressed="day === item.key" @click="day = item.key">
+              <span>{{ item.index === 0 ? "Auj." : item.weekday }}</span><b>{{ item.number }}</b><em>{{ counts[item.key] || 0 }}</em>
+            </button>
+          </div>
+          <div v-if="dayList.length" class="cz-tl">
+            <button v-for="item in dayList" :key="item.id" type="button" class="cz-ep" @click="selected = item">
+              <img :src="item.coverImage.large" alt="" width="46" height="62" loading="lazy" decoding="async" />
+              <span class="cz-ep-t"><strong>{{ item.title.romaji }}</strong><small>Épisode {{ item.nextAiringEpisode.episode }}</small></span>
+              <span class="cz-hour">{{ airingHour(item.nextAiringEpisode.airingAt) }}</span>
+            </button>
+          </div>
+          <p v-else class="cz-msg">Aucune sortie ce jour-là. Essaie un autre jour.</p>
+        </template>
+
+        <div class="cz-sec"><h2>{{ hasTastes ? "Pour toi" : "Populaires" }}</h2><span>{{ hasTastes ? "selon tes goûts" : "" }}</span></div>
+        <div class="cz-chips" role="group" aria-label="Filtrer par genre">
+          <button type="button" class="cz-chip" :aria-pressed="filter === 'all'" @click="filter = 'all'">Tout</button>
+          <button v-for="genre in prefs.genres" :key="genre" type="button" class="cz-chip" :aria-pressed="filter === genre" @click="filter = genre">{{ genreLabel(genre) }}</button>
+          <button type="button" class="cz-chip" @click="showQuestions = true">＋ Genres</button>
+        </div>
+
+        <template v-if="showAnime">
+          <div v-if="picks.length" class="cz-posters">
+            <button v-for="item in picks" :key="item.id" type="button" class="cz-rec" @click="selected = item">
+              <img :src="item.coverImage.large" :alt="item.title.romaji" width="168" height="240" loading="lazy" decoding="async" />
+              <span v-if="item.averageScore" class="cz-score">★ {{ item.averageScore / 10 }}</span>
+              <span class="cz-rec-c"><b>{{ item.title.romaji }}</b><small>{{ mainGenre(item) }}</small></span>
+            </button>
+          </div>
+          <p v-else class="cz-msg">Rien en cours pour ce genre.</p>
+        </template>
+
+        <template v-if="showManga">
+          <div class="cz-sec"><h2>Mangas du moment</h2><span>parles-en chapitre par chapitre</span></div>
+          <div v-if="mangas.length" class="cz-posters">
+            <button v-for="item in mangas" :key="item.id" type="button" class="cz-rec" @click="selected = item">
+              <img :src="item.coverImage.large" :alt="item.title.romaji" width="168" height="240" loading="lazy" decoding="async" />
+              <span v-if="item.averageScore" class="cz-score">★ {{ item.averageScore / 10 }}</span>
+              <span class="cz-rec-c"><b>{{ item.title.romaji }}</b><small>{{ mainGenre(item) }}</small></span>
+            </button>
+          </div>
+          <p v-else class="cz-msg">Aucun manga pour ce genre.</p>
+        </template>
+
+        <template v-if="showAnime">
+          <div class="cz-sec"><h2>Les classiques à (re)voir</h2><span>terminés, les mieux notés</span></div>
+          <div v-if="classics.length" class="cz-posters">
+            <button v-for="item in classics" :key="item.id" type="button" class="cz-rec" @click="selected = item">
+              <img :src="item.coverImage.large" :alt="item.title.romaji" width="168" height="240" loading="lazy" decoding="async" />
+              <span v-if="item.averageScore" class="cz-score">★ {{ item.averageScore / 10 }}</span>
+              <span class="cz-rec-c"><b>{{ item.title.romaji }}</b><small>{{ mainGenre(item) }}</small></span>
+            </button>
+          </div>
+          <p v-else class="cz-msg">Aucun classique pour ce genre.</p>
+        </template>
+
+        <p class="cz-credit">Fiches, sorties et images : {{ SOURCE_NAME }}.</p>
+      </template>
+    </template>
+
+    <div v-if="selected" class="cz cz-sheet" role="dialog" aria-modal="true" :aria-label="selected.title.romaji" @click.self="selected = null">
+      <div class="cz-sheet-card">
+        <button type="button" class="cz-x" aria-label="Fermer" @click="selected = null"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        <div class="cz-sheet-cover"><img :src="selected.bannerImage || selected.coverImage.large" alt="" /></div>
+        <div class="cz-sheet-body">
+          <h2>{{ selected.title.romaji }}</h2>
+          <div class="cz-tags">
+            <span v-for="genre in (selected.genres || []).slice(0, 4)" :key="genre" class="cz-tag">{{ genreLabel(genre) }}</span>
+            <span v-if="selected.averageScore" class="cz-tag">★ {{ selected.averageScore / 10 }}/10</span>
+            <span v-for="text in meta(selected)" :key="text" class="cz-tag">{{ text }}</span>
+            <span class="cz-tag">{{ selected.kind === "manga" ? "Manga" : "Animé" }}</span>
+          </div>
+          <p>{{ summary(selected) }}</p>
+          <button type="button" class="cz-btn cz-btn--go" @click="openCircle(selected)">Ouvrir le cercle</button>
+        </div>
+      </div>
     </div>
+
+    <OnboardingFlow v-if="showQuestions" @done="onQuestionsDone" />
   </main>
 </template>
 
-<script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { announcementVisible } from "../data/announcementState";
-import NewsStream from "../components/NewsStream.vue";
-import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
-
-const activeFeed = ref("news");
-
-// Sur ordinateur, seule la liste des actualités défile : la page elle-même reste en place.
-// La hauteur de la liste est calculée d'après sa position réelle : un bandeau au-dessus
-// (confirmation d'e-mail, annonce) ne doit jamais faire déborder la page, qui est bloquée.
-const page = ref(null);
-const feedMax = ref("");
-let resizeObserver;
-
-const fit = async () => {
-  await nextTick();
-  const columns = page.value?.querySelector(".feed-columns");
-  if (!columns || window.innerWidth <= 760) { feedMax.value = ""; return; }
-  // On garde la marge du bas de la page : sinon la page dépasse l'écran et ne peut plus être remise en place.
-  const workspace = page.value.closest(".social-workspace");
-  const bottomSpace = workspace ? parseFloat(getComputedStyle(workspace).paddingBottom) || 0 : 60;
-  feedMax.value = `${Math.max(240, Math.floor(window.innerHeight - columns.getBoundingClientRect().top - bottomSpace - 4))}px`;
-};
-
-onMounted(() => {
-  document.documentElement.classList.add("feed-locked");
-  // La page étant bloquée, on repart du haut : sinon un défilement hérité d'une autre page cache le haut du fil.
-  window.scrollTo(0, 0);
-  fit();
-  window.addEventListener("resize", fit);
-  if ("ResizeObserver" in window && page.value?.parentElement) {
-    resizeObserver = new ResizeObserver(fit);
-    resizeObserver.observe(page.value.parentElement);
-  }
-});
-watch(announcementVisible, fit);
-onBeforeUnmount(() => {
-  document.documentElement.classList.remove("feed-locked");
-  window.removeEventListener("resize", fit);
-  resizeObserver?.disconnect();
-});
-</script>
-
 <style scoped>
-.social-page { width: 100%; color: #23332d; }
-.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
-.page-eyebrow { margin: 0 0 7px; color: #66836f; font-size: 10px; font-weight: 700; }
-.page-heading h1 { margin: 0; color: #19382f; font: 600 30px/1.15 'Space Grotesk', sans-serif; }
-@media (min-width: 761px) {
-  .feed-scroll { max-height: var(--feed-max, calc(100svh - 190px - var(--announce-extra, 0px))); overflow-y: auto; scrollbar-width: none; }
-  :global(html.feed-locked) { overflow: hidden; }
-  .feed-scroll::-webkit-scrollbar { display: none; }
-}
-.feed-tabs { display: none; }
-.feed-columns { display: grid; width: min(100%, 1120px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; align-items: start; margin: 0 auto; }
-.feed-column { display: grid; min-width: 0; gap: 14px; align-content: start; }
-.feed-column-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #dfe7df; }
-.feed-column-heading h2 { margin: 0; color: #263c31; font: 600 17px 'Space Grotesk', sans-serif; }
-.feed-column-heading span { color: #718078; font-size: 11px; }
-@media (max-width: 700px) {
-  .page-heading { align-items: flex-start; margin-bottom: 18px; }
-  .page-heading h1 { font-size: 25px; }
-  .feed-column { gap: 11px; }
-}
-@media (max-width: 760px) {
-  .feed-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 18px; border: 1px solid #dfe6dc; border-radius: 5px; background: #eaf0e9; }
-  .feed-tabs button { min-width: 0; min-height: 38px; flex: 1; border: 0; border-radius: 3px; color: #617267; background: transparent; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
-  .feed-tabs button[aria-pressed="true"] { color: #19382f; background: #fff; box-shadow: 0 1px 3px rgba(20,40,28,.12); }
-  .feed-columns { display: block; }
-  .feed-column--inactive { display: none; }
-  .feed-column-heading h2 { font-size: 15px; }
-}
-/* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
-html[data-theme="dark"] .page-eyebrow { color: #c9cee4; }
-html[data-theme="dark"] .page-heading h1 { color: #f4f6ff; }
-html[data-theme="dark"] .feed-column-heading { border-bottom: 1px solid #2a2e40; }
-html[data-theme="dark"] .feed-column-heading h2 { color: #f4f6ff; }
-html[data-theme="dark"] .feed-column-heading span { color: #c9cee4; }
-</style>
-
-<style>
-/* Mode sombre (hors du bloc « scoped », sinon Vue supprime le nom du composant dans le sélecteur). */
-html[data-theme="dark"] .feed-column-heading { border-color: #2a2e40; }
-html[data-theme="dark"] .feed-column-heading h2 { color: #f4f6ff; }
-html[data-theme="dark"] .feed-column-heading span { color: #9097b5; }
-html[data-theme="dark"] .feed-tabs { border-color: #2a2e40; background: #0b0d14; }
-html[data-theme="dark"] .feed-tabs button { color: #9097b5; }
-html[data-theme="dark"] .feed-tabs button[aria-pressed="true"] { color: #f4f6ff; background: #2a2e40; box-shadow: none; }
+.cz-home { width: min(100%, 1100px); margin: 0 auto; padding-bottom: 40px; }
+.cz-credit { margin: 8px 2px 0; color: var(--cz-muted); font-size: 11.5px; }
+.cz-link { color: var(--cz-muted); font-size: 12px; font-weight: 700; text-decoration: underline; background: none; border: 0; cursor: pointer; }
 </style>

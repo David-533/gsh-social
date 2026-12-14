@@ -318,6 +318,24 @@ service cloud.firestore {
           && request.resource.data.read == true;
       }
 
+      // Mes cercles : liste privée des cercles rejoints (le reste est dans circles/).
+      match /circles/{circleId} {
+        allow read: if owns(uid);
+        allow create: if owns(uid)
+          && request.resource.data.keys().hasOnly(['kind', 'mediaId', 'title', 'cover', 'joinedAt'])
+          && request.resource.data.kind in ['anime', 'manga']
+          && request.resource.data.mediaId is int
+          && circleId == request.resource.data.kind + '-' + string(request.resource.data.mediaId)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 200
+          && request.resource.data.cover is string
+          && request.resource.data.cover.size() <= 500
+          && request.resource.data.joinedAt == request.time;
+        allow update: if false;
+        allow delete: if owns(uid);
+      }
+
       match /blocked/{blockedUid} {
         allow read: if owns(uid);
         allow create: if owns(uid) && uid != blockedUid
@@ -637,13 +655,65 @@ service cloud.firestore {
 
     // Signalements : un par personne et par contenu (identifiant déterministe).
     // Lecture, statut et suppression réservés aux admins (espace /admin).
+    // Cercles : un par animé ou manga. Tout membre connecté voit la fiche d'un cercle et son nombre de membres ;
+    // seuls les membres lisent et écrivent les messages. Un message ne se modifie pas : son auteur ou un admin le retire.
+    match /circles/{circleId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && emailVerified() && openToMe() && !sanctioned()
+        && request.resource.data.keys().hasOnly(['kind', 'mediaId', 'title', 'cover', 'createdBy', 'createdAt'])
+        && request.resource.data.kind in ['anime', 'manga']
+        && request.resource.data.mediaId is int
+        && request.resource.data.mediaId > 0
+        && circleId == request.resource.data.kind + '-' + string(request.resource.data.mediaId)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.cover is string
+        && request.resource.data.cover.size() <= 500
+        && (request.resource.data.cover == '' || request.resource.data.cover.matches('https://s4[.]anilist[.]co/.*'))
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      // Ré-enregistrer le même cercle (deux personnes le rejoignent en même temps) ne change rien : on l'accepte.
+      allow update: if signedIn() && request.resource.data.diff(resource.data).affectedKeys().size() == 0;
+      allow delete: if false;
+
+      match /members/{memberUid} {
+        allow read: if signedIn();
+        allow create: if owns(memberUid) && emailVerified() && !sanctioned()
+          && request.resource.data.keys().hasOnly(['uid', 'joinedAt'])
+          && request.resource.data.uid == memberUid
+          && request.resource.data.joinedAt == request.time;
+        allow update: if false;
+        allow delete: if owns(memberUid);
+      }
+
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && exists(/databases/$(database)/documents/circles/$(circleId)/members/$(request.auth.uid));
+        allow create: if signedIn() && emailVerified() && openToMe() && !sanctioned()
+          && exists(/databases/$(database)/documents/circles/$(circleId)/members/$(request.auth.uid))
+          && request.resource.data.keys().hasOnly(['authorId', 'authorName', 'text', 'spoiler', 'createdAt'])
+          && request.resource.data.authorId == request.auth.uid
+          && request.resource.data.authorName is string
+          && request.resource.data.authorName.size() > 0
+          && request.resource.data.authorName.size() <= 40
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.spoiler is bool
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if owns(resource.data.authorId) || isAdmin();
+      }
+    }
+
     match /reports/{reportId} {
       allow read, delete: if isAdmin();
       allow update: if isAdmin() && (onlyStatusChange() || reportNotice());
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['reporterId', 'targetType', 'targetId', 'targetOwnerId', 'reason', 'details', 'createdAt'])
         && request.resource.data.reporterId == request.auth.uid
-        && request.resource.data.targetType in ['post', 'profile']
+        && request.resource.data.targetType in ['post', 'profile', 'circle']
         && request.resource.data.targetId is string
         && request.resource.data.targetId.size() > 0
         && request.resource.data.targetId.size() <= 128

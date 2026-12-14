@@ -71,7 +71,7 @@ export const reportItem = (data, names = {}, now) => {
     kind: "report",
     id: data.id,
     section: "Signalements",
-    category: data.targetType === "post" ? "Publication" : "Profil",
+    category: data.targetType === "post" ? "Publication" : data.targetType === "circle" ? "Message de cercle" : "Profil",
     pseudo: `Signalé : ${target}`,
     email: `Signalé par ${reporter}`,
     userId: data.targetOwnerId || "",

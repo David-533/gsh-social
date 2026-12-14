@@ -32,6 +32,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
         <li><strong>Relations :</strong> les membres que tu suis, qui te suivent, et ceux que tu bloques.</li>
         <li><strong>Groupes :</strong> le nom du groupe, la liste de ses membres et les messages échangés (textes et photos). Un groupe est privé : seuls ses membres peuvent le lire, et on n’y entre que sur invitation, acceptée, d’un abonné mutuel du créateur du groupe. Quand tu quittes un groupe, tes anciens messages y restent visibles pour ses membres.</li>
         <li><strong>Messages privés :</strong> les demandes et les conversations avec d’autres membres, textes et photos compris. Les textes ne sont pas visibles par les autres membres ni dans l’espace staff de l’application. Ils ne sont toutefois pas chiffrés de bout en bout : l’éditeur, qui administre la base de données, et son hébergeur peuvent techniquement y accéder (cela vaut aussi pour les messages de groupe). Les photos sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir.</li>
+        <li><strong>Cercles :</strong> les séries que tu rejoins (titre, image, date) et les messages que tu écris dans un cercle (texte, pseudo, mention « spoiler »). Les messages ne sont lisibles que par les membres du cercle ; les cercles ne sont pas chiffrés de bout en bout.</li>
         <li><strong>Notifications :</strong> la cloche de l’application garde les dernières alertes te concernant (quelqu’un a aimé ou commenté ta publication, s’est abonné à toi ou t’a invité dans un groupe), avec le pseudo de la personne et un extrait du commentaire.</li>
         <li><strong>Messages au staff :</strong> quand tu utilises « Contacter le staff », ton message, le sujet choisi, ton pseudo, ton adresse e-mail et ton identifiant, ainsi que, si tu les ajoutes, le pseudo de la personne concernée et jusqu’à 3 captures d’écran. Les captures sont hébergées chez Cloudinary : leur lien est long et impossible à deviner, mais toute personne qui le connaît peut les voir. Ne montre que ce qui est nécessaire et cache les informations privées. Seul le staff peut lire ton message ; tu retrouves tes demandes et les réponses dans « Mes échanges avec le staff ».</li>
         <li><strong>Signalements :</strong> si tu signales un contenu, ton identifiant, le contenu concerné, le motif et tes précisions.</li>
@@ -53,6 +54,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
       <ul>
         <li><strong>Google Firebase</strong> (authentification et base de données) : héberge ton compte, ton profil, tes publications et tes messages.</li>
         <li><strong>Cloudinary</strong> : héberge les photos et les vidéos que tu publies.</li>
+        <li><strong>AniList</strong> : fournit les titres, images et dates de sorties des animés et mangas. Ton navigateur contacte leurs serveurs (adresse IP visible) quand tu ouvres l’accueil.</li>
         <li><strong>GitHub Pages</strong> : héberge le site.</li>
         <li><strong>Sources d’actualités</strong> (France 24, Le Monde et autres médias) : le fil affiche les titres de leurs articles (sans leurs images), et ouvrir un article te mène sur leur site.</li>
       </ul>
@@ -61,7 +63,7 @@ const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
 
     <section>
       <h2>Ce qui reste sur ton appareil</h2>
-      <p>L’application enregistre dans ton navigateur ta session (si tu laisses « Rester connecté » coché), ton adresse e-mail pour la préremplir à ta prochaine visite (jamais ton mot de passe, et elle reste après la déconnexion), ton thème clair ou sombre et quelques réglages. Ce ne sont pas des cookies de suivi, La déconnexion efface ta session ; pour effacer le reste, vide les données du site dans ton navigateur.</p>
+      <p>Tes goûts choisis au début (genres, façon de regarder) restent uniquement dans ton navigateur et ne sont pas envoyés à nos serveurs. L’application enregistre dans ton navigateur ta session (si tu laisses « Rester connecté » coché), ton adresse e-mail pour la préremplir à ta prochaine visite (jamais ton mot de passe, et elle reste après la déconnexion), ton thème clair ou sombre et quelques réglages. Ce ne sont pas des cookies de suivi, La déconnexion efface ta session ; pour effacer le reste, vide les données du site dans ton navigateur.</p>
     </section>
 
     <section>

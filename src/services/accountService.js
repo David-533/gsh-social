@@ -5,6 +5,7 @@ import {
   deleteUser, EmailAuthProvider, GoogleAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup,
 } from "firebase/auth";
 import { auth, db } from "../firebase";
+import { removeMyCircleData } from "./circleService";
 
 const serialize = value => {
   if (value?.toDate) return value.toDate().toISOString();
@@ -140,6 +141,7 @@ export const deleteAccount = async ({ password } = {}) => {
 
   await removeSentNotifications(uid, following, likes, comments);
   await leaveAllGroups(uid);
+  await removeMyCircleData(uid);
 
   // Pendant une sanction, les messages au staff sont gardés (les règles refusent de les effacer).
   const penalty = sanction.data();

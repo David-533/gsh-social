@@ -45,6 +45,7 @@ const routes = [
   { path: '/conditions', name: 'Terms', component: Terms },
   { path: '/home', name: 'Home', component: Home, meta: { social: true } },
   { path: '/communaute', name: 'Communaute', component: Communaute, meta: { social: true } },
+  { path: '/cercle/:kind/:mediaId', name: 'Cercle', component: () => import('../Views/CircleRoom.vue'), meta: { social: true } },
   { path: '/profil', name: 'Profil', component: Profil, meta: { social: true } },
   { path: '/profil/:memberId', name: 'MemberProfile', component: Profil, meta: { social: true } },
   { path: '/messages', name: 'Messages', component: Messages, meta: { social: true } },
