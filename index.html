@@ -44,7 +44,7 @@
       #splash .splash-mark img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
       /* Sur téléphone (appli installée ou navigateur) : le système vient d'afficher l'icône en grand. On repart de la même image,
          à la même taille (le raccord ne se voit pas), puis elle rétrécit pendant que le nom en sort. */
-      @media (pointer: coarse) and (max-width: 900px) {
+      @media all {
         #splash .splash-mark { position: relative; overflow: hidden; width: min(67vw, 300px); height: min(67vw, 300px); border-radius: 22%; font-size: 0; animation: splash-shrink .7s cubic-bezier(.6, 0, .2, 1) .35s forwards; }
         #splash .splash-mark img { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         #splash .splash-clip, #splash .splash-name { animation-delay: .35s; }
@@ -61,7 +61,7 @@
         else sessionStorage.setItem("sio:splash-seen", "1");
       } catch (e) { /* stockage indisponible : l'animation se joue quand même */ }
     </script>
-    <script type="module" crossorigin src="/gsh-social/assets/index-CrWPHnXq.js"></script>
+    <script type="module" crossorigin src="/gsh-social/assets/index-DHdno96E.js"></script>
     <link rel="stylesheet" crossorigin href="/gsh-social/assets/index-CjiVJwYS.css">
   </head>
   <body>

@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Mon, 14 Dec 2026 14:15:03 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 14 Dec 2026 15:50:08 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,45 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Pourquoi OpenAI doit continuer de sortir de nouvelles IA</title>
+		<link>https://www.01net.com/actualites/pourquoi-openai-doit-continuer-de-sortir-de-nouvelles-ia.html</link>
+					<comments>https://www.01net.com/actualites/pourquoi-openai-doit-continuer-de-sortir-de-nouvelles-ia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 16:33:37 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388317</guid>
+
+					<description><![CDATA[OpenAI a un problème : ses finances dépendent trop de la sortie de ses nouveaux modèles d'IA. C'est d'ailleurs la raison pour laquelle l'entreprise a lancé GPT-6.3 Astra la semaine dernière, quelques semaines après un GPT-6.2 qui a déçu.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/03/chatgpt-logo-icone-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/03/chatgpt-logo-icone-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/03/chatgpt-logo-icone-1344x896.jpg" type="image/jpeg" length="745308" />
+	</item>
+		<item>
+		<title>10 appareils protégés pour 2,88&#160;€ par mois&#160;: l&#8217;offre de Noël NordVPN réservée aux lecteurs de 01net</title>
+		<link>https://www.01net.com/bons-plans/10-appareils-proteges-pour-288-e-par-mois-loffre-de-noel-nordvpn-reservee-aux-lecteurs-de-01net.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 16:22:54 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388420</guid>
+
+					<description><![CDATA[Pour les fêtes, NordVPN passe à 2,88 € par mois sur son abonnement de 2 ans grâce à l'offre réservée aux lecteurs de 01net, contre 11,59 € au tarif de référence.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/cadeau-noel-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/cadeau-noel-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/cadeau-noel-1344x896.jpg" type="image/jpeg" length="308913" />
+	</item>
+		<item>
 		<title>Macron, Sam Altman, Bill Gates&#160;: les passeports et visas de personnalités ont été exposés par des failles béantes dans six pays</title>
 		<link>https://www.01net.com/actualites/macron-sam-altman-bill-gates-les-passeports-et-visas-de-personnalites-ont-ete-exposes-par-des-failles-beantes-dans-six-pays.html</link>
 					<comments>https://www.01net.com/actualites/macron-sam-altman-bill-gates-les-passeports-et-visas-de-personnalites-ont-ete-exposes-par-des-failles-beantes-dans-six-pays.html#respond</comments>
@@ -658,53 +697,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/11/amd-ryzen-7-9850x3d-1632x1088-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/amd-ryzen-7-9850x3d-1632x1088-1-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/11/amd-ryzen-7-9850x3d-1632x1088-1-1344x896.jpg" type="image/jpeg" length="473623" />
-	</item>
-		<item>
-		<title>Arnaque à la voiture fantôme&#160;: pourquoi cette escroquerie redoutable fait des ravages en France</title>
-		<link>https://www.01net.com/actualites/arnaque-voiture-fantome-pourquoi-escroquerie-redoutable-france.html</link>
-					<comments>https://www.01net.com/actualites/arnaque-voiture-fantome-pourquoi-escroquerie-redoutable-france.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Sun, 13 Dec 2026 10:00:13 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[arnaque]]></category>
-		<category><![CDATA[occasion]]></category>
-		<category><![CDATA[usurpation d'identité]]></category>
-		<category><![CDATA[Voiture]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387997</guid>
-
-					<description><![CDATA[L’arnaque à la voiture fantôme repose sur de fausses annonces, l’usurpation d’identité de garages réputés et des documents falsifiés pour piéger les acheteurs de voitures d’occasion. Certains escrocs vont jusqu’à louer des locaux pour gagner la confiance de leurs victimes.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Voiture-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Voiture-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Voiture-1344x896.jpg" type="image/jpeg" length="282396" />
-	</item>
-		<item>
-		<title>400&#160;000 dollars de gains sur Polymarket&#160;: un militaire est accusé d&#8217;avoir utilisé des secrets d&#8217;État pour faire fortune</title>
-		<link>https://www.01net.com/actualites/400-000-dollars-de-gains-sur-polymarket-un-militaire-est-accuse-davoir-utilise-des-secrets-detat-pour-faire-fortune.html</link>
-					<comments>https://www.01net.com/actualites/400-000-dollars-de-gains-sur-polymarket-un-militaire-est-accuse-davoir-utilise-des-secrets-detat-pour-faire-fortune.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Sun, 13 Dec 2026 09:16:59 +0000</pubDate>
-				<category><![CDATA[Crypto-monnaies]]></category>
-		<category><![CDATA[paris]]></category>
-		<category><![CDATA[Polymarket]]></category>
-		<category><![CDATA[Procès]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387962</guid>
-
-					<description><![CDATA[Un militaire américain est accusé d'avoir utilisé des informations militaires classifiées pour parier sur l'enlèvement de Nicolás Maduro, empochant ainsi plus de 400 000 $ sur Polymarket. Si la plateforme s'est réjouie de son arrestation, son PDG avait auparavant expliqué que la divulgation d'informations confidentielles pouvait être bénéfique aux marchés de prédiction.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/07/polymarket-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/07/polymarket-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/07/polymarket-1344x896.jpg" type="image/jpeg" length="93003" />
 	</item>
 	</channel>
 </rss>

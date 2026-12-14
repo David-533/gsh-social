@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 14 Dec 2026 16:50:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 17:25:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/plus-ouvert-et-plus-gore-back-4-blood-2-s-eloigne-radicalement-de-son-predecesseur-et-donc-de-left-4-dead-3050873515.html]]></guid>
+                                            <title><![CDATA[Game awards 2026 - Plus ouvert et plus gore, Back 4 Blood 2 s'éloigne radicalement de son prédécesseur et donc de Left 4 Dead]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/plus-ouvert-et-plus-gore-back-4-blood-2-s-eloigne-radicalement-de-son-predecesseur-et-donc-de-left-4-dead-3050873515.html</link>
+                    <pubDate>Mon, 14 Dec 2026 17:25:00 +0100</pubDate>
+                    <description><![CDATA[Très discret depuis la fin des mises à jour de Back 4 Blood, Turtle Rock Studios n'était pas en train de se tourner les pouces pour autant. Comme annoncé aux Game Awards 2026, le studio californien planchait depuis toutes ces années sur Back 4 Blood 2, dont la sortie est d'ores et déjà fixée au 27 mai 2027 sur PS5, Xbox Series et PC.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873515/plus-ouvert-et-plus-gore-back-4-blood-2-s-eloigne-radicalement-de-son-predecesseur-et-donc-de-left-4-dead-46a0f0c4__930_300__0-446-3840-1680.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873515/plus-ouvert-et-plus-gore-back-4-blood-2-s-eloigne-radicalement-de-son-predecesseur-et-donc-de-left-4-dead-46a0f0c4__800_800__793-0-2953-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/007-first-light-depasse-les-5-millions-de-ventes-et-accueillera-sa-premiere-mission-00-debut-2027-3050873512.html]]></guid>
                                             <title><![CDATA[Game awards 2026 - 007 First Light dépasse les 5 millions de ventes et accueillera sa première mission 00 début 2027]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -581,18 +593,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873412/star-wars-kotor-remake-sort-enfin-de-l-ombre-aux-game-awards-avec-du-gameplay-440b5297__930_300__0-0-1920-621.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873412/star-wars-kotor-remake-sort-enfin-de-l-ombre-aux-game-awards-avec-du-gameplay-440b5297__800_800__461-0-1540-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/8-ans-apres-le-dernier-opus-canonique-un-nouvel-ace-attorney-est-en-developpement-3050873481.html]]></guid>
-                                            <title><![CDATA[Game awards 2026 - 10 ans après le dernier opus canonique, un nouvel Ace Attorney est en développement]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/8-ans-apres-le-dernier-opus-canonique-un-nouvel-ace-attorney-est-en-developpement-3050873481.html</link>
-                    <pubDate>Fri, 11 Dec 2026 05:34:00 +0100</pubDate>
-                    <description><![CDATA[Alors celle-là on ne s'y attendait pas : l'annonce du développement d'un nouveau jeu Ace Attorney fut le fameux &quot;one more thing&quot; de la cérémonie des Game Awards de Geoff Keighley, qui a visiblement compris la leçon de l'an dernier (rappelez-vous, Highguard). Pas de date, pas de titre, mais voilà : Capcom a décidé de ramener sa licence à la vie.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873481/8-ans-apres-le-dernier-opus-canonique-un-nouvel-ace-attorney-est-en-developpement-8a971b07__930_300__0-53-739-291.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873481/8-ans-apres-le-dernier-opus-canonique-un-nouvel-ace-attorney-est-en-developpement-8a971b07__800_800__42-36-382-376.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
