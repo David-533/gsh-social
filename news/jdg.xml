@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Mon, 14 Dec 2026 15:04:51 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 14 Dec 2026 15:36:11 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,55 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Avengers Doomsday&#160;: tous nos articles pour comprendre l&#8217;événement Marvel au cinéma</title>
+		<link>https://www.journaldugeek.com/dossier/avengers-doomsday-tous-nos-articles-pour-comprendre-levenement-marvel-au-cinema/</link>
+					<comments>https://www.journaldugeek.com/dossier/avengers-doomsday-tous-nos-articles-pour-comprendre-levenement-marvel-au-cinema/#respond</comments>
+		
+		<dc:creator><![CDATA[Journal du Geek]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 15:34:27 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Avengers : Doomsday]]></category>
+		<category><![CDATA[cinéma]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=dossier&#038;p=50662895</guid>
+
+					<description><![CDATA[Les Avengers reviennent après sept ans d'absence. Doomsday veut devenir le film le plus vu cette année, celui qui réunit les aficionados de Marvel autant que les spectateurs occasionnels. Mais alors, que faut-il absolument savoir pour comprendre l'intrigue du film des frères Russo ?]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/doomsday-dossier-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/doomsday-dossier-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/doomsday-dossier-1280x853.jpg" type="image/jpeg" length="1514986" />
+	</item>
+		<item>
+		<title>Des chercheurs fabriquent du ciment en 20 secondes au micro-ondes, au lieu d&#8217;une heure de four</title>
+		<link>https://www.journaldugeek.com/2026/12/14/des-chercheurs-fabriquent-du-ciment-en-20-secondes-au-micro-ondes-au-lieu-dune-heure-de-four/</link>
+					<comments>https://www.journaldugeek.com/2026/12/14/des-chercheurs-fabriquent-du-ciment-en-20-secondes-au-micro-ondes-au-lieu-dune-heure-de-four/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 15:31:41 +0000</pubDate>
+				<category><![CDATA[Science]]></category>
+		<category><![CDATA[béton]]></category>
+		<category><![CDATA[Ciment]]></category>
+		<category><![CDATA[climat]]></category>
+		<category><![CDATA[CO2]]></category>
+		<category><![CDATA[matériaux]]></category>
+		<category><![CDATA[Recherche]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663545</guid>
+
+					<description><![CDATA[Des chercheurs de UC Berkeley, de Stanford et du Lawrence Berkeley National Laboratory ont mis au point un procédé qui produit du clinker, l'ingrédient principal du ciment, en une vingtaine de secondes grâce à des micro-ondes, au lieu d'une heure dans un four. Avec du béton recyclé et de l'électricité renouvelable, ce procédé pourrait réduire de 90 % les émissions de CO2 liées à la production du clinker.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/ciment-micro-ondes-clinker-20-secondes-plasma-laboratoire-1280x853.jpeg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/ciment-micro-ondes-clinker-20-secondes-plasma-laboratoire-1280x853.jpeg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/ciment-micro-ondes-clinker-20-secondes-plasma-laboratoire-1280x853.jpeg" type="image/jpeg" length="1533847" />
+	</item>
+		<item>
 		<title>Noël 2026&#160;: voici les dernières dates pour commander sur Amazon, Cdiscount, ou envoyer un colis</title>
 		<link>https://www.journaldugeek.com/2026/12/14/noel-2026-voici-les-dernieres-dates-pour-commander-sur-amazon-cdiscount-ou-envoyer-un-colis/</link>
 					<comments>https://www.journaldugeek.com/2026/12/14/noel-2026-voici-les-dernieres-dates-pour-commander-sur-amazon-cdiscount-ou-envoyer-un-colis/#respond</comments>
@@ -677,51 +726,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2025/06/carte-vitale-numerique-smartphone-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/06/carte-vitale-numerique-smartphone-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/06/carte-vitale-numerique-smartphone-1280x853.jpg" type="image/jpeg" length="233782" />
-	</item>
-		<item>
-		<title>OpenAI franchit une étape majeure pour lancer ses appareils dédiés à ChatGPT</title>
-		<link>https://www.journaldugeek.com/2026/12/13/openai-franchit-une-etape-majeure-pour-lancer-ses-appareils-dedies-a-chatgpt/</link>
-					<comments>https://www.journaldugeek.com/2026/12/13/openai-franchit-une-etape-majeure-pour-lancer-ses-appareils-dedies-a-chatgpt/#respond</comments>
-		
-		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
-		<pubDate>Sun, 13 Dec 2026 11:02:14 +0000</pubDate>
-				<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[ChatGPT]]></category>
-		<category><![CDATA[openai]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663325</guid>
-
-					<description><![CDATA[OpenAI prépare son entrée sur le hardware et le projet avance. Néanmoins, aucune présentation n'est prévue pour cette année.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/openai-logo_1920x1280-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/openai-logo_1920x1280-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/openai-logo_1920x1280-1280x853.jpg" type="image/jpeg" length="186440" />
-	</item>
-		<item>
-		<title>Voici la solution que tous les joueurs attendaient depuis des années</title>
-		<link>https://www.journaldugeek.com/2026/12/13/voici-la-solution-que-tous-les-joueurs-attendaient-depuis-des-annees/</link>
-					<comments>https://www.journaldugeek.com/2026/12/13/voici-la-solution-que-tous-les-joueurs-attendaient-depuis-des-annees/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Sun, 13 Dec 2026 10:27:03 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Emulation]]></category>
-		<category><![CDATA[Steam]]></category>
-		<category><![CDATA[Valve]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50592525</guid>
-
-					<description><![CDATA[Il existe une solution pour pouvoir emmener vos jeux partout avec vous et elle vous est proposée par Valve, le créateur de Steam.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2025/08/steam-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/08/steam-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/08/steam-1280x853.jpg" type="image/jpeg" length="172825" />
 	</item>
 	</channel>
 </rss>
