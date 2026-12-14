@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 14 Dec 2026 15:16:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 16:03:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/witchfire-le-fps-roguelite-sortira-d-acces-anticipe-en-fevrier-2027-3050873514.html]]></guid>
+                                            <title><![CDATA[Communiqué de presse / game awards 2026 - Witchfire : le FPS roguelite sortira d'accès anticipé en février 2027]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/witchfire-le-fps-roguelite-sortira-d-acces-anticipe-en-fevrier-2027-3050873514.html</link>
+                    <pubDate>Mon, 14 Dec 2026 16:03:00 +0100</pubDate>
+                    <description><![CDATA[Sur le radar des kiffeurs de FPS et de dark fantasy depuis quelques années, le roguelite Witchfire a affiné sa recette au fil des retours des joueurs et s'affirme désormais paré à sortir en version 1.0. Ça arrive très, très vite désormais, et il y a aussi une promotion à choper sur PC.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873514/644986eb__930_300__0-159-2560-985.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873514/644986eb__800_800__749-57-1883-1190.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/apres-have-a-nice-death-magic-design-revient-avec-le-jeu-de-plongee-nautus-3050873513.html]]></guid>
                                             <title><![CDATA[Game awards 2026 - Après Have a Nice Death, Magic Design revient avec le jeu de plongée NAUTUS]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -582,17 +593,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873318/pense-comme-un-titre-phare-de-la-serie-tales-of-the-abyss-reprise-entend-reinventer-un-des-opus-les-apprecies-de-la-licence-56acf062__930_300__0-266-3840-1513.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873318/pense-comme-un-titre-phare-de-la-serie-tales-of-the-abyss-reprise-entend-reinventer-un-des-opus-les-apprecies-de-la-licence-56acf062__800_800__1228-0-3391-2160.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/lost-order-vit-yasumi-matsuno-ff-xii-vagrant-story-ff-tactics-est-bien-de-retour-aux-fourneaux-avec-cygames-3050873455.html]]></guid>
-                                            <title><![CDATA[Game awards 2026 - Lost Order vit : Yasumi Matsuno (FF XII, Vagrant Story, FF Tactics) est bien de retour aux fourneaux avec Cygames]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/lost-order-vit-yasumi-matsuno-ff-xii-vagrant-story-ff-tactics-est-bien-de-retour-aux-fourneaux-avec-cygames-3050873455.html</link>
-                    <pubDate>Fri, 11 Dec 2026 04:07:00 +0100</pubDate>
-                    <description><![CDATA[Le jeu mobile en jachère de Yasumi Matsuno et de son compère de toujours Akihiko Yoshida, Lost Order, existe donc bel et bien, et se voit profiter d'une nouvelle bande-annonce dévoilée à l'occasion des Game Awards. Le jeu sortira donc en 2027.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873455/lost-order-vit-yasumi-matsuno-ff-xii-vagrant-story-ff-tactics-est-bien-de-retour-aux-fourneaux-avec-cygames-410f5c5e__930_300__0-230-1920-850.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873455/lost-order-vit-yasumi-matsuno-ff-xii-vagrant-story-ff-tactics-est-bien-de-retour-aux-fourneaux-avec-cygames-410f5c5e__800_800__570-0-1652-1080.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>

@@ -27,6 +27,27 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Deux nouveaux Apple Pencil arriveraient très bientôt, avec une très bonne nouvelle</title>
+		<link>https://www.01net.com/actualites/deux-nouveaux-apple-pencil-arriveraient-tres-bientot-avec-une-tres-bonne-nouvelle.html</link>
+					<comments>https://www.01net.com/actualites/deux-nouveaux-apple-pencil-arriveraient-tres-bientot-avec-une-tres-bonne-nouvelle.html#respond</comments>
+		
+		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 15:01:31 +0000</pubDate>
+				<category><![CDATA[Tablettes]]></category>
+		<category><![CDATA[Apple Pencil]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388369</guid>
+
+					<description><![CDATA[Selon les informations de « Bloomberg », Apple s'apprêterait à enfin renouveler ses stylets pour les iPad. Ainsi devraient arriver un nouvel Apple Pencil USB-C ainsi qu'un nouvel Apple Pencil Pro. Ils accompagneraient évidemment de nouvelles tablettes de la marque.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/06/Apple-Pencil-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/Apple-Pencil-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/06/Apple-Pencil-1-1344x896.jpg" type="image/jpeg" length="116477" />
+	</item>
+		<item>
 		<title>Google a créé un outil pour exécuter des applis Android sur votre Mac</title>
 		<link>https://www.01net.com/actualites/google-a-cree-un-outil-pour-executer-des-applis-android-sur-votre-mac.html</link>
 					<comments>https://www.01net.com/actualites/google-a-cree-un-outil-pour-executer-des-applis-android-sur-votre-mac.html#respond</comments>
@@ -676,31 +697,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/1920x1280-2026-12-03T115005.527-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/1920x1280-2026-12-03T115005.527-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/1920x1280-2026-12-03T115005.527-1344x896.jpg" type="image/jpeg" length="278318" />
-	</item>
-		<item>
-		<title>L&#8217;armée française a fait voler une IA dans un avion de chasse, voici à quoi elle sert vraiment</title>
-		<link>https://www.01net.com/actualites/larmee-francaise-a-fait-voler-une-ia-dans-un-avion-de-chasse-voici-a-quoi-elle-sert-vraiment.html</link>
-					<comments>https://www.01net.com/actualites/larmee-francaise-a-fait-voler-une-ia-dans-un-avion-de-chasse-voici-a-quoi-elle-sert-vraiment.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Sun, 13 Dec 2026 08:03:33 +0000</pubDate>
-				<category><![CDATA[Technos]]></category>
-		<category><![CDATA[Armée de l'air]]></category>
-		<category><![CDATA[défense]]></category>
-		<category><![CDATA[drones]]></category>
-		<category><![CDATA[Rafale]]></category>
-		<category><![CDATA[Thalès]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387957</guid>
-
-					<description><![CDATA[L'armée de l'Air et de l'Espace a testé le 8 décembre un logiciel d'intelligence artificielle conçu par Thales à bord d'un Mirage 2000D. Il ne pilote pas l'avion, mais aide l'équipage à trouver le chemin le plus sûr au-dessus d'un territoire hostile.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Mirage-2000D-IA-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Mirage-2000D-IA-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Mirage-2000D-IA-1344x896.jpg" type="image/jpeg" length="281653" />
 	</item>
 	</channel>
 </rss>
