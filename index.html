@@ -42,9 +42,9 @@
       @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
       #splash .splash-mark { position: relative; overflow: hidden; border-radius: 15px; font-size: 0; }
       #splash .splash-mark img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-      /* Appli installée sur téléphone : le système vient d'afficher l'icône en grand. On repart de la même image,
+      /* Sur téléphone (appli installée ou navigateur) : le système vient d'afficher l'icône en grand. On repart de la même image,
          à la même taille (le raccord ne se voit pas), puis elle rétrécit pendant que le nom en sort. */
-      @media (display-mode: standalone) and (pointer: coarse) {
+      @media (pointer: coarse) and (max-width: 900px) {
         #splash .splash-mark { position: relative; overflow: hidden; width: 153px; height: 153px; border-radius: 33px; font-size: 0; animation: splash-shrink .7s cubic-bezier(.6, 0, .2, 1) .35s forwards; }
         #splash .splash-mark img { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         #splash .splash-clip, #splash .splash-name { animation-delay: .35s; }
