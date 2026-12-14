@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Mon, 14 Dec 2026 11:50:28 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 14 Dec 2026 14:15:03 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,31 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Google a créé un outil pour exécuter des applis Android sur votre Mac</title>
+		<link>https://www.01net.com/actualites/google-a-cree-un-outil-pour-executer-des-applis-android-sur-votre-mac.html</link>
+					<comments>https://www.01net.com/actualites/google-a-cree-un-outil-pour-executer-des-applis-android-sur-votre-mac.html#respond</comments>
+		
+		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 14:15:03 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Android]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[Apple Silicon]]></category>
+		<category><![CDATA[Google]]></category>
+		<category><![CDATA[MacOS]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388404</guid>
+
+					<description><![CDATA[Google a développé un outil expérimental en ligne de commande qui permet d’exécuter des applications Android sur macOS. Le module, qui fonctionne uniquement sur les machines équipées d’une puce Apple Silicon, offre des performances allant bien au-delà des émulateurs traditionnels.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Applis-Android-macOS-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Applis-Android-macOS-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Applis-Android-macOS-1344x896.jpg" type="image/jpeg" length="923436" />
+	</item>
+		<item>
 		<title>«&#160;Je suis furieux&#160;» : l&#8217;étrange signal capté dans Claude quand un humain a modifié sa mémoire</title>
 		<link>https://www.01net.com/actualites/je-suis-furieux-letrange-signal-capte-dans-claude-quand-un-humain-a-modifie-sa-memoire.html</link>
 					<comments>https://www.01net.com/actualites/je-suis-furieux-letrange-signal-capte-dans-claude-quand-un-humain-a-modifie-sa-memoire.html#respond</comments>
@@ -676,29 +701,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Mirage-2000D-IA-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Mirage-2000D-IA-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Mirage-2000D-IA-1344x896.jpg" type="image/jpeg" length="281653" />
-	</item>
-		<item>
-		<title>Voiture électrique et grand froid&#160;: BYD fait taire les sceptiques avec un test bluffant par -22 °C</title>
-		<link>https://www.01net.com/actualites/voiture-electrique-grand-froid-byd-fait-taire-sceptiques-avec-test-bluffant-22-c.html</link>
-					<comments>https://www.01net.com/actualites/voiture-electrique-grand-froid-byd-fait-taire-sceptiques-avec-test-bluffant-22-c.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Sun, 13 Dec 2026 07:05:09 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[BYD]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387739</guid>
-
-					<description><![CDATA[BYD démontre son expertise en matière de recharge rapide en mettant ses Flash Chargers à l’épreuve. En situation réelle, ses bornes sont parvenues à recharger des véhicules en 12 minutes malgré une température de -22°C.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/byd-flash-charging-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/byd-flash-charging-2-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/byd-flash-charging-2-1344x896.jpg" type="image/jpeg" length="236172" />
 	</item>
 	</channel>
 </rss>

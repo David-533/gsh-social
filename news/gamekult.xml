@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 14 Dec 2026 14:01:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 15:16:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,20 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/apres-have-a-nice-death-magic-design-revient-avec-le-jeu-de-plongee-nautus-3050873513.html]]></guid>
+                                            <title><![CDATA[Game awards 2026 - Après Have a Nice Death, Magic Design revient avec le jeu de plongée NAUTUS]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/apres-have-a-nice-death-magic-design-revient-avec-le-jeu-de-plongee-nautus-3050873513.html</link>
+                    <pubDate>Mon, 14 Dec 2026 15:16:00 +0100</pubDate>
+                    <description><![CDATA[Changement d'ambiance radical pour Magic Design Studios. Après la satire bureaucratique de Have a Nice Death, le studio s'associe à Arc Games pour NAUTUS, une aventure sous-marine jouable jusqu'à quatre en coop, qui arrive en accès anticipé sur Steam début 2027.
+
+
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873513/nautus-les-createurs-de-have-a-nice-death-plongent-avec-un-cousin-cooperatif-de-dave-the-diver-6c5c3d4c__930_300__0-209-1600-727.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873513/nautus-les-createurs-de-have-a-nice-death-plongent-avec-un-cousin-cooperatif-de-dave-the-diver-6c5c3d4c__800_800__488-0-1395-900.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/apres-le-genial-chants-of-sennaar-rundisc-revient-avec-the-fall-of-sil-myrrha-3050873511.html]]></guid>
                                             <title><![CDATA[Game awards 2026 - Après le génial Chants of Sennaar, Rundisc revient avec The Fall of Sil Myrrha]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -579,17 +593,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873455/lost-order-vit-yasumi-matsuno-ff-xii-vagrant-story-ff-tactics-est-bien-de-retour-aux-fourneaux-avec-cygames-410f5c5e__930_300__0-230-1920-850.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873455/lost-order-vit-yasumi-matsuno-ff-xii-vagrant-story-ff-tactics-est-bien-de-retour-aux-fourneaux-avec-cygames-410f5c5e__800_800__570-0-1652-1080.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/avec-the-lord-of-the-rings-legolas-crystal-dynamics-prepare-son-jeu-tolkien-3050873447.html]]></guid>
-                                            <title><![CDATA[Game awards 2026 - Avec The Lord of the Rings : Legolas, Crystal Dynamics prépare son jeu Tolkien]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/avec-the-lord-of-the-rings-legolas-crystal-dynamics-prepare-son-jeu-tolkien-3050873447.html</link>
-                    <pubDate>Fri, 11 Dec 2026 03:41:00 +0100</pubDate>
-                    <description><![CDATA[Crystal Dynamics développe actuellement The Lord of the Rings : Legolas, présenté au cours des Game Awards. Pour l'instant, pas grand chose à se mettre sous les dents, hormis une bande-annonce qui mélange cinématiques et éléments in-game (mais sans gameplay) : on ne voit même pas la tête de l'ami Legolas (aura-t-il la tronche d'Orlando Bloom ?).
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873447/avec-the-lord-of-the-rings-legolas-crystal-dynamics-prepare-son-jeu-tolkien-f2fbe3be__930_300__0-203-2048-864.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873447/avec-the-lord-of-the-rings-legolas-crystal-dynamics-prepare-son-jeu-tolkien-f2fbe3be__800_800__233-0-1387-1152.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
