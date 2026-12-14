@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Mon, 14 Dec 2026 15:22:20 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 14 Dec 2026 15:31:55 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,30 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Journée mouvementée chez Microsoft : l&#8217;entreprise reconnaît un problème réseau sur Microsoft 365 après une journée de signalements</title>
+		<link>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html</link>
+					<comments>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 15:22:41 +0000</pubDate>
+				<category><![CDATA[Cyberguerre]]></category>
+		<category><![CDATA[Microsoft]]></category>
+		<category><![CDATA[panne]]></category>
+		<guid>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html</guid>
+
+					<description><![CDATA[
+Depuis ce lundi 14 décembre, Microsoft affiche une dégradation de Microsoft 365 sur sa page d'état officielle. L'entreprise évoque un problème réseau qui empêche certains utilisateurs d'accéder à plusieurs services, alors que les signalements s'accumulaient depuis le matin.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/09/design-sans-titre-2026-09-28t104221446.png?resize=1200,675&key=352fb3ef" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+Depuis ce lundi 14 décembre, Microsoft affiche une dégradation de Microsoft 365 sur sa page d'état officielle. L'entreprise évoque un problème réseau qui empêche certains utilisateurs d'accéder à plusieurs services, alors que les signalements s'accumulaient depuis le matin.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>iLovePDF victime d&#8217;un piratage : voici les données concernées et ce qu&#8217;il faut surveiller</title>
 		<link>https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html</link>
 					<comments>https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html#respond</comments>
@@ -38,7 +62,7 @@
 					<description><![CDATA[
 Un mail attribué à iLovePDF indique qu'un tiers aurait accédé à une partie des systèmes du service de conversion de PDF le 3 décembre 2026, et que les noms et adresses e-mail des utilisateurs ont pu être copiés.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/design-sans-titre-2026-12-14t160715497.png?resize=1200,675&key=b7fd170e" class="attachment-full size-full" alt="" decoding="async" fetchpriority="high" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/design-sans-titre-2026-12-14t160715497.png?resize=1200,675&key=b7fd170e" class="attachment-full size-full" alt="" decoding="async" /></p><p>
 Un mail attribué à iLovePDF indique qu'un tiers aurait accédé à une partie des systèmes du service de conversion de PDF le 3 décembre 2026, et que les noms et adresses e-mail des utilisateurs ont pu être copiés.
 </p>]]></content:encoded>
 					
@@ -428,36 +452,6 @@ Un GTA à Marseille, le métro parisien à l'échelle 1, un jeu de destruction m
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2376217-marvels-wolverine-sur-ps5-est-deja-a-moitie-prix-moins-de-trois-mois-apres-sa-sortie.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Sonic 4 : sa première bande-annonce pulvérise un record historique avant même sa sortie au cinéma</title>
-		<link>https://www.numerama.com/pop-culture/2400819-sonic-4-sa-premiere-bande-annonce-pulverise-un-record-historique-avant-meme-sa-sortie-au-cinema.html</link>
-					<comments>https://www.numerama.com/pop-culture/2400819-sonic-4-sa-premiere-bande-annonce-pulverise-un-record-historique-avant-meme-sa-sortie-au-cinema.html#respond</comments>
-		
-		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 09:32:19 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[cinéma]]></category>
-		<category><![CDATA[Etats-Unis]]></category>
-		<category><![CDATA[Film]]></category>
-		<category><![CDATA[Paramount]]></category>
-		<category><![CDATA[trailer]]></category>
-		<category><![CDATA[Vidéo]]></category>
-		<guid>https://www.numerama.com/pop-culture/2400819-sonic-4-sa-premiere-bande-annonce-pulverise-un-record-historique-avant-meme-sa-sortie-au-cinema.html</guid>
-
-					<description><![CDATA[
-Le hérisson bleu de Sega n’a décidément rien perdu de sa vitesse de pointe. Dévoilée par Paramount le mercredi 9 décembre 2026, la première bande-annonce de Sonic 4 a signé le meilleur démarrage en 24 heures jamais mesuré pour un film adapté d’un jeu vidéo.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-14-a-102212.jpg?resize=1200,675&key=2bba8d20" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Le hérisson bleu de Sega n’a décidément rien perdu de sa vitesse de pointe. Dévoilée par Paramount le mercredi 9 décembre 2026, la première bande-annonce de Sonic 4 a signé le meilleur démarrage en 24 heures jamais mesuré pour un film adapté d’un jeu vidéo.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2400819-sonic-4-sa-premiere-bande-annonce-pulverise-un-record-historique-avant-meme-sa-sortie-au-cinema.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
