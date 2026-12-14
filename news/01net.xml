@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Mon, 14 Dec 2026 11:42:24 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 14 Dec 2026 11:50:28 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,28 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>«&#160;Je suis furieux&#160;» : l&#8217;étrange signal capté dans Claude quand un humain a modifié sa mémoire</title>
+		<link>https://www.01net.com/actualites/je-suis-furieux-letrange-signal-capte-dans-claude-quand-un-humain-a-modifie-sa-memoire.html</link>
+					<comments>https://www.01net.com/actualites/je-suis-furieux-letrange-signal-capte-dans-claude-quand-un-humain-a-modifie-sa-memoire.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 14:01:27 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388337</guid>
+
+					<description><![CDATA[Un modèle d'Anthropic a rétabli en douce une règle qu'un humain venait d'effacer de sa mémoire. En sondant ses rouages, l'entreprise a décodé des traces internes qu'elle traduit par « je suis furieux ».]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128022-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128022-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128022-1344x896.jpg" type="image/jpeg" length="180501" />
+	</item>
+		<item>
 		<title>Voici tous les nouveaux produits qu’Apple devrait lancer au printemps 2027</title>
 		<link>https://www.01net.com/actualites/voici-tous-les-nouveaux-produits-quapple-devrait-lancer-au-printemps-2027.html</link>
 					<comments>https://www.01net.com/actualites/voici-tous-les-nouveaux-produits-quapple-devrait-lancer-au-printemps-2027.html#respond</comments>
@@ -677,27 +699,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/byd-flash-charging-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/byd-flash-charging-2-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/byd-flash-charging-2-1344x896.jpg" type="image/jpeg" length="236172" />
-	</item>
-		<item>
-		<title>BYD vise la construction d&#8217;une autre usine de batteries en France&#160;: un site déjà envisagé</title>
-		<link>https://www.01net.com/actualites/byd-vise-la-construction-dune-autre-usine-de-batteries-en-france-un-site-deja-envisage.html</link>
-					<comments>https://www.01net.com/actualites/byd-vise-la-construction-dune-autre-usine-de-batteries-en-france-un-site-deja-envisage.html#respond</comments>
-		
-		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
-		<pubDate>Sun, 13 Dec 2026 06:25:53 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[BYD]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387531</guid>
-
-					<description><![CDATA[Après son projet de rachat de l'usine de Hambach, BYD s'intéresse désormais aux Pyrénées-Orientales. Le patron du constructeur chinois s'est déplacé près de Perpignan pour visiter des terrains susceptibles d'accueillir une gigantesque usine de batteries.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/10/byd-usine-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/byd-usine-2-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/10/byd-usine-2-1344x896.jpg" type="image/jpeg" length="402709" />
 	</item>
 	</channel>
 </rss>
