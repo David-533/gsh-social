@@ -47,8 +47,8 @@ export const matchesTaste = (item, key) => (key.startsWith(TAG_PREFIX)
   ? Boolean(item.tags?.some(tag => tag.name === key.slice(TAG_PREFIX.length)))
   : Boolean(item.genres?.includes(key)));
 
-const ANIME_FIELDS = "id title{romaji} coverImage{large} bannerImage genres tags{name} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
-const MANGA_FIELDS = "id title{romaji} coverImage{large} bannerImage genres tags{name} averageScore chapters volumes description(asHtml:false)";
+const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
+const MANGA_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name} averageScore chapters volumes description(asHtml:false)";
 
 const readCache = (key, ttl) => {
   try {

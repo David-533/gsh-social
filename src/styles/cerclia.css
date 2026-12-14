@@ -45,20 +45,22 @@ html[data-theme="dark"] .cz-aura i { opacity: .3; }
 .cz-sec span { color: var(--cz-muted); font-size: 12px; font-weight: 600; }
 
 /* Bandeau du haut */
-.cz-hero { position: relative; height: 330px; margin-top: 12px; overflow: hidden; border-radius: 28px; background: #1b1233; color: #fff; isolation: isolate; }
+.cz-hero { position: relative; height: clamp(400px, 56vh, 540px); margin-top: 12px; overflow: hidden; border-radius: 28px; background: #1b1233; color: #fff; isolation: isolate; }
 .cz-slide { isolation: isolate; position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 26px; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s; }
 .cz-slide--on { opacity: 1; visibility: visible; }
-.cz-slide img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.cz-slide::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10, 6, 24, .92) 0%, rgba(10, 6, 24, .35) 55%, rgba(10, 6, 24, .1) 100%); }
-.cz-slide-in { max-width: 540px; }
+/* Fond net : un dégradé à la couleur de l'affiche. Premier plan : l'affiche en entier, rien n'est coupé ni flou. */
+.cz-slide { background: radial-gradient(90% 120% at 82% 45%, color-mix(in srgb, var(--tint, #6a3df0) 75%, #0a0618), #0a0618 78%); }
+.cz-slide::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 6, 24, .55) 0%, transparent 60%); }
+.cz-slide-poster { position: absolute; z-index: 0; background: color-mix(in srgb, var(--tint, #6a3df0) 55%, #0a0618); top: 50%; right: 7%; height: 88%; width: auto; aspect-ratio: 2 / 3; transform: translateY(-50%); object-fit: cover; border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
+.cz-slide-in { position: relative; z-index: 1; max-width: 540px; }
 .cz-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; background: rgba(255, 255, 255, .17); backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .cz-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--cz-g1); box-shadow: 0 0 10px var(--cz-g1); }
-.cz-slide h2 { margin: 10px 0 6px; font: 700 30px/1.1 'Space Grotesk', sans-serif; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+.cz-slide h2 { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; margin: 10px 0 6px; font: 700 30px/1.1 'Space Grotesk', sans-serif; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
 .cz-slide p { margin: 0 0 14px; color: #e6e0f7; font-size: 13px; }
 .cz-slide p b { color: #fff; font-variant-numeric: tabular-nums; }
 .cz-slide .cz-btn:not(.cz-btn--go) { border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .17); color: #fff; backdrop-filter: blur(8px); }
 .cz-cta { display: flex; flex-wrap: wrap; gap: 9px; }
-.cz-dots { position: absolute; right: 20px; bottom: 22px; z-index: 2; display: flex; gap: 6px; }
+.cz-dots { position: absolute; left: 26px; top: 22px; z-index: 2; display: flex; gap: 6px; }
 .cz-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .45); cursor: pointer; transition: width .3s ease, background .3s ease; }
 .cz-dots button[aria-current="true"] { width: 26px; background: #fff; }
 
@@ -224,10 +226,11 @@ html[data-theme="dark"] .cz-error { color: #ff9db8; }
 
 @media (max-width: 760px) {
   .cz-title h1 { font-size: 24px; }
-  .cz-hero { height: 380px; border-radius: 26px; }
+  .cz-hero { height: 560px; border-radius: 26px; }
+  .cz-slide-poster { top: 20px; right: 50%; height: 300px; transform: translateX(50%); }
   .cz-slide { padding: 22px 20px; }
   .cz-slide h2 { font-size: 25px; }
-  .cz-dots { top: 18px; right: 18px; bottom: auto; }
+  .cz-dots { top: 18px; right: 18px; bottom: auto; left: auto; }
   .cz-rec { width: 150px; }
   .cz-ob { padding: 20px 16px; }
   .cz-wall { grid-template-columns: repeat(3, 1fr); gap: 10px; }

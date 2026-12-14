@@ -88,9 +88,10 @@ const days = computed(() => nextDays(7));
 const counts = computed(() => (data.value ? countByDay(data.value.week) : {}));
 const hero = computed(() => {
   const week = data.value?.week || [];
-  const withBanner = week.filter(item => item.bannerImage).slice(0, 5);
-  return withBanner.length ? withBanner : week.slice(0, 3);
+  return week.slice(0, 5);
 });
+// Fond net (aucun flou) : un dégradé à la couleur dominante de l'affiche, donnée par AniList.
+const slideTint = item => (/^#[0-9a-f]{6}$/i.test(item.coverImage?.color || "") ? item.coverImage.color : "#6a3df0");
 const dayList = computed(() => (data.value?.week || []).filter(item => dayKey(item.nextAiringEpisode.airingAt * 1000) === day.value));
 const byGenre = list => (filter.value === "all" ? list : list.filter(item => matchesTaste(item, filter.value)));
 const picks = computed(() => byGenre(data.value?.pick || []));
@@ -240,8 +241,8 @@ watch(tab, () => { filter.value = "all"; });
 
       <template v-else>
         <section v-if="showAnime && hero.length" class="cz-hero" aria-label="Prochains épisodes">
-          <div v-for="(item, index) in hero" :key="item.id" class="cz-slide" :class="{ 'cz-slide--on': index === slide }" :aria-hidden="index !== slide">
-            <img :src="item.bannerImage || item.coverImage.large" alt="" :loading="index ? 'lazy' : 'eager'" decoding="async" />
+          <div v-for="(item, index) in hero" :key="item.id" class="cz-slide" :class="{ 'cz-slide--on': index === slide }" :style="{ '--tint': slideTint(item) }" :aria-hidden="index !== slide">
+            <img class="cz-slide-poster" :src="item.coverImage.extraLarge || item.coverImage.large" :alt="item.title.romaji" loading="eager" decoding="async" />
             <div class="cz-slide-in">
               <span class="cz-badge"><i></i>Prochain épisode</span>
               <h2>{{ item.title.romaji }}</h2>
