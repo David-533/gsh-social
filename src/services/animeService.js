@@ -149,6 +149,23 @@ export const fetchGenreCovers = async signal => {
   return covers;
 };
 
+// Recherche d'un animé ou d'un manga par son nom (une demande pour les deux, gardée 5 minutes).
+export const searchMedia = async (text, signal) => {
+  const term = String(text || "").trim().slice(0, 60);
+  if (term.length < 2) return { anime: [], manga: [] };
+  const key = `sio:anime:search:${term.toLowerCase()}`;
+  const cached = readCache(key, 5 * 60 * 1000);
+  if (cached) return cached;
+  const find = type => `Page(perPage:14){media(search:${JSON.stringify(term)},type:${type},isAdult:false,sort:SEARCH_MATCH){${type === "MANGA" ? MANGA_FIELDS : ANIME_FIELDS}}}`;
+  const data = await request(`{a:${find("ANIME")} m:${find("MANGA")}}`, signal);
+  const result = {
+    anime: data.a.media.map(item => ({ ...item, kind: "anime" })),
+    manga: data.m.media.map(item => ({ ...item, kind: "manga" })),
+  };
+  writeCache(key, result);
+  return result;
+};
+
 // Une seule série (pour ouvrir un cercle depuis un lien direct).
 export const fetchMedia = async (kind, id, signal) => {
   const type = kind === "manga" ? "MANGA" : "ANIME";

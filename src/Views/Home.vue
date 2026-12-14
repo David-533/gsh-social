@@ -1,16 +1,14 @@
 <script setup>
-// Accueil : les sorties de la semaine, ce qui plaît selon tes goûts, tes cercles et les actus.
+// Accueil : les sorties de la semaine, ce qui plaît selon tes goûts, tes cercles.
 // Données d'animés et de mangas : AniList (une seule demande, gardée 10 minutes).
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import CountdownText from "../components/CountdownText.vue";
-import NewsStream from "../components/NewsStream.vue";
 import OnboardingFlow from "../components/OnboardingFlow.vue";
-import { fetchHome, genreLabel, matchesTaste, SOURCE_NAME } from "../services/animeService";
+import { fetchHome, genreLabel, matchesTaste, searchMedia, SOURCE_NAME } from "../services/animeService";
 import { subscribeMyCircles } from "../services/circleService";
 import { loadPrefs, onboardingOpen, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
-import { entertainmentThemes, newsThemes } from "../utils/newsConfig";
 import { airingHour, countByDay, dayKey, nextDays, plainSummary } from "../utils/releases";
 
 const router = useRouter();
@@ -20,7 +18,6 @@ const TABS = [
   { id: "all", label: "Tout" },
   { id: "anime", label: "Animés" },
   { id: "manga", label: "Mangas" },
-  { id: "news", label: "Actus" },
 ];
 const tab = ref("all");
 const data = ref(null);
@@ -29,6 +26,41 @@ const day = ref("");
 const filter = ref("all");
 const slide = ref(0);
 const selected = ref(null);
+
+// Recherche : tape un nom, les résultats remplacent l'accueil le temps de la recherche.
+const searchText = ref("");
+const results = ref(null);
+const searchFailure = ref("");
+const searching = computed(() => searchText.value.trim().length > 0);
+const tooShort = computed(() => searching.value && searchText.value.trim().length < 2);
+const foundAnime = computed(() => (tab.value === "manga" ? [] : results.value?.anime || []));
+const foundManga = computed(() => (tab.value === "anime" ? [] : results.value?.manga || []));
+const nothingFound = computed(() => results.value && !foundAnime.value.length && !foundManga.value.length);
+let searchTimer;
+let searchController;
+const runSearch = async () => {
+  clearTimeout(searchTimer);
+  searchController?.abort();
+  searchFailure.value = "";
+  const term = searchText.value.trim();
+  if (term.length < 2) { results.value = null; return; }
+  searchController = new AbortController();
+  results.value = null;
+  try {
+    results.value = await searchMedia(term, searchController.signal);
+  } catch (error) {
+    if (error?.name === "AbortError") return;
+    searchFailure.value = error?.rateLimited ? "Trop de demandes pour le moment. Attends quelques secondes puis réessaie." : "Impossible de chercher pour l’instant. Vérifie ta connexion puis réessaie.";
+  }
+};
+const onSearchInput = () => {
+  clearTimeout(searchTimer);
+  results.value = null;
+  searchFailure.value = "";
+  if (searchText.value.trim().length < 2) { searchController?.abort(); return; }
+  searchTimer = setTimeout(runSearch, 450);
+};
+const clearSearch = () => { searchText.value = ""; clearTimeout(searchTimer); searchController?.abort(); results.value = null; searchFailure.value = ""; };
 // Les préférences sont lues tout de suite : les questions s’affichent dès le premier rendu, sans que le menu apparaisse.
 loadPrefs(userStore.user?.uid);
 const showQuestions = ref(!prefs.value.done);
@@ -111,6 +143,8 @@ onMounted(() => {
   if (uid) stopCircles = subscribeMyCircles(uid, list => { myCircles.value = list; }, () => { myCircles.value = []; });
 });
 onBeforeUnmount(() => {
+  clearTimeout(searchTimer);
+  searchController?.abort();
   onboardingOpen.value = false;
   controller?.abort();
   clearInterval(slideTimer);
@@ -136,14 +170,47 @@ watch(tab, () => { filter.value = "all"; });
       <button v-for="item in TABS" :key="item.id" type="button" :aria-pressed="tab === item.id" @click="tab = item.id">{{ item.label }}</button>
     </div>
 
-    <template v-if="tab === 'news'">
-      <div class="cz-sec"><h2>Actualité</h2><span>Pour toi</span></div>
-      <NewsStream :themes="newsThemes" />
-      <div class="cz-sec"><h2>Divertissement</h2><span>Pour toi</span></div>
-      <NewsStream :themes="entertainmentThemes" />
-    </template>
+    <form class="cz-search" role="search" @submit.prevent="runSearch">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+      <input v-model="searchText" type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="Chercher un animé ou un manga…" aria-label="Chercher un animé ou un manga" @input="onSearchInput" @keydown.esc.stop="clearSearch" />
+      <button v-if="searching" type="button" class="cz-search-x" aria-label="Effacer la recherche" @click="clearSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    </form>
 
-    <template v-else>
+    <section v-if="searching" class="cz-found-wrap" aria-live="polite">
+      <p v-if="tooShort" class="cz-msg">Tape au moins 2 lettres.</p>
+      <div v-else-if="searchFailure" class="cz-msg" role="alert">
+        {{ searchFailure }}<br />
+        <button type="button" class="cz-btn cz-btn--go cz-btn--sm" @click="runSearch">Réessayer</button>
+      </div>
+      <div v-else-if="!results" class="cz-found" aria-busy="true" aria-label="Recherche en cours">
+        <div v-for="n in 6" :key="n" class="cz-sk" style="aspect-ratio: 3 / 4.3; border-radius: 22px"></div>
+      </div>
+      <p v-else-if="nothingFound" class="cz-msg">Aucun résultat pour « {{ searchText.trim() }} ». Essaie un autre nom, ou l’écriture japonaise (par exemple « Shingeki no Kyojin »).</p>
+      <template v-else>
+        <template v-if="foundAnime.length">
+          <div class="cz-sec"><h2>Animés</h2><span>{{ foundAnime.length }} résultat{{ foundAnime.length > 1 ? "s" : "" }}</span></div>
+          <div class="cz-found">
+            <button v-for="item in foundAnime" :key="'a' + item.id" type="button" class="cz-rec" @click="selected = item">
+              <img :src="item.coverImage.large" :alt="item.title.romaji" width="168" height="240" loading="lazy" decoding="async" />
+              <span v-if="item.averageScore" class="cz-score">★ {{ item.averageScore / 10 }}</span>
+              <span class="cz-rec-c"><b>{{ item.title.romaji }}</b><small>{{ mainGenre(item) }}</small></span>
+            </button>
+          </div>
+        </template>
+        <template v-if="foundManga.length">
+          <div class="cz-sec"><h2>Mangas</h2><span>{{ foundManga.length }} résultat{{ foundManga.length > 1 ? "s" : "" }}</span></div>
+          <div class="cz-found">
+            <button v-for="item in foundManga" :key="'m' + item.id" type="button" class="cz-rec" @click="selected = item">
+              <img :src="item.coverImage.large" :alt="item.title.romaji" width="168" height="240" loading="lazy" decoding="async" />
+              <span v-if="item.averageScore" class="cz-score">★ {{ item.averageScore / 10 }}</span>
+              <span class="cz-rec-c"><b>{{ item.title.romaji }}</b><small>{{ mainGenre(item) }}</small></span>
+            </button>
+          </div>
+        </template>
+      </template>
+    </section>
+
+    <div v-show="!searching">
       <div v-if="failure" class="cz-msg" role="alert" style="margin-top: 14px">
         {{ failureText }}<br />
         <button type="button" class="cz-btn cz-btn--go cz-btn--sm" @click="load">Réessayer</button>
@@ -249,7 +316,8 @@ watch(tab, () => { filter.value = "all"; });
 
         <p class="cz-credit">Fiches, sorties et images : {{ SOURCE_NAME }}.</p>
       </template>
-    </template>
+
+    </div>
 
     <div v-if="selected" class="cz cz-sheet" role="dialog" aria-modal="true" :aria-label="selected.title.romaji" @click.self="selected = null">
       <div class="cz-sheet-card">
