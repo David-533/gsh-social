@@ -31,7 +31,7 @@
     <style>
       /* Police de l’animation, servie par l’application (disponible avant le reste). */
       @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2') format('woff2'); }
-      #splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 90% at 50% 40%, #2b2350 0%, #0e0a1f 70%); color: #fff; font: 700 44px/1.2 'Space Grotesk', sans-serif; animation: splash-out .45s ease 2s forwards; }
+      #splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: #0e0a1f; color: #fff; font: 700 44px/1.2 'Space Grotesk', sans-serif; animation: splash-out .45s ease 2s forwards; }
       #splash .splash-mark { display: grid; flex: none; place-items: center; width: 64px; height: 64px; color: #fff; background: none; font-size: 46px; line-height: 1; animation: splash-pop .45s cubic-bezier(.3, 1.5, .5, 1) both; }
       #splash .splash-clip { overflow: hidden; max-width: 0; animation: splash-open .7s cubic-bezier(.6, 0, .2, 1) .6s forwards; }
       #splash .splash-name { display: block; padding-left: 14px; white-space: nowrap; transform: translateX(-100%); animation: splash-slide .7s cubic-bezier(.6, 0, .2, 1) .6s forwards; }
@@ -45,7 +45,7 @@
       /* Sur téléphone (appli installée ou navigateur) : le système vient d'afficher l'icône en grand. On repart de la même image,
          à la même taille (le raccord ne se voit pas), puis elle rétrécit pendant que le nom en sort. */
       @media (pointer: coarse) and (max-width: 900px) {
-        #splash .splash-mark { position: relative; overflow: hidden; width: 153px; height: 153px; border-radius: 33px; font-size: 0; animation: splash-shrink .7s cubic-bezier(.6, 0, .2, 1) .35s forwards; }
+        #splash .splash-mark { position: relative; overflow: hidden; width: min(67vw, 300px); height: min(67vw, 300px); border-radius: 22%; font-size: 0; animation: splash-shrink .7s cubic-bezier(.6, 0, .2, 1) .35s forwards; }
         #splash .splash-mark img { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         #splash .splash-clip, #splash .splash-name { animation-delay: .35s; }
       }
