@@ -186,7 +186,7 @@ watch(tab, () => { filter.value = "all"; });
 
     <form class="cz-search" role="search" @submit.prevent="runSearch">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
-      <input v-model="searchText" type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="Chercher un animé ou un manga…" aria-label="Chercher un animé ou un manga" @input="onSearchInput" @keydown.esc.stop="clearSearch" />
+      <input v-model="searchText" type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="Chercher un animé ou un manga, en français aussi…" aria-label="Chercher un animé ou un manga" @input="onSearchInput" @keydown.esc.stop="clearSearch" />
       <button v-if="searching" type="button" class="cz-search-x" aria-label="Effacer la recherche" @click="clearSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     </form>
 

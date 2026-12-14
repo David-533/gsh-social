@@ -1,6 +1,7 @@
 // Sorties, affiches et résumés d'animés et de mangas : données de l'API publique d'AniList.
 // Les images restent chez AniList (on les affiche, on ne les copie jamais). AniList est cité dans la
 // politique de confidentialité et dans l'appli.
+import { expandSearch } from "../utils/frenchTitles";
 import { releasesThisWeek } from "../utils/releases";
 
 const API = "https://graphql.anilist.co";
@@ -156,12 +157,18 @@ export const searchMedia = async (text, signal) => {
   const key = `sio:anime:search:${term.toLowerCase()}`;
   const cached = readCache(key, 5 * 60 * 1000);
   if (cached) return cached;
-  const find = type => `Page(perPage:14){media(search:${JSON.stringify(term)},type:${type},isAdult:false,sort:SEARCH_MATCH){${type === "MANGA" ? MANGA_FIELDS : ANIME_FIELDS}}}`;
-  const data = await request(`{a:${find("ANIME")} m:${find("MANGA")}}`, signal);
-  const result = {
-    anime: data.a.media.map(item => ({ ...item, kind: "anime" })),
-    manga: data.m.media.map(item => ({ ...item, kind: "manga" })),
+  // Un nom français connu est aussi cherché sous son titre japonais (voir utils/frenchTitles.js).
+  const terms = expandSearch(term);
+  const find = (type, text, index) => `${type === "MANGA" ? "m" : "a"}${index}:Page(perPage:14){media(search:${JSON.stringify(text)},type:${type},isAdult:false,sort:SEARCH_MATCH){${type === "MANGA" ? MANGA_FIELDS : ANIME_FIELDS}}}`;
+  const data = await request(`{${terms.map((text, index) => find("ANIME", text, index)).join(" ")} ${terms.map((text, index) => find("MANGA", text, index)).join(" ")}}`, signal);
+  const collect = (prefix, kind) => {
+    const seen = new Set();
+    return terms.flatMap((_, index) => data[`${prefix}${index}`].media)
+      .filter(item => !seen.has(item.id) && seen.add(item.id))
+      .slice(0, 14)
+      .map(item => ({ ...item, kind }));
   };
+  const result = { anime: collect("a", "anime"), manga: collect("m", "manga") };
   writeCache(key, result);
   return result;
 };
