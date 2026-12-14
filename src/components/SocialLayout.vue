@@ -226,7 +226,7 @@ const readAllNotifications = () => {
 
 .sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sidebar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
-.brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; color: var(--ink); background: var(--accent); font-size: 24px; }
+.brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
 .brand-dot { color: #e77b5d; }
 .staff-back { position: fixed; inset: 0 0 auto; z-index: 30; padding: 15px 18px; color: #c9ef74; background: #19382f; font: 700 14px 'DM Sans', sans-serif; text-decoration: none; }
 .social-shell--staff .social-workspace { margin-left: 0 !important; padding-top: 70px; padding-bottom: 30px; }
@@ -254,7 +254,7 @@ const readAllNotifications = () => {
   .desktop-sidebar { display: none; }
   .mobile-header { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; height: 62px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: #fff; }
   .mobile-header .sidebar-brand { font-size: 18px; }
-  .mobile-header .brand-symbol { width: 30px; height: 30px; font-size: 21px; }
+  .mobile-header .brand-symbol { width: 30px; height: 30px; }
   .mobile-account { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
   .social-workspace { width: 100%; min-height: 100svh; margin: 0 !important; padding: 78px 14px 92px; }
   .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: flex; justify-content: space-between; gap: 6px; min-height: 66px; padding: 6px 10px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
@@ -273,7 +273,6 @@ html[data-theme="dark"] .nav-link--active { background: #1a1d29; }
 @media (max-width: 760px) { html[data-theme="dark"] .mobile-nav-link { color: #c9cee4; } }
 @media (max-width: 760px) { html[data-theme="dark"] .mobile-nav-link--active svg { color: #aab5ff; } }
 html[data-theme="dark"] .staff-back { color: #aab5ff; background: #11131c; }
-html[data-theme="dark"] .brand-symbol { color: #19382f; background: #c9ef74; }
 html[data-theme="dark"] .nav-link { color: #a9b0cc; }
 html[data-theme="dark"] .nav-link:hover { color: #fff; background: #ffffff14; }
 html[data-theme="dark"] .nav-link.nav-link--active { color: #0c0f1d; background: #fff; }

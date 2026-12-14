@@ -352,7 +352,7 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 .day { margin: 8px 0 12px; color: var(--muted); font-size: 12px; text-align: center; }
 .msg { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 10px; }
 .msg.me { justify-content: flex-end; }
-.who { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 9px; color: #19382f; background: #c9ef74; font: 600 15px 'Space Grotesk', sans-serif; }
+.who { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
 .bubble { max-width: min(78%, 520px); padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--card); }
 .me .bubble { border-radius: 18px 18px 6px 18px; color: var(--mine-text); background: var(--mine); }
 .bubble p { margin: 0; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -397,7 +397,6 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 html[data-theme="dark"] .hero { color: #07080d; background: #8b9bff; }
 html[data-theme="dark"] .hero span { background: #8b9bff; }
 html[data-theme="dark"] .calm .kind { color: #07080d; background: #8b9bff; }
-html[data-theme="dark"] .who { color: #07080d; background: #8b9bff; }
 html[data-theme="dark"] .send { color: #07080d; background: #8b9bff; }
 </style>
 

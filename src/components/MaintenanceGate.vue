@@ -125,7 +125,7 @@ onUnmounted(() => {
 .mnt-card button { margin-top: 6px; padding: 0; border: 0; color: var(--soft); background: none; font: 600 12px 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer; }
 .mnt-ring { position: relative; display: grid; width: 96px; height: 96px; place-items: center; }
 .mnt-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 55%, var(--c2) 78%, var(--c1) 100%); -webkit-mask: radial-gradient(circle, transparent 60%, #000 62%); mask: radial-gradient(circle, transparent 60%, #000 62%); animation: mnt-spin 2.6s linear infinite; }
-.mnt-ring b { display: grid; width: 56px; height: 56px; place-items: center; border-radius: 18px; color: var(--on); background: var(--acc); font: 700 32px 'Space Grotesk', sans-serif; animation: mnt-float 3.4s ease-in-out infinite; }
+.mnt-ring b { display: grid; width: 56px; height: 56px; place-items: center; border-radius: 18px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; animation: mnt-float 3.4s ease-in-out infinite; }
 .mnt-back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; color: var(--on); background: var(--acc); font-size: 13px; font-weight: 700; }
 .mnt-back i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--on); animation: mnt-blink 1.6s ease-in-out infinite; }
 @keyframes mnt-spin { to { transform: rotate(360deg); } }

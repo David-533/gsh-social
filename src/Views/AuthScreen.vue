@@ -520,9 +520,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: 35px;
   height: 35px;
   place-items: center;
-  color: #173c31;
-  background: #c9ef74;
-  font-size: 20px;
+  border-radius: 9px;
+  color: transparent;
+  background: url("/icon-192.png") center / cover no-repeat;
+  font-size: 0;
 }
 
 .social-markers { position: absolute; inset: 0; pointer-events: none; }

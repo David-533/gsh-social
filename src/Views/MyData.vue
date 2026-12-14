@@ -108,7 +108,7 @@ onUnmounted(() => stopProfile?.());
 .sheet { padding: 40px 44px; border: 1px solid #dfe6dc; border-radius: 6px; background: #fff; box-shadow: 0 8px 30px rgba(25,56,47,.08); }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 2px solid #c9ef74; }
 .brand { display: flex; align-items: center; gap: 10px; color: #19382f; font: 700 18px 'Space Grotesk', sans-serif; }
-.brand span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 6px; color: #19382f; background: #c9ef74; font-size: 18px; }
+.brand span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
 .brand em { color: #7fae5a; font-style: normal; }
 .doc-title { text-align: right; }
 .doc-title h2 { margin: 0; color: #19382f; font: 600 18px 'Space Grotesk', sans-serif; }

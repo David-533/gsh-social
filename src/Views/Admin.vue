@@ -893,7 +893,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .adm-side { display: flex; min-height: 0; flex-direction: column; gap: 24px; overflow-y: auto; padding: 20px 12px; color: #a9b0cc; background: #000; }
 .adm-brand { display: flex; align-items: center; gap: 10px; margin: 0 8px; color: #fff; font: 600 18px 'Space Grotesk', sans-serif; }
-.adm-brand span { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; color: #0c0f1d; background: #c8f45a; }
+.adm-brand span { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
 .adm-tag { padding: 2px 7px; border-radius: 10px; color: #0c0f1d; background: #c8f45a; font: 700 10px 'DM Sans', sans-serif; text-transform: uppercase; }
 .adm-brand-mob { display: none; }
 .adm-side nav { display: grid; gap: 4px; }
