@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Mon, 14 Dec 2026 16:28:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 16:50:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/007-first-light-depasse-les-5-millions-de-ventes-et-accueillera-sa-premiere-mission-00-debut-2027-3050873512.html]]></guid>
+                                            <title><![CDATA[Game awards 2026 - 007 First Light dépasse les 5 millions de ventes et accueillera sa première mission 00 début 2027]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/007-first-light-depasse-les-5-millions-de-ventes-et-accueillera-sa-premiere-mission-00-debut-2027-3050873512.html</link>
+                    <pubDate>Mon, 14 Dec 2026 16:50:00 +0100</pubDate>
+                    <description><![CDATA[007 First Light est peut-être reparti bredouille des Game Awards, mais le goût de la victoire est encore bien présent chez IO Interactive au moment d'annoncer que son jeu d'action-aventure a dépassé les 5 millions d'exemplaires vendus dans le monde.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873512/007-first-light-77d11387__930_300__0-162-1920-784.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873512/007-first-light-77d11387__800_800__130-242-759-872.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/l-apres-baldur-s-gate-3-se-precise-larian-devoilera-une-heure-de-gameplay-de-divinity-le-22-avril-2027-3050873520.html]]></guid>
                                             <title><![CDATA[L'après Baldur's Gate 3 se précise : Larian dévoilera une heure de gameplay de Divinity le 22 avril 2027]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -582,17 +593,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873481/8-ans-apres-le-dernier-opus-canonique-un-nouvel-ace-attorney-est-en-developpement-8a971b07__930_300__0-53-739-291.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873481/8-ans-apres-le-dernier-opus-canonique-un-nouvel-ace-attorney-est-en-developpement-8a971b07__800_800__42-36-382-376.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/nouvellement-presente-armored-core-prisoner-s-vigil-devrait-etre-le-plus-vaste-episode-de-la-serie-a-gros-robots-de-from-software-3050873473.html]]></guid>
-                                            <title><![CDATA[Game awards 2026 - Nouvellement présenté, Armored Core : Prisoner's Vigil devrait être le plus vaste épisode de la série à gros robots de FromSoftware]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/nouvellement-presente-armored-core-prisoner-s-vigil-devrait-etre-le-plus-vaste-episode-de-la-serie-a-gros-robots-de-from-software-3050873473.html</link>
-                    <pubDate>Fri, 11 Dec 2026 05:16:00 +0100</pubDate>
-                    <description><![CDATA[Bandai Namco et FromSoftware préparent Armored Core : Prisoner's Vigil, nouvel épisode de la série de mechas qui est donc prévu pour 2027 sur PlayStation 5, Xbox Series et PC, et d'ores et déjà présenté comme &quot;le plus grand&quot; épisode de la franchise par l'éditeur.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873473/nouvellement-presente-armored-core-prisoner-s-vigil-devrait-etre-le-plus-vaste-episode-de-la-serie-a-gros-robots-de-from-software-74a980c0__930_300__0-326-2560-1149.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873473/nouvellement-presente-armored-core-prisoner-s-vigil-devrait-etre-le-plus-vaste-episode-de-la-serie-a-gros-robots-de-from-software-74a980c0__800_800__133-0-1574-1440.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
