@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Sun, 13 Dec 2026 17:10:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 06:01:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/avant-les-milliards-de-gta-vi-comment-un-bug-et-des-scandales-ont-lance-le-premier-grand-theft-auto-3050873416.html]]></guid>
+                                            <title><![CDATA[Mémoire cash - Avant les milliards de GTA VI, comment un bug et des scandales ont lancé le premier Grand Theft Auto]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/avant-les-milliards-de-gta-vi-comment-un-bug-et-des-scandales-ont-lance-le-premier-grand-theft-auto-3050873416.html</link>
+                    <pubDate>Mon, 14 Dec 2026 06:01:00 +0100</pubDate>
+                    <description><![CDATA[Pendant que GTA VI écrase le marché sous son budget pharaonique et sa démesure technique, il est peut-être temps de faire un détour par 1997 et Grand Theft Auto pour mesurer le chemin parcouru. Avant les milliards de dollars et les mondes ouverts photoréalistes, la franchise a démarré dans le cambouis écossais, avec une ergonomie punitive et des tonnes de scandales de tabloïds. Retour sur les origines mal bricolées (et opportunistes) du plus gros phénomène de l'industrie vidéoludique.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873416/grand-theft-auto-1-4ed245a8__930_300__0-762-2000-1409.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873416/grand-theft-auto-1-4ed245a8__800_800__0-256-2000-2258.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/la-terrible-version-annulee-de-sonic-a-ete-mise-dans-tic-tac-sans-l-aval-de-sega-3050873378.html]]></guid>
                                             <title><![CDATA[Game and watch - La terrible version annulée de Sonic a été mise dans "Tic & Tac" sans l'aval de Sega]]></title>
                                         <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
@@ -582,17 +594,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873410/a-wasteland-full-of-cats-d2ef97ab__930_300__0-291-1280-705.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873410/a-wasteland-full-of-cats-d2ef97ab__800_800__285-0-1006-720.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/il-y-a-encore-de-la-vie-dans-marathon-3050873408.html]]></guid>
-                                            <title><![CDATA[Il y a encore de la vie dans Marathon]]></title>
-                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/il-y-a-encore-de-la-vie-dans-marathon-3050873408.html</link>
-                    <pubDate>Thu, 10 Dec 2026 17:30:00 +0100</pubDate>
-                    <description><![CDATA[Le lancement de la mise à jour Symbiose et l'organisation conjointe d'une semaine de portes ouvertes ont permis à Marathon de réaliser sa meilleure affluence depuis la sortie du jeu.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873408/il-y-a-encore-de-la-vie-dans-marathon-0e72ccb1__930_300__0-926-3840-2160.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873408/il-y-a-encore-de-la-vie-dans-marathon-0e72ccb1__800_800__838-0-2998-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
