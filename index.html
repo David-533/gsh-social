@@ -32,7 +32,7 @@
       /* Police de l’animation, servie par l’application (disponible avant le reste). */
       @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2') format('woff2'); }
       #splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 90% at 50% 40%, #2b2350 0%, #0e0a1f 70%); color: #fff; font: 700 44px/1.2 'Space Grotesk', sans-serif; animation: splash-out .45s ease 2s forwards; }
-      #splash .splash-mark { display: grid; flex: none; place-items: center; width: 64px; height: 64px; color: #fff; background: linear-gradient(135deg, #ff3d7f, #ff9a3c); font-size: 46px; line-height: 1; animation: splash-pop .45s cubic-bezier(.3, 1.5, .5, 1) both; }
+      #splash .splash-mark { display: grid; flex: none; place-items: center; width: 64px; height: 64px; color: #fff; background: none; font-size: 46px; line-height: 1; animation: splash-pop .45s cubic-bezier(.3, 1.5, .5, 1) both; }
       #splash .splash-clip { overflow: hidden; max-width: 0; animation: splash-open .7s cubic-bezier(.6, 0, .2, 1) .6s forwards; }
       #splash .splash-name { display: block; padding-left: 14px; white-space: nowrap; transform: translateX(-100%); animation: splash-slide .7s cubic-bezier(.6, 0, .2, 1) .6s forwards; }
       #splash .splash-dot { color: #e77b5d; }
@@ -49,7 +49,7 @@
         #splash .splash-mark img { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
         #splash .splash-clip, #splash .splash-name { animation-delay: .35s; }
       }
-      @keyframes splash-shrink { to { width: 64px; height: 64px; border-radius: 0; } }
+      @keyframes splash-shrink { to { width: 64px; height: 64px; border-radius: 15px; } }
       /* En attente tant que la page charge : sur téléphone, l'écran de démarrage du système la cacherait. */
       html:not(.splash-go) #splash, html:not(.splash-go) #splash span { animation-play-state: paused; }
       .no-splash #splash { display: none; }
