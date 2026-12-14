@@ -106,6 +106,7 @@ html[data-theme="dark"] .cz-aura i { opacity: .3; }
 .cz-search-x svg { width: 15px; height: 15px; }
 .cz-found { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-bottom: 8px; }
 .cz-found .cz-rec { width: auto; }
+.cz-found-stale { opacity: .55; transition: opacity .2s ease; }
 .cz-posters { display: flex; gap: 14px; padding: 4px 2px 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .cz-rec { position: relative; flex: none; width: 168px; aspect-ratio: 3 / 4.3; padding: 0; overflow: hidden; border: 0; border-radius: 22px; background: var(--cz-chip); scroll-snap-align: start; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
 .cz-rec:hover { transform: translateY(-6px); box-shadow: 0 18px 36px var(--cz-shadow); }

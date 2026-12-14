@@ -35,32 +35,46 @@ const searching = computed(() => searchText.value.trim().length > 0);
 const tooShort = computed(() => searching.value && searchText.value.trim().length < 2);
 const foundAnime = computed(() => (tab.value === "manga" ? [] : results.value?.anime || []));
 const foundManga = computed(() => (tab.value === "anime" ? [] : results.value?.manga || []));
-const nothingFound = computed(() => results.value && !foundAnime.value.length && !foundManga.value.length);
+const searchLoading = ref(false);
+// « Aucun résultat » seulement quand la réponse est arrivée : pendant la frappe on garde les derniers résultats à l'écran.
+const nothingFound = computed(() => results.value && !searchLoading.value && !foundAnime.value.length && !foundManga.value.length);
 let searchTimer;
+let searchRetry = 0;
 let searchController;
 const runSearch = async () => {
   clearTimeout(searchTimer);
   searchController?.abort();
   searchFailure.value = "";
   const term = searchText.value.trim();
-  if (term.length < 2) { results.value = null; return; }
-  searchController = new AbortController();
-  results.value = null;
+  if (term.length < 2) { results.value = null; searchLoading.value = false; return; }
+  const controller = new AbortController();
+  searchController = controller;
+  searchLoading.value = true;
   try {
-    results.value = await searchMedia(term, searchController.signal);
+    const found = await searchMedia(term, controller.signal);
+    if (searchController !== controller) return;
+    results.value = found;
+    searchRetry = 0;
+    searchLoading.value = false;
   } catch (error) {
-    if (error?.name === "AbortError") return;
+    if (error?.name === "AbortError" || searchController !== controller) return;
+    // AniList limite le nombre de demandes : on réessaie tout seul deux fois, sans effacer ce qui est affiché.
+    if (error?.rateLimited && searchRetry < 2) { searchRetry += 1; searchTimer = setTimeout(runSearch, 5000); return; }
+    searchRetry = 0;
+    searchLoading.value = false;
+    results.value = null;
     searchFailure.value = error?.rateLimited ? "Trop de demandes pour le moment. Attends quelques secondes puis réessaie." : "Impossible de chercher pour l’instant. Vérifie ta connexion puis réessaie.";
   }
 };
 const onSearchInput = () => {
   clearTimeout(searchTimer);
-  results.value = null;
   searchFailure.value = "";
-  if (searchText.value.trim().length < 2) { searchController?.abort(); return; }
-  searchTimer = setTimeout(runSearch, 450);
+  if (searchText.value.trim().length < 2) { searchController?.abort(); results.value = null; searchLoading.value = false; return; }
+  searchRetry = 0;
+  searchLoading.value = true;
+  searchTimer = setTimeout(runSearch, 400);
 };
-const clearSearch = () => { searchText.value = ""; clearTimeout(searchTimer); searchController?.abort(); results.value = null; searchFailure.value = ""; };
+const clearSearch = () => { searchText.value = ""; clearTimeout(searchTimer); searchController?.abort(); results.value = null; searchLoading.value = false; searchFailure.value = ""; };
 // Les préférences sont lues tout de suite : les questions s’affichent dès le premier rendu, sans que le menu apparaisse.
 loadPrefs(userStore.user?.uid);
 const showQuestions = ref(!prefs.value.done);
@@ -187,6 +201,7 @@ watch(tab, () => { filter.value = "all"; });
       </div>
       <p v-else-if="nothingFound" class="cz-msg">Aucun résultat pour « {{ searchText.trim() }} ». Essaie un autre nom, ou l’écriture japonaise (par exemple « Shingeki no Kyojin »).</p>
       <template v-else>
+        <div :class="{ 'cz-found-stale': searchLoading }">
         <template v-if="foundAnime.length">
           <div class="cz-sec"><h2>Animés</h2><span>{{ foundAnime.length }} résultat{{ foundAnime.length > 1 ? "s" : "" }}</span></div>
           <div class="cz-found">
@@ -207,6 +222,7 @@ watch(tab, () => { filter.value = "all"; });
             </button>
           </div>
         </template>
+        </div>
       </template>
     </section>
 
