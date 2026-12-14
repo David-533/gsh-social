@@ -2,7 +2,7 @@
 // Questions de départ, en plein écran : genres aimés, façon de regarder, lecture. Tout est facultatif.
 // Les réponses restent sur l'appareil (voir prefsService) et servent à choisir ce qu'on propose.
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { GENRES, STYLES, fetchGenreCovers } from "../services/animeService";
+import { TASTE_ORDER, fetchGenreCovers, genreLabel } from "../services/animeService";
 import { prefs, savePrefs } from "../services/prefsService";
 
 const emit = defineEmits(["done"]);
@@ -61,20 +61,11 @@ onBeforeUnmount(() => { clearTimeout(timer); controller?.abort(); });
 
         <template v-if="step === 1">
           <h2>Tu aimes quoi ?</h2>
-          <p class="cz-ob-sub">Touche les genres qui te parlent. On te proposera des animés et des mangas dans ce style.</p>
-          <div class="cz-tiles">
-            <button v-for="(label, key) in GENRES" :key="key" type="button" class="cz-tile" :style="covers[key] ? { '--img': 'url(' + covers[key] + ')' } : null" :aria-pressed="genres.includes(key)" @click="toggle('genres', key)">
+          <p class="cz-ob-sub">Touche ce qui te parle, on te proposera des animés et des mangas dans ce style.</p>
+          <div class="cz-wall" role="group" aria-label="Genres et styles">
+            <button v-for="key in TASTE_ORDER" :key="key" type="button" class="cz-post" :aria-pressed="genres.includes(key)" @click="toggle('genres', key)">
               <img v-if="covers[key]" :src="covers[key]" alt="" loading="lazy" decoding="async" />
-              <span>{{ label }}</span>
-              <u aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></u>
-            </button>
-          </div>
-          <h3 class="cz-ob-h3">Et le style ?</h3>
-          <p class="cz-ob-sub">Shōnen : action et dépassement de soi, surtout pour ados. Shōjo : sentiments et romance, ados. Seinen : plus sombre et mature, adultes. Josei : vie et amours d’adultes. Kodomo : pour les enfants. Isekai : héros projeté dans un autre monde.</p>
-          <div class="cz-tiles">
-            <button v-for="(label, key) in STYLES" :key="key" type="button" class="cz-tile" :style="covers[key] ? { '--img': 'url(' + covers[key] + ')' } : null" :aria-pressed="genres.includes(key)" @click="toggle('genres', key)">
-              <img v-if="covers[key]" :src="covers[key]" alt="" loading="lazy" decoding="async" />
-              <span>{{ label }}</span>
+              <span class="cz-post-name">{{ genreLabel(key) }}</span>
               <u aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></u>
             </button>
           </div>
@@ -119,7 +110,7 @@ onBeforeUnmount(() => { clearTimeout(timer); controller?.abort(); });
       <div v-else class="cz-ready" role="status">
         <div class="cz-ready-dot" aria-hidden="true">✦</div>
         <h2>On prépare ton accueil…</h2>
-        <p class="cz-ob-sub">{{ genres.length ? genres.map(key => GENRES[key]).join(" · ") : "Les animés du moment" }}</p>
+        <p class="cz-ob-sub">{{ genres.length ? genres.map(genreLabel).join(" · ") : "Les animés du moment" }}</p>
         <div class="cz-bar" aria-hidden="true"><i></i></div>
       </div>
     </div>

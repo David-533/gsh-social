@@ -38,6 +38,8 @@ export const STYLES = {
   "tag:Isekai": "Isekai",
 };
 const TAG_PREFIX = "tag:";
+// Ordre d'affichage : genres et styles mélangés.
+export const TASTE_ORDER = ["Action", "tag:Shounen", "Adventure", "Comedy", "tag:Seinen", "Drama", "Fantasy", "tag:Isekai", "Horror", "tag:Shoujo", "Mecha", "Music", "Mystery", "tag:Josei", "Psychological", "Romance", "Sci-Fi", "tag:Kids", "Slice of Life", "Sports", "Supernatural", "Thriller"];
 export const genreLabel = genre => GENRES[genre] || STYLES[genre] || genre;
 // Vrai si la série correspond à un goût (un genre, ou un style qui passe par les étiquettes).
 export const matchesTaste = (item, key) => (key.startsWith(TAG_PREFIX)
@@ -127,7 +129,7 @@ export const fetchHome = async (genres = [], signal) => {
 
 // Une image par genre pour les questions de départ : on prend à chaque fois une série différente.
 export const fetchGenreCovers = async signal => {
-  const cached = readCache("sio:anime:covers2", COVER_TTL);
+  const cached = readCache("sio:anime:covers3", COVER_TTL);
   if (cached) return cached;
   const keys = [...Object.keys(GENRES), ...Object.keys(STYLES)];
   const filterFor = key => (key.startsWith(TAG_PREFIX) ? `tag:${JSON.stringify(key.slice(TAG_PREFIX.length))}` : `genre:${JSON.stringify(key)}`);
@@ -140,10 +142,10 @@ export const fetchGenreCovers = async signal => {
     const pick = list.find(item => !used.has(item.id)) || list[0];
     if (pick) {
       used.add(pick.id);
-      covers[genre] = pick.bannerImage || pick.coverImage.large;
+      covers[genre] = pick.coverImage.large;
     }
   });
-  writeCache("sio:anime:covers2", covers);
+  writeCache("sio:anime:covers3", covers);
   return covers;
 };
 
