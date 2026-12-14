@@ -112,8 +112,8 @@ const readAllNotifications = () => {
     <aside class="desktop-sidebar">
       <div class="sidebar-top">
         <div class="sidebar-brand">
-          <span class="brand-symbol">c</span>
-          <span>Cerclia<span class="brand-dot">.</span></span>
+          <span class="brand-symbol">a</span>
+          <span>Animecle<span class="brand-dot">.</span></span>
         </div>
         <NotificationBell data-guide="bell" variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
       </div>
@@ -152,8 +152,8 @@ const readAllNotifications = () => {
 
     <header class="mobile-header">
       <div class="sidebar-brand">
-        <span class="brand-symbol">c</span>
-        <span>Cerclia<span class="brand-dot">.</span></span>
+        <span class="brand-symbol">a</span>
+        <span>Animecle<span class="brand-dot">.</span></span>
       </div>
       <div class="mobile-account">
         <span>{{ displayName }}</span>

@@ -569,7 +569,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
 <template>
   <div class="adm" :class="{ 'adm--case': detailOpen, 'adm--inbox': page === 'inbox' }">
     <aside class="adm-side">
-      <div class="adm-brand"><span>c</span> Cerclia <small class="adm-tag">Admin</small></div>
+      <div class="adm-brand"><span>a</span> Animecle <small class="adm-tag">Admin</small></div>
       <nav>
         <button v-for="entry in PAGES" :key="entry.id" type="button" :class="{ on: page === entry.id }" @click="openPage(entry.id)">
           <svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS[entry.icon]"></svg>{{ entry.label }}
@@ -585,7 +585,7 @@ onBeforeUnmount(() => { unsubscribers.forEach(stop => stop()); clearTimeout(toas
       <header class="adm-head">
         <div class="adm-title">
           <div>
-            <div class="adm-brand adm-brand-mob"><span>c</span> Cerclia <small class="adm-tag">Admin</small></div>
+            <div class="adm-brand adm-brand-mob"><span>a</span> Animecle <small class="adm-tag">Admin</small></div>
             <h1>{{ PAGES.find(entry => entry.id === page).label }}</h1>
             <span class="adm-sub">{{ page === "inbox" ? (totalNew ? totalNew + (totalNew > 1 ? " nouveaux" : " nouveau") : "Rien de nouveau") : page === "members" ? "Les comptes inscrits" : "Ce que voient les membres" }}</span>
           </div>

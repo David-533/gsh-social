@@ -76,7 +76,7 @@ onUnmounted(() => {
     <div v-if="blocked" class="mnt-wall" role="alertdialog" aria-modal="true" aria-labelledby="mnt-title">
       <i class="mnt-blob mnt-b1" aria-hidden="true"></i><i class="mnt-blob mnt-b2" aria-hidden="true"></i><i class="mnt-blob mnt-b3" aria-hidden="true"></i>
       <div class="mnt-card">
-        <span class="mnt-ring" aria-hidden="true"><b>c</b></span>
+        <span class="mnt-ring" aria-hidden="true"><b>a</b></span>
         <h2 id="mnt-title">Maintenance en cours</h2>
         <p>{{ message }}</p>
         <span v-if="late" class="mnt-back"><i aria-hidden="true"></i>Désolé pour l’attente, l’appli revient très bientôt.</span>

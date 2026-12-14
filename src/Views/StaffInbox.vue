@@ -230,7 +230,7 @@ watch(entries, list => {
           <button type="button" class="round back" aria-label="Retour" @click="openKey = null">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="ICONS.back" /></svg>
           </button>
-          <div><h2>{{ opened.title }}</h2><p>Avec le staff Cerclia</p></div>
+          <div><h2>{{ opened.title }}</h2><p>Avec le staff Animecle</p></div>
         </header>
 
         <ol v-if="opened.stage" class="stages">
@@ -241,7 +241,7 @@ watch(entries, list => {
           <template v-for="(msg, index) in bubbles" :key="index">
             <p v-if="msg.day" class="day">{{ msg.day }}</p>
             <div class="msg" :class="msg.from">
-              <span v-if="msg.from === 'staff'" class="who" aria-hidden="true">c</span>
+              <span v-if="msg.from === 'staff'" class="who" aria-hidden="true">a</span>
               <div class="bubble">
                 <span class="sr">{{ msg.from === "me" ? "Toi" : "Le staff" }} :</span>
                 <p>{{ msg.text }}</p>

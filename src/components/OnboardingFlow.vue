@@ -104,7 +104,7 @@ onBeforeUnmount(() => { clearTimeout(timer); controller?.abort(); });
       </template>
 
       <div v-else class="cz-ready" role="status">
-        <div class="cz-ready-dot" aria-hidden="true">c</div>
+        <div class="cz-ready-dot" aria-hidden="true">a</div>
         <h2>On prépare ton accueil…</h2>
         <p class="cz-ob-sub">{{ genres.length ? genres.map(key => GENRES[key]).join(" · ") : "Les animés du moment" }}</p>
         <div class="cz-bar" aria-hidden="true"><i></i></div>

@@ -2,7 +2,7 @@ import { welcome } from "../data/announcements.js";
 
 // Couleurs proposées dans l'espace admin, avec l'exemple affiché en gris dans les champs.
 export const COLORS = [
-  { id: "vert", label: "Vert · Bienvenue", title: "Bienvenue sur Cerclia !", text: "Ravi de te voir ici. Un souci ou une idée ? Écris au staff depuis les Paramètres." },
+  { id: "vert", label: "Vert · Bienvenue", title: "Bienvenue sur Animecle !", text: "Ravi de te voir ici. Un souci ou une idée ? Écris au staff depuis les Paramètres." },
   { id: "bleu", label: "Bleu · Info", title: "Bon à savoir", text: "Pense à confirmer ton adresse e-mail pour pouvoir publier et écrire aux autres." },
   { id: "violet", label: "Violet · Nouveauté", title: "Nouveauté", text: "Tu peux maintenant bloquer un membre depuis son profil. Dis-nous ce que tu en penses !" },
   { id: "orange", label: "Orange · Maintenance", title: "Maintenance ce soir", text: "L’appli sera indisponible de 22 h à 23 h. Pense à envoyer tes messages avant." },

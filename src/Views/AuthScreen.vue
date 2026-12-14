@@ -19,7 +19,7 @@ const route = useRoute();
 const userStore = useUserStore();
 const isRegister = computed(() => props.mode === "register");
 const registrationComplete = computed(() => !isRegister.value && route.query.registered === "1");
-const pageTitle = computed(() => "Bienvenue dans Cerclia.");
+const pageTitle = computed(() => "Bienvenue dans Animecle.");
 const pageDescription = computed(() => isRegister.value
   ? "Crée ton espace et partage ce qui compte pour toi."
   : "Les idées, les visages et les nouvelles de ton cercle, au même endroit.");
@@ -273,10 +273,10 @@ onMounted(async () => {
 
 <template>
   <main class="auth-page" :class="{ 'auth-page--register': isRegister }">
-    <section class="auth-visual" aria-label="Cerclia">
-      <div class="brand" aria-label="Cerclia">
-        <span class="brand-mark">c</span>
-        <span>Cerclia<span class="brand-dot">.</span></span>
+    <section class="auth-visual" aria-label="Animecle">
+      <div class="brand" aria-label="Animecle">
+        <span class="brand-mark">a</span>
+        <span>Animecle<span class="brand-dot">.</span></span>
       </div>
 
       <div class="social-markers" aria-hidden="true">
@@ -312,7 +312,7 @@ onMounted(async () => {
     </section>
 
     <section class="auth-main">
-      <div class="mobile-brand"><span class="brand-mark">c</span><span>Cerclia<span class="brand-dot">.</span></span></div>
+      <div class="mobile-brand"><span class="brand-mark">a</span><span>Animecle<span class="brand-dot">.</span></span></div>
       <p class="mobile-tagline">Un réseau calme · sans pub · à ton rythme</p>
       <div class="auth-content">
         <header class="form-heading">
