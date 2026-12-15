@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Mon, 14 Dec 2026 18:19:19 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 15 Dec 2026 18:30:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,490 +20,434 @@
 	1	</sy:updateFrequency>
 	
 	<item>
-		<title>iOS 27.3 est disponible : quelles sont les nouveautés sur iPhone ?</title>
-		<link>https://www.numerama.com/tech/2401449-ios-27-3-est-disponible-quelles-sont-les-nouveautes-sur-iphone.html</link>
-					<comments>https://www.numerama.com/tech/2401449-ios-27-3-est-disponible-quelles-sont-les-nouveautes-sur-iphone.html#respond</comments>
+		<title>V2L (Vehicle-to-Load) : tout savoir sur la technologie qui alimente vos appareils avec la batterie de votre voiture</title>
+		<link>https://www.numerama.com/vroom/2401381-v2l-vehicle-to-load-tout-savoir-sur-la-technologie-qui-alimente-vos-appareils-avec-la-batterie-de-votre-voiture.html</link>
+					<comments>https://www.numerama.com/vroom/2401381-v2l-vehicle-to-load-tout-savoir-sur-la-technologie-qui-alimente-vos-appareils-avec-la-batterie-de-votre-voiture.html#respond</comments>
 		
-		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 18:19:16 +0000</pubDate>
-				<category><![CDATA[Apple iPhone]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[Apple Fitness+]]></category>
-		<category><![CDATA[Apple iPhone Duo]]></category>
-		<category><![CDATA[iOS 27]]></category>
-		<category><![CDATA[Safari]]></category>
-		<category><![CDATA[siri AI]]></category>
-		<guid>https://www.numerama.com/tech/2401449-ios-27-3-est-disponible-quelles-sont-les-nouveautes-sur-iphone.html</guid>
+		<dc:creator><![CDATA[Robin San Vicente]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 18:30:00 +0000</pubDate>
+				<category><![CDATA[Énergie]]></category>
+		<category><![CDATA[Voiture]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<category><![CDATA[Voiture hybride]]></category>
+		<category><![CDATA[Vroom]]></category>
+		<category><![CDATA[Batterie]]></category>
+		<category><![CDATA[définition]]></category>
+		<category><![CDATA[Électricité]]></category>
+		<category><![CDATA[V2L]]></category>
+		<guid>https://www.numerama.com/vroom/2401381-v2l-vehicle-to-load-tout-savoir-sur-la-technologie-qui-alimente-vos-appareils-avec-la-batterie-de-votre-voiture.html</guid>
 
 					<description><![CDATA[
-Sept semaines après iOS 27.2, Apple publie sa dernière grosse mise à jour de 2026 pour les iPhone. iOS 27.3 est particulièrement généreuse en nouveautés : nouvelle app Santé, reconnaissance faciale sur iPhone Duo, mode sombre adaptatif dans Safari… On vous liste tout ce qui change.
+Le V2L permet à une voiture électrique de fournir du courant domestique à des appareils extérieurs, à partir de sa propre batterie. D'abord réservée à quelques modèles coréens, la fonction équipe désormais une large partie de l'offre européenne.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/09/18-pro-max-cover.jpg?resize=1200,675&key=08eb8b2a" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Sept semaines après iOS 27.2, Apple publie sa dernière grosse mise à jour de 2026 pour les iPhone. iOS 27.3 est particulièrement généreuse en nouveautés : nouvelle app Santé, reconnaissance faciale sur iPhone Duo, mode sombre adaptatif dans Safari… On vous liste tout ce qui change.
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2022/09/hyundai-ioniq-v2l.jpg?resize=1200,675&key=c68e8eac" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Le V2L permet à une voiture électrique de fournir du courant domestique à des appareils extérieurs, à partir de sa propre batterie. D'abord réservée à quelques modèles coréens, la fonction équipe désormais une large partie de l'offre européenne.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/tech/2401449-ios-27-3-est-disponible-quelles-sont-les-nouveautes-sur-iphone.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/vroom/2401381-v2l-vehicle-to-load-tout-savoir-sur-la-technologie-qui-alimente-vos-appareils-avec-la-batterie-de-votre-voiture.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
-		<title>Martin-pêcheur, cigogne blanche… Découvrez les oiseaux qui orneront les prochains billets en euros</title>
-		<link>https://www.numerama.com/politique/2401607-martin-pecheur-cigogne-blanche-decouvrez-les-oiseaux-qui-orneront-les-prochains-billets-en-euros.html</link>
-					<comments>https://www.numerama.com/politique/2401607-martin-pecheur-cigogne-blanche-decouvrez-les-oiseaux-qui-orneront-les-prochains-billets-en-euros.html#respond</comments>
+		<title>Le constructeur de la Microlino s’attaque au micro-SUV électrique : voici son nouveau modèle</title>
+		<link>https://www.numerama.com/vroom/2402411-le-constructeur-de-la-microlino-sattaque-au-micro-suv-electrique-voici-son-nouveau-modele.html</link>
+					<comments>https://www.numerama.com/vroom/2402411-le-constructeur-de-la-microlino-sattaque-au-micro-suv-electrique-voici-son-nouveau-modele.html#respond</comments>
 		
-		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 17:50:00 +0000</pubDate>
-				<category><![CDATA[Animaux]]></category>
-		<category><![CDATA[Banques et Finances]]></category>
-		<category><![CDATA[Citoyenneté]]></category>
-		<category><![CDATA[Environnement]]></category>
-		<category><![CDATA[Politique]]></category>
-		<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[Société]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Billet]]></category>
-		<category><![CDATA[breaking]]></category>
-		<category><![CDATA[Euro]]></category>
-		<category><![CDATA[Europe]]></category>
-		<category><![CDATA[Graphisme]]></category>
-		<category><![CDATA[monnaie]]></category>
-		<category><![CDATA[Oiseaux]]></category>
-		<category><![CDATA[Union européenne]]></category>
-		<guid>https://www.numerama.com/politique/2401607-martin-pecheur-cigogne-blanche-decouvrez-les-oiseaux-qui-orneront-les-prochains-billets-en-euros.html</guid>
+		<dc:creator><![CDATA[Raphaëlle Baut]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 17:00:00 +0000</pubDate>
+				<category><![CDATA[Voiture]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<category><![CDATA[Vroom]]></category>
+		<category><![CDATA[Micro]]></category>
+		<category><![CDATA[Microlino]]></category>
+		<category><![CDATA[Quadricycle à moteur]]></category>
+		<category><![CDATA[SUV]]></category>
+		<guid>https://www.numerama.com/vroom/2402411-le-constructeur-de-la-microlino-sattaque-au-micro-suv-electrique-voici-son-nouveau-modele.html</guid>
 
 					<description><![CDATA[
-La Banque centrale européenne a annoncé ce lundi 14 décembre 2026 le choix du thème «&nbsp;Fleuves et oiseaux&nbsp;» pour les futurs billets en euros, attendus au début des années 2030.
+Après la micro-citadine rétro, le constructeur suisse Micro se lance dans le SUV de poche. Un quadricycle électrique qui ne va certainement pas passer inaperçu sur la route.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/billets-euro-bce.jpg?resize=1200,675&key=460a8d1d" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-La Banque centrale européenne a annoncé ce lundi 14 décembre 2026 le choix du thème «&nbsp;Fleuves et oiseaux&nbsp;» pour les futurs billets en euros, attendus au début des années 2030.
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/micro-hard-top-city.jpg?resize=1200,675&key=e3ce134d" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Après la micro-citadine rétro, le constructeur suisse Micro se lance dans le SUV de poche. Un quadricycle électrique qui ne va certainement pas passer inaperçu sur la route.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/politique/2401607-martin-pecheur-cigogne-blanche-decouvrez-les-oiseaux-qui-orneront-les-prochains-billets-en-euros.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/vroom/2402411-le-constructeur-de-la-microlino-sattaque-au-micro-suv-electrique-voici-son-nouveau-modele.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
-		<title>Voici le tout premier teaser de The Lord of the Rings: The Hunt for Gollum</title>
-		<link>https://www.numerama.com/pop-culture/2401591-voici-le-tout-premier-teaser-de-the-lord-of-the-rings-the-hunt-for-gollum.html</link>
-					<comments>https://www.numerama.com/pop-culture/2401591-voici-le-tout-premier-teaser-de-the-lord-of-the-rings-the-hunt-for-gollum.html#respond</comments>
+		<title>En attendant Avengers: Doomsday, on vous résume Les Quatre Fantastiques : Premiers pas</title>
+		<link>https://www.numerama.com/pop-culture/2401811-en-attendant-avengers-doomsday-on-vous-resume-les-quatre-fantastiques-premiers-pas.html</link>
+					<comments>https://www.numerama.com/pop-culture/2401811-en-attendant-avengers-doomsday-on-vous-resume-les-quatre-fantastiques-premiers-pas.html#respond</comments>
 		
 		<dc:creator><![CDATA[Maxime Claudel]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 17:24:26 +0000</pubDate>
+		<pubDate>Tue, 15 Dec 2026 17:00:00 +0000</pubDate>
 				<category><![CDATA[Pop culture]]></category>
 		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[Le Seigneur des anneaux]]></category>
-		<category><![CDATA[Lords of the Rings: The Hunt for Gollum]]></category>
-		<guid>https://www.numerama.com/pop-culture/2401591-voici-le-tout-premier-teaser-de-the-lord-of-the-rings-the-hunt-for-gollum.html</guid>
+		<category><![CDATA[Avengers : Doomsday]]></category>
+		<category><![CDATA[Disney]]></category>
+		<category><![CDATA[Les Quatre Fantastiques (2025)]]></category>
+		<category><![CDATA[Marvel Studios]]></category>
+		<guid>https://www.numerama.com/pop-culture/2401811-en-attendant-avengers-doomsday-on-vous-resume-les-quatre-fantastiques-premiers-pas.html</guid>
 
 					<description><![CDATA[
-Warner Bros. a diffusé le premier vrai teaser de The Lord of the Rings: The Hunt for Gollum, qui enchaîne les plans rapides. Les principaux membres du casting sont là.
+À l’occasion de la sortie en salle, le 16 décembre 2026, d’Avengers: Doomsday, on vous résume les films et séries à voir absolument pour se préparer, dans notre calendrier de l’Avent dédié. À la veille de la sortie, c'est donc le dernier jour, avec Les 4 Fantastiques : Premiers pas.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-14-a-181951.png?resize=1200,675&key=e7a4f100" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Warner Bros. a diffusé le premier vrai teaser de The Lord of the Rings: The Hunt for Gollum, qui enchaîne les plans rapides. Les principaux membres du casting sont là.
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/07/capture-decran-2025-07-25-a-170820.jpg?resize=1200,675&key=59c9ad4c" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+À l’occasion de la sortie en salle, le 16 décembre 2026, d’Avengers: Doomsday, on vous résume les films et séries à voir absolument pour se préparer, dans notre calendrier de l’Avent dédié. À la veille de la sortie, c'est donc le dernier jour, avec Les 4 Fantastiques : Premiers pas.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2401591-voici-le-tout-premier-teaser-de-the-lord-of-the-rings-the-hunt-for-gollum.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2401811-en-attendant-avengers-doomsday-on-vous-resume-les-quatre-fantastiques-premiers-pas.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
-		<title>En attendant Avengers: Doomsday, on vous résume Thunderbolts*</title>
-		<link>https://www.numerama.com/pop-culture/2401233-en-attendant-avengers-doomsday-on-vous-resume-thunderbolts.html</link>
-					<comments>https://www.numerama.com/pop-culture/2401233-en-attendant-avengers-doomsday-on-vous-resume-thunderbolts.html#respond</comments>
+		<title>EDF Tempo : ce site gratuit tente d&#8217;anticiper les jours rouges jusqu&#8217;à 2 semaines à l&#8217;avance</title>
+		<link>https://www.numerama.com/sciences/2402227-edf-tempo-ce-site-gratuit-tente-danticiper-les-jours-rouges-jusqua-2-semaines-a-lavance.html</link>
+					<comments>https://www.numerama.com/sciences/2402227-edf-tempo-ce-site-gratuit-tente-danticiper-les-jours-rouges-jusqua-2-semaines-a-lavance.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 16:45:00 +0000</pubDate>
+				<category><![CDATA[Énergie]]></category>
+		<category><![CDATA[Environnement]]></category>
+		<category><![CDATA[Maison connectée]]></category>
+		<category><![CDATA[Météo]]></category>
+		<category><![CDATA[Objets connectés]]></category>
+		<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Web]]></category>
+		<category><![CDATA[consommation]]></category>
+		<category><![CDATA[EDF]]></category>
+		<category><![CDATA[edf tempo]]></category>
+		<category><![CDATA[Électricité]]></category>
+		<category><![CDATA[France]]></category>
+		<category><![CDATA[gratuit]]></category>
+		<category><![CDATA[Numerama Plus]]></category>
+		<guid>https://www.numerama.com/sciences/2402227-edf-tempo-ce-site-gratuit-tente-danticiper-les-jours-rouges-jusqua-2-semaines-a-lavance.html</guid>
+
+					<description><![CDATA[
+Les abonnés à EDF Tempo ne sont prévenus que la veille de la couleur des jours, qui impacte le tarif de l'électricité. Officiellement, il n'est pas possible de savoir plus tôt quand tombera un jour rouge. Un site gratuit, baptisé Calendrier Tempo, propose pourtant de s'y préparer en estimant les jours rouges d'EDF jusqu'à 2 semaines à l'avance. Une prévision forcément incertaine, mais qui a son utilité.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/calendrier-prise-electricite.jpg?resize=1200,675&key=8621aafa" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Les abonnés à EDF Tempo ne sont prévenus que la veille de la couleur des jours, qui impacte le tarif de l'électricité. Officiellement, il n'est pas possible de savoir plus tôt quand tombera un jour rouge. Un site gratuit, baptisé Calendrier Tempo, propose pourtant de s'y préparer en estimant les jours rouges d'EDF jusqu'à 2 semaines à l'avance. Une prévision forcément incertaine, mais qui a son utilité.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/sciences/2402227-edf-tempo-ce-site-gratuit-tente-danticiper-les-jours-rouges-jusqua-2-semaines-a-lavance.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Bilan Netflix 2026 : découvrez les 20 films et séries que tout le monde a regardés cette année</title>
+		<link>https://www.numerama.com/pop-culture/2402235-bilan-netflix-2026-decouvrez-les-20-films-et-series-que-tout-le-monde-a-regardes-cette-annee.html</link>
+					<comments>https://www.numerama.com/pop-culture/2402235-bilan-netflix-2026-decouvrez-les-20-films-et-series-que-tout-le-monde-a-regardes-cette-annee.html#respond</comments>
 		
 		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 17:00:00 +0000</pubDate>
+		<pubDate>Tue, 15 Dec 2026 16:00:53 +0000</pubDate>
 				<category><![CDATA[Pop culture]]></category>
 		<category><![CDATA[Séries et cinéma]]></category>
 		<category><![CDATA[Streaming]]></category>
 		<category><![CDATA[SVOD]]></category>
-		<category><![CDATA[Avengers : Doomsday]]></category>
-		<category><![CDATA[Disney]]></category>
-		<category><![CDATA[Disney Plus]]></category>
-		<category><![CDATA[Loki]]></category>
-		<category><![CDATA[Marvel]]></category>
-		<category><![CDATA[Marvel Studios]]></category>
-		<category><![CDATA[super-héros]]></category>
-		<category><![CDATA[X-Men]]></category>
-		<guid>https://www.numerama.com/pop-culture/2401233-en-attendant-avengers-doomsday-on-vous-resume-thunderbolts.html</guid>
-
-					<description><![CDATA[À l’occasion de la sortie en salle, ce mercredi 16 décembre, d’Avengers: Doomsday, on vous résume les films et séries à voir absolument pour se préparer, dans notre calendrier de l’Avent dédié. Jour 14, place à Thunderbolts*, l’équipe de bras cassés du MCU qui cache en réalité la vraie relève des Avengers. Pour tout comprendre [&#8230;]]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2024/09/thunderbolts.jpg?resize=1200,675&key=ff092020" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p></p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2401233-en-attendant-avengers-doomsday-on-vous-resume-thunderbolts.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« Jusqu&#8217;où le Kremlin est prêt à aller » : qui sont les hackers du « 16e centre », cette branche du FSB que Londres accuse d&#8217;avoir attaqué son secteur énergétique ?</title>
-		<link>https://www.numerama.com/cyberguerre/2401289-jusquou-le-kremlin-est-pret-a-aller-qui-sont-les-hackers-du-16e-centre-cette-branche-du-fsb-que-londres-accuse-davoir-attaque-son-secteur-energetique.html</link>
-					<comments>https://www.numerama.com/cyberguerre/2401289-jusquou-le-kremlin-est-pret-a-aller-qui-sont-les-hackers-du-16e-centre-cette-branche-du-fsb-que-londres-accuse-davoir-attaque-son-secteur-energetique.html#respond</comments>
-		
-		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 16:51:28 +0000</pubDate>
-				<category><![CDATA[Cyberguerre]]></category>
-		<category><![CDATA[Énergie]]></category>
-		<category><![CDATA[Géopolitique]]></category>
-		<category><![CDATA[Politique]]></category>
-		<category><![CDATA[APT]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[Piratage]]></category>
-		<category><![CDATA[Royaume-Uni]]></category>
-		<category><![CDATA[Russie]]></category>
-		<guid>https://www.numerama.com/cyberguerre/2401289-jusquou-le-kremlin-est-pret-a-aller-qui-sont-les-hackers-du-16e-centre-cette-branche-du-fsb-que-londres-accuse-davoir-attaque-son-secteur-energetique.html</guid>
-
-					<description><![CDATA[
-Le Royaume-Uni a imputé au 16e centre du FSB une cyberattaque contre son secteur énergétique menée en juin 2026. Ce service de renseignement russe avait déjà fait l'objet d'accusations de la part de Paris et de Bruxelles cet été.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/design-sans-titre-2026-12-14t172100521.png?resize=1200,675&key=b1e3c89f" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Le Royaume-Uni a imputé au 16e centre du FSB une cyberattaque contre son secteur énergétique menée en juin 2026. Ce service de renseignement russe avait déjà fait l'objet d'accusations de la part de Paris et de Bruxelles cet été.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/cyberguerre/2401289-jusquou-le-kremlin-est-pret-a-aller-qui-sont-les-hackers-du-16e-centre-cette-branche-du-fsb-que-londres-accuse-davoir-attaque-son-secteur-energetique.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>LOA et LLD voiture électrique : les meilleures offres de leasing auto du moment</title>
-		<link>https://www.numerama.com/vroom/1048900-quelles-sont-les-meilleures-voitures-electriques-a-louer-a-partir-de-100-e-par-mois.html</link>
-					<comments>https://www.numerama.com/vroom/1048900-quelles-sont-les-meilleures-voitures-electriques-a-louer-a-partir-de-100-e-par-mois.html#respond</comments>
-		
-		<dc:creator><![CDATA[Raphaëlle Baut]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 16:33:13 +0000</pubDate>
-				<category><![CDATA[Voiture]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<category><![CDATA[Vroom]]></category>
-		<category><![CDATA[Abarth 500 e]]></category>
-		<category><![CDATA[BYD Dolphin]]></category>
-		<category><![CDATA[BYD Dolphin Surf]]></category>
-		<category><![CDATA[Citroën ë-C3]]></category>
-		<category><![CDATA[Citroën Ë-C4]]></category>
-		<category><![CDATA[Citroen ë-C4 X]]></category>
-		<category><![CDATA[Cupra Raval]]></category>
-		<category><![CDATA[Dacia Spring]]></category>
-		<category><![CDATA[Dacia Spring (2026)]]></category>
-		<category><![CDATA[Fiat 500]]></category>
-		<category><![CDATA[Fiat 600e]]></category>
-		<category><![CDATA[Fiat Grande Panda]]></category>
-		<category><![CDATA[Ford Puma Gen-E]]></category>
-		<category><![CDATA[Geely E2]]></category>
-		<category><![CDATA[guide d'achat]]></category>
-		<category><![CDATA[Hyundai Inster]]></category>
-		<category><![CDATA[Hyundai Ioniq 3]]></category>
-		<category><![CDATA[Hyundai Kona]]></category>
-		<category><![CDATA[Jeep Avenger]]></category>
-		<category><![CDATA[Kia EV2]]></category>
-		<category><![CDATA[Lancia Ypsilon]]></category>
-		<category><![CDATA[Leapmotor T03]]></category>
-		<category><![CDATA[location]]></category>
-		<category><![CDATA[MG4 EV Urban]]></category>
-		<category><![CDATA[Mini Cooper E]]></category>
-		<category><![CDATA[Nissan Ariya]]></category>
-		<category><![CDATA[Nissan Micra]]></category>
-		<category><![CDATA[Nissan Pixo]]></category>
-		<category><![CDATA[Peugeot e-2008]]></category>
-		<category><![CDATA[Peugeot e-208]]></category>
-		<category><![CDATA[Renault 4 e-tech]]></category>
-		<category><![CDATA[Renault 5 E-Tech]]></category>
-		<category><![CDATA[Renault Megane E-Tech]]></category>
-		<category><![CDATA[Renault Twingo (2026)]]></category>
-		<category><![CDATA[Volkswagen ID. Cross]]></category>
-		<category><![CDATA[Volkswagen ID. Polo]]></category>
-		<category><![CDATA[Volkswagen ID.3]]></category>
-		<category><![CDATA[Volkswagen ID.4]]></category>
-		<guid>https://www.numerama.com/vroom/1048900-quelles-sont-les-meilleures-voitures-electriques-a-louer-a-partir-de-100-e-par-mois.html</guid>
-
-					<description><![CDATA[
-Les Locations Longue Durée (LLD) ou Locations avec Option d'Achat (LOA) sont de bonnes alternatives pour acquérir une nouvelle voiture électrique. Beaucoup de constructeurs intègrent des offres de leasing attractives pour leurs modèles 100 % électrique. Profitez des meilleures offres de la fin d'année 2026.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/essai-dacia-spring-11.jpg?resize=1200,675&key=e82e686c" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Les Locations Longue Durée (LLD) ou Locations avec Option d'Achat (LOA) sont de bonnes alternatives pour acquérir une nouvelle voiture électrique. Beaucoup de constructeurs intègrent des offres de leasing attractives pour leurs modèles 100 % électrique. Profitez des meilleures offres de la fin d'année 2026.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/vroom/1048900-quelles-sont-les-meilleures-voitures-electriques-a-louer-a-partir-de-100-e-par-mois.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Dragon Ball Super : le nouvel épisode fait déjà rêver les fans d&#8217;un remake de DBZ</title>
-		<link>https://www.numerama.com/pop-culture/2401427-dragon-ball-super-le-nouvel-episode-fait-deja-rever-les-fans-dun-remake-de-dbz.html</link>
-					<comments>https://www.numerama.com/pop-culture/2401427-dragon-ball-super-le-nouvel-episode-fait-deja-rever-les-fans-dun-remake-de-dbz.html#respond</comments>
-		
-		<dc:creator><![CDATA[Matthieu Fabris]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 16:30:00 +0000</pubDate>
-				<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[ADN]]></category>
-		<category><![CDATA[Crunchyroll]]></category>
-		<category><![CDATA[Disney Plus]]></category>
-		<category><![CDATA[Dragon Ball]]></category>
-		<category><![CDATA[Dragon Ball Super: Beerus]]></category>
+		<category><![CDATA[His & Hers]]></category>
+		<category><![CDATA[La Chronique des Bridgerton]]></category>
 		<category><![CDATA[Netflix]]></category>
-		<guid>https://www.numerama.com/pop-culture/2401427-dragon-ball-super-le-nouvel-episode-fait-deja-rever-les-fans-dun-remake-de-dbz.html</guid>
+		<category><![CDATA[One Piece]]></category>
+		<category><![CDATA[Stranger things]]></category>
+		<guid>https://www.numerama.com/pop-culture/2402235-bilan-netflix-2026-decouvrez-les-20-films-et-series-que-tout-le-monde-a-regardes-cette-annee.html</guid>
 
-					<description><![CDATA[
-Le dernier épisode de Dragon Ball Super: Beerus a réservé une belle surprise aux nostalgiques de Dragon Ball Z. Avec un flashback spectaculaire consacré au combat entre Goku et Freezer sur Namek, le nouvel anime donne en effet un avant-goût de ce que pourrait être un remake de la série culte. 
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/db-super-beerus.png?resize=1200,675&key=f191c297" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Le dernier épisode de Dragon Ball Super: Beerus a réservé une belle surprise aux nostalgiques de Dragon Ball Z. Avec un flashback spectaculaire consacré au combat entre Goku et Freezer sur Namek, le nouvel anime donne en effet un avant-goût de ce que pourrait être un remake de la série culte. 
-</p>]]></content:encoded>
+					<description><![CDATA[L’année touche à sa fin et Netflix sort le grand bilan. Sur son média officiel Tudum, le géant du streaming a publié ce lundi 14 décembre la liste des 20 films et séries les plus regardés sur la plateforme en 2026. Entre des thrillers sous haute tension, des romances à succès et le grand final [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/05/sophie-yerin-ha-netflix-bridgerton-saison-4.jpg?resize=1200,675&key=d3b300dd" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p></p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2401427-dragon-ball-super-le-nouvel-episode-fait-deja-rever-les-fans-dun-remake-de-dbz.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2402235-bilan-netflix-2026-decouvrez-les-20-films-et-series-que-tout-le-monde-a-regardes-cette-annee.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
-		<title>James Bond : Denis Villeneuve s’enflamme pour Robert Pattinson et promet un 007 « libéré de toute pression »</title>
-		<link>https://www.numerama.com/pop-culture/2401447-james-bond-denis-villeneuve-senflamme-pour-robert-pattinson-et-promet-un-007-libere-de-toute-pression.html</link>
-					<comments>https://www.numerama.com/pop-culture/2401447-james-bond-denis-villeneuve-senflamme-pour-robert-pattinson-et-promet-un-007-libere-de-toute-pression.html#respond</comments>
-		
-		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 16:12:17 +0000</pubDate>
-				<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[Amazon]]></category>
-		<category><![CDATA[Amazon Prime]]></category>
-		<category><![CDATA[cinéma]]></category>
-		<category><![CDATA[Film]]></category>
-		<category><![CDATA[james bond]]></category>
-		<category><![CDATA[MGM]]></category>
-		<guid>https://www.numerama.com/pop-culture/2401447-james-bond-denis-villeneuve-senflamme-pour-robert-pattinson-et-promet-un-007-libere-de-toute-pression.html</guid>
-
-					<description><![CDATA[
-Alors que Dune 3 sort ce mercredi 16 décembre en France, Denis Villeneuve s’attaque déjà à un autre monument de la pop culture : 007. Dans une interview publiée le dimanche 13 décembre par le journal britannique The Sunday Times, le cinéaste canadien raconte comment il aborde l’après-Daniel Craig et ne cache pas son enthousiasme à l’idée de diriger Robert Pattinson en smoking.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/capture-decran-2026-11-16-a-160658.png?resize=1200,675&key=882fb8ad" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Alors que Dune 3 sort ce mercredi 16 décembre en France, Denis Villeneuve s’attaque déjà à un autre monument de la pop culture : 007. Dans une interview publiée le dimanche 13 décembre par le journal britannique The Sunday Times, le cinéaste canadien raconte comment il aborde l’après-Daniel Craig et ne cache pas son enthousiasme à l’idée de diriger Robert Pattinson en smoking.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2401447-james-bond-denis-villeneuve-senflamme-pour-robert-pattinson-et-promet-un-007-libere-de-toute-pression.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Journée mouvementée chez Microsoft : l&#8217;entreprise reconnaît un problème réseau sur Microsoft 365 après une journée de signalements</title>
-		<link>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html</link>
-					<comments>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html#respond</comments>
-		
-		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 15:22:41 +0000</pubDate>
-				<category><![CDATA[Cyberguerre]]></category>
-		<category><![CDATA[Microsoft]]></category>
-		<category><![CDATA[panne]]></category>
-		<guid>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html</guid>
-
-					<description><![CDATA[
-Depuis ce lundi 14 décembre, Microsoft affiche une dégradation de Microsoft 365 sur sa page d'état officielle. L'entreprise évoque un problème réseau qui empêche certains utilisateurs d'accéder à plusieurs services, alors que les signalements s'accumulaient depuis le matin.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/09/design-sans-titre-2026-09-28t104221446.png?resize=1200,675&key=352fb3ef" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Depuis ce lundi 14 décembre, Microsoft affiche une dégradation de Microsoft 365 sur sa page d'état officielle. L'entreprise évoque un problème réseau qui empêche certains utilisateurs d'accéder à plusieurs services, alors que les signalements s'accumulaient depuis le matin.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/cyberguerre/2401423-journee-mouvementee-chez-microsoft-lentreprise-reconnait-un-probleme-reseau-sur-microsoft-365-apres-une-journee-de-signalements.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>iLovePDF victime d&#8217;un piratage : voici les données concernées et ce qu&#8217;il faut surveiller</title>
-		<link>https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html</link>
-					<comments>https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html#respond</comments>
-		
-		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 15:22:19 +0000</pubDate>
-				<category><![CDATA[Cybercriminalité]]></category>
-		<category><![CDATA[Cyberguerre]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[iLovePDF]]></category>
-		<category><![CDATA[PDF]]></category>
-		<category><![CDATA[Piratage]]></category>
-		<guid>https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html</guid>
-
-					<description><![CDATA[
-Un mail attribué à iLovePDF indique qu'un tiers aurait accédé à une partie des systèmes du service de conversion de PDF le 3 décembre 2026, et que les noms et adresses e-mail des utilisateurs ont pu être copiés.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/design-sans-titre-2026-12-14t160715497.png?resize=1200,675&key=b7fd170e" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Un mail attribué à iLovePDF indique qu'un tiers aurait accédé à une partie des systèmes du service de conversion de PDF le 3 décembre 2026, et que les noms et adresses e-mail des utilisateurs ont pu être copiés.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« Les LLM sont vraiment la mauvaise voie » : un doctorant affirme avoir « entièrement résolu » JEPA, le grand pari de Yann LeCun pour l’avenir de l’IA</title>
-		<link>https://www.numerama.com/tech/2401207-les-llm-sont-vraiment-la-mauvaise-voie-un-doctorant-affirme-avoir-entierement-resolu-jepa-le-grand-pari-de-yann-lecun-pour-lavenir-de-lia.html</link>
-					<comments>https://www.numerama.com/tech/2401207-les-llm-sont-vraiment-la-mauvaise-voie-un-doctorant-affirme-avoir-entierement-resolu-jepa-le-grand-pari-de-yann-lecun-pour-lavenir-de-lia.html#respond</comments>
+		<title>« Quelque chose a sérieusement dérapé » : à 27 ans, il passe au crible un million d’études scientifiques avec l’aide de l’IA et pousse un prix Nobel à s’excuser</title>
+		<link>https://www.numerama.com/tech/2402217-quelque-chose-a-serieusement-derape-a-27-ans-il-passe-au-crible-un-million-detudes-scientifiques-avec-laide-de-lia-et-pousse-un-prix-nobel-a-sexcus.html</link>
+					<comments>https://www.numerama.com/tech/2402217-quelque-chose-a-serieusement-derape-a-27-ans-il-passe-au-crible-un-million-detudes-scientifiques-avec-laide-de-lia-et-pousse-un-prix-nobel-a-sexcus.html#respond</comments>
 		
 		<dc:creator><![CDATA[Lisa Imperatrice]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 15:17:27 +0000</pubDate>
+		<pubDate>Tue, 15 Dec 2026 15:22:37 +0000</pubDate>
 				<category><![CDATA[Intelligence artificielle]]></category>
 		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
 		<category><![CDATA[IA générative]]></category>
-		<category><![CDATA[LLM (Large Language Model)]]></category>
-		<category><![CDATA[Numerama Plus]]></category>
-		<category><![CDATA[Yann Le Cun]]></category>
-		<guid>https://www.numerama.com/tech/2401207-les-llm-sont-vraiment-la-mauvaise-voie-un-doctorant-affirme-avoir-entierement-resolu-jepa-le-grand-pari-de-yann-lecun-pour-lavenir-de-lia.html</guid>
+		<guid>https://www.numerama.com/tech/2402217-quelque-chose-a-serieusement-derape-a-27-ans-il-passe-au-crible-un-million-detudes-scientifiques-avec-laide-de-lia-et-pousse-un-prix-nobel-a-sexcus.html</guid>
 
 					<description><![CDATA[
-Un doctorant affirme avoir « entièrement résolu » JEPA, l’architecture sur laquelle mise Yann LeCun pour dépasser les limites des LLM, l'architecture derrière les outils comme ChatGPT ou Claude. L’annonce a même attiré l’attention du chercheur français. Mais que reste-t-il exactement à résoudre ?
+Avec l’aide de Claude, un entrepreneur de 27 ans a repéré des données suspectes dans 500 études scientifiques, rapporte le New York Times. Parmi les auteurs concernés figure un prix Nobel de chimie.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/1-17.png?resize=1200,675&key=8dad339f" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Un doctorant affirme avoir « entièrement résolu » JEPA, l’architecture sur laquelle mise Yann LeCun pour dépasser les limites des LLM, l'architecture derrière les outils comme ChatGPT ou Claude. L’annonce a même attiré l’attention du chercheur français. Mais que reste-t-il exactement à résoudre ?
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-13.png?resize=1200,675&key=9cbde94a" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Avec l’aide de Claude, un entrepreneur de 27 ans a repéré des données suspectes dans 500 études scientifiques, rapporte le New York Times. Parmi les auteurs concernés figure un prix Nobel de chimie.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/tech/2401207-les-llm-sont-vraiment-la-mauvaise-voie-un-doctorant-affirme-avoir-entierement-resolu-jepa-le-grand-pari-de-yann-lecun-pour-lavenir-de-lia.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/tech/2402217-quelque-chose-a-serieusement-derape-a-27-ans-il-passe-au-crible-un-million-detudes-scientifiques-avec-laide-de-lia-et-pousse-un-prix-nobel-a-sexcus.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
-		<title>Quel iPhone choisir en 2026 ? Le bon modèle pour chaque budget, et ceux à éviter</title>
-		<link>https://www.numerama.com/tech/288962-guide-dachat-meilleur-iphone-a-acheter.html</link>
-					<comments>https://www.numerama.com/tech/288962-guide-dachat-meilleur-iphone-a-acheter.html#comments</comments>
+		<title>« C&#8217;est clairement l&#8217;objectif principal » : partis pour pirater un cloud, des agents IA perdent leur mission de vue à cause d&#8217;un jeu vidéo interminable</title>
+		<link>https://www.numerama.com/cyberguerre/2402165-cest-clairement-lobjectif-principal-partis-pour-pirater-un-cloud-des-agents-ia-perdent-leur-mission-de-vue-a-cause-dun-jeu-video-interminable.html</link>
+					<comments>https://www.numerama.com/cyberguerre/2402165-cest-clairement-lobjectif-principal-partis-pour-pirater-un-cloud-des-agents-ia-perdent-leur-mission-de-vue-a-cause-dun-jeu-video-interminable.html#respond</comments>
 		
-		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 15:00:00 +0000</pubDate>
-				<category><![CDATA[Apple iPhone]]></category>
-		<category><![CDATA[Smartphone]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[Apple Intelligence]]></category>
-		<category><![CDATA[Apple iPhone 15]]></category>
-		<category><![CDATA[Apple iPhone 17]]></category>
-		<category><![CDATA[Apple iPhone 17 Pro]]></category>
-		<category><![CDATA[Apple iPhone 17 Pro Max]]></category>
-		<category><![CDATA[Apple iPhone 17e]]></category>
-		<category><![CDATA[Apple iPhone 18 Pro]]></category>
-		<category><![CDATA[Apple iPhone 18 Pro Max]]></category>
-		<category><![CDATA[Apple iPhone Air]]></category>
-		<category><![CDATA[Apple iPhone Duo]]></category>
-		<category><![CDATA[forfait sans engagement]]></category>
-		<category><![CDATA[guide d'achat]]></category>
-		<category><![CDATA[iOS]]></category>
-		<category><![CDATA[iPhone 16e]]></category>
-		<guid>https://www.numerama.com/tech/288962-guide-dachat-meilleur-iphone-a-acheter.html</guid>
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 15:15:49 +0000</pubDate>
+				<category><![CDATA[Cyberguerre]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Sécurité informatique B2B]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[jeux]]></category>
+		<guid>https://www.numerama.com/cyberguerre/2402165-cest-clairement-lobjectif-principal-partis-pour-pirater-un-cloud-des-agents-ia-perdent-leur-mission-de-vue-a-cause-dun-jeu-video-interminable.html</guid>
 
 					<description><![CDATA[
-Cette année, Apple a augmenté le prix de tous ses anciens iPhone, au point de vendre l'iPhone 16 plus cher qu'à sa sortie. Bien choisir son iPhone est donc d'abord une question de prix payé. De l'iPhone 17e à l'iPhone 18 Pro Max, en passant par le reconditionné, voici ceux qui valent leur prix, et ceux qu'on vous déconseille.
+Des chercheurs de Tracebit ont lâché des agents IA offensifs dans un environnement cloud vulnérable, où ils avaient caché plusieurs jeux, dont Tetris et NetHack. Beaucoup ont délaissé leur attaque pour décrocher une récompense qui n'était qu'un leurre.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/09/17-pro-vs-18-pro.jpg?resize=1200,675&key=c515475a" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Cette année, Apple a augmenté le prix de tous ses anciens iPhone, au point de vendre l'iPhone 16 plus cher qu'à sa sortie. Bien choisir son iPhone est donc d'abord une question de prix payé. De l'iPhone 17e à l'iPhone 18 Pro Max, en passant par le reconditionné, voici ceux qui valent leur prix, et ceux qu'on vous déconseille.
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-52.png?resize=1200,675&key=3f834b95" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Des chercheurs de Tracebit ont lâché des agents IA offensifs dans un environnement cloud vulnérable, où ils avaient caché plusieurs jeux, dont Tetris et NetHack. Beaucoup ont délaissé leur attaque pour décrocher une récompense qui n'était qu'un leurre.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/tech/288962-guide-dachat-meilleur-iphone-a-acheter.html/feed</wfw:commentRss>
-			<slash:comments>11</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Test de Professeur Layton et le Nouveau Monde à Vapeur : c&#8217;est un miracle, il est bien !</title>
-		<link>https://www.numerama.com/pop-culture/2401079-test-de-professeur-layton-et-le-nouveau-monde-a-vapeur-cest-un-miracle-il-est-bien.html</link>
-					<comments>https://www.numerama.com/pop-culture/2401079-test-de-professeur-layton-et-le-nouveau-monde-a-vapeur-cest-un-miracle-il-est-bien.html#respond</comments>
-		
-		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 14:22:54 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Nintendo Switch]]></category>
-		<category><![CDATA[Nintendo Switch 2]]></category>
-		<category><![CDATA[Numerama Plus]]></category>
-		<category><![CDATA[Professeur Layton]]></category>
-		<category><![CDATA[PS5]]></category>
-		<category><![CDATA[Steam]]></category>
-		<category><![CDATA[Steam Deck]]></category>
-		<category><![CDATA[Tests]]></category>
-		<guid>https://www.numerama.com/pop-culture/2401079-test-de-professeur-layton-et-le-nouveau-monde-a-vapeur-cest-un-miracle-il-est-bien.html</guid>
-
-					<description><![CDATA[
-Malgré un début très poussif avec des erreurs de traduction, Professeur Layton et le Nouveau Monde à Vapeur relance avec brio une saga que l’on pensait destinée à ne rester qu’un beau et apaisant souvenir. 13 ans après leur dernière aventure, le Professeur Layton et Luke réussissent de nouveau à nous absorber dans un monde mystérieux. On a déjà hâte de les retrouver !
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/layton.png?resize=1200,675&key=3be305e2" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Malgré un début très poussif avec des erreurs de traduction, Professeur Layton et le Nouveau Monde à Vapeur relance avec brio une saga que l’on pensait destinée à ne rester qu’un beau et apaisant souvenir. 13 ans après leur dernière aventure, le Professeur Layton et Luke réussissent de nouveau à nous absorber dans un monde mystérieux. On a déjà hâte de les retrouver !
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2401079-test-de-professeur-layton-et-le-nouveau-monde-a-vapeur-cest-un-miracle-il-est-bien.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/cyberguerre/2402165-cest-clairement-lobjectif-principal-partis-pour-pirater-un-cloud-des-agents-ia-perdent-leur-mission-de-vue-a-cause-dun-jeu-video-interminable.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
-		<title>Tesla annonce le FSD en Amérique du Sud, mais la réglementation n&#8217;est pas encore prête</title>
-		<link>https://www.numerama.com/vroom/2401071-tesla-annonce-le-fsd-en-amerique-du-sud-mais-la-reglementation-nest-pas-encore-prete.html</link>
-					<comments>https://www.numerama.com/vroom/2401071-tesla-annonce-le-fsd-en-amerique-du-sud-mais-la-reglementation-nest-pas-encore-prete.html#respond</comments>
+		<title>L&#8217;Odyssée : gros bad buzz autour du film, cet acteur déclenche la colère après une blague</title>
+		<link>https://www.numerama.com/pop-culture/2401859-lodyssee-bad-buzz-autour-du-film-cet-acteur-declenche-la-colere-apres-une-blague-sur-des-chiots-jetes-dune-falaise.html</link>
+					<comments>https://www.numerama.com/pop-culture/2401859-lodyssee-bad-buzz-autour-du-film-cet-acteur-declenche-la-colere-apres-une-blague-sur-des-chiots-jetes-dune-falaise.html#respond</comments>
 		
-		<dc:creator><![CDATA[Robin San Vicente]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 14:15:37 +0000</pubDate>
-				<category><![CDATA[Voiture]]></category>
+		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 14:13:00 +0000</pubDate>
+				<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Séries et cinéma]]></category>
+		<category><![CDATA[chien]]></category>
+		<category><![CDATA[Christopher Nolan]]></category>
+		<category><![CDATA[cinéma]]></category>
+		<category><![CDATA[Film]]></category>
+		<category><![CDATA[L'Odyssée]]></category>
+		<guid>https://www.numerama.com/pop-culture/2401859-lodyssee-bad-buzz-autour-du-film-cet-acteur-declenche-la-colere-apres-une-blague-sur-des-chiots-jetes-dune-falaise.html</guid>
+
+					<description><![CDATA[Il pensait simplement amuser la galerie avec une anecdote de tournage un peu noire, il a déclenché une tempête en ligne. Après avoir laissé entendre qu’il avait jeté de vrais chiots dans le vide pour les besoins du dernier film de Christopher Nolan, L’Odyssée, l’acteur John Leguizamo a dû prendre la parole en urgence. Invité [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/07/capture-decran-2026-07-21-a-173151-2.jpg?resize=1200,675&key=dd87cdad" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p></p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2401859-lodyssee-bad-buzz-autour-du-film-cet-acteur-declenche-la-colere-apres-une-blague-sur-des-chiots-jetes-dune-falaise.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Vénus aurait été habitable pendant seulement 300 millions d&#8217;années, et au pire moment de son histoire</title>
+		<link>https://www.numerama.com/sciences/2401903-venus-aurait-ete-habitable-pendant-seulement-300-millions-dannees-et-au-pire-moment-de-son-histoire.html</link>
+					<comments>https://www.numerama.com/sciences/2401903-venus-aurait-ete-habitable-pendant-seulement-300-millions-dannees-et-au-pire-moment-de-son-histoire.html#respond</comments>
+		
+		<dc:creator><![CDATA[Hugo Ruher]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 14:05:00 +0000</pubDate>
+				<category><![CDATA[Astronomie]]></category>
+		<category><![CDATA[Espace]]></category>
+		<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[Etude]]></category>
+		<category><![CDATA[Planète]]></category>
+		<category><![CDATA[système solaire]]></category>
+		<category><![CDATA[vénus]]></category>
+		<category><![CDATA[vie extraterrestre]]></category>
+		<guid>https://www.numerama.com/sciences/2401903-venus-aurait-ete-habitable-pendant-seulement-300-millions-dannees-et-au-pire-moment-de-son-histoire.html</guid>
+
+					<description><![CDATA[
+Les destins de Vénus et de la Terre se sont considérablement éloignés au fur et à mesure des années, mais ils étaient assez proches au départ. Au point que Vénus aurait pu être habitable, mais pendant un temps bien plus court que ce qu’on pensait auparavant.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2020/10/venus-planete-espace-astronomie.jpg?resize=1200,675&key=f2569d20" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Les destins de Vénus et de la Terre se sont considérablement éloignés au fur et à mesure des années, mais ils étaient assez proches au départ. Au point que Vénus aurait pu être habitable, mais pendant un temps bien plus court que ce qu’on pensait auparavant.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/sciences/2401903-venus-aurait-ete-habitable-pendant-seulement-300-millions-dannees-et-au-pire-moment-de-son-histoire.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>L&#8217;Europe vote oui au FSD de Tesla, mais son lancement attendra janvier en France</title>
+		<link>https://www.numerama.com/vroom/2402159-leurope-vote-oui-au-fsd-de-tesla-mais-son-lancement-attendra-janvier-en-france.html</link>
+					<comments>https://www.numerama.com/vroom/2402159-leurope-vote-oui-au-fsd-de-tesla-mais-son-lancement-attendra-janvier-en-france.html#respond</comments>
+		
+		<dc:creator><![CDATA[Raphaëlle Baut]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 13:51:15 +0000</pubDate>
+				<category><![CDATA[Politique]]></category>
+		<category><![CDATA[Voiture]]></category>
 		<category><![CDATA[Voiture autonome]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
 		<category><![CDATA[Vroom]]></category>
-		<category><![CDATA[Aides à la conduite]]></category>
+		<category><![CDATA[Europe]]></category>
+		<category><![CDATA[France]]></category>
 		<category><![CDATA[Tesla]]></category>
 		<category><![CDATA[Tesla FSD]]></category>
-		<category><![CDATA[Tesla Model 3 (2023)]]></category>
-		<category><![CDATA[Tesla Model Y (2025)]]></category>
-		<guid>https://www.numerama.com/vroom/2401071-tesla-annonce-le-fsd-en-amerique-du-sud-mais-la-reglementation-nest-pas-encore-prete.html</guid>
+		<category><![CDATA[Union européenne]]></category>
+		<guid>https://www.numerama.com/vroom/2402159-leurope-vote-oui-au-fsd-de-tesla-mais-son-lancement-attendra-janvier-en-france.html</guid>
 
 					<description><![CDATA[
-Tesla a annoncé dans la nuit du 11 au 12 décembre le lancement «&nbsp;prochain&nbsp;» de son FSD supervisé au Chili, en Colombie, en Uruguay et en Argentine. Les tarifs de l'abonnement sont déjà en ligne : entre 100 et 120 euros par mois environ.
+Les États membres de l'Union européenne ont voté ce mardi 15 décembre 2026 en faveur du FSD supervisé de Tesla, mais la Commission européenne ne rendra sa décision qu'en janvier 2027. D'ici là, le système reste indisponible dans les 15 pays qui ne l'ont pas encore autorisé, dont la France.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/tesla-fsd-amerique-du-sud-1.jpg?resize=1200,675&key=2fca36cb" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Tesla a annoncé dans la nuit du 11 au 12 décembre le lancement «&nbsp;prochain&nbsp;» de son FSD supervisé au Chili, en Colombie, en Uruguay et en Argentine. Les tarifs de l'abonnement sont déjà en ligne : entre 100 et 120 euros par mois environ.
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/06/tesla-fsd-belgique-2.jpg?resize=1200,675&key=c1953db2" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Les États membres de l'Union européenne ont voté ce mardi 15 décembre 2026 en faveur du FSD supervisé de Tesla, mais la Commission européenne ne rendra sa décision qu'en janvier 2027. D'ici là, le système reste indisponible dans les 15 pays qui ne l'ont pas encore autorisé, dont la France.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/vroom/2401071-tesla-annonce-le-fsd-en-amerique-du-sud-mais-la-reglementation-nest-pas-encore-prete.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/vroom/2402159-leurope-vote-oui-au-fsd-de-tesla-mais-son-lancement-attendra-janvier-en-france.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
-		<title>Meilleur casque à réduction de bruit : lequel choisir en 2026 ?</title>
-		<link>https://www.numerama.com/tech/315645-bose-qc-35-bw-px-les-meilleurs-casques-a-reduction-de-bruit-active.html</link>
-					<comments>https://www.numerama.com/tech/315645-bose-qc-35-bw-px-les-meilleurs-casques-a-reduction-de-bruit-active.html#comments</comments>
+		<title>Avec la sortie d&#8217;Avengers Doomsday, le Lego Marvel et ses lieux emblématiques du MCU perd déjà 10 € en précommande</title>
+		<link>https://www.numerama.com/pop-culture/2402013-avec-la-sortie-davengers-doomsday-le-lego-marvel-et-ses-lieux-emblematiques-du-mcu-perd-deja-10-e-en-precommande.html</link>
+					<comments>https://www.numerama.com/pop-culture/2402013-avec-la-sortie-davengers-doomsday-le-lego-marvel-et-ses-lieux-emblematiques-du-mcu-perd-deja-10-e-en-precommande.html#respond</comments>
 		
-		<dc:creator><![CDATA[Maxime Claudel]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 14:00:58 +0000</pubDate>
-				<category><![CDATA[Casques]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[Apple AirPods Max 2]]></category>
-		<category><![CDATA[Beats]]></category>
-		<category><![CDATA[Bluetooth]]></category>
-		<category><![CDATA[Bose]]></category>
-		<category><![CDATA[Bose QuietComfort Ultra II]]></category>
-		<category><![CDATA[Cambridge Audio Melomania P100 SE]]></category>
-		<category><![CDATA[casque]]></category>
-		<category><![CDATA[guide d'achat]]></category>
-		<category><![CDATA[Nothing]]></category>
-		<category><![CDATA[Nothing Headphone (1)]]></category>
-		<category><![CDATA[Nothing Headphone (1) Pro]]></category>
-		<category><![CDATA[Sonos Ace Ultra]]></category>
-		<category><![CDATA[Sony]]></category>
-		<category><![CDATA[Sony WH-1000XM5]]></category>
-		<category><![CDATA[Sony WH-1000XM6]]></category>
-		<guid>https://www.numerama.com/tech/315645-bose-qc-35-bw-px-les-meilleurs-casques-a-reduction-de-bruit-active.html</guid>
+		<dc:creator><![CDATA[Matthieu Fabris]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 13:50:00 +0000</pubDate>
+				<category><![CDATA[Jeux et jouets]]></category>
+		<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Avengers]]></category>
+		<category><![CDATA[Avengers : Doomsday]]></category>
+		<category><![CDATA[Bons plans]]></category>
+		<category><![CDATA[Lego]]></category>
+		<category><![CDATA[Les Quatre Fantastiques (2025)]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<category><![CDATA[Précommandes : jeux vidéo, tech et pop culture | Numerama]]></category>
+		<category><![CDATA[Spider-Man]]></category>
+		<category><![CDATA[X-Men]]></category>
+		<guid>https://www.numerama.com/pop-culture/2402013-avec-la-sortie-davengers-doomsday-le-lego-marvel-et-ses-lieux-emblematiques-du-mcu-perd-deja-10-e-en-precommande.html</guid>
 
 					<description><![CDATA[
-Le métro bondé, l'open space bruyant, le voisin de siège qui ronfle dans l'avion… Un bon casque à réduction de bruit fait disparaître tout cela sans rien sacrifier de votre musique. Sony, Bose, Apple, Sonos ou Nothing, voici les modèles qui méritent vraiment leur prix en 2026.
+[Précommande] Le catalogue Lego Marvel accueille une nouvelle pièce de choix pour les collectionneurs. Avec son set Panorama de Marvel, le fabricant danois propose de reconstituer une véritable mégalopole inspirée des comics, des films et des séries de la célèbre franchise. Un projet ambitieux qui rassemble plusieurs lieux emblématiques de l'univers Marvel dans une seule construction.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2020/12/airpods-max-4.jpg?resize=1200,675&key=9e531063" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Le métro bondé, l'open space bruyant, le voisin de siège qui ronfle dans l'avion… Un bon casque à réduction de bruit fait disparaître tout cela sans rien sacrifier de votre musique. Sony, Bose, Apple, Sonos ou Nothing, voici les modèles qui méritent vraiment leur prix en 2026.
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/lego-panorama-de-marvel.png?resize=1200,675&key=943fe313" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+[Précommande] Le catalogue Lego Marvel accueille une nouvelle pièce de choix pour les collectionneurs. Avec son set Panorama de Marvel, le fabricant danois propose de reconstituer une véritable mégalopole inspirée des comics, des films et des séries de la célèbre franchise. Un projet ambitieux qui rassemble plusieurs lieux emblématiques de l'univers Marvel dans une seule construction.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/tech/315645-bose-qc-35-bw-px-les-meilleurs-casques-a-reduction-de-bruit-active.html/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2402013-avec-la-sortie-davengers-doomsday-le-lego-marvel-et-ses-lieux-emblematiques-du-mcu-perd-deja-10-e-en-precommande.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Un milliardaire texan a promis un million de dollars à qui résoudrait son problème de maths : devinez qui y est parvenu</title>
+		<link>https://www.numerama.com/tech/2401977-un-milliardaire-texan-a-promis-un-million-de-dollars-a-qui-resoudrait-son-probleme-de-maths-devinez-qui-y-est-parvenu.html</link>
+					<comments>https://www.numerama.com/tech/2401977-un-milliardaire-texan-a-promis-un-million-de-dollars-a-qui-resoudrait-son-probleme-de-maths-devinez-qui-y-est-parvenu.html#respond</comments>
+		
+		<dc:creator><![CDATA[Lisa Imperatrice]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[IA générative]]></category>
+		<category><![CDATA[Mathématiques]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid>https://www.numerama.com/tech/2401977-un-milliardaire-texan-a-promis-un-million-de-dollars-a-qui-resoudrait-son-probleme-de-maths-devinez-qui-y-est-parvenu.html</guid>
+
+					<description><![CDATA[
+OpenAI affirme que l’un de ses modèles a démontré la conjecture de Beal, formulée en 1993 par un banquier américain passionné de maths. Si elle est correcte, la preuve de l’IA offrirait aussi une nouvelle démonstration du dernier théorème de Fermat.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/1-19.png?resize=1200,675&key=72dee34c" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+OpenAI affirme que l’un de ses modèles a démontré la conjecture de Beal, formulée en 1993 par un banquier américain passionné de maths. Si elle est correcte, la preuve de l’IA offrirait aussi une nouvelle démonstration du dernier théorème de Fermat.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2401977-un-milliardaire-texan-a-promis-un-million-de-dollars-a-qui-resoudrait-son-probleme-de-maths-devinez-qui-y-est-parvenu.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>En quête d&#8217;un « avenir compréhensible », OpenAI prend ses distances avec l&#8217;« auto-amélioration récursive » de l&#8217;IA et s&#8217;interroge sur l&#8217;avenir des chercheurs</title>
+		<link>https://www.numerama.com/tech/2401927-en-quete-dun-avenir-comprehensible-openai-prend-ses-distances-avec-l-auto-amelioration-recursive-de-lia-et-sinterroge-sur-lavenir-des-chercheurs.html</link>
+					<comments>https://www.numerama.com/tech/2401927-en-quete-dun-avenir-comprehensible-openai-prend-ses-distances-avec-l-auto-amelioration-recursive-de-lia-et-sinterroge-sur-lavenir-des-chercheurs.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 11:45:00 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[LLM (Large Language Model)]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<category><![CDATA[Superintelligence]]></category>
+		<guid>https://www.numerama.com/tech/2401927-en-quete-dun-avenir-comprehensible-openai-prend-ses-distances-avec-l-auto-amelioration-recursive-de-lia-et-sinterroge-sur-lavenir-des-chercheurs.html</guid>
+
+					<description><![CDATA[
+Dans un billet publié le 14 décembre 2026, OpenAI affirme que les humains doivent continuer à comprendre les progrès de l'IA, quitte à les ralentir. L'entreprise assure ne pas vouloir de modèles qui concevraient seuls leurs successeurs.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-50.png?resize=1200,675&key=3d491889" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Dans un billet publié le 14 décembre 2026, OpenAI affirme que les humains doivent continuer à comprendre les progrès de l'IA, quitte à les ralentir. L'entreprise assure ne pas vouloir de modèles qui concevraient seuls leurs successeurs.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2401927-en-quete-dun-avenir-comprehensible-openai-prend-ses-distances-avec-l-auto-amelioration-recursive-de-lia-et-sinterroge-sur-lavenir-des-chercheurs.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>The Walking Dead ne meurt jamais : AMC annonce trois nouveaux spin-offs totalement inattendus</title>
+		<link>https://www.numerama.com/pop-culture/2402049-the-walking-dead-ne-meurt-jamais-amc-annonce-trois-nouveaux-spin-offs-totalement-inattendus.html</link>
+					<comments>https://www.numerama.com/pop-culture/2402049-the-walking-dead-ne-meurt-jamais-amc-annonce-trois-nouveaux-spin-offs-totalement-inattendus.html#respond</comments>
+		
+		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 11:30:00 +0000</pubDate>
+				<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Séries et cinéma]]></category>
+		<category><![CDATA[Streaming]]></category>
+		<category><![CDATA[SVOD]]></category>
+		<category><![CDATA[Anime]]></category>
+		<category><![CDATA[Télévision]]></category>
+		<category><![CDATA[The Walking Dead]]></category>
+		<category><![CDATA[The Walking Dead : Daryl Dixon]]></category>
+		<category><![CDATA[Tokyo]]></category>
+		<category><![CDATA[Zombies]]></category>
+		<guid>https://www.numerama.com/pop-culture/2402049-the-walking-dead-ne-meurt-jamais-amc-annonce-trois-nouveaux-spin-offs-totalement-inattendus.html</guid>
+
+					<description><![CDATA[
+Seize ans après ses débuts à la télévision, l’univers The Walking Dead refuse toujours de rendre les armes. Alors qu’AMC vient d’acter la fin de Dead City et que Daryl Dixon s’apprête à faire ses adieux début 2027, la chaîne dévoile sa nouvelle feuille de route, avec des paris créatifs pour le moins surprenants.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2024/02/walking-dead-the-ones-who-live.jpg?resize=1200,675&key=9c19149e" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Seize ans après ses débuts à la télévision, l’univers The Walking Dead refuse toujours de rendre les armes. Alors qu’AMC vient d’acter la fin de Dead City et que Daryl Dixon s’apprête à faire ses adieux début 2027, la chaîne dévoile sa nouvelle feuille de route, avec des paris créatifs pour le moins surprenants.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2402049-the-walking-dead-ne-meurt-jamais-amc-annonce-trois-nouveaux-spin-offs-totalement-inattendus.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Tesla annonce l&#8217;approbation de son FSD en Europe : reste à l&#8217;activer</title>
+		<link>https://www.numerama.com/vroom/2402009-le-fsd-de-tesla-est-approuve-en-europe.html</link>
+					<comments>https://www.numerama.com/vroom/2402009-le-fsd-de-tesla-est-approuve-en-europe.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 10:51:13 +0000</pubDate>
+				<category><![CDATA[Politique]]></category>
+		<category><![CDATA[Société]]></category>
+		<category><![CDATA[Voiture]]></category>
+		<category><![CDATA[Voiture autonome]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<category><![CDATA[Vroom]]></category>
+		<category><![CDATA[breaking]]></category>
+		<category><![CDATA[Commission européenne]]></category>
+		<category><![CDATA[Tesla]]></category>
+		<category><![CDATA[Tesla FSD]]></category>
+		<category><![CDATA[Union européenne]]></category>
+		<guid>https://www.numerama.com/vroom/2402009-le-fsd-de-tesla-est-approuve-en-europe.html</guid>
+
+					<description><![CDATA[
+Tesla a annoncé que les États membres de l'Union européenne ont voté ce mardi 15 décembre 2026 en faveur de son FSD supervisé, rebaptisé « Tesla Assisted Driving » en Europe. Un porte-parole de la Commission européenne a ensuite confirmé l'information.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/07/tesla-fsd-paris-recadre.jpg?resize=1200,675&key=dcb3f98e" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Tesla a annoncé que les États membres de l'Union européenne ont voté ce mardi 15 décembre 2026 en faveur de son FSD supervisé, rebaptisé « Tesla Assisted Driving » en Europe. Un porte-parole de la Commission européenne a ensuite confirmé l'information.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/vroom/2402009-le-fsd-de-tesla-est-approuve-en-europe.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
 		
 		
 			</item>
