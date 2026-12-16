@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Tue, 15 Dec 2026 21:51:18 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 16 Dec 2026 09:34:28 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,283 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Finalement, Microsoft mettra à jour Outlook classique jusqu&#8217;en 2035</title>
+		<link>https://www.01net.com/actualites/finalement-microsoft-mettra-a-jour-outlook-classique-jusquen-2035.html</link>
+					<comments>https://www.01net.com/actualites/finalement-microsoft-mettra-a-jour-outlook-classique-jusquen-2035.html#respond</comments>
+		
+		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 09:34:28 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Microsoft]]></category>
+		<category><![CDATA[outlook]]></category>
+		<category><![CDATA[outlook classique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388728</guid>
+
+					<description><![CDATA[Microsoft vient d’annoncer la prolongation du support de son client de messagerie. À l’origine pris en charge jusqu’en 2029, Outlook classique sera finalement mis à jour jusqu’en 2035 par la firme de Redmond.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/outlook-classique-nouvel-outlook-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/outlook-classique-nouvel-outlook-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/outlook-classique-nouvel-outlook-1344x896.jpg" type="image/jpeg" length="602089" />
+	</item>
+		<item>
+		<title>«&#160;On ne sait pas comment ça marche&#160;» : l&#8217;aveu déroutant du patron d&#8217;Anthropic sur l&#8217;intelligence artificielle</title>
+		<link>https://www.01net.com/actualites/on-ne-sait-pas-comment-ca-marche-laveu-deroutant-du-patron-danthropic-sur-lintelligence-artificielle.html</link>
+					<comments>https://www.01net.com/actualites/on-ne-sait-pas-comment-ca-marche-laveu-deroutant-du-patron-danthropic-sur-lintelligence-artificielle.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 09:10:27 +0000</pubDate>
+				<category><![CDATA[Société]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388708</guid>
+
+					<description><![CDATA[Dario Amodei, le patron d'Anthropic, vient d'admettre que les géants de la tech ne savent pas vraiment ce qui se passe à l'intérieur des modèles d'intelligence artificielle.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/05/Dario-Amodei-anthropic-1344x869.jpg" medium="image" type="image/jpeg" width="1344" height="869" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/05/Dario-Amodei-anthropic-1344x869.jpg" width="1344" height="869" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/05/Dario-Amodei-anthropic-1344x869.jpg" type="image/jpeg" length="226167" />
+	</item>
+		<item>
+		<title>Cyberattaque chez Cdiscount&#160;: des mots de passe ont été interceptés par des pirates</title>
+		<link>https://www.01net.com/actualites/cyberattaque-chez-cdiscount-des-mots-de-passe-ont-ete-interceptes-par-des-pirates.html</link>
+					<comments>https://www.01net.com/actualites/cyberattaque-chez-cdiscount-des-mots-de-passe-ont-ete-interceptes-par-des-pirates.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 09:01:11 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[CDiscount]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[Fuite de donnees personnelles]]></category>
+		<category><![CDATA[piratage]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388690</guid>
+
+					<description><![CDATA[Cdiscount alerte certains de ses clients d'une cyberattaque. Une montagne de données a été interceptée par des attaquants. L'enseigne française a promptement réinitialisé les mots de passe de tous les comptes concernés.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" type="image/jpeg" length="286030" />
+	</item>
+		<item>
+		<title>Grâce au MacBook Neo, Apple vient de doubler un géant du PC</title>
+		<link>https://www.01net.com/actualites/grace-au-macbook-neo-apple-vient-de-doubler-un-geant-du-pc.html</link>
+					<comments>https://www.01net.com/actualites/grace-au-macbook-neo-apple-vient-de-doubler-un-geant-du-pc.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 08:32:53 +0000</pubDate>
+				<category><![CDATA[PC portables]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[MacBook Neo]]></category>
+		<category><![CDATA[pc portables]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388611</guid>
+
+					<description><![CDATA[Porté par le succès de son MacBook Neo, Apple a expédié plus d'ordinateurs portables que Dell au troisième trimestre, selon le cabinet TechInsights. Une première, qui pourrait toutefois ne pas durer.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Apple-MacBook-Neo-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Apple-MacBook-Neo-01net-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Apple-MacBook-Neo-01net-1344x896.jpg" type="image/jpeg" length="101334" />
+	</item>
+		<item>
+		<title>Google dévoile une IA capable de transformer un air fredonné en chanson</title>
+		<link>https://www.01net.com/actualites/google-devoile-une-ia-capable-de-transformer-un-air-fredonne-en-chanson.html</link>
+					<comments>https://www.01net.com/actualites/google-devoile-une-ia-capable-de-transformer-un-air-fredonne-en-chanson.html#respond</comments>
+		
+		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 08:22:28 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Gemini]]></category>
+		<category><![CDATA[Google]]></category>
+		<category><![CDATA[lyria 4]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388702</guid>
+
+					<description><![CDATA[Google vient de dévoiler Lyria 4, son modèle d’intelligence artificielle le plus avancé dédié à la création musicale. Il est capable de générer un morceau entier à partir d’une mélodie que vous fredonnez.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Google-Lyria-4-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Google-Lyria-4-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Google-Lyria-4-1344x756.jpg" type="image/jpeg" length="792046" />
+	</item>
+		<item>
+		<title>Noms, adresses, numéros de Sécu&#160;: une nouvelle fuite de données sensibles secoue la France, voici ce que l’on sait</title>
+		<link>https://www.01net.com/actualites/noms-adresses-numeros-de-secu-une-nouvelle-fuite-de-donnees-sensibles-secoue-la-france-voici-ce-que-lon-sait.html</link>
+					<comments>https://www.01net.com/actualites/noms-adresses-numeros-de-secu-une-nouvelle-fuite-de-donnees-sensibles-secoue-la-france-voici-ce-que-lon-sait.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 08:06:34 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[vol de données]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388665</guid>
+
+					<description><![CDATA[Cerballiance, un important réseau de laboratoires d’analyses médicales, a subi une cyberattaque. Des pirates ont pu mettre la main sur les données personnelles de certains patients en Île-de-France. Parmi les informations concernées, on trouve des numéros de Sécurité sociale, une donnée très sensible.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2023/06/irwan-tweetbyirwan-rbDE93-0hHs-unsplash-1-1360x1020.jpg" medium="image" type="image/jpeg" width="1344" height="1008" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2023/06/irwan-tweetbyirwan-rbDE93-0hHs-unsplash-1-1360x1020.jpg" width="1344" height="1008" />
+		<enclosure url="https://www.01net.com/app/uploads/2023/06/irwan-tweetbyirwan-rbDE93-0hHs-unsplash-1-1360x1020.jpg" type="image/jpeg" length="340958" />
+	</item>
+		<item>
+		<title>La 2G s&#8217;éteint en France, mais un problème de taille se cache derrière cette décision</title>
+		<link>https://www.01net.com/actualites/la-2g-seteint-en-france-mais-un-probleme-de-taille-se-cache-derriere-cette-decision.html</link>
+					<comments>https://www.01net.com/actualites/la-2g-seteint-en-france-mais-un-probleme-de-taille-se-cache-derriere-cette-decision.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 07:32:27 +0000</pubDate>
+				<category><![CDATA[Télécoms]]></category>
+		<category><![CDATA[2G]]></category>
+		<category><![CDATA[3G]]></category>
+		<category><![CDATA[écologie]]></category>
+		<category><![CDATA[réseau 2G]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388479</guid>
+
+					<description><![CDATA[Après plusieurs décennies de service, la 2G disparaît du paysage français. Mais cette extinction soulève des inquiétudes, notamment en raison du nombre d'appareils encore dépendants de ce réseau et de son coût social et écologique.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/Telephone-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Telephone-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/Telephone-1344x896.jpg" type="image/jpeg" length="135441" />
+	</item>
+		<item>
+		<title>«&#160;Des catastrophes majeures&#160;» à cause de l’IA&#160;: un prix Nobel redoute l&#8217;effondrement des banques</title>
+		<link>https://www.01net.com/actualites/des-catastrophes-majeures-a-cause-de-lia-un-prix-nobel-redoute-leffondrement-des-banques.html</link>
+					<comments>https://www.01net.com/actualites/des-catastrophes-majeures-a-cause-de-lia-un-prix-nobel-redoute-leffondrement-des-banques.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 07:02:02 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Banque]]></category>
+		<category><![CDATA[danger]]></category>
+		<category><![CDATA[marchés financiers]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388584</guid>
+
+					<description><![CDATA[Geoffrey Hinton, prix Nobel de physique et pionnier de l’IA, alerte sur les risques de cyberattaques capables de faire tomber de grandes banques. Le chercheur a déjà pris une mesure concrète pour se protéger, en partie, de cette menace. Il craint également d’autres catastrophes liées à l’IA, notamment la conception d’armes biologiques et le chômage de masse.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/graphique-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/graphique-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/graphique-1344x896.jpg" type="image/jpeg" length="322504" />
+	</item>
+		<item>
+		<title>Ne signez pas tout de suite&#160;: le Renault Austral va bientôt baisser son prix et consommer moins</title>
+		<link>https://www.01net.com/actualites/signez-pas-tout-de-suite-renault-austral-va-bientot-baisser-prix-consommer-moins.html</link>
+					<comments>https://www.01net.com/actualites/signez-pas-tout-de-suite-renault-austral-va-bientot-baisser-prix-consommer-moins.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 06:27:04 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Renault]]></category>
+		<category><![CDATA[voiture hybride]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388446</guid>
+
+					<description><![CDATA[Renault s’apprête à rendre l’Austral plus désirable que jamais avec une motorisation hybride inédite. Le SUV français gagnera ainsi sensiblement en efficience alors que son prix devrait baisser en parallèle. Attendez donc avant de signer !]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" type="image/jpeg" length="469890" />
+	</item>
+		<item>
+		<title>ChatGPT Dots peut désormais recevoir des mails, comme un véritable collègue de travail</title>
+		<link>https://www.01net.com/actualites/chatgpt-dots-peut-desormais-recevoir-des-mails-comme-un-veritable-collegue-de-travail.html</link>
+					<comments>https://www.01net.com/actualites/chatgpt-dots-peut-desormais-recevoir-des-mails-comme-un-veritable-collegue-de-travail.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 06:00:11 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[Assistant personnel]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[Open AI]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1387770</guid>
+
+					<description><![CDATA[OpenAI permet désormais à chaque ChatGPT Dot de disposer de sa propre adresse e-mail @dotmail.com, afin notamment de recevoir des instructions, de transférer des messages ou de participer à des conversations.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/10/chatgpt-dots-1344x897.jpg" medium="image" type="image/jpeg" width="1344" height="897" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/chatgpt-dots-1344x897.jpg" width="1344" height="897" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/10/chatgpt-dots-1344x897.jpg" type="image/jpeg" length="740392" />
+	</item>
+		<item>
+		<title>Acheter des millions de livres pour les détruire&#160;: le plan machiavélique de Meta pour son IA</title>
+		<link>https://www.01net.com/actualites/meta-a-achete-scanne-et-detruit-des-millions-de-livres-pour-entrainer-son-ia.html</link>
+					<comments>https://www.01net.com/actualites/meta-a-achete-scanne-et-detruit-des-millions-de-livres-pour-entrainer-son-ia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 05:47:29 +0000</pubDate>
+				<category><![CDATA[Société]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388616</guid>
+
+					<description><![CDATA[Des documents judiciaires récemment dévoilés révèlent que Meta a lancé une opération d'envergure consistant à acheter, numériser puis détruire plusieurs millions de livres physiques. Ce virage analogique soudain vise à alimenter son intelligence artificielle tout en contournant les obstacles juridiques liés au téléchargement illégal d'œuvres protégées.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/04/Mark-Zuckerberg-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/04/Mark-Zuckerberg-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/04/Mark-Zuckerberg-1344x896.jpg" type="image/jpeg" length="211315" />
+	</item>
+		<item>
+		<title>Recharge en 5 minutes et 500 km d’autonomie&#160;: la future BYD Dolphin frappera fort pour conquérir l’Europe</title>
+		<link>https://www.01net.com/actualites/recharge-5-minutes-500-km-autonomie-future-byd-dolphin-frappera-fort-conquerir-europe.html</link>
+					<comments>https://www.01net.com/actualites/recharge-5-minutes-500-km-autonomie-future-byd-dolphin-frappera-fort-conquerir-europe.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 05:21:26 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[BYD]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388280</guid>
+
+					<description><![CDATA[BYD travaille activement sur la future Dolphin. La compacte électrique adoptera la batterie Blade 2.0 permettant une autonomie allongée et une recharge ultra rapide. Elle devrait arriver en Europe pour remplacer le modèle actuel.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/byd-dolphin-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/byd-dolphin-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/byd-dolphin-2-1344x896.jpg" type="image/jpeg" length="440444" />
+	</item>
+		<item>
 		<title>Bon plan AMD&#160;: bradé à -41%, le processeur gaming Ryzen 7 9800X3D se vend par camions 🚛</title>
 		<link>https://www.01net.com/bons-plans/bon-plan-amd-brade-a-41-le-processeur-gaming-ryzen-7-9800x3d-se-vend-par-camions.html</link>
 		
@@ -61,7 +338,7 @@
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Antivirus-Intego-One-Advanced-1344x896.jpeg" type="image/jpeg" length="510587" />
 	</item>
 		<item>
-		<title>«&#160;Une vague de cyberattaques sans précédent&#160;» : CDG, Orly et 60 autres aéroports dans le viseur des pirates</title>
+		<title>«&#160;Une vague de cyberattaques sans précédent&#160;» : CDG, Orly et 60 autres aéroports dans le viseur des pirates de Ven0m</title>
 		<link>https://www.01net.com/actualites/une-vague-de-cyberattaques-sans-precedent-le-prestataire-de-cdg-orly-et-60-autres-aeroports-confirme-avoir-ete-touche.html</link>
 					<comments>https://www.01net.com/actualites/une-vague-de-cyberattaques-sans-precedent-le-prestataire-de-cdg-orly-et-60-autres-aeroports-confirme-avoir-ete-touche.html#respond</comments>
 		
@@ -412,294 +689,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/11/station-OUKITEL-P1000-Plus-usage-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/station-OUKITEL-P1000-Plus-usage-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/11/station-OUKITEL-P1000-Plus-usage-1344x896.jpg" type="image/jpeg" length="199606" />
-	</item>
-		<item>
-		<title>Google Photos&#160;: cette option cachée sur la version web va vous aider à trier vos clichés et libérer de l&#8217;espace</title>
-		<link>https://www.01net.com/actualites/google-photos-option-cachee-version-web-va-vous-aider-trier-vos-cliches-liberer-espace.html</link>
-					<comments>https://www.01net.com/actualites/google-photos-option-cachee-version-web-va-vous-aider-trier-vos-cliches-liberer-espace.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 10:27:53 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Google]]></category>
-		<category><![CDATA[Google Photos]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388509</guid>
-
-					<description><![CDATA[Google Photos déploie enfin ses piles de photos sur le web. Cette option permet de regrouper les clichés quasi identiques directement depuis un ordinateur, et facilite donc la suppression des doublons pour gagner de l’espace de stockage.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/10/google-photos-logo-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/10/google-photos-logo-01net-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/10/google-photos-logo-01net-1344x896.jpg" type="image/jpeg" length="564776" />
-	</item>
-		<item>
-		<title>300 serveurs, 12&#160;000 victimes&#160;: la police s&#8217;attaque à Akira, l&#8217;un des géants du ransomware</title>
-		<link>https://www.01net.com/actualites/300-serveurs-12-000-victimes-police-attaque-akira-geants-ransomware.html</link>
-					<comments>https://www.01net.com/actualites/300-serveurs-12-000-victimes-police-attaque-akira-geants-ransomware.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 10:02:18 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[europol]]></category>
-		<category><![CDATA[piratage]]></category>
-		<category><![CDATA[ransomware]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388449</guid>
-
-					<description><![CDATA[Europol et Eurojust viennent de s’en prendre à Akira, l'un des gangs de ransomware les plus actifs au monde. Baptisée Dystopia, l'opération a permis de saisir plus de 300 serveurs et noms de domaine, ainsi que plus de 3 millions d'euros. Dans la foulée, un pirate a été arrêté en Roumanie.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2024/04/attaques-ransomware-chute-libre-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2024/04/attaques-ransomware-chute-libre-1360x907.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2024/04/attaques-ransomware-chute-libre-1360x907.jpg" type="image/jpeg" length="602727" />
-	</item>
-		<item>
-		<title>Google lance son agent Gemini gratuit&#160;: voici ce qu&#8217;il sait déjà faire à votre place</title>
-		<link>https://www.01net.com/actualites/google-lance-agent-gemini-gratuit-voici-ce-quil-sait-deja-faire-a-votre-place.html</link>
-					<comments>https://www.01net.com/actualites/google-lance-agent-gemini-gratuit-voici-ce-quil-sait-deja-faire-a-votre-place.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 09:25:15 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Agent IA]]></category>
-		<category><![CDATA[Gemini]]></category>
-		<category><![CDATA[Google]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388490</guid>
-
-					<description><![CDATA[Google déploie gratuitement son agent Gemini qui est capable de gérer vos tâches quotidiennes en arrière-plan. Ce nouvel agent est accessible dès aujourd'hui dans quatre pays.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/google-gemini-agent-ia-1344x895.jpg" medium="image" type="image/jpeg" width="1344" height="895" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/google-gemini-agent-ia-1344x895.jpg" width="1344" height="895" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/google-gemini-agent-ia-1344x895.jpg" type="image/jpeg" length="124101" />
-	</item>
-		<item>
-		<title>WhatsApp pourra bientôt filtrer les appels entrants</title>
-		<link>https://www.01net.com/actualites/whatsapp-pourra-bientot-filtrer-les-appels-entrants.html</link>
-					<comments>https://www.01net.com/actualites/whatsapp-pourra-bientot-filtrer-les-appels-entrants.html#respond</comments>
-		
-		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 08:48:25 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[appels indésirables]]></category>
-		<category><![CDATA[filtrage]]></category>
-		<category><![CDATA[WhatsApp]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388480</guid>
-
-					<description><![CDATA[L’application de messagerie va mettre le paquet pour faire cesser les appels indésirables sur sa plate-forme. Pour y arriver, WhatsApp teste une fonctionnalité de filtrage d’appel similaire à celle d’iOS.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/10/whatsapp-logo-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/10/whatsapp-logo-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/10/whatsapp-logo-1344x896.jpg" type="image/jpeg" length="901129" />
-	</item>
-		<item>
-		<title>De la parole aux actes&#160;: ChatGPT pilote désormais votre Mac à la voix, en temps réel</title>
-		<link>https://www.01net.com/actualites/de-la-parole-aux-actes-chatgpt-pilote-desormais-votre-mac-a-la-voix-en-temps-reel.html</link>
-					<comments>https://www.01net.com/actualites/de-la-parole-aux-actes-chatgpt-pilote-desormais-votre-mac-a-la-voix-en-temps-reel.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 08:46:47 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Agent IA]]></category>
-		<category><![CDATA[ChatGPT]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[MacOS]]></category>
-		<category><![CDATA[OpenAI]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388467</guid>
-
-					<description><![CDATA[OpenAI lance Skydive, une nouvelle fonctionnalité de l'application ChatGPT pour Mac. L'assistant voit votre écran en direct, puis clique, tape et navigue dans vos applications pendant que vous lui parlez. En France et en Belgique, seuls les comptes Business Premium y ont accès pour l'instant.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/logo-chatgpt-ecran-smartphone-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/logo-chatgpt-ecran-smartphone-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/logo-chatgpt-ecran-smartphone-1344x896.jpg" type="image/jpeg" length="95238" />
-	</item>
-		<item>
-		<title>Suspendus pour avoir terminé une mission de GTA 6, des joueurs Xbox victimes d&#8217;un succès au nom très cru</title>
-		<link>https://www.01net.com/actualites/suspendus-pour-avoir-termine-une-mission-de-gta-6-des-joueurs-xbox-victimes-dun-succes-au-nom-tres-cru.html</link>
-					<comments>https://www.01net.com/actualites/suspendus-pour-avoir-termine-une-mission-de-gta-6-des-joueurs-xbox-victimes-dun-succes-au-nom-tres-cru.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 08:27:32 +0000</pubDate>
-				<category><![CDATA[Gaming]]></category>
-		<category><![CDATA[GTA 6]]></category>
-		<category><![CDATA[GTA VI]]></category>
-		<category><![CDATA[Microsoft]]></category>
-		<category><![CDATA[modération]]></category>
-		<category><![CDATA[rockstar games]]></category>
-		<category><![CDATA[xbox]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388464</guid>
-
-					<description><![CDATA[Des joueurs de GTA VI sur Xbox ont été suspendus après avoir débloqué un succès au titre grossier, partagé automatiquement sur leur profil. Microsoft reconnaît une erreur de son système de modération et lève les sanctions.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/11/gta6-cloud-gaming-xbox-one-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/gta6-cloud-gaming-xbox-one-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/11/gta6-cloud-gaming-xbox-one-1344x896.jpg" type="image/jpeg" length="115873" />
-	</item>
-		<item>
-		<title>Apple préparerait une mise à jour majeure de ses serveurs&#160;: Siri AI pourrait enfin décoller</title>
-		<link>https://www.01net.com/actualites/apple-preparerait-une-mise-a-jour-majeure-de-ses-serveurs-siri-ia-pourrait-enfin-decoller.html</link>
-					<comments>https://www.01net.com/actualites/apple-preparerait-une-mise-a-jour-majeure-de-ses-serveurs-siri-ia-pourrait-enfin-decoller.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 07:53:12 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[Apple Intelligence]]></category>
-		<category><![CDATA[processeurs]]></category>
-		<category><![CDATA[puces]]></category>
-		<category><![CDATA[serveurs]]></category>
-		<category><![CDATA[Siri AI]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388413</guid>
-
-					<description><![CDATA[Apple préparerait le remplacement des puces M2 Ultra de ses serveurs Private Cloud Compute par des modèles plus performants dès 2027. Cette mise à niveau pourrait améliorer les performances de Siri et d’Apple Intelligence, tout en permettant à l’entreprise de proposer de nouvelles fonctionnalités d’IA.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Siri-AI-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Siri-AI-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Siri-AI-1344x896.jpg" type="image/jpeg" length="177487" />
-	</item>
-		<item>
-		<title>Microsoft bloquera bientôt l’installation de Windows 11 sur les PC avec un BIOS hérité</title>
-		<link>https://www.01net.com/actualites/microsoft-bloquera-installation-windows-11-pc-bios-legacy.html</link>
-					<comments>https://www.01net.com/actualites/microsoft-bloquera-installation-windows-11-pc-bios-legacy.html#respond</comments>
-		
-		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 07:27:47 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Bios]]></category>
-		<category><![CDATA[Microsoft]]></category>
-		<category><![CDATA[uefi]]></category>
-		<category><![CDATA[windows 11]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388459</guid>
-
-					<description><![CDATA[Microsoft vient d’annoncer que les prochaines Builds Insider de Windows 11 ne pourront plus démarrer sur les PC dotés d’un BIOS hérité. À partir de janvier 2027, il faudra un PC utilisant un firmware UEFI pour tester toutes les futures versions du système d’exploitation.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Windows-11-27H2-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Windows-11-27H2-1344x756.jpg" width="1344" height="756" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Windows-11-27H2-1344x756.jpg" type="image/jpeg" length="1043975" />
-	</item>
-		<item>
-		<title>Pour 2027, le Renault Kangoo s’offrira le look de la Twingo et la technologie de la R5</title>
-		<link>https://www.01net.com/actualites/2027-renault-kangoo-offrira-look-twingo-technologie-r5.html</link>
-					<comments>https://www.01net.com/actualites/2027-renault-kangoo-offrira-look-twingo-technologie-r5.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 07:20:31 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[Renault]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388270</guid>
-
-					<description><![CDATA[Lancé en 2021, le Renault Kangoo s’apprête à passer par la case restylage. Présenté au Salon de Bruxelles, l’utilitaire adoptera une bouille plus sympathique pour mieux se démarquer. Des améliorations techniques sont aussi attendues sur la version électrique.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-frendzy-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-frendzy-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-frendzy-1344x896.jpg" type="image/jpeg" length="173801" />
-	</item>
-		<item>
-		<title>Windows 11&#160;: une mise à jour dérègle encore le Gestionnaire des tâches</title>
-		<link>https://www.01net.com/actualites/windows-11-une-mise-a-jour-deregle-encore-le-gestionnaire-des-taches.html</link>
-					<comments>https://www.01net.com/actualites/windows-11-une-mise-a-jour-deregle-encore-le-gestionnaire-des-taches.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 06:47:47 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[gestionnaire des tâches]]></category>
-		<category><![CDATA[windows 11]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388330</guid>
-
-					<description><![CDATA[Depuis une mise à jour de novembre, le Gestionnaire des tâches peut afficher un processeur bloqué à sa vitesse minimale, même en pleine charge. Microsoft confirme le bug, sans date de correctif.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2024/10/Windows-11-Gestionnaire-des-taches-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2024/10/Windows-11-Gestionnaire-des-taches-1360x907.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2024/10/Windows-11-Gestionnaire-des-taches-1360x907.jpg" type="image/jpeg" length="757112" />
-	</item>
-		<item>
-		<title>Ne signez pas tout de suite&#160;: le Renault Austral va bientôt baisser son prix et consommer moins</title>
-		<link>https://www.01net.com/actualites/signez-pas-tout-de-suite-renault-austral-va-bientot-baisser-prix-consommer-moins.html</link>
-					<comments>https://www.01net.com/actualites/signez-pas-tout-de-suite-renault-austral-va-bientot-baisser-prix-consommer-moins.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 06:27:56 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[Renault]]></category>
-		<category><![CDATA[voiture hybride]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388446</guid>
-
-					<description><![CDATA[Renault s’apprête à rendre l’Austral plus désirable que jamais avec une motorisation hybride inédite. Le SUV français gagnera ainsi sensiblement en efficience alors que son prix devrait baisser en parallèle. Attendez donc avant de signer !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" type="image/jpeg" length="469890" />
-	</item>
-		<item>
-		<title>Frigos de supermarchés piratés&#160;: l&#8217;Union européenne contre-attaque en sanctionnant trois responsables iraniens</title>
-		<link>https://www.01net.com/actualites/frigos-de-supermarches-pirates-lunion-europeenne-contre-attaque-en-sanctionnant-trois-responsables-iraniens.html</link>
-					<comments>https://www.01net.com/actualites/frigos-de-supermarches-pirates-lunion-europeenne-contre-attaque-en-sanctionnant-trois-responsables-iraniens.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 06:14:56 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[Iran]]></category>
-		<category><![CDATA[sanctions]]></category>
-		<category><![CDATA[Supermarché]]></category>
-		<category><![CDATA[Union européenne]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388411</guid>
-
-					<description><![CDATA[Deux mois après la cyberattaque qui a déréglé les frigos de centaines de supermarchés à travers l'Europe, l'Union européenne vient d'annoncer une contre-attaque. Le Conseil de l'UE a gelé les avoirs de trois responsables iraniens et de Shahid Kaveh, l'unité cyber des Gardiens de la révolution. Les trois hommes visés ne pourront plus entrer sur le territoire européen.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/10/frigos-supermarche-rayon-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/frigos-supermarche-rayon-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/10/frigos-supermarche-rayon-1344x896.jpg" type="image/jpeg" length="634488" />
 	</item>
 	</channel>
 </rss>
