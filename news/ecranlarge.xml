@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Thu, 17 Dec 2026 11:32:47 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 17 Dec 2026 16:55:23 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,9 +28,111 @@
 	<height>32</height>
 </image> 
 	<item>
-		<title>Suzume : une première image et un titre pour la suite, toujours signée Makoto Shinkai</title>
+		<title>Birds of Prey et la fantabuleuse histoire de Harley Quinn : critique Squad</title>
+		<link>https://www.ecranlarge.com/films/critique/birds-of-prey-fantabuleuse-histoire-harley-quinn-critique</link>
+					<comments>https://www.ecranlarge.com/films/critique/birds-of-prey-fantabuleuse-histoire-harley-quinn-critique#comments</comments>
+		
+		<dc:creator><![CDATA[Geoffrey Crété]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 18:30:00 +0000</pubDate>
+				<category><![CDATA[Action]]></category>
+		<category><![CDATA[Comedie]]></category>
+		<category><![CDATA[Dc Comics]]></category>
+		<category><![CDATA[Policier]]></category>
+		<category><![CDATA[Super heros]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/critique/birds-of-prey-fantabuleuse-histoire-harley-quinn-critique</guid>
+
+					<description><![CDATA[HARLEY QUEEN Harley Quinn n&#8217;a jamais été un personnage comme les autres dans l&#8217;univers DC. Née non pas dans les comics, mais sur les écrans, comme faire-valoir ultime du Joker pour Batman, la série animée, elle a peu à peu pris son envol jusqu&#8217;à défendre une place à part entière, au fil des épisodes et [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/critique/birds-of-prey-fantabuleuse-histoire-harley-quinn-critique/feed</wfw:commentRss>
+			<slash:comments>69</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2021/06/birds-of-prey-et-la-fantabuleuse-histoire-de-harley-quinn-critique-squad.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2021/06/birds-of-prey-et-la-fantabuleuse-histoire-de-harley-quinn-critique-squad.jpg" length="341509" type="image/jpeg" /><category><![CDATA[Critiques]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
+		<title>Narnia : Greta Gerwig répond aux critiques sur le choix de Meryl Streep pour Aslan</title>
+		<link>https://www.ecranlarge.com/films/news/narnia-realisatrice-defend-meryl-streep-bande-annonce</link>
+					<comments>https://www.ecranlarge.com/films/news/narnia-realisatrice-defend-meryl-streep-bande-annonce#comments</comments>
+		
+		<dc:creator><![CDATA[Jacques Laurent Techer]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 18:00:00 +0000</pubDate>
+				<category><![CDATA[Aventure]]></category>
+		<category><![CDATA[Fantastique]]></category>
+		<category><![CDATA[Netflix]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/narnia-realisatrice-defend-meryl-streep-bande-annonce</guid>
+
+					<description><![CDATA[La première bande-annonce complète de Narnia : Le Neveu du magicien a déclenché une levée de boucliers aussi bruyante qu&#8217;absurde contre la voix d&#8217;Aslan, qui n&#8217;est autre que celle de Meryl Streep. Après la trilogie des années 2000 (lancée sous pavillon Disney), le monde de Narnia s&#8217;offre une seconde jeunesse chez Netflix. Et le géant [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/narnia-realisatrice-defend-meryl-streep-bande-annonce/feed</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/la-realisatrice-de-narnia-defend-meryl-streep-apres-la-reaction-negative-a-la-bande-annonce.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/la-realisatrice-de-narnia-defend-meryl-streep-apres-la-reaction-negative-a-la-bande-annonce.jpg" length="257595" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
+		<title>Fantômas : première bande-annonce qui fait peur pour le retour du personnage culte</title>
+		<link>https://www.ecranlarge.com/films/news/fantomas-2027-bande-annonce-retour-duris-canet</link>
+					<comments>https://www.ecranlarge.com/films/news/fantomas-2027-bande-annonce-retour-duris-canet#comments</comments>
+		
+		<dc:creator><![CDATA[Geoffrey Crété]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 17:00:00 +0000</pubDate>
+				<category><![CDATA[Box-office]]></category>
+		<category><![CDATA[Film Français]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/fantomas-2027-bande-annonce-retour-duris-canet</guid>
+
+					<description><![CDATA[Préparez-vous : la première bande de Fantômas – Le nouveau monde, avec Guillaume Canet et Romain Duris, est tombée. Pour beaucoup de monde, le nom de Fantômas est associé au visage et à la voix de Jean Marais, face à Louis de Funès, dans trois films cultes sortis dans les années 60. Et pour les [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/fantomas-2027-bande-annonce-retour-duris-canet/feed</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/fantomas-premiere-bande-annonce-qui-fait-peur-pour-le-retour-du-personnage-culte-avec-guillaume-canet.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/fantomas-premiere-bande-annonce-qui-fait-peur-pour-le-retour-du-personnage-culte-avec-guillaume-canet.png" length="2711724" type="image/png" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
+		<title>The Batman 2 : Scarlett Johansson révèle la vraie raison de sa présence dans le film</title>
+		<link>https://www.ecranlarge.com/films/news/the-batman-2-scarlett-johansson-raison-presence-film</link>
+					<comments>https://www.ecranlarge.com/films/news/the-batman-2-scarlett-johansson-raison-presence-film#comments</comments>
+		
+		<dc:creator><![CDATA[Judith Beauvallet]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 16:15:00 +0000</pubDate>
+				<category><![CDATA[Batman]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/the-batman-2-scarlett-johansson-raison-presence-film</guid>
+
+					<description><![CDATA[Si Scarlett Johansson a voulu tourner dans The Batman 2, c&#8217;était pour une raison bien particulière, qui n&#8217;est pas forcément celle qu&#8217;on croit. Beaucoup d&#8217;acteurs et d&#8217;actrices rêveraient d&#8217;être appelés au casting d&#8217;un film Batman, surtout si le film en question est la suite aussi attendue que retardée de The Batman de Matt Reeves. Scarlett [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/the-batman-2-scarlett-johansson-raison-presence-film/feed</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/scar-jo-the-batman-2.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/scar-jo-the-batman-2.jpg" length="1286055" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
+		<title>La nouvelle NVIDIA Shield 2 est en approche : faut-il vraiment s&#8217;en réjouir ?</title>
+		<link>https://www.ecranlarge.com/high-tech/actu/nvidia-shield-tv-2-infos</link>
+					<comments>https://www.ecranlarge.com/high-tech/actu/nvidia-shield-tv-2-infos#respond</comments>
+		
+		<dc:creator><![CDATA[Clément Goubil]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 15:30:00 +0000</pubDate>
+				<category><![CDATA[Streaming]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/high-tech/actu/nvidia-shield-tv-2-infos</guid>
+
+					<description><![CDATA[7 ans après la dernière NVIDIA Shield TV, un boîtier baptisé «&#160;Shield&#160;2&#160;» vient d&#8217;être découvert dans le code de l&#8217;appli YouTube pour téléviseurs, avec une configuration bien plus performante. De quoi rattraper (enfin) les standards actuels du streaming en 4K, à condition que NVIDIA ne se trompe pas sur le prix&#8230; Les derniers propriétaires de [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/high-tech/actu/nvidia-shield-tv-2-infos/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/nvidia-shield-2.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/nvidia-shield-2.png" length="1703431" type="image/png" /><category><![CDATA[News]]></category>
+		<category><![CDATA[High-tech]]></category>
+			</item>
+		<item>
+		<title>Après Suzume et Your Name, une première image et un titre pour le nouveau film de Makoto Shinkai</title>
 		<link>https://www.ecranlarge.com/films/news/suzume-premiere-image-actrice-titre-makoto-shinkai</link>
-					<comments>https://www.ecranlarge.com/films/news/suzume-premiere-image-actrice-titre-makoto-shinkai#respond</comments>
+					<comments>https://www.ecranlarge.com/films/news/suzume-premiere-image-actrice-titre-makoto-shinkai#comments</comments>
 		
 		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
 		<pubDate>Thu, 17 Dec 2026 14:30:00 +0000</pubDate>
@@ -38,10 +140,10 @@
 		<category><![CDATA[Fantastique]]></category>
 		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/suzume-premiere-image-actrice-titre-makoto-shinkai</guid>
 
-					<description><![CDATA[La suite de Suzume, le film d&#8217;animation de Makoto Shinkai, commence à se dévoiler avec un titre prometteur et une première image. Auteur des très remarqués 5 Centimètres par seconde et Voyage vers Agartha, Makoto Shinkai s&#8217;est imposé parmi les cinéastes les plus célèbres de l&#8217;animation japonaise contemporaine grâce à l&#8217;excellent Your Name, qui a [&#8230;]]]></description>
+					<description><![CDATA[Après Suzume, le nouveau film d&#8217;animation de Makoto Shinkai commence à se dévoiler avec un titre prometteur et une première image. Auteur des très remarqués 5 Centimètres par seconde et Voyage vers Agartha, Makoto Shinkai s&#8217;est imposé parmi les cinéastes les plus célèbres de l&#8217;animation japonaise contemporaine grâce à l&#8217;excellent Your Name, qui a oblitéré [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/suzume-premiere-image-actrice-titre-makoto-shinkai/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
+			<slash:comments>3</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/suzume-une-premiere-image-et-un-titre-pour-la-suite-toujours-signee-makoto-shinkai.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/suzume-une-premiere-image-et-un-titre-pour-la-suite-toujours-signee-makoto-shinkai.jpg" length="182798" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -84,7 +186,7 @@
 					<description><![CDATA[Bien que ce soit le bordel chez DC Studios, David Corenswet joue la carte de l&#8217;optimisme et promet un Superman 2 bien plus convaincant où la cousine de Clark Kent prendra plus de place. Du côté de chez Marvel, le gros morceau Avengers : Doomsday vient enfin de débarquer dans les salles, lancé comme le [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/superman-2-supergirl-role-important-suite-dc/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
+			<slash:comments>2</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/supergirl-aura-un-role-plus-grand-dans-superman-2-qui-sera-evidemment-meilleur-selon-lacteur.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/supergirl-aura-un-role-plus-grand-dans-superman-2-qui-sera-evidemment-meilleur-selon-lacteur.jpg" length="232509" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -103,7 +205,7 @@
 					<description><![CDATA[Le président ukrainien Volodymyr Zelenskyy pourrait avoir droit à son biopic hollywoodien avec une équipe de choc. Pas facile d&#8217;incarner un personnage historique encore vivant, à plus forte raison quand il est toujours au cœur d&#8217;enjeux géopolitiques majeurs. Récemment, Jude Law avait relevé le défi d&#8217;incarner Vladimir Poutine dans Le Mage du Kremlin, une adaptation [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/film-volodymyr-zelenskyy-preparation-acteur-sebastian-stan/feed</wfw:commentRss>
-			<slash:comments>3</slash:comments>
+			<slash:comments>8</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/un-film-sur-volodymyr-zelenskyy-est-en-preparation-avec-un-acteur-hollywoodien-tres-connu.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/un-film-sur-volodymyr-zelenskyy-est-en-preparation-avec-un-acteur-hollywoodien-tres-connu.jpg" length="226768" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -148,7 +250,7 @@
 					<description><![CDATA[Vendu comme l&#8217;électrochoc censé sauver le MCU, Avengers : Doomsday encaisse une sévère volée de bois vert de la part de la presse américaine. Pour lancer la première étape du grand reboot du MCU, noyé depuis des années dans un bordel multiversel imbuvable, Kevin Feige a sorti toute l&#8217;artillerie. Le studio a rappelé sa vieille [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/avengers-doomsday-detruit-critique-americaine/feed</wfw:commentRss>
-			<slash:comments>5</slash:comments>
+			<slash:comments>8</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-se-fait-descendre-par-la-critique-americaine-et-meme-wall-street-sinquiete.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-se-fait-descendre-par-la-critique-americaine-et-meme-wall-street-sinquiete.jpg" length="299869" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -170,7 +272,7 @@
 					<description><![CDATA[Malgré un carton surprise, le thriller marin Below ne rempilera pas sur Netflix, les boss de la plateforme viennent de fermer la porte à une saison 2. Sur le papier, Below cochait toutes les cases de la production Netflix ultra-calibrée. Un concept accrocheur (un monstre marin et des forces étranges venus menacer Snook&#8217;s Arm, un [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/series/news/below-netflix-josh-hartnett-pas-de-saison-2/feed</wfw:commentRss>
-			<slash:comments>4</slash:comments>
+			<slash:comments>5</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/below-netflix-casse-le-reve-des-fans-la-serie-naura-pas-de-saison-2-sauf-miracle.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/below-netflix-casse-le-reve-des-fans-la-serie-naura-pas-de-saison-2-sauf-miracle.jpg" length="436985" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -179,7 +281,7 @@
 		<item>
 		<title>Frisco King : les premiers avis sur la série dérivée de Tulsa King sont tombés</title>
 		<link>https://www.ecranlarge.com/series/news/frisco-king-premiers-avis-tulsa-king-sont-tombes</link>
-					<comments>https://www.ecranlarge.com/series/news/frisco-king-premiers-avis-tulsa-king-sont-tombes#respond</comments>
+					<comments>https://www.ecranlarge.com/series/news/frisco-king-premiers-avis-tulsa-king-sont-tombes#comments</comments>
 		
 		<dc:creator><![CDATA[Déborah Lechner]]></dc:creator>
 		<pubDate>Thu, 17 Dec 2026 06:45:00 +0000</pubDate>
@@ -189,7 +291,7 @@
 					<description><![CDATA[De premières critiques sont tombées pour Frisco King, le spin-off de Tulsa King sur Paramount+ avec Samuel L. Jackson. Le 18 décembre prochain, la saison 4 de Tulsa King se conclura et passera immédiatement le relai à Frisco King, le premier spin-off de la série portée par Sylvester Stallone. Cette série dérivée est une autre [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/series/news/frisco-king-premiers-avis-tulsa-king-sont-tombes/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
+			<slash:comments>1</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/frisco-king-1.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/frisco-king-1.jpg" length="1278616" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -209,7 +311,7 @@
 					<description><![CDATA[La série prequel de Vendredi 13, Crystal Lake, aura bel et bien droit à une saison 2, avec un Jason plus meurtrier. Jason Voorhees revient décidément sur le devant de la scène. Après des années de déboires juridiques, il aura enfin droit à son treizième Vendredi 13, réalisé par le vétéran de la saga Steve [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/series/news/crystal-lake-serie-vendredi-13-renouvelee-saison-2/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
+			<slash:comments>3</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/crystal-lake-la-serie-vendredi-13-renouvelee-pour-une-saison-2-qui-annonce-un-un-carnage.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/crystal-lake-la-serie-vendredi-13-renouvelee-pour-une-saison-2-qui-annonce-un-un-carnage.jpg" length="280571" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -274,7 +376,7 @@
 					<description><![CDATA[Que penser de Dune : Troisième partie, conclusion de la trilogie de Denis Villeneuve (Sicario, Premier contact, Blade Runner 2049) adaptée des livres cultes de Frank Herbert ? Oubliez le pétard mouillé Avengers : Doomsday, même s&#8217;il va inévitablement tout exploser au box-office. Dune : Troisième partie était le gros film le plus attendu en [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/dune-3-avis-trop-dur-critiques-trilogie-villeneuve/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
+			<slash:comments>2</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/v1.2.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/v1.2.png" length="1094849" type="image/png" /><category><![CDATA[News]]></category>
@@ -297,7 +399,7 @@
 					<description><![CDATA[À l&#8217;heure de souffler ses 60 bougies, la franchise Star Trek s&#8217;apprête à tourner une page historique en quittant le bercail de Paramount+ pour tenter l&#8217;aventure du côté de HBO avec une nouvelle série. Avec Doctor Who (né en 1963), Star Trek revendique sans conteste la plus grande longévité de la science-fiction télévisée. Lancée en [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/series/news/star-trek-fusion-paramount-warner-nouvelle-serie-hbo/feed</wfw:commentRss>
-			<slash:comments>2</slash:comments>
+			<slash:comments>3</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/star-trek-revient-avec-une-toute-nouvelle-serie-new-frontier1.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/star-trek-revient-avec-une-toute-nouvelle-serie-new-frontier1.jpg" length="297501" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -319,7 +421,7 @@
 					<description><![CDATA[Warner Bros. vient de lâcher un premier teaser pour Le Seigneur des Anneaux : La Traque de Gollum. Petit passage en revue de tous les visages, familiers ou inédits, qui pointent le bout de leur nez en Terre du Milieu. Disons-le franchement : il devenait urgent de laver l&#8217;affront subi par l&#8217;œuvre de J.R.R. Tolkien [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/traque-de-gollum-qui-personnages-bande-annonce/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
+			<slash:comments>2</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/le-seigneur-des-anneaux-la-traque-de-gollum--tous-les-personnages-presents-dans-la-bande-annonce.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/le-seigneur-des-anneaux-la-traque-de-gollum--tous-les-personnages-presents-dans-la-bande-annonce.jpg" length="249245" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -483,7 +585,7 @@
 					<description><![CDATA[Comme si le prix des places de cinéma ne faisait pas déjà assez mal au portefeuille, Marvel a trouvé un moyen inédit de faire raquer le public : la scène post-générique d&#8217;Avengers : Doomsday est strictement réservée aux salles labellisées « Infinity Vision ». S&#8217;il y a bien un rituel sacré chez Marvel Studios (à [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/avengers-doomsday-scene-post-generique-infinity-vision/feed</wfw:commentRss>
-			<slash:comments>18</slash:comments>
+			<slash:comments>19</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-marvel-reserve-la-scene-post-generique-a-certaines-salles-et-cest-une-belle-arnaque.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-marvel-reserve-la-scene-post-generique-a-certaines-salles-et-cest-une-belle-arnaque.jpg" length="234110" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -570,7 +672,7 @@
 					<description><![CDATA[Le réalisateur Denis Villeneuve réagit déjà aux critiques plus mitigées, voire négatives, de Dune : Troisième partie. La trilogie Dune va t-elle faire une Seigneur des anneaux ? En 2004, Hollywood avait récompensé le travail colossal de Peter Jackson et son équipe sur la trilogie avec onze Oscars pour Le Retour du Roi, dont meilleur [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/dune-3-denis-villeneuve-repond-critiques-negatives/feed</wfw:commentRss>
-			<slash:comments>3</slash:comments>
+			<slash:comments>6</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/dune-3-denis-villeneuve-repond-deja-aux-critiques-negatives.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/dune-3-denis-villeneuve-repond-deja-aux-critiques-negatives.png" length="2320603" type="image/png" /><category><![CDATA[News]]></category>
@@ -674,7 +776,7 @@
 					<description><![CDATA[fantastiX-Mengers Avengers : Doomsday commence sur les chapeaux de roue. Une voix paniquée perce le noir de l&#8217;écran pendant plusieurs secondes avant même que le premier plan du film ne vienne révéler le danger en question : deux planètes Terre rentrent en collision et se détruisent, venant sceller le destin de deux univers. Cette catastrophe [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/critique/avengers-doomsday-critique-fin-marvel/feed</wfw:commentRss>
-			<slash:comments>24</slash:comments>
+			<slash:comments>25</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-critique-de-la-fin-de-marvel-ou-presque.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-critique-de-la-fin-de-marvel-ou-presque.jpg" length="1511133" type="image/jpeg" /><category><![CDATA[Critiques]]></category>
@@ -715,7 +817,7 @@
 					<description><![CDATA[Superman peut aller se rhabiller : le super-héros original, Jésus, prend la tête du box-office américain devant le dernier Hunger Games. Jusqu'à très récemment, c'était un phénomène typiquement américain qui s'exportait rarement dans les salles françaises. Les faith movies sont des films taillés sur mesure pour un public chrétien. Ils font généralement référence à la [&#8230;]]]></description>
 		
 					<wfw:commentRss>https://www.ecranlarge.com/films/news/jesus-box-office-americain-annee-zero-sam-worthington/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
+			<slash:comments>2</slash:comments>
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/jesus-en-tete-du-box-office-americain-quest-ce-que-annee-zero-avec-sam-worthington-.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/jesus-en-tete-du-box-office-americain-quest-ce-que-annee-zero-avec-sam-worthington-.jpg" length="219202" type="image/jpeg" /><category><![CDATA[News]]></category>
@@ -1184,106 +1286,6 @@
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/le-seigneur-des-anneaux-la-traque-de-gollum--bande-annonce-100-fan-service-pour-le-retour-de-la-saga.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/le-seigneur-des-anneaux-la-traque-de-gollum--bande-annonce-100-fan-service-pour-le-retour-de-la-saga.jpg" length="879207" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Mourir peut attendre : le meilleur James Bond de l&#8217;ère Daniel Craig, ou le pire ?</title>
-		<link>https://www.ecranlarge.com/films/dossier/mourir-peut-attendre-meilleur-james-bond-daniel-craig</link>
-					<comments>https://www.ecranlarge.com/films/dossier/mourir-peut-attendre-meilleur-james-bond-daniel-craig#comments</comments>
-		
-		<dc:creator><![CDATA[La Rédaction]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 18:00:00 +0000</pubDate>
-				<category><![CDATA[Action]]></category>
-		<category><![CDATA[James Bond]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/dossier/mourir-peut-attendre-meilleur-james-bond-daniel-craig</guid>
-
-					<description><![CDATA[Daniel Craig a tiré sa révérence en James Bond dans Mourir peut attendre, le 25e épisode de la saga. Retour sur les réussites et échecs du film. Avant de découvrir Robert Pattinson dans la peau du futur James Bond, Daniel Craig a fait ses adieux à la saga avec Mourir peut attendre. Pour les fans de [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/dossier/mourir-peut-attendre-meilleur-james-bond-daniel-craig/feed</wfw:commentRss>
-			<slash:comments>73</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2025/02/mourir-peut-attendre-le-meilleur-james-bond-de-lere-daniel-craig-ou-le-pire-.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2025/02/mourir-peut-attendre-le-meilleur-james-bond-de-lere-daniel-craig-ou-le-pire-.jpg" length="1263393" type="image/jpeg" /><category><![CDATA[Dossiers]]></category>
-		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Terminator 7 : James Cameron veut effacer les suites pour finir sa propre trilogie, apparemment</title>
-		<link>https://www.ecranlarge.com/films/news/terminator-7-james-cameron-effacer-suites-trilogie</link>
-					<comments>https://www.ecranlarge.com/films/news/terminator-7-james-cameron-effacer-suites-trilogie#comments</comments>
-		
-		<dc:creator><![CDATA[Geoffrey Crété]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 17:00:00 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Business]]></category>
-		<category><![CDATA[Science-fiction]]></category>
-		<category><![CDATA[Terminator]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/terminator-7-james-cameron-effacer-suites-trilogie</guid>
-
-					<description><![CDATA[James Cameron semble plus que jamais prêt à se lancer dans Terminator 7 et, apparemment, il a une idée en tête. James Cameron, le réalisateur de Terminator, Abyss, Aliens, le retour et Titanic, allait-il vraiment finir sa carrière avec Avatar ? Après l&#8217;avoir vu consacrer une vingtaine d&#8217;années à trois films, et sachant qu&#8217;il a [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/terminator-7-james-cameron-effacer-suites-trilogie/feed</wfw:commentRss>
-			<slash:comments>20</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/terminator-7-nouveaux-details-sur-les-plans-qui-font-peur-de-james-cameron.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/terminator-7-nouveaux-details-sur-les-plans-qui-font-peur-de-james-cameron.png" length="3548540" type="image/png" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Un couple parfait annulée : pourquoi la série policière de Netflix n&#8217;aura jamais de saison 2 ?</title>
-		<link>https://www.ecranlarge.com/series/news/un-couple-parfait-serie-netflix-pas-renouvelee</link>
-					<comments>https://www.ecranlarge.com/series/news/un-couple-parfait-serie-netflix-pas-renouvelee#respond</comments>
-		
-		<dc:creator><![CDATA[A Sebald]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 16:15:00 +0000</pubDate>
-				<category><![CDATA[Policier]]></category>
-		<category><![CDATA[Netflix]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/series/news/un-couple-parfait-serie-netflix-pas-renouvelee</guid>
-
-					<description><![CDATA[Un couple parfait, la mini-série avec Nicole Kidman et Liev Schreiber, ne sera pas renouvelée par Netflix, après des tentatives infructueuses. En 2024 sortait Un couple parfait sur Netflix. La mini-série avec Nicole Kidman et Liev Schreiber avait beau être un énième whodunit dans l&#8217;univers des ultra-riches, elle a tout de même rencontré un beau [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/series/news/un-couple-parfait-serie-netflix-pas-renouvelee/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/un-couple-parfait-netflix-change-davis-et-annule-cette-serie-avec-nicole-kidman.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/un-couple-parfait-netflix-change-davis-et-annule-cette-serie-avec-nicole-kidman.jpg" length="1817556" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Séries]]></category>
-			</item>
-		<item>
-		<title>TV OLED Samsung 2027 : enfin un traitement antireflet sur l&#8217;entrée de gamme ?</title>
-		<link>https://www.ecranlarge.com/high-tech/actu/tv-oled-samsung-2027</link>
-					<comments>https://www.ecranlarge.com/high-tech/actu/tv-oled-samsung-2027#respond</comments>
-		
-		<dc:creator><![CDATA[Clément Goubil]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 15:30:00 +0000</pubDate>
-				<category><![CDATA[Téléviseur]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/high-tech/actu/tv-oled-samsung-2027</guid>
-
-					<description><![CDATA[À moins d&#8217;un mois du salon CES de Las Vegas, les fuites se multiplient au sujet des téléviseurs OLED Samsung pour 2027. Si leurs photos laissent espérer un traitement antireflet sur l&#8217;entrée de gamme, leur fiche de consommation, elle, ne devrait pas faire des heureux. Samsung n&#8217;a rien annoncé d&#8217;officiel pour le moment, mais l&#8217;agence [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/high-tech/actu/tv-oled-samsung-2027/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/glare-free-sur-tv-samsung-oled.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/glare-free-sur-tv-samsung-oled.jpg" length="276935" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[High-tech]]></category>
-			</item>
-		<item>
-		<title>Peau d&#8217;homme : une bande-annonce avec Pomme et Catherine Deneuve pour l&#8217;adaptation de la BD</title>
-		<link>https://www.ecranlarge.com/films/news/peau-dhomme-bande-annonce-pomme-catherine-deneuve-bd</link>
-					<comments>https://www.ecranlarge.com/films/news/peau-dhomme-bande-annonce-pomme-catherine-deneuve-bd#comments</comments>
-		
-		<dc:creator><![CDATA[Mathieu Jaborska]]></dc:creator>
-		<pubDate>Mon, 14 Dec 2026 14:30:00 +0000</pubDate>
-				<category><![CDATA[Comedie]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/peau-dhomme-bande-annonce-pomme-catherine-deneuve-bd</guid>
-
-					<description><![CDATA[Une nouvelle BD va être adaptée au cinéma, et pas des moindres : Peau d&#8217;homme se dévoile dans une bande-annonce. La bande dessinée francophone est un patrimoine richissime et le cinéma s&#8217;en empare régulièrement. Bien sûr, les grandes séries comiques ont inspiré moult comédies françaises rarement très inspirées (Gaston Lagaffe, Spirou, Benoit Brisefer, Boule et [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/peau-dhomme-bande-annonce-pomme-catherine-deneuve-bd/feed</wfw:commentRss>
-			<slash:comments>3</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/peau-dhomme-une-bande-annonce-avec-pomme-et-catherine-deneuve-pour-ladaptation-de-la-bd.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/peau-dhomme-une-bande-annonce-avec-pomme-et-catherine-deneuve-pour-ladaptation-de-la-bd.jpg" length="314706" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
 			</item>
 	</channel>
