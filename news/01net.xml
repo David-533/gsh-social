@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Thu, 17 Dec 2026 07:22:17 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 17 Dec 2026 13:09:36 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,14 +27,162 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
-		<title>01net Awards&#160;: le meilleur smartphone de l&#8217;année est</title>
+		<title>Meta veut révolutionner les appels vidéo avec ces deux technologies bluffantes</title>
+		<link>https://www.01net.com/actualites/meta-veut-revolutionner-les-appels-video-avec-ces-deux-technologies-bluffantes.html</link>
+					<comments>https://www.01net.com/actualites/meta-veut-revolutionner-les-appels-video-avec-ces-deux-technologies-bluffantes.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 14:04:38 +0000</pubDate>
+				<category><![CDATA[Lunettes connectées]]></category>
+		<category><![CDATA[appels videos]]></category>
+		<category><![CDATA[holographie]]></category>
+		<category><![CDATA[Meta]]></category>
+		<category><![CDATA[Meta Ray-Ban]]></category>
+		<category><![CDATA[visioconférence]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388919</guid>
+
+					<description><![CDATA[Meta a commencé à déployer les appels holographiques sur WhatsApp avec les Meta Ray-Ban Display, permettant aux utilisateurs de recréer numériquement leur visage lors d'appels vidéo. Au printemps 2027, les Meta VR Glasses iront plus loin en proposant une projection virtuelle du corps entier, jambes comprises.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Meta-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Meta-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Meta-1344x896.jpg" type="image/jpeg" length="145560" />
+	</item>
+		<item>
+		<title>PEA Saxo Banque&#160;: frais, offres en cours et transfert, ce qu&#8217;il faut savoir</title>
+		<link>https://www.01net.com/bons-plans/pea-saxo-banque-frais-offres-en-cours-et-transfert-ce-quil-faut-savoir.html</link>
+		
+		<dc:creator><![CDATA[En partenariat avec Saxo Banque]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 13:09:36 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1382248</guid>
+
+					<description><![CDATA[Saxo Banque propose un Plan d'Épargne Actions avec un courtage de 0,08 % sur Euronext, sans frais de tenue de compte ni d'inactivité. Jusqu'au 31 décembre 2026, certaines offres réduisent aussi le coût d'achat de 70 actions européennes et de plusieurs ETF Amundi, sous conditions. Le transfert d'un PEA existant reste également possible sans perdre son ancienneté fiscale.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/saxotrader-image-une-pexels-38412413-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/saxotrader-image-une-pexels-38412413-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/saxotrader-image-une-pexels-38412413-1344x896.jpg" type="image/jpeg" length="162352" />
+	</item>
+		<item>
+		<title>Idée cadeau de Noël&#160;: les AirPods Pro 3 d&#8217;Apple voient leur prix s&#8217;effondrer sur Amazon </title>
+		<link>https://www.01net.com/bons-plans/idee-cadeau-de-noel-les-airpods-pro-3-dapple-voient-leur-prix-seffondrer-sur-amazon.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 13:05:11 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389030</guid>
+
+					<description><![CDATA[Si vous attendiez un bon plan pour vous équiper des AirPods Pro 3 à moindre coût, Amazon les propose justement à un excellent tarif. Que ce soit pour votre usage personnel ou pour offrir à Noël, l'offre vaut carrément le détour. ]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/04/apple-airpods-pro-3-boitier-design-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/04/apple-airpods-pro-3-boitier-design-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/04/apple-airpods-pro-3-boitier-design-1344x896.jpg" type="image/jpeg" length="103846" />
+	</item>
+		<item>
+		<title>Un juge reconnaît que ces listes de sites pirates contiennent des erreurs, mais oblige quand même Proton VPN à les bloquer</title>
+		<link>https://www.01net.com/actualites/un-juge-reconnait-que-ces-listes-de-sites-pirates-contiennent-des-erreurs-mais-oblige-quand-meme-proton-vpn-a-les-bloquer.html</link>
+					<comments>https://www.01net.com/actualites/un-juge-reconnait-que-ces-listes-de-sites-pirates-contiennent-des-erreurs-mais-oblige-quand-meme-proton-vpn-a-les-bloquer.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 13:04:59 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Arcom]]></category>
+		<category><![CDATA[Canal +]]></category>
+		<category><![CDATA[dns]]></category>
+		<category><![CDATA[football]]></category>
+		<category><![CDATA[piratage]]></category>
+		<category><![CDATA[Proton]]></category>
+		<category><![CDATA[VPN]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388951</guid>
+
+					<description><![CDATA[Un juge espagnol ordonne à Proton VPN d’appliquer sans délai les blocages exigés par LaLiga, tout en admettant que les listes de sites pirates peuvent contenir des erreurs. Le fournisseur suisse fait appel. En France, un dispositif de blocage automatisé s’apprête lui aussi à entrer en service.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/football-boitier-iptv-tv-proton-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/football-boitier-iptv-tv-proton-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/football-boitier-iptv-tv-proton-1344x896.jpg" type="image/jpeg" length="123545" />
+	</item>
+		<item>
+		<title>Réseaux sociaux interdits aux moins de 15 ans&#160;: l’Élysée vise le 1er avril pour faire passer le texte avant l&#8217;élection présidentielle</title>
+		<link>https://www.01net.com/actualites/reseaux-sociaux-interdits-aux-moins-de-15-ans-lelysee-vise-le-1er-avril-pour-faire-passer-le-texte-avant-lelection-presidentielle.html</link>
+					<comments>https://www.01net.com/actualites/reseaux-sociaux-interdits-aux-moins-de-15-ans-lelysee-vise-le-1er-avril-pour-faire-passer-le-texte-avant-lelection-presidentielle.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 12:35:18 +0000</pubDate>
+				<category><![CDATA[Politique & Droits]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388952</guid>
+
+					<description><![CDATA[Recalé par le Conseil constitutionnel après un premier vote à l’été 2026, le projet d’interdiction des réseaux sociaux aux moins de 15 ans revient sous une forme remaniée. D’après l’Élysée, le gouvernement espère une application dès le 1er avril, après un passage en conseil des ministres puis au Parlement en janvier.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/05/reseaux-sociaux-smartphone-illustration-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/05/reseaux-sociaux-smartphone-illustration-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/05/reseaux-sociaux-smartphone-illustration-1344x896.jpg" type="image/jpeg" length="180121" />
+	</item>
+		<item>
+		<title>Erreur de prix&#160;? Non, cette Smart TV Xiaomi 2026 est bel et bien bradée à 139&#160;€ sur Amazon </title>
+		<link>https://www.01net.com/bons-plans/erreur-de-prix-non-cette-smart-tv-xiaomi-2026-est-bel-et-bien-bradee-a-139-e-sur-amazon.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 12:02:46 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388988</guid>
+
+					<description><![CDATA[Xiaomi TV F32 2026Jusqu'au 20 décembre, Amazon propose une offre dingue sur la Xiaomi TV F32. Si vous cherchez un petit modèle d'appoint pour la cuisine ou la chambre d'amis, c'est une belle opportunité à ne pas laisser passer. ]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Xiaomi-TV-F-32-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Xiaomi-TV-F-32-1344x896.jpeg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Xiaomi-TV-F-32-1344x896.jpeg" type="image/jpeg" length="335909" />
+	</item>
+		<item>
+		<title>Google corrige 236 failles de sécurité Chrome, dont 22 critiques&#160;: mettez vite à jour votre navigateur</title>
+		<link>https://www.01net.com/actualites/google-corrige-236-failles-de-securite-chrome-dont-22-critiques-mettez-vite-a-jour-votre-navigateur.html</link>
+					<comments>https://www.01net.com/actualites/google-corrige-236-failles-de-securite-chrome-dont-22-critiques-mettez-vite-a-jour-votre-navigateur.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 11:33:49 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Chrome]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[faille de sécurité]]></category>
+		<category><![CDATA[Google Chrome]]></category>
+		<category><![CDATA[mise à jour]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388968</guid>
+
+					<description><![CDATA[Google déploie une nouvelle mise à jour de sécurité pour Chrome. Celle-ci corrige 236 failles, dont 22 jugées critiques. Plusieurs failles ont été débusquées à l'aide de l'IA.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/01/google-Chrome-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/01/google-Chrome-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/01/google-Chrome-1344x896.jpg" type="image/jpeg" length="625561" />
+	</item>
+		<item>
+		<title>01net Awards&#160;: le meilleur smartphone pliant de l&#8217;année est&#8230;</title>
 		<link>https://www.01net.com/actualites/01net-awards-le-meilleur-smartphone-pliant-de-lannee-est-2.html</link>
 					<comments>https://www.01net.com/actualites/01net-awards-le-meilleur-smartphone-pliant-de-lannee-est-2.html#respond</comments>
 		
 		<dc:creator><![CDATA[La Rédaction]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 07:20:55 +0000</pubDate>
+		<pubDate>Thu, 17 Dec 2026 11:20:55 +0000</pubDate>
 				<category><![CDATA[Produits]]></category>
-		<category><![CDATA[smartphones]]></category>
+		<category><![CDATA[smartphone pliant]]></category>
 		<guid isPermaLink="false">https://www.01net.com/?p=1388886</guid>
 
 					<description><![CDATA[Après plus de 300 tests tout au long de l'année, il est temps de faire le bilan et de désigner les meilleurs produits de l'année. Voilà l'objectif des 01net Awards.]]></description>
@@ -46,6 +194,208 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-1-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-1-1344x896.jpg" type="image/jpeg" length="259473" />
+	</item>
+		<item>
+		<title>Le Poco X8 Pro se vend par palettes&#160;: Xiaomi fait -40% sur la version 512 Go </title>
+		<link>https://www.01net.com/bons-plans/le-poco-x8-pro-se-vend-par-palettes-xiaomi-fait-40-sur-la-version-512-go.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 11:15:08 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388976</guid>
+
+					<description><![CDATA[Le Poco X8 Pro est un smartphone milieu de gamme qui cumule les qualités. Ce dernier profite justement d'une remise alléchante à l'occasion de l'opération "Offres sous la neige" sur AliExpress.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/10/Poco-X8-Pro-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/Poco-X8-Pro-1344x896.jpeg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/10/Poco-X8-Pro-1344x896.jpeg" type="image/jpeg" length="183801" />
+	</item>
+		<item>
+		<title>Les IBAN de 400&#160;000 Français piratés&#160;: une app du Crédit Agricole a été compromise</title>
+		<link>https://www.01net.com/actualites/iban-400-000-francais-pirates-app-credit-agricole-a-ete-compromise.html</link>
+					<comments>https://www.01net.com/actualites/iban-400-000-francais-pirates-app-credit-agricole-a-ete-compromise.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 11:00:17 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Banque]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[Fuite de donnees personnelles]]></category>
+		<category><![CDATA[IBAN]]></category>
+		<category><![CDATA[piratage]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388954</guid>
+
+					<description><![CDATA[Linxo, l'application de gestion de budget du Crédit Agricole, a été victime d'une cyberattaque. Des noms, des IBAN, des soldes et l'historique des transactions des utilisateurs ont été compromis. La fuite fait environ 400 000 victimes.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2024/09/acheter-action-credit-agricole-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2024/09/acheter-action-credit-agricole-1360x907.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2024/09/acheter-action-credit-agricole-1360x907.jpg" type="image/jpeg" length="393812" />
+	</item>
+		<item>
+		<title>Muse&#160;: l’IA de Meta sait désormais créer des images et des vidéos</title>
+		<link>https://www.01net.com/actualites/muse-ia-meta-video-image-generation.html</link>
+					<comments>https://www.01net.com/actualites/muse-ia-meta-video-image-generation.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 09:56:32 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Muse]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388927</guid>
+
+					<description><![CDATA[À quelques jours des fêtes de fin d’année, Meta muscle son agent grand public Muse avec la génération d’images et de vidéos. Derrière cette mise à jour signée Superintelligence Labs se cache un objectif clair : donner aux utilisateurs de nouvelles raisons de rester accrochés à l’écosystème de la maison mère de Facebook et Instagram.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Meta-Muse-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Meta-Muse-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Meta-Muse-1344x896.jpg" type="image/jpeg" length="174222" />
+	</item>
+		<item>
+		<title>«&#160;Franchement, on dirait un produit mort&#160;» : le Vision Pro d&#8217;Apple ne se vend presque plus</title>
+		<link>https://www.01net.com/actualites/franchement-on-dirait-un-produit-mort-le-vision-pro-dapple-ne-se-vend-presque-plus.html</link>
+					<comments>https://www.01net.com/actualites/franchement-on-dirait-un-produit-mort-le-vision-pro-dapple-ne-se-vend-presque-plus.html#respond</comments>
+		
+		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 09:20:19 +0000</pubDate>
+				<category><![CDATA[Casques AR/VR/XR]]></category>
+		<category><![CDATA[Apple]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388916</guid>
+
+					<description><![CDATA[Des stocks qui diminuent et des ventes qui s'effondrent : le Vision Pro d'Apple se porte bien mal. Outre-Atlantique, il faut attendre jusqu'en janvier ou février pour le retirer en Apple Store. Et si Apple mettait fin à son casque d'AR plus vite que prévu ?]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2024/03/Apple-Vision-Pro-1-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2024/03/Apple-Vision-Pro-1-1360x907.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2024/03/Apple-Vision-Pro-1-1360x907.jpg" type="image/jpeg" length="144850" />
+	</item>
+		<item>
+		<title>Une IA devine le code PIN d&#8217;un smartphone sans voir l&#8217;écran, mais un détail cloche</title>
+		<link>https://www.01net.com/actualites/gpt-6-3-astra-devine-code-pin-smartphone-sans-voir-ecran.html</link>
+					<comments>https://www.01net.com/actualites/gpt-6-3-astra-devine-code-pin-smartphone-sans-voir-ecran.html#respond</comments>
+		
+		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 09:19:24 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[code secret]]></category>
+		<category><![CDATA[écran de verrouillage]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388918</guid>
+
+					<description><![CDATA[Quatre fois sur cinq, GPT-6.3 Astra aurait réussi à deviner le code PIN à quatre chiffres d'un smartphone simplement en regardant une vidéo où l'écran reste caché. Cette démonstration a été faite par la start-up Intelligence, qui vient d’en dévoiler les coulisses, tout en laissant planer le doute sur le rôle joué par le son de la vidéo.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/08/Google-Pixel-9-Pro-ecran-verrouillage-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/08/Google-Pixel-9-Pro-ecran-verrouillage-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/08/Google-Pixel-9-Pro-ecran-verrouillage-1344x896.jpg" type="image/jpeg" length="545730" />
+	</item>
+		<item>
+		<title>Passeports, cartes d&#8217;identité et selfies&#160;: Booking.com alerte ses utilisateurs après un piratage</title>
+		<link>https://www.01net.com/actualites/passeports-cartes-didentite-et-selfies-booking-com-alerte-ses-utilisateurs-apres-un-piratage.html</link>
+					<comments>https://www.01net.com/actualites/passeports-cartes-didentite-et-selfies-booking-com-alerte-ses-utilisateurs-apres-un-piratage.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 08:15:35 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Booking]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[Fuite de donnees personnelles]]></category>
+		<category><![CDATA[passeport]]></category>
+		<category><![CDATA[piratage]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388913</guid>
+
+					<description><![CDATA[Booking.com alerte certains de ses utilisateurs d'un incident de sécurité. Après le piratage de l'un de ses prestataires de vérification d'identité, des passeports, des cartes d'identité et des selfies ont pu être consultés par des tiers.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/10/Booking-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/Booking-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/10/Booking-1344x896.jpg" type="image/jpeg" length="143630" />
+	</item>
+		<item>
+		<title>01net Awards&#160;: le meilleur smartphone de l’année est&#8230;</title>
+		<link>https://www.01net.com/actualites/01net-awards-le-meilleur-smartphone-de-lannee-est.html</link>
+					<comments>https://www.01net.com/actualites/01net-awards-le-meilleur-smartphone-de-lannee-est.html#respond</comments>
+		
+		<dc:creator><![CDATA[La Rédaction]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 07:58:37 +0000</pubDate>
+				<category><![CDATA[Produits]]></category>
+		<category><![CDATA[smartphones]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388883</guid>
+
+					<description><![CDATA[Les 01net Awards ont rendu leur verdict. Après un an et plus de 300 tests, il est temps de récompenser les meilleurs produits dans chaque catégorie.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/03/Test-Xiaomi-17-Ultra-avis-HyperOS-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/03/Test-Xiaomi-17-Ultra-avis-HyperOS-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/03/Test-Xiaomi-17-Ultra-avis-HyperOS-1344x896.jpg" type="image/jpeg" length="1256510" />
+	</item>
+		<item>
+		<title>Gmail&#160;: finalement Google ne supprimera pas cette fonction adorée des utilisateurs</title>
+		<link>https://www.01net.com/actualites/gmail-finalement-google-ne-supprimera-pas-cette-fonction-adoree-des-utilisateurs.html</link>
+					<comments>https://www.01net.com/actualites/gmail-finalement-google-ne-supprimera-pas-cette-fonction-adoree-des-utilisateurs.html#respond</comments>
+		
+		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 07:41:04 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Gmail]]></category>
+		<category><![CDATA[Google]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388901</guid>
+
+					<description><![CDATA[Face au mécontentement des utilisateurs, Google fait machine arrière dans son souhait de supprimer la fonction permettant d’envoyer des e-mails avec une messagerie tierce dans Gmail.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/04/Gmail-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/04/Gmail-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/04/Gmail-1344x896.jpg" type="image/jpeg" length="1476971" />
+	</item>
+		<item>
+		<title>Easy Cash publie son bilan 2026&#160;: voici les jeux et consoles rétro les plus vendus</title>
+		<link>https://www.01net.com/actualites/easy-cash-bilan-2026-voici-jeux-consoles-retro-plus-vendus.html</link>
+					<comments>https://www.01net.com/actualites/easy-cash-bilan-2026-voici-jeux-consoles-retro-plus-vendus.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 07:38:33 +0000</pubDate>
+				<category><![CDATA[Gaming]]></category>
+		<category><![CDATA[jeux vidéo]]></category>
+		<category><![CDATA[retrogaming]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388818</guid>
+
+					<description><![CDATA[Le bilan 2026 d’Easy Cash confirme l’engouement pour le retrogaming, avec la PS2, la Game Boy Advance et GTA Vice City parmi les meilleures ventes. La valeur de certains titres rétro continue également de grimper, certains se négociant désormais à plusieurs centaines d’euros.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Game-Boy-Advance-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Game-Boy-Advance-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Game-Boy-Advance-1344x896.jpg" type="image/jpeg" length="251663" />
 	</item>
 		<item>
 		<title>Windows 11&#160;: Microsoft va transformer la barre de recherche en barre à tout faire</title>
@@ -335,372 +685,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2025/10/meta-logo-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2025/10/meta-logo-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2025/10/meta-logo-1344x896.jpg" type="image/jpeg" length="861670" />
-	</item>
-		<item>
-		<title>SumUp&#160;: comment ce petit lecteur de cartes bancaires va vous aider à booster vos ventes pendant les fêtes&#160;?</title>
-		<link>https://www.01net.com/bons-plans/sumup-comment-ce-petit-lecteur-de-cartes-bancaires-va-vous-aider-a-booster-vos-ventes-pendant-les-fetes.html</link>
-		
-		<dc:creator><![CDATA[En partenariat avec SumUp]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 12:53:52 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1387326</guid>
-
-					<description><![CDATA[Les marchés de Noël battent leur plein aux quatre coins de la France. Pour les artisans, créateurs et commerçants indépendants, cette période est une occasion majeure de développer leur chiffre d’affaires. Encore faut-il être bien équipé pour encaisser les paiements de ses clients.]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/sumup-noel-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/sumup-noel-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/sumup-noel-1344x896.jpg" type="image/jpeg" length="198413" />
-	</item>
-		<item>
-		<title>«&#160;Une catastrophe en matière de contre-espionnage&#160;» : le patron de Nvidia reconnaît d&#8217;autres liaisons avec des femmes étrangères</title>
-		<link>https://www.01net.com/actualites/une-catastrophe-en-matiere-de-contre-espionnage-le-patron-de-nvidia-reconnait-dautres-liaisons-avec-des-femmes-etrangeres.html</link>
-					<comments>https://www.01net.com/actualites/une-catastrophe-en-matiere-de-contre-espionnage-le-patron-de-nvidia-reconnait-dautres-liaisons-avec-des-femmes-etrangeres.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 12:33:39 +0000</pubDate>
-				<category><![CDATA[Politique & Droits]]></category>
-		<category><![CDATA[Nvidia]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388751</guid>
-
-					<description><![CDATA[Lors d'une audition à huis clos devant la commission du renseignement de la Chambre des représentants, le patron de Nvidia a reconnu d'autres relations avec des ressortissantes étrangères. Les élus se demandent désormais s'il a dit toute la vérité au Congrès.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/01/Jensen-Huang-nvidia-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/01/Jensen-Huang-nvidia-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/01/Jensen-Huang-nvidia-1344x896.jpg" type="image/jpeg" length="1469099" />
-	</item>
-		<item>
-		<title>Votre abonnement Canal+ va probablement augmenter, le gouvernement est passé en force</title>
-		<link>https://www.01net.com/actualites/votre-abonnement-canal-va-probablement-augmenter-le-gouvernement-est-passe-en-force.html</link>
-					<comments>https://www.01net.com/actualites/votre-abonnement-canal-va-probablement-augmenter-le-gouvernement-est-passe-en-force.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 12:03:08 +0000</pubDate>
-				<category><![CDATA[Culture & médias]]></category>
-		<category><![CDATA[BeIN Sports]]></category>
-		<category><![CDATA[Budget]]></category>
-		<category><![CDATA[Canal +]]></category>
-		<category><![CDATA[hausse de prix]]></category>
-		<category><![CDATA[streaming]]></category>
-		<category><![CDATA[Télévision]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388699</guid>
-
-					<description><![CDATA[Rejetée par les députés puis par les sénateurs, la hausse de la TVA sur les abonnements de télévision payante a été réintroduite par le gouvernement grâce au 49.3. Canal+ dénonce une décision qu'il compte répercuter sur ses abonnés.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/canal-plus-logo-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/canal-plus-logo-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/canal-plus-logo-1344x896.jpg" type="image/jpeg" length="157806" />
-	</item>
-		<item>
-		<title>Airbags Takata&#160;: Stellantis cède et ouvre l&#8217;indemnisation à plus d&#8217;un million de voitures</title>
-		<link>https://www.01net.com/actualites/airbags-takata-stellantis-cede-et-ouvre-lindemnisation-a-plus-dun-million-de-voitures.html</link>
-					<comments>https://www.01net.com/actualites/airbags-takata-stellantis-cede-et-ouvre-lindemnisation-a-plus-dun-million-de-voitures.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 11:33:48 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[Stellantis]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388714</guid>
-
-					<description><![CDATA[Six semaines après sa condamnation en Italie, Stellantis signe avec Que Choisir Ensemble : de 120 à 580 euros par mois d'immobilisation pour les Citroën, DS et Opel clouées par leurs airbags. Dépôt des demandes à partir du 27 janvier.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/06/airbag-takata-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/06/airbag-takata-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/06/airbag-takata-1344x896.jpg" type="image/jpeg" length="2169861" />
-	</item>
-		<item>
-		<title>Fuite de données chez une filiale de BNP Paribas&#160;: des IBAN français ont été compromis</title>
-		<link>https://www.01net.com/actualites/fuite-donnees-filiale-bnp-paribas-iban-francais-pirates.html</link>
-					<comments>https://www.01net.com/actualites/fuite-donnees-filiale-bnp-paribas-iban-francais-pirates.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 11:00:21 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[Banque]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388667</guid>
-
-					<description><![CDATA[FLOA, une société de crédit appartenant au groupe BNP Paribas, a informé certains de ses clients d’une fuite de données. Des noms, des prénoms et des coordonnées bancaires ont été extraits par les attaquants à la suite de l'intrusion. La société précise bien qu'il ne s'agit pas d'une cyberattaque.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/08/iban-vol-donnees-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/08/iban-vol-donnees-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/08/iban-vol-donnees-1344x896.jpg" type="image/jpeg" length="539808" />
-	</item>
-		<item>
-		<title>Lâchée par la NASA, l&#8217;Europe prépare son propre vaisseau pour envoyer des astronautes dans l&#8217;espace</title>
-		<link>https://www.01net.com/actualites/lachee-par-nasa-europe-prepare-son-propre-vaisseau-pour-envoyer-des-astronautes-dans-espace.html</link>
-					<comments>https://www.01net.com/actualites/lachee-par-nasa-europe-prepare-son-propre-vaisseau-pour-envoyer-des-astronautes-dans-espace.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 10:08:56 +0000</pubDate>
-				<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[Ariane 6]]></category>
-		<category><![CDATA[Arianespace]]></category>
-		<category><![CDATA[ESA]]></category>
-		<category><![CDATA[Espace]]></category>
-		<category><![CDATA[Nasa]]></category>
-		<category><![CDATA[Space X]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388735</guid>
-
-					<description><![CDATA[Les États membres de l'ESA (l’agence spatiale européenne) viennent de voter le lancement d'études pour envoyer leurs propres astronautes dans l'espace. Ce plan, qui pourrait coûter 10 milliards d'euros, entend réduire la dépendance de l'UE envers la NASA et SpaceX.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/esa-programme-spatial-europeen-1344x897.jpg" medium="image" type="image/jpeg" width="1344" height="897" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/esa-programme-spatial-europeen-1344x897.jpg" width="1344" height="897" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/esa-programme-spatial-europeen-1344x897.jpg" type="image/jpeg" length="629212" />
-	</item>
-		<item>
-		<title>Nvidia suspend ses ventes de puces IA en Chine&#8230; sans y être forcé par les États-Unis</title>
-		<link>https://www.01net.com/actualites/nvidia-suspend-ses-ventes-de-puces-ia-en-chine-sans-y-etre-force-par-les-etats-unis.html</link>
-					<comments>https://www.01net.com/actualites/nvidia-suspend-ses-ventes-de-puces-ia-en-chine-sans-y-etre-force-par-les-etats-unis.html#respond</comments>
-		
-		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 10:00:13 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Chine]]></category>
-		<category><![CDATA[Nvidia]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388695</guid>
-
-					<description><![CDATA[Nvidia aurait déclaré à ses clients chinois qu'elle ne livrerait plus plusieurs de ses puces d'IA jusqu'à nouvel ordre ; des modèles qu'elle peut pourtant vendre avec l'approbation des autorités américaines.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2024/05/Comment-acheter-action-Nvidia-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2024/05/Comment-acheter-action-Nvidia-1360x907.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2024/05/Comment-acheter-action-Nvidia-1360x907.jpg" type="image/jpeg" length="39223" />
-	</item>
-		<item>
-		<title>Finalement, Microsoft mettra à jour Outlook classique jusqu&#8217;en 2035</title>
-		<link>https://www.01net.com/actualites/finalement-microsoft-mettra-a-jour-outlook-classique-jusquen-2035.html</link>
-					<comments>https://www.01net.com/actualites/finalement-microsoft-mettra-a-jour-outlook-classique-jusquen-2035.html#respond</comments>
-		
-		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 09:34:28 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Microsoft]]></category>
-		<category><![CDATA[outlook]]></category>
-		<category><![CDATA[outlook classique]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388728</guid>
-
-					<description><![CDATA[Microsoft vient d’annoncer la prolongation du support de son client de messagerie. À l’origine pris en charge jusqu’en 2029, Outlook classique sera finalement mis à jour jusqu’en 2035 par la firme de Redmond.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/outlook-classique-nouvel-outlook-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/outlook-classique-nouvel-outlook-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/outlook-classique-nouvel-outlook-1344x896.jpg" type="image/jpeg" length="602089" />
-	</item>
-		<item>
-		<title>«&#160;On ne sait pas comment ça marche&#160;» : l&#8217;aveu déroutant du patron d&#8217;Anthropic sur l&#8217;intelligence artificielle</title>
-		<link>https://www.01net.com/actualites/on-ne-sait-pas-comment-ca-marche-laveu-deroutant-du-patron-danthropic-sur-lintelligence-artificielle.html</link>
-					<comments>https://www.01net.com/actualites/on-ne-sait-pas-comment-ca-marche-laveu-deroutant-du-patron-danthropic-sur-lintelligence-artificielle.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 09:10:27 +0000</pubDate>
-				<category><![CDATA[Société]]></category>
-		<category><![CDATA[Anthropic]]></category>
-		<category><![CDATA[Claude]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388708</guid>
-
-					<description><![CDATA[Dario Amodei, le patron d'Anthropic, vient d'admettre que les géants de la tech ne savent pas vraiment ce qui se passe à l'intérieur des modèles d'intelligence artificielle.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/05/Dario-Amodei-anthropic-1344x869.jpg" medium="image" type="image/jpeg" width="1344" height="869" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/05/Dario-Amodei-anthropic-1344x869.jpg" width="1344" height="869" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/05/Dario-Amodei-anthropic-1344x869.jpg" type="image/jpeg" length="226167" />
-	</item>
-		<item>
-		<title>Cyberattaque chez Cdiscount&#160;: des mots de passe ont été interceptés par des pirates</title>
-		<link>https://www.01net.com/actualites/cyberattaque-chez-cdiscount-des-mots-de-passe-ont-ete-interceptes-par-des-pirates.html</link>
-					<comments>https://www.01net.com/actualites/cyberattaque-chez-cdiscount-des-mots-de-passe-ont-ete-interceptes-par-des-pirates.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 09:01:11 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[CDiscount]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[Fuite de donnees personnelles]]></category>
-		<category><![CDATA[piratage]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388690</guid>
-
-					<description><![CDATA[Cdiscount alerte certains de ses clients d'une cyberattaque. Une montagne de données a été interceptée par des attaquants. L'enseigne française a promptement réinitialisé les mots de passe de tous les comptes concernés.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" type="image/jpeg" length="286030" />
-	</item>
-		<item>
-		<title>Grâce au MacBook Neo, Apple vient de doubler un géant du PC</title>
-		<link>https://www.01net.com/actualites/grace-au-macbook-neo-apple-vient-de-doubler-un-geant-du-pc.html</link>
-					<comments>https://www.01net.com/actualites/grace-au-macbook-neo-apple-vient-de-doubler-un-geant-du-pc.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 08:32:53 +0000</pubDate>
-				<category><![CDATA[PC portables]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[MacBook Neo]]></category>
-		<category><![CDATA[pc portables]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388611</guid>
-
-					<description><![CDATA[Porté par le succès de son MacBook Neo, Apple a expédié plus d'ordinateurs portables que Dell au troisième trimestre, selon le cabinet TechInsights. Une première, qui pourrait toutefois ne pas durer.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Apple-MacBook-Neo-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Apple-MacBook-Neo-01net-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Apple-MacBook-Neo-01net-1344x896.jpg" type="image/jpeg" length="101334" />
-	</item>
-		<item>
-		<title>Google dévoile une IA capable de transformer un air fredonné en chanson</title>
-		<link>https://www.01net.com/actualites/google-devoile-une-ia-capable-de-transformer-un-air-fredonne-en-chanson.html</link>
-					<comments>https://www.01net.com/actualites/google-devoile-une-ia-capable-de-transformer-un-air-fredonne-en-chanson.html#respond</comments>
-		
-		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 08:22:28 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Gemini]]></category>
-		<category><![CDATA[Google]]></category>
-		<category><![CDATA[lyria 4]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388702</guid>
-
-					<description><![CDATA[Google vient de dévoiler Lyria 4, son modèle d’intelligence artificielle le plus avancé dédié à la création musicale. Il est capable de générer un morceau entier à partir d’une mélodie que vous fredonnez.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Google-Lyria-4-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Google-Lyria-4-1344x756.jpg" width="1344" height="756" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Google-Lyria-4-1344x756.jpg" type="image/jpeg" length="792046" />
-	</item>
-		<item>
-		<title>Noms, adresses, numéros de Sécu&#160;: une nouvelle fuite de données sensibles secoue la France, voici ce que l’on sait</title>
-		<link>https://www.01net.com/actualites/noms-adresses-numeros-de-secu-une-nouvelle-fuite-de-donnees-sensibles-secoue-la-france-voici-ce-que-lon-sait.html</link>
-					<comments>https://www.01net.com/actualites/noms-adresses-numeros-de-secu-une-nouvelle-fuite-de-donnees-sensibles-secoue-la-france-voici-ce-que-lon-sait.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 08:06:34 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[vol de données]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388665</guid>
-
-					<description><![CDATA[Cerballiance, un important réseau de laboratoires d’analyses médicales, a subi une cyberattaque. Des pirates ont pu mettre la main sur les données personnelles de certains patients en Île-de-France. Parmi les informations concernées, on trouve des numéros de Sécurité sociale, une donnée très sensible.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2023/06/irwan-tweetbyirwan-rbDE93-0hHs-unsplash-1-1360x1020.jpg" medium="image" type="image/jpeg" width="1344" height="1008" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2023/06/irwan-tweetbyirwan-rbDE93-0hHs-unsplash-1-1360x1020.jpg" width="1344" height="1008" />
-		<enclosure url="https://www.01net.com/app/uploads/2023/06/irwan-tweetbyirwan-rbDE93-0hHs-unsplash-1-1360x1020.jpg" type="image/jpeg" length="340958" />
-	</item>
-		<item>
-		<title>La 2G s&#8217;éteint en France, mais un problème de taille se cache derrière cette décision</title>
-		<link>https://www.01net.com/actualites/la-2g-seteint-en-france-mais-un-probleme-de-taille-se-cache-derriere-cette-decision.html</link>
-					<comments>https://www.01net.com/actualites/la-2g-seteint-en-france-mais-un-probleme-de-taille-se-cache-derriere-cette-decision.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 07:32:27 +0000</pubDate>
-				<category><![CDATA[Télécoms]]></category>
-		<category><![CDATA[2G]]></category>
-		<category><![CDATA[3G]]></category>
-		<category><![CDATA[écologie]]></category>
-		<category><![CDATA[réseau 2G]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388479</guid>
-
-					<description><![CDATA[Après plusieurs décennies de service, la 2G disparaît du paysage français. Mais cette extinction soulève des inquiétudes, notamment en raison du nombre d'appareils encore dépendants de ce réseau et de son coût social et écologique.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/11/Telephone-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Telephone-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/11/Telephone-1344x896.jpg" type="image/jpeg" length="135441" />
-	</item>
-		<item>
-		<title>«&#160;Des catastrophes majeures&#160;» à cause de l’IA&#160;: un prix Nobel redoute l&#8217;effondrement des banques</title>
-		<link>https://www.01net.com/actualites/des-catastrophes-majeures-a-cause-de-lia-un-prix-nobel-redoute-leffondrement-des-banques.html</link>
-					<comments>https://www.01net.com/actualites/des-catastrophes-majeures-a-cause-de-lia-un-prix-nobel-redoute-leffondrement-des-banques.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 07:02:02 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Banque]]></category>
-		<category><![CDATA[danger]]></category>
-		<category><![CDATA[marchés financiers]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388584</guid>
-
-					<description><![CDATA[Geoffrey Hinton, prix Nobel de physique et pionnier de l’IA, alerte sur les risques de cyberattaques capables de faire tomber de grandes banques. Le chercheur a déjà pris une mesure concrète pour se protéger, en partie, de cette menace. Il craint également d’autres catastrophes liées à l’IA, notamment la conception d’armes biologiques et le chômage de masse.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/graphique-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/graphique-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/graphique-1344x896.jpg" type="image/jpeg" length="322504" />
-	</item>
-		<item>
-		<title>Ne signez pas tout de suite&#160;: le Renault Austral va bientôt baisser son prix et consommer moins</title>
-		<link>https://www.01net.com/actualites/signez-pas-tout-de-suite-renault-austral-va-bientot-baisser-prix-consommer-moins.html</link>
-					<comments>https://www.01net.com/actualites/signez-pas-tout-de-suite-renault-austral-va-bientot-baisser-prix-consommer-moins.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Wed, 16 Dec 2026 06:27:04 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[Renault]]></category>
-		<category><![CDATA[voiture hybride]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388446</guid>
-
-					<description><![CDATA[Renault s’apprête à rendre l’Austral plus désirable que jamais avec une motorisation hybride inédite. Le SUV français gagnera ainsi sensiblement en efficience alors que son prix devrait baisser en parallèle. Attendez donc avant de signer !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-austral-1344x896.jpg" type="image/jpeg" length="469890" />
 	</item>
 	</channel>
 </rss>
