@@ -67,3 +67,32 @@ test("circleIdFor donne un identifiant stable et sûr", () => {
   assert.equal(circleIdFor("manga", "30013"), "manga-30013");
   assert.equal(circleIdFor("autre", 5), "anime-5");
 });
+
+test("scheduleToWeek : une entrée par série, sans adulte ni non-japonais", async () => {
+  const { scheduleToWeek } = await import("../src/utils/releases.js");
+  const row = (id, airingAt, extra = {}) => ({ airingAt, episode: 3, media: { id, isAdult: false, countryOfOrigin: "JP", popularity: id, ...extra } });
+  const week = scheduleToWeek([row(1, 300), row(2, 100), row(1, 500), row(3, 200, { isAdult: true }), row(4, 250, { countryOfOrigin: "CN" })]);
+  assert.deepEqual(week.map(item => item.id), [2, 1]);
+  assert.equal(week[1].nextAiringEpisode.airingAt, 300);
+});
+
+test("featuredReleases : les plus populaires, dans l'ordre de sortie", async () => {
+  const { featuredReleases } = await import("../src/utils/releases.js");
+  const item = (id, popularity, airingAt) => ({ id, popularity, nextAiringEpisode: { airingAt } });
+  const top = featuredReleases([item(1, 10, 50), item(2, 90, 300), item(3, 80, 100), item(4, 5, 10)], 2);
+  assert.deepEqual(top.map(entry => entry.id), [3, 2]);
+});
+
+test("scheduleToWeek : retire les séries pour tout-petits et les mini-formats", async () => {
+  const { scheduleToWeek } = await import("../src/utils/releases.js");
+  const row = (id, extra) => ({ airingAt: id, episode: 1, media: { id, isAdult: false, countryOfOrigin: "JP", ...extra } });
+  const week = scheduleToWeek([
+    row(1, { tags: [{ name: "Kids", rank: 93 }], format: "TV", duration: 24 }),
+    row(2, { tags: [{ name: "Kids", rank: 20 }], format: "TV", duration: 24 }),
+    row(3, { tags: [], format: "TV_SHORT", duration: 2 }),
+    row(4, { tags: [], format: "ONA", duration: 2 }),
+    row(5, { tags: [], format: "TV", duration: 24 }),
+    row(6, { tags: [], format: "TV", duration: null }),
+  ]);
+  assert.deepEqual(week.map(item => item.id), [2, 5, 6]);
+});

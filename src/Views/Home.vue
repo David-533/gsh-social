@@ -9,7 +9,7 @@ import { fetchHome, genreLabel, matchesTaste, searchMedia, SOURCE_NAME } from ".
 import { subscribeMyCircles } from "../services/circleService";
 import { loadPrefs, onboardingOpen, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
-import { airingHour, countByDay, dayKey, nextDays, plainSummary } from "../utils/releases";
+import { airingHour, countByDay, dayKey, featuredReleases, nextDays, plainSummary } from "../utils/releases";
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -88,7 +88,7 @@ const days = computed(() => nextDays(7));
 const counts = computed(() => (data.value ? countByDay(data.value.week) : {}));
 const hero = computed(() => {
   const week = data.value?.week || [];
-  return week.slice(0, 5);
+  return featuredReleases(week, 8);
 });
 // Fond net (aucun flou) : un dégradé à la couleur dominante de l'affiche, donnée par AniList.
 const slideTint = item => (/^#[0-9a-f]{6}$/i.test(item.coverImage?.color || "") ? item.coverImage.color : "#6a3df0");

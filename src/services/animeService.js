@@ -2,7 +2,7 @@
 // Les images restent chez AniList (on les affiche, on ne les copie jamais). AniList est cité dans la
 // politique de confidentialité et dans l'appli.
 import { expandSearch } from "../utils/frenchTitles";
-import { releasesThisWeek } from "../utils/releases";
+import { isForLittleKids, scheduleToWeek } from "../utils/releases";
 
 const API = "https://graphql.anilist.co";
 const TTL = 10 * 60 * 1000;
@@ -35,20 +35,20 @@ export const STYLES = {
   "tag:Seinen": "Seinen",
   "tag:Shoujo": "Shōjo",
   "tag:Josei": "Josei",
-  "tag:Kids": "Kodomo",
   "tag:Isekai": "Isekai",
 };
 const TAG_PREFIX = "tag:";
 // Ordre d'affichage : genres et styles mélangés.
-export const TASTE_ORDER = ["Action", "tag:Shounen", "Adventure", "Comedy", "tag:Seinen", "Drama", "Fantasy", "tag:Isekai", "Horror", "tag:Shoujo", "Mecha", "Music", "Mystery", "tag:Josei", "Psychological", "Romance", "Sci-Fi", "tag:Kids", "Slice of Life", "Sports", "Supernatural", "Thriller"];
+export const TASTE_ORDER = ["Action", "tag:Shounen", "Adventure", "Comedy", "tag:Seinen", "Drama", "Fantasy", "tag:Isekai", "Horror", "tag:Shoujo", "Mecha", "Music", "Mystery", "tag:Josei", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller"];
 export const genreLabel = genre => GENRES[genre] || STYLES[genre] || genre;
 // Vrai si la série correspond à un goût (un genre, ou un style qui passe par les étiquettes).
 export const matchesTaste = (item, key) => (key.startsWith(TAG_PREFIX)
   ? Boolean(item.tags?.some(tag => tag.name === key.slice(TAG_PREFIX.length)))
   : Boolean(item.genres?.includes(key)));
 
-const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
-const MANGA_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name} averageScore chapters volumes description(asHtml:false)";
+const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
+const SCHEDULE_MEDIA = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration averageScore episodes description(asHtml:false) popularity isAdult countryOfOrigin";
+const MANGA_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} averageScore chapters volumes description(asHtml:false)";
 
 const readCache = (key, ttl) => {
   try {
@@ -91,19 +91,23 @@ const request = async (query, signal) => {
 // Une seule demande pour toute la page d'accueil : sorties de la semaine, animés du moment pour les
 // goûts choisis, classiques (terminés, les mieux notés) et mangas du moment. Gardée 10 minutes.
 export const fetchHome = async (genres = [], signal) => {
-  const key = `sio:anime:home:${[...genres].sort().join(",")}`;
+  const key = `sio:anime:home5:${[...genres].sort().join(",")}`;
   const cached = readCache(key, TTL);
   if (cached) return cached;
   // Chez AniList, plusieurs genres dans une seule demande veulent dire « tous à la fois ». Pour « l'un ou l'autre »,
   // on fait une demande par goût (6 au maximum) puis on mélange les résultats.
-  const filters = genres.slice(0, 6).map(key => (key.startsWith(TAG_PREFIX) ? `tag:${JSON.stringify(key.slice(TAG_PREFIX.length))},` : `genre:${JSON.stringify(key)},`));
+  const filters = genres.filter(key => key !== "tag:Kids").slice(0, 6).map(key => (key.startsWith(TAG_PREFIX) ? `tag:${JSON.stringify(key.slice(TAG_PREFIX.length))},` : `genre:${JSON.stringify(key)},`));
   if (!filters.length) filters.push("");
   const share = count => (filters.length > 1 ? Math.max(8, Math.ceil(count / filters.length) + 3) : count);
   const common = 'isAdult:false,countryOfOrigin:"JP"';
   const section = (name, count, type, status, sort, fields) => filters.map((filter, index) =>
     `${name}${index}:Page(perPage:${share(count)}){media(type:${type},${filter}${status}sort:${sort},${common}){${fields}}}`).join("\n");
+  // Planning complet des 7 prochains jours (toutes les séries, pas seulement les plus populaires) : 5 pages de 50.
+  const now = Math.floor(Date.now() / 1000);
+  const schedulePages = [1, 2, 3, 4, 5].map(page =>
+    `week${page}:Page(page:${page},perPage:50){airingSchedules(airingAt_greater:${now},airingAt_lesser:${now + 7 * 86400},sort:TIME){airingAt episode media{${SCHEDULE_MEDIA}}}}`).join("\n");
   const data = await request(`{
-    week:Page(perPage:50){media(type:ANIME,status:RELEASING,sort:POPULARITY_DESC,${common}){${ANIME_FIELDS}}}
+    ${schedulePages}
     ${section("pick", 24, "ANIME", "status:RELEASING,", "POPULARITY_DESC", ANIME_FIELDS)}
     ${section("old", 20, "ANIME", "status:FINISHED,", "SCORE_DESC", ANIME_FIELDS)}
     ${section("manga", 24, "MANGA", "", "TRENDING_DESC", MANGA_FIELDS)}
@@ -117,12 +121,14 @@ export const fetchHome = async (genres = [], signal) => {
     }
     return out;
   };
+  // Pas de séries pour tout-petits : l'appli vise les 15-25 ans.
+  const keepItem = item => !isForLittleKids(item);
   const tag = kind => item => ({ ...item, kind });
   const result = {
-    week: releasesThisWeek(data.week.media).map(tag("anime")),
-    pick: merge("pick").map(tag("anime")),
-    classics: merge("old").map(tag("anime")),
-    manga: merge("manga").map(tag("manga")),
+    week: scheduleToWeek([1, 2, 3, 4, 5].flatMap(page => data[`week${page}`].airingSchedules)).map(tag("anime")),
+    pick: merge("pick").filter(keepItem).map(tag("anime")),
+    classics: merge("old").filter(keepItem).map(tag("anime")),
+    manga: merge("manga").filter(keepItem).map(tag("manga")),
   };
   writeCache(key, result);
   return result;
@@ -154,7 +160,7 @@ export const fetchGenreCovers = async signal => {
 export const searchMedia = async (text, signal) => {
   const term = String(text || "").trim().slice(0, 60);
   if (term.length < 2) return { anime: [], manga: [] };
-  const key = `sio:anime:search:${term.toLowerCase()}`;
+  const key = `sio:anime:search2:${term.toLowerCase()}`;
   const cached = readCache(key, 5 * 60 * 1000);
   if (cached) return cached;
   // Un nom français connu est aussi cherché sous son titre japonais (voir utils/frenchTitles.js).
@@ -164,7 +170,7 @@ export const searchMedia = async (text, signal) => {
   const collect = (prefix, kind) => {
     const seen = new Set();
     return terms.flatMap((_, index) => data[`${prefix}${index}`].media)
-      .filter(item => !seen.has(item.id) && seen.add(item.id))
+      .filter(item => !isForLittleKids(item) && !seen.has(item.id) && seen.add(item.id))
       .slice(0, 14)
       .map(item => ({ ...item, kind }));
   };

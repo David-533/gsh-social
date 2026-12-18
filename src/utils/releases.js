@@ -47,6 +47,34 @@ export const releasesThisWeek = (media, nowMs = Date.now(), days = 7) => {
     .sort((a, b) => a.nextAiringEpisode.airingAt - b.nextAiringEpisode.airingAt);
 };
 
+// Séries pour les tout-petits (étiquette « Kids » bien marquée) et mini-formats de 10 minutes ou moins :
+// on ne les met pas dans « Cette semaine ».
+export const isForLittleKids = media => {
+  const kids = (media?.tags || []).find(tag => tag.name === "Kids");
+  if (kids && (kids.rank ?? 0) >= 40) return true;
+  return media?.format === "TV_SHORT" || (media?.duration != null && media.duration <= 10);
+};
+
+// Planning AniList (une ligne par épisode) -> une entrée par série, avec son prochain épisode.
+// Ignore le contenu adulte et les séries non japonaises, comme le reste de l'accueil.
+export const scheduleToWeek = (schedules) => {
+  const seen = new Set();
+  const out = [];
+  for (const row of [...(schedules || [])].sort((a, b) => a.airingAt - b.airingAt)) {
+    const media = row?.media;
+    if (!media || media.isAdult || media.countryOfOrigin !== "JP" || isForLittleKids(media) || seen.has(media.id)) continue;
+    seen.add(media.id);
+    out.push({ ...media, nextAiringEpisode: { airingAt: row.airingAt, episode: row.episode } });
+  }
+  return out;
+};
+
+// Les séries mises en avant en haut de l'accueil : les plus populaires, dans l'ordre de sortie.
+export const featuredReleases = (week, count = 8) => [...(week || [])]
+  .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+  .slice(0, count)
+  .sort((a, b) => a.nextAiringEpisode.airingAt - b.nextAiringEpisode.airingAt);
+
 // Nombre de sorties par jour : { clé de jour: nombre }.
 export const countByDay = media => {
   const counts = {};
