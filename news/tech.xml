@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Fri, 18 Dec 2026 13:55:00 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Dec 2026 14:40:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,37 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>40 ans après sa sortie, la NES fait tourner un jeu en 3D avec l&#8217;aide de GPT-6.3 Astra</title>
+		<link>https://www.numerama.com/tech/2404121-40-ans-apres-sa-sortie-la-nes-fait-tourner-un-jeu-en-3d-avec-laide-de-gpt-6-3-astra.html</link>
+					<comments>https://www.numerama.com/tech/2404121-40-ans-apres-sa-sortie-la-nes-fait-tourner-un-jeu-en-3d-avec-laide-de-gpt-6-3-astra.html#respond</comments>
+		
+		<dc:creator><![CDATA[Matthieu Fabris]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 14:40:00 +0000</pubDate>
+				<category><![CDATA[Consoles de jeu]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[3D]]></category>
+		<category><![CDATA[codex]]></category>
+		<category><![CDATA[GPT-6]]></category>
+		<category><![CDATA[NES]]></category>
+		<category><![CDATA[Nintendo]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid>https://www.numerama.com/tech/2404121-40-ans-apres-sa-sortie-la-nes-fait-tourner-un-jeu-en-3d-avec-laide-de-gpt-6-3-astra.html</guid>
+
+					<description><![CDATA[
+On pensait la première console de salon de Nintendo releguée au rang d'artefact du passé. Mais la NES n'a visiblement pas révélé tous ses secrets. Un développeur vient de présenter BX3D, un moteur graphique expérimental capable d'afficher des environnements en 3D sur une véritable NES. Une prouesse rendue possible avec l'aide de l'intelligence artificielle.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/nes-3d.png?resize=1200,675&key=72577b19" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+On pensait la première console de salon de Nintendo releguée au rang d'artefact du passé. Mais la NES n'a visiblement pas révélé tous ses secrets. Un développeur vient de présenter BX3D, un moteur graphique expérimental capable d'afficher des environnements en 3D sur une véritable NES. Une prouesse rendue possible avec l'aide de l'intelligence artificielle.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2404121-40-ans-apres-sa-sortie-la-nes-fait-tourner-un-jeu-en-3d-avec-laide-de-gpt-6-3-astra.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Enfin arrivée autour de Mercure, la mission BepiColombo accumule les couacs : elle traîne maintenant un bouclier dont elle ne peut pas se débarrasser</title>
 		<link>https://www.numerama.com/sciences/2404071-enfin-arrivee-autour-de-mercure-la-mission-bepicolombo-accumule-les-couacs-elle-traine-maintenant-un-bouclier-dont-elle-ne-peut-pas-se-debarrasser.html</link>
 					<comments>https://www.numerama.com/sciences/2404071-enfin-arrivee-autour-de-mercure-la-mission-bepicolombo-accumule-les-couacs-elle-traine-maintenant-un-bouclier-dont-elle-ne-peut-pas-se-debarrasser.html#respond</comments>
@@ -39,7 +70,7 @@
 					<description><![CDATA[
 Le pare-soleil que l'orbiteur européen MPO devait larguer ce 16 décembre 2026 autour de Mercure est toujours accroché à la sonde BepiColombo, vient d'informer l'ESA. La télémétrie avait pourtant d'abord confirmé la séparation.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/bepicolombo-mission.jpg?resize=1200,675&key=8118d768" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/bepicolombo-mission.jpg?resize=1200,675&key=8118d768" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 Le pare-soleil que l'orbiteur européen MPO devait larguer ce 16 décembre 2026 autour de Mercure est toujours accroché à la sonde BepiColombo, vient d'informer l'ESA. La télémétrie avait pourtant d'abord confirmé la séparation.
 </p>]]></content:encoded>
 					
@@ -414,40 +445,6 @@ Après plusieurs années de développement et un premier changement de réalisat
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2403961-lattaque-des-titans-ladaptation-hollywoodienne-du-manga-a-trouve-son-nouveau-realisateur-et-il-vous-dit-surement-quelque-chose.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>5 smartphones à moins de 300 € à acheter les yeux fermés</title>
-		<link>https://www.numerama.com/tech/1209008-un-bon-smartphone-pas-cher-cest-possible-notre-selection-a-moins-de-300-euros.html</link>
-					<comments>https://www.numerama.com/tech/1209008-un-bon-smartphone-pas-cher-cest-possible-notre-selection-a-moins-de-300-euros.html#respond</comments>
-		
-		<dc:creator><![CDATA[Adam Langumier]]></dc:creator>
-		<pubDate>Fri, 18 Dec 2026 08:30:00 +0000</pubDate>
-				<category><![CDATA[Smartphone]]></category>
-		<category><![CDATA[Smartphones Android]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[Apple iPhone 14]]></category>
-		<category><![CDATA[Google Pixel 8a]]></category>
-		<category><![CDATA[guide d'achat]]></category>
-		<category><![CDATA[Nothing]]></category>
-		<category><![CDATA[Nothing Phone (3a) Lite]]></category>
-		<category><![CDATA[Samsung]]></category>
-		<category><![CDATA[Samsung Galaxy A27]]></category>
-		<category><![CDATA[Xiaomi]]></category>
-		<category><![CDATA[Xiaomi Redmi Note 17 5G]]></category>
-		<guid>https://www.numerama.com/tech/1209008-un-bon-smartphone-pas-cher-cest-possible-notre-selection-a-moins-de-300-euros.html</guid>
-
-					<description><![CDATA[
-Trouver un bon smartphone à moins de 300 € demande plus de flair qu'avant, la hausse du prix de la mémoire ayant poussé plusieurs marques à augmenter leurs tarifs tout en rabotant leurs fiches techniques. Voici les modèles qui offrent encore le meilleur rapport qualité-prix pour un petit budget.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/04/nothing-phone-3a-et-nothing-phone-3a-pro-2.jpg?resize=1200,675&key=b7318307" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Trouver un bon smartphone à moins de 300 € demande plus de flair qu'avant, la hausse du prix de la mémoire ayant poussé plusieurs marques à augmenter leurs tarifs tout en rabotant leurs fiches techniques. Voici les modèles qui offrent encore le meilleur rapport qualité-prix pour un petit budget.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/1209008-un-bon-smartphone-pas-cher-cest-possible-notre-selection-a-moins-de-300-euros.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		

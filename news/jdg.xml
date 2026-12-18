@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Fri, 18 Dec 2026 14:01:55 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Dec 2026 15:44:52 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,12 +22,82 @@
 	1	</sy:updateFrequency>
 	
 	<item>
-		<title>Harry Potter&#160;: les premiers avis sur la série HBO sont tombés et ils sont très encourageants&#160;!</title>
+		<title>1,7 million d&#8217;appareils sont devenus inutilisables cette semaine, ce réseau qui les faisait marcher vient de s&#8217;éteindre en France</title>
+		<link>https://www.journaldugeek.com/2026/12/18/17-million-dappareils-sont-devenus-inutilisables-cette-semaine-ce-reseau-qui-les-faisait-marcher-vient-de-seteindre-en-france/</link>
+					<comments>https://www.journaldugeek.com/2026/12/18/17-million-dappareils-sont-devenus-inutilisables-cette-semaine-ce-reseau-qui-les-faisait-marcher-vient-de-seteindre-en-france/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 15:27:35 +0000</pubDate>
+				<category><![CDATA[Telecom]]></category>
+		<category><![CDATA[2G]]></category>
+		<category><![CDATA[Arcep]]></category>
+		<category><![CDATA[Bouygues Telecom]]></category>
+		<category><![CDATA[Orange]]></category>
+		<category><![CDATA[SFR]]></category>
+		<category><![CDATA[Téléphone portable]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664330</guid>
+
+					<description><![CDATA[SFR et Bouygues Telecom ont terminé ce mardi 15 décembre d'éteindre leur réseau 2G, après Orange et Free en octobre. En France métropolitaine, les téléphones, alarmes et boîtiers qui ne fonctionnaient qu'en 2G ne peuvent plus appeler ni envoyer de SMS, et il en restait encore 1,7 million en service à la fin juin !]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/04/fin-reseau-2g-3g-ascenseur-danger-1280x720.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/04/fin-reseau-2g-3g-ascenseur-danger-1280x720.jpg" width="1280" height="720" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/04/fin-reseau-2g-3g-ascenseur-danger-1280x720.jpg" type="image/jpeg" length="275813" />
+	</item>
+		<item>
+		<title>Bientôt, des usines pilotées par Claude&#160;: Anthropic développe un protocole pour connecter son IA aux robots et aux équipements</title>
+		<link>https://www.journaldugeek.com/2026/12/18/bientot-des-usines-pilotees-par-claude-anthropic-developpe-un-protocole-pour-connecter-son-ia-aux-robots-et-aux-equipements/</link>
+					<comments>https://www.journaldugeek.com/2026/12/18/bientot-des-usines-pilotees-par-claude-anthropic-developpe-un-protocole-pour-connecter-son-ia-aux-robots-et-aux-equipements/#respond</comments>
+		
+		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 15:00:22 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664283</guid>
+
+					<description><![CDATA[Anthropic développe une interface pour connecter l'IA aux équipements utilisés dans les usines.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/06/Anthropic-Claude-2-1-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/06/Anthropic-Claude-2-1-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/06/Anthropic-Claude-2-1-1280x853.jpg" type="image/jpeg" length="94929" />
+	</item>
+		<item>
+		<title>Le jeu James Bond va revenir (mais pas dans Avengers Doomsday)</title>
+		<link>https://www.journaldugeek.com/2026/12/18/007-first-light-vous-avez-aime-ca-va-continuer/</link>
+					<comments>https://www.journaldugeek.com/2026/12/18/007-first-light-vous-avez-aime-ca-va-continuer/#respond</comments>
+		
+		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 14:43:14 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[007]]></category>
+		<category><![CDATA[James Bond]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664315</guid>
+
+					<description><![CDATA[IO Interactive annonce le développement d'une suite à 007 First Light, le jeu James Bond qui a fait grand bruit cette année.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2025/06/james-bond-first-light-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/06/james-bond-first-light-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/06/james-bond-first-light-1280x853.jpg" type="image/jpeg" length="293214" />
+	</item>
+		<item>
+		<title>Harry Potter&#160;: les premiers avis sont tombés, que vaut la série&#160;?</title>
 		<link>https://www.journaldugeek.com/2026/12/18/harry-potter-les-premiers-avis-sur-la-serie-hbo-sont-tombes-et-ils-sont-tres-encourageants/</link>
 					<comments>https://www.journaldugeek.com/2026/12/18/harry-potter-les-premiers-avis-sur-la-serie-hbo-sont-tombes-et-ils-sont-tres-encourageants/#respond</comments>
 		
 		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Fri, 18 Dec 2026 14:01:55 +0000</pubDate>
+		<pubDate>Fri, 18 Dec 2026 14:42:55 +0000</pubDate>
 				<category><![CDATA[Série]]></category>
 		<category><![CDATA[Harry Potter]]></category>
 		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664298</guid>
@@ -41,6 +111,57 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-serie-deux-episodes-lancement-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-serie-deux-episodes-lancement-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-serie-deux-episodes-lancement-1280x853.jpg" type="image/jpeg" length="1457216" />
+	</item>
+		<item>
+		<title>Nintendo va diffuser le premier trailer du film Zelda avant Noël</title>
+		<link>https://www.journaldugeek.com/2026/12/18/nintendo-va-diffuser-le-premier-trailer-du-film-zelda-avant-noel/</link>
+					<comments>https://www.journaldugeek.com/2026/12/18/nintendo-va-diffuser-le-premier-trailer-du-film-zelda-avant-noel/#respond</comments>
+		
+		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 14:40:02 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Nintendo]]></category>
+		<category><![CDATA[Nintendo Direct]]></category>
+		<category><![CDATA[The Legend Of Zelda]]></category>
+		<category><![CDATA[Zelda]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664323</guid>
+
+					<description><![CDATA[Trois ans après son annonce, le film The Legend of Zelda en prises de vues réelles reste un grand mystère, mais ça va changer très bientôt.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/01/zelda-film-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/01/zelda-film-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/01/zelda-film-1280x853.jpg" type="image/jpeg" length="304879" />
+	</item>
+		<item>
+		<title>Passeports, cartes d&#8217;identité et selfies, ce nouveau piratage chez Booking.com va vous donner des sueurs froides</title>
+		<link>https://www.journaldugeek.com/2026/12/18/passeports-cartes-didentite-et-selfies-ce-nouveau-piratage-chez-booking-com-va-vous-donner-des-sueurs-froides/</link>
+					<comments>https://www.journaldugeek.com/2026/12/18/passeports-cartes-didentite-et-selfies-ce-nouveau-piratage-chez-booking-com-va-vous-donner-des-sueurs-froides/#respond</comments>
+		
+		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 14:31:32 +0000</pubDate>
+				<category><![CDATA[Sécurité]]></category>
+		<category><![CDATA[AU10TIX]]></category>
+		<category><![CDATA[Booking.com]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[Passeport]]></category>
+		<category><![CDATA[usurpation d'identité]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664259</guid>
+
+					<description><![CDATA[Booking.com a commencé le 16 décembre à prévenir certains clients que les pièces d'identité et les selfies envoyés pour vérifier leur identité ont pu être consultés par des pirates. La fuite ne vient pas de Booking lui-même, mais d'un prestataire de vérification que la plateforme refuse de nommer !]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/booking-fuite-donnees-passeport-voyageur-aeroport-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/booking-fuite-donnees-passeport-voyageur-aeroport-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/booking-fuite-donnees-passeport-voyageur-aeroport-1280x853.jpg" type="image/jpeg" length="366618" />
 	</item>
 		<item>
 		<title>Les Game Awards 2026 sont-ils devenus le nouvel E3&#160;?</title>
@@ -67,7 +188,7 @@
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Capture-decran-2026-12-18-124010.jpg" type="image/jpeg" length="147055" />
 	</item>
 		<item>
-		<title>Attention, ce personnage dans Avengers Doomsday n&#8217;est pas celui que vous pensez</title>
+		<title>Avengers Doomsday&#160;: tout comprendre sur le retour de *spoilers*</title>
 		<link>https://www.journaldugeek.com/2026/12/18/attention-ce-personnage-dans-avengers-doomsday-nest-pas-celui-que-vous-pensez/</link>
 					<comments>https://www.journaldugeek.com/2026/12/18/attention-ce-personnage-dans-avengers-doomsday-nest-pas-celui-que-vous-pensez/#respond</comments>
 		
@@ -113,7 +234,7 @@
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/06/Freebox-serveur-1280x853.jpg" type="image/jpeg" length="81440" />
 	</item>
 		<item>
-		<title>Kaamelott&#160;: Deuxième volet (partie 2) s&#8217;offre enfin une bande-annonce</title>
+		<title>Kaamelott&#160;: Deuxième volet (partie 2) s&#8217;offre un teaser&#8230; et ça ne sent pas bon pour la suite</title>
 		<link>https://www.journaldugeek.com/2026/12/18/kaamelott-deuxieme-volet-partie-2-soffre-enfin-une-bande-annonce/</link>
 					<comments>https://www.journaldugeek.com/2026/12/18/kaamelott-deuxieme-volet-partie-2-soffre-enfin-une-bande-annonce/#respond</comments>
 		
@@ -125,7 +246,7 @@
 		<category><![CDATA[Kaamelott]]></category>
 		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664268</guid>
 
-					<description><![CDATA[Le retour du Roi Arthur ? Après l'échec de son précédent film, Alexandre Astier veut convaincre le public que sa quête épique vaut la peine d'être vue.]]></description>
+					<description><![CDATA[Déjà fini ? Après l'échec de son précédent film, Alexandre Astier veut convaincre le public que sa quête épique vaut la peine d'être vue. Mais ça sent quand même la fin précipitée tout ça.]]></description>
 		
 					<wfw:commentRss></wfw:commentRss>
 			<slash:comments>0</slash:comments>
@@ -601,120 +722,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Trump-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Trump-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Trump-1280x853.jpg" type="image/jpeg" length="349906" />
-	</item>
-		<item>
-		<title>Electronic Arts passe sous la bannière de l’Arabie saoudite&#160;: qu’est-ce que ça va changer pour vous&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/17/electronic-arts-passe-sous-la-banniere-de-larabie-saoudite-quest-ce-que-ca-va-changer-pour-vous/</link>
-					<comments>https://www.journaldugeek.com/2026/12/17/electronic-arts-passe-sous-la-banniere-de-larabie-saoudite-quest-ce-que-ca-va-changer-pour-vous/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 15:32:11 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Electronic Arts]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664089</guid>
-
-					<description><![CDATA[Après avoir pris le contrôle d’EA, le fonds souverain saoudien veut intégrer l’éditeur à Savvy Entertainment. Qu'est-ce que ça change ?]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/06/stop-killing-games-victoire-1-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/06/stop-killing-games-victoire-1-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/06/stop-killing-games-victoire-1-1280x853.jpg" type="image/jpeg" length="209782" />
-	</item>
-		<item>
-		<title>Appel de phares pour signaler un contrôle de police&#160;: est-ce vraiment interdit&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/17/appel-de-phares-pour-signaler-un-controle-de-police-est-ce-vraiment-interdit/</link>
-					<comments>https://www.journaldugeek.com/2026/12/17/appel-de-phares-pour-signaler-un-controle-de-police-est-ce-vraiment-interdit/#respond</comments>
-		
-		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 15:02:57 +0000</pubDate>
-				<category><![CDATA[Automobile]]></category>
-		<category><![CDATA[Conso]]></category>
-		<category><![CDATA[amende]]></category>
-		<category><![CDATA[appel de phares]]></category>
-		<category><![CDATA[code de la route]]></category>
-		<category><![CDATA[contrôle de police]]></category>
-		<category><![CDATA[Coyote]]></category>
-		<category><![CDATA[Waze]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664106</guid>
-
-					<description><![CDATA[Faire un appel de phares pour prévenir les automobilistes d'un contrôle de police n'est pas interdit en tant que tel, mais une amende de 135 euros reste possible !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/appel-de-phares-controle-police-amende-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/appel-de-phares-controle-police-amende-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/appel-de-phares-controle-police-amende-1280x853.jpg" type="image/jpeg" length="787461" />
-	</item>
-		<item>
-		<title>Fantômas&#160;: la bande-annonce du film événement tient-elle ses promesses&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/17/fantomas-la-bande-annonce-du-film-evenement-tient-elle-ses-promesses/</link>
-					<comments>https://www.journaldugeek.com/2026/12/17/fantomas-la-bande-annonce-du-film-evenement-tient-elle-ses-promesses/#respond</comments>
-		
-		<dc:creator><![CDATA[Allan Blanvillain]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 14:08:38 +0000</pubDate>
-				<category><![CDATA[Cinéma]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664147</guid>
-
-					<description><![CDATA[Fantômas va ressusciter sur nos écrans dès février prochain avec une nouvelle adaptation assurément plus moderne. La preuve avec la bande-annonce.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Fantomas-_-la-bande-annonce-du-film-evenement-tient-elle-ses-promesses-_-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Fantomas-_-la-bande-annonce-du-film-evenement-tient-elle-ses-promesses-_-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Fantomas-_-la-bande-annonce-du-film-evenement-tient-elle-ses-promesses-_-1280x853.jpg" type="image/jpeg" length="80072" />
-	</item>
-		<item>
-		<title>Robert Downey Jr enlève-t-il son masque dans Avengers&#160;: Doomsday et pourquoi&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/17/robert-downey-jr-enleve-t-il-son-masque-dans-avengers-doomsday-et-pourquoi/</link>
-					<comments>https://www.journaldugeek.com/2026/12/17/robert-downey-jr-enleve-t-il-son-masque-dans-avengers-doomsday-et-pourquoi/#respond</comments>
-		
-		<dc:creator><![CDATA[Julie Hay]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 14:01:47 +0000</pubDate>
-				<category><![CDATA[Cinéma]]></category>
-		<category><![CDATA[Avengers : Doomsday]]></category>
-		<category><![CDATA[cinéma]]></category>
-		<category><![CDATA[Marvel]]></category>
-		<category><![CDATA[MCU]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663823</guid>
-
-					<description><![CDATA[C'est la question que tout le monde se pose depuis deux ans. Pourquoi débourser une telle somme pour s'offrir Robert Downey Jr si son visage doit rester caché toute la durée du film ? On a enfin la réponse.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/avengers-5-ultime-bande-annonce-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/avengers-5-ultime-bande-annonce-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/avengers-5-ultime-bande-annonce-1280x853.jpg" type="image/jpeg" length="1804007" />
-	</item>
-		<item>
-		<title>Les fonctions les plus flippantes de GPT-6.3 Astra, le nouveau modèle d&#8217;OpenAI</title>
-		<link>https://www.journaldugeek.com/2026/12/17/les-fonctions-les-plus-flippantes-de-gpt-6-3-astra-le-nouveau-modele-dopenai/</link>
-					<comments>https://www.journaldugeek.com/2026/12/17/les-fonctions-les-plus-flippantes-de-gpt-6-3-astra-le-nouveau-modele-dopenai/#respond</comments>
-		
-		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 13:38:46 +0000</pubDate>
-				<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[ChatGPT]]></category>
-		<category><![CDATA[openai]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664114</guid>
-
-					<description><![CDATA[Depuis quelques jours, les internautes s’amusent à pousser la nouvelle IA d’OpenAI dans ses retranchements. Et franchement, on commence à avoir peur des utilisations et des arnaques potentielles qui sont grandement facilitées par l’IA.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2025/12/chatgpt-images-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/12/chatgpt-images-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/12/chatgpt-images-1280x853.jpg" type="image/jpeg" length="78444" />
 	</item>
 	</channel>
 </rss>
