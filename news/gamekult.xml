@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 17:25:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 18:03:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/refuser-aura-des-consequences-chez-paradox-l-ia-generative-est-desormais-obligatoire-3050873588.html]]></guid>
+                                            <title><![CDATA[« Refuser aura des conséquences » : chez Paradox, l'IA générative est désormais obligatoire]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/refuser-aura-des-consequences-chez-paradox-l-ia-generative-est-desormais-obligatoire-3050873588.html</link>
+                    <pubDate>Fri, 18 Dec 2026 18:03:00 +0100</pubDate>
+                    <description><![CDATA[Chez l'éditeur suédois Paradox Interactive, l'ambiance autour de l'IA générative est de plus en plus délétère : alors que la communauté du studio s'élève contre l'usage immodéré de l'IA générative à tous les étages de la production, étant corrélé à une dégradation manifeste de la qualité finale des produits, la direction a ouvertement menacé ses employés lors d'une réunion interne. C'est l'IA générative à fond les ballons ou c'est la porte.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873588/refuser-aura-des-consequences-chez-paradox-l-ia-generative-est-desormais-obligatoire-fef1d274__930_300__0-93-1920-713.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873588/refuser-aura-des-consequences-chez-paradox-l-ia-generative-est-desormais-obligatoire-fef1d274__800_800__364-0-1564-1200.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/voici-des-cinematiques-de-bloodstained-the-scarlet-engagement-pour-mieux-comprendre-les-enjeux-narratifs-et-les-personnages-3050873589.html]]></guid>
                                             <title><![CDATA[Voici des cinématiques de Bloodstained : The Scarlet Engagement pour mieux comprendre les enjeux narratifs et les personnages]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -563,17 +574,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867523/parasite-eve-2-a0de4410__930_300__0-189-2000-836.jpeg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867523/parasite-eve-2-a0de4410__800_800__371-0-1523-1152.jpeg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/jeux/monomoon-3050889857/test.html]]></guid>
-                                            <title>Test : Monomoon : un jeu de puzzles brillant comme la pleine lune</title>
-                                        <dc:creator><![CDATA[Kelma]]></dc:creator>
-                    <link>https://www.gamekult.com/jeux/monomoon-3050889857/test.html</link>
-                    <pubDate>Wed, 16 Dec 2026 08:00:00 +0100</pubDate>
-                    <description><![CDATA[Sur le fil du rasoir, Monomoon s’impose sans difficulté comme le “metroidbrainia” de l’année, le nouveau nom-tiroir à la mode de ces dernières années. Un jeu de puzzles et d’exploration brillant qui s’avère très court, pour le meilleur et pour le pire.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/review/30/3050873540/monomoon-3943e9bc__930_530__212-113-1804-1021.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/review/30/3050873540/monomoon-3943e9bc__800_800__380-0-1459-1080.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
