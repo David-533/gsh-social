@@ -22,6 +22,29 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Après son premier vol catastrophique, Boeing prépare le grand retour de son Starliner dans l’espace avec la NASA</title>
+		<link>https://www.journaldugeek.com/2026/12/18/apres-son-premier-vol-catastrophique-boeing-prepare-le-grand-retour-de-son-starliner-dans-lespace-avec-la-nasa/</link>
+					<comments>https://www.journaldugeek.com/2026/12/18/apres-son-premier-vol-catastrophique-boeing-prepare-le-grand-retour-de-son-starliner-dans-lespace-avec-la-nasa/#respond</comments>
+		
+		<dc:creator><![CDATA[Camille Coirault]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 16:02:37 +0000</pubDate>
+				<category><![CDATA[Espace]]></category>
+		<category><![CDATA[Science]]></category>
+		<category><![CDATA[Boeing]]></category>
+		<category><![CDATA[Starliner]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664256</guid>
+
+					<description><![CDATA[Deux ans et demi après le vol d'essai qui avait bloqué deux astronautes plus de neuf mois dans l'ISS, la capsule maudite de Boeing retrouve le chemin du pas de tir. Cette fois, elle décollera sans équipage et embarquera du fret : une mission décisive pour l'avionneur américain, qui doit convaincre la NASA que le Starliner vaut les milliards de dollars engloutis pour le développer.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Boeing-Starliner-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Boeing-Starliner-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Boeing-Starliner-1280x853.jpg" type="image/jpeg" length="412121" />
+	</item>
+		<item>
 		<title>1,7 million d&#8217;appareils sont devenus inutilisables cette semaine, ce réseau qui les faisait marcher vient de s&#8217;éteindre en France</title>
 		<link>https://www.journaldugeek.com/2026/12/18/17-million-dappareils-sont-devenus-inutilisables-cette-semaine-ce-reseau-qui-les-faisait-marcher-vient-de-seteindre-en-france/</link>
 					<comments>https://www.journaldugeek.com/2026/12/18/17-million-dappareils-sont-devenus-inutilisables-cette-semaine-ce-reseau-qui-les-faisait-marcher-vient-de-seteindre-en-france/#respond</comments>
@@ -697,31 +720,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2022/11/epic-games-store-calendrier-avent.jpg" medium="image" type="image/jpeg" width="1280" height="852" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2022/11/epic-games-store-calendrier-avent.jpg" width="1280" height="852" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2022/11/epic-games-store-calendrier-avent.jpg" type="image/jpeg" length="74747" />
-	</item>
-		<item>
-		<title>Trump Media veut se lancer dans la fusion nucléaire&#160;: un mariage industriel complètement lunaire</title>
-		<link>https://www.journaldugeek.com/2026/12/17/trump-media-lancer-fusion-nucleaire-mariage-industriel-lunaire/</link>
-					<comments>https://www.journaldugeek.com/2026/12/17/trump-media-lancer-fusion-nucleaire-mariage-industriel-lunaire/#respond</comments>
-		
-		<dc:creator><![CDATA[Camille Coirault]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 16:02:02 +0000</pubDate>
-				<category><![CDATA[Politique]]></category>
-		<category><![CDATA[Science]]></category>
-		<category><![CDATA[Donald Trump]]></category>
-		<category><![CDATA[Etats-Unis]]></category>
-		<category><![CDATA[fusion nucléaire]]></category>
-		<category><![CDATA[Réseau social]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664125</guid>
-
-					<description><![CDATA[Après avoir tenté de transformer Truth Social en coffre-fort à bitcoins, le petit empire médiatique de Donald Trump se tourne désormais vers la fusion nucléaire pour sauver son cours en Bourse. Une manœuvre désespérée qui sent le sapin, à défaut de sentir le plasma.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Trump-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Trump-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Trump-1280x853.jpg" type="image/jpeg" length="349906" />
 	</item>
 	</channel>
 </rss>
