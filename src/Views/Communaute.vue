@@ -10,11 +10,11 @@
 
     <div class="cz-tabs" role="group" aria-label="Choisir une section">
       <button type="button" :aria-pressed="tab === 'mine'" @click="tab = 'mine'">Mes cercles</button>
-      <button type="button" :aria-pressed="tab === 'discover'" @click="tab = 'discover'">Découvrir</button>
-      <button type="button" :aria-pressed="tab === 'posts'" @click="tab = 'posts'">Publications</button>
+      <button type="button" :aria-pressed="tab === 'anime'" @click="tab = 'anime'">Animés</button>
+      <button type="button" :aria-pressed="tab === 'manga'" @click="tab = 'manga'">Mangas</button>
     </div>
 
-    <CirclesTab v-if="tab !== 'posts'" :mode="tab" @discover="tab = 'discover'" />
+    <CirclesTab v-if="tab !== 'posts'" :mode="tab" @discover="tab = 'anime'" />
 
     <div v-show="tab === 'posts'" class="posts-tab">
     <form class="composer" @submit.prevent="submitPost">
@@ -265,8 +265,8 @@ const startFeed = () => {
 // Si elle est plus bas dans le fil, on charge la suite jusqu'à la trouver.
 const route = useRoute();
 const router = useRouter();
-// Sections : mes cercles, découvrir, publications. Venu de la cloche (?post=…), on ouvre directement les publications.
-const tab = ref(route.query.post ? "posts" : route.query.tab === "discover" ? "discover" : "mine");
+// Sections : mes cercles, animés, mangas. Les publications n'ont plus d'onglet : on n'y arrive que par la cloche (?post=…).
+const tab = ref(route.query.post ? "posts" : route.query.tab === "manga" ? "manga" : ["anime", "discover"].includes(route.query.tab) ? "anime" : "mine");
 watch(() => route.query.post, value => { if (value) tab.value = "posts"; });
 const focusedPostId = ref("");
 let focusTimer;

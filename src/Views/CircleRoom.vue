@@ -4,7 +4,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import ReportDialog from "../components/ReportDialog.vue";
-import { fetchMedia } from "../services/animeService";
+import { fetchMedia, resolveRootId } from "../services/animeService";
 import { blockedIds } from "../services/blockedMembers";
 import {
   MESSAGE_MAX, circleIdFor, countMembers, deleteCircleMessage, getCircle, isMember,
@@ -19,7 +19,8 @@ const uid = computed(() => userStore.user?.uid || "");
 const pseudo = computed(() => userStore.getProfile().pseudo || "Membre");
 
 const kind = computed(() => (route.params.kind === "manga" ? "manga" : "anime"));
-const mediaId = computed(() => Number(route.params.mediaId));
+// Un seul cercle par série : on ouvre celui de la première saison, même si on arrive par la saison 2 ou 3.
+const mediaId = ref(Number(route.params.mediaId));
 const circleId = computed(() => circleIdFor(kind.value, mediaId.value));
 
 const media = ref(null);
@@ -68,6 +69,7 @@ const load = async () => {
   loading.value = true;
   error.value = "";
   try {
+    mediaId.value = await resolveRootId(kind.value, Number(route.params.mediaId));
     const existing = await getCircle(circleId.value);
     if (existing) media.value = { title: existing.title, cover: existing.cover, id: existing.mediaId, kind: existing.kind };
     else {

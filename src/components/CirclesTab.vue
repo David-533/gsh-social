@@ -1,14 +1,15 @@
 <script setup>
-// « Mes cercles » (ceux que j'ai rejoints) et « Découvrir » (à rejoindre, selon mes goûts).
+// « Mes cercles » (ceux que j'ai rejoints), « Animés » et « Mangas » (à rejoindre, selon mes goûts).
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { fetchHome, genreLabel, matchesTaste } from "../services/animeService";
+import { fetchHome, genreLabel, groupSeasons, matchesTaste } from "../services/animeService";
 import { circleIdFor, joinCircle, subscribeMyCircles } from "../services/circleService";
 import { loadPrefs, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
 
 const props = defineProps({ mode: { type: String, default: "mine" } });
 const emit = defineEmits(["discover"]);
+const isDiscover = computed(() => props.mode === "anime" || props.mode === "manga");
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -25,7 +26,7 @@ let stopMine;
 let controller;
 
 const joinedIds = computed(() => new Set(mine.value.map(circle => circle.id)));
-const shown = computed(() => suggestions.value.filter(item => !joinedIds.value.has(circleIdFor(item.kind, item.id))
+const shown = computed(() => suggestions.value.filter(item => item.kind === props.mode && !joinedIds.value.has(circleIdFor(item.kind, item.id))
   && (genre.value === "all" || matchesTaste(item, genre.value))));
 const chips = computed(() => (prefs.value.genres.length ? prefs.value.genres : ["Action", "Fantasy", "Romance", "Comedy", "Sports", "Mystery"]));
 
@@ -39,7 +40,9 @@ const loadSuggestions = async () => {
   try {
     const home = await fetchHome(prefs.value.genres, controller.signal);
     const seen = new Set();
-    suggestions.value = [...home.pick, ...home.manga, ...home.week].filter(item => !seen.has(item.kind + item.id) && seen.add(item.kind + item.id));
+    const all = [...home.pick, ...home.manga, ...home.week].filter(item => !seen.has(item.kind + item.id) && seen.add(item.kind + item.id));
+    // Un seul cercle par série : les saisons suivantes sont remplacées par la première saison.
+    suggestions.value = await groupSeasons(all, controller.signal);
   } catch (error) {
     if (error?.name !== "AbortError") failure.value = error?.rateLimited ? "Trop de demandes pour le moment. Réessaie dans quelques secondes." : "Impossible de charger les séries (hors connexion ?).";
   } finally {
@@ -70,9 +73,9 @@ onMounted(() => {
     mineError.value = error?.code === "permission-denied" ? "Les cercles ne sont pas encore ouverts sur ce site." : "Impossible de lire tes cercles.";
     mineReady.value = true;
   });
-  if (props.mode === "discover") loadSuggestions();
+  if (isDiscover.value) loadSuggestions();
 });
-watch(() => props.mode, value => { if (value === "discover") loadSuggestions(); });
+watch(() => props.mode, () => { genre.value = "all"; if (isDiscover.value) loadSuggestions(); });
 onBeforeUnmount(() => { stopMine?.(); controller?.abort(); });
 </script>
 
@@ -91,12 +94,12 @@ onBeforeUnmount(() => { stopMine?.(); controller?.abort(); });
       </div>
       <p v-else-if="!mineError" class="cz-msg">
         Tu n’as encore rejoint aucun cercle. Un cercle, c’est un petit groupe de fans autour d’un animé ou d’un manga.<br />
-        <button type="button" class="cz-btn cz-btn--go" @click="emit('discover')">Découvrir des cercles</button>
+        <button type="button" class="cz-btn cz-btn--go" @click="emit('discover')">Trouver un cercle</button>
       </p>
     </template>
 
     <template v-else>
-      <div class="cz-sec"><h2>Cercles à rejoindre</h2><span>un cercle par animé ou manga</span></div>
+      <div class="cz-sec"><h2>{{ mode === "manga" ? "Mangas à rejoindre" : "Animés à rejoindre" }}</h2><span>un cercle par {{ mode === "manga" ? "manga" : "animé" }}</span></div>
       <div class="cz-chips" role="group" aria-label="Filtrer par genre">
         <button type="button" class="cz-chip" :aria-pressed="genre === 'all'" @click="genre = 'all'">Tout</button>
         <button v-for="item in chips" :key="item" type="button" class="cz-chip" :aria-pressed="genre === item" @click="genre = item">{{ genreLabel(item) }}</button>
@@ -114,7 +117,7 @@ onBeforeUnmount(() => { stopMine?.(); controller?.abort(); });
           </span>
         </div>
       </div>
-      <p v-else class="cz-msg">Aucun cercle à proposer pour ce genre pour l’instant.</p>
+      <p v-else class="cz-msg">Rien à proposer pour ce genre pour l’instant.</p>
     </template>
   </section>
 </template>

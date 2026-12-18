@@ -112,3 +112,12 @@ export const plainSummary = (html, max = 330) => String(html || "")
 
 // Identifiant d'un cercle : un seul par animé ou manga.
 export const circleIdFor = (kind, mediaId) => `${kind === "manga" ? "manga" : "anime"}-${Number(mediaId)}`;
+
+// Choisit la saison précédente parmi les relations d'un animé (la plus ancienne si plusieurs), ou 0.
+export const previousSeasonId = media => {
+  if (media?.format !== "TV") return 0;
+  const before = (media.relations?.edges || [])
+    .filter(edge => edge.relationType === "PREQUEL" && edge.node?.type === "ANIME" && edge.node.format === "TV")
+    .sort((a, b) => (a.node.startDate?.year || 9999) - (b.node.startDate?.year || 9999));
+  return before[0]?.node?.id || 0;
+};
