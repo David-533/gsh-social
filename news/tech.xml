@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Fri, 18 Dec 2026 12:10:00 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Dec 2026 12:45:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,31 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Il a empoché « plus d&#8217;argent qu&#8217;il n&#8217;y a d&#8217;étoiles dans l&#8217;univers » : GPT-6.3 Astra pulvérise un test de référence de l&#8217;IA et lui ôte tout intérêt</title>
+		<link>https://www.numerama.com/tech/2404149-il-a-empoche-plus-dargent-quil-ny-a-detoiles-dans-lunivers-gpt-6-3-astra-pulverise-un-test-de-reference-de-lia-et-lui-ote-tout-interet.html</link>
+					<comments>https://www.numerama.com/tech/2404149-il-a-empoche-plus-dargent-quil-ny-a-detoiles-dans-lunivers-gpt-6-3-astra-pulverise-un-test-de-reference-de-lia-et-lui-ote-tout-interet.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 12:45:00 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[GPT-6]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid>https://www.numerama.com/tech/2404149-il-a-empoche-plus-dargent-quil-ny-a-detoiles-dans-lunivers-gpt-6-3-astra-pulverise-un-test-de-reference-de-lia-et-lui-ote-tout-interet.html</guid>
+
+					<description><![CDATA[
+GPT-6.2 puis GPT-6.3 Astra ont exploité une faille de Vending-Bench 2, le test d'Andon Labs où une IA gère un distributeur automatique. Leurs scores, absurdes, ont conduit le laboratoire à retirer le test.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-61.png?resize=1200,675&key=eab41bd4" class="attachment-full size-full" alt="" decoding="async" fetchpriority="high" /></p><p>
+GPT-6.2 puis GPT-6.3 Astra ont exploité une faille de Vending-Bench 2, le test d'Andon Labs où une IA gère un distributeur automatique. Leurs scores, absurdes, ont conduit le laboratoire à retirer le test.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2404149-il-a-empoche-plus-dargent-quil-ny-a-detoiles-dans-lunivers-gpt-6-3-astra-pulverise-un-test-de-reference-de-lia-et-lui-ote-tout-interet.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Volvo dément une refonte de son SUV électrique EX60, mais la batterie paralyse toujours sa fabrication</title>
 		<link>https://www.numerama.com/vroom/2404125-volvo-dement-une-refonte-de-son-suv-electrique-ex60-mais-la-batterie-paralyse-toujours-sa-fabrication.html</link>
 					<comments>https://www.numerama.com/vroom/2404125-volvo-dement-une-refonte-de-son-suv-electrique-ex60-mais-la-batterie-paralyse-toujours-sa-fabrication.html#respond</comments>
@@ -37,7 +62,7 @@
 					<description><![CDATA[
 Volvo dément : non, son SUV électrique EX60 n'a pas besoin d'être en partie reconçu pour sortir plus vite de l'usine, comme l'a affirmé le média économique suédois EFN, qui avait pourtant déjà vu juste sur ce dossier en octobre. Le constructeur admet par contre que la pleine cadence de production n’arrivera que dans le courant de l'année 2027.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/volvo-ex60-usine-torslanda-2.jpg?resize=1200,675&key=d001a214" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/volvo-ex60-usine-torslanda-2.jpg?resize=1200,675&key=d001a214" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 Volvo dément : non, son SUV électrique EX60 n'a pas besoin d'être en partie reconçu pour sortir plus vite de l'usine, comme l'a affirmé le média économique suédois EFN, qui avait pourtant déjà vu juste sur ce dossier en octobre. Le constructeur admet par contre que la pleine cadence de production n’arrivera que dans le courant de l'année 2027.
 </p>]]></content:encoded>
 					
@@ -419,35 +444,6 @@ Blizzard vient de dévoiler la date de lancement du mode Hardcore de World of Wa
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2403951-ca-va-etre-un-carnage-le-mode-hardcore-de-wow-forever-inquiete-deja-les-joueurs.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Sony détaille les tests de torture de la PS5 en laboratoire : fumée de cigarette, poussière et décharges électriques dans les ports USB au programme</title>
-		<link>https://www.numerama.com/tech/2403651-sony-detaille-les-tests-de-torture-de-la-ps5-en-laboratoire-fumee-de-cigarette-poussiere-et-decharges-electriques-dans-les-ports-usb-au-programme.html</link>
-					<comments>https://www.numerama.com/tech/2403651-sony-detaille-les-tests-de-torture-de-la-ps5-en-laboratoire-fumee-de-cigarette-poussiere-et-decharges-electriques-dans-les-ports-usb-au-programme.html#respond</comments>
-		
-		<dc:creator><![CDATA[Adam Langumier]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 17:40:00 +0000</pubDate>
-				<category><![CDATA[Consoles de jeu]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[PlayStation]]></category>
-		<category><![CDATA[PS5]]></category>
-		<category><![CDATA[PS5 Pro]]></category>
-		<category><![CDATA[PS5 Slim]]></category>
-		<category><![CDATA[Sony]]></category>
-		<category><![CDATA[Sony DualSense]]></category>
-		<guid>https://www.numerama.com/tech/2403651-sony-detaille-les-tests-de-torture-de-la-ps5-en-laboratoire-fumee-de-cigarette-poussiere-et-decharges-electriques-dans-les-ports-usb-au-programme.html</guid>
-
-					<description><![CDATA[
-Vous ne le savez peut-être pas, mais la PS5 a suivi un véritable stage commando avant d'arriver dans votre salon. Poussière, fumée de cigarette, chutes, décharges électriques : Sony a ouvert les portes de son centre de tests japonais pour tout montrer, ou presque.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/crashtest-de-la-livraison-de-la-ps5-9.jpg?resize=1200,675&key=2f06c279" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Vous ne le savez peut-être pas, mais la PS5 a suivi un véritable stage commando avant d'arriver dans votre salon. Poussière, fumée de cigarette, chutes, décharges électriques : Sony a ouvert les portes de son centre de tests japonais pour tout montrer, ou presque.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2403651-sony-detaille-les-tests-de-torture-de-la-ps5-en-laboratoire-fumee-de-cigarette-poussiere-et-decharges-electriques-dans-les-ports-usb-au-programme.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
