@@ -96,3 +96,10 @@ test("scheduleToWeek : retire les séries pour tout-petits et les mini-formats",
   ]);
   assert.deepEqual(week.map(item => item.id), [2, 5, 6]);
 });
+
+test("byRecentYears : alterne les années, la plus récente d'abord", async () => {
+  const { byRecentYears } = await import("../src/utils/releases.js");
+  const item = (id, year) => ({ id, startDate: { year } });
+  const out = byRecentYears([item(1, 2024), item(2, 2024), item(3, 2026), item(4, 2025), item(5, 2026)]);
+  assert.deepEqual(out.map(entry => entry.id), [3, 4, 1, 5, 2]);
+});

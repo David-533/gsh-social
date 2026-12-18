@@ -2,7 +2,7 @@
 // Les images restent chez AniList (on les affiche, on ne les copie jamais). AniList est cité dans la
 // politique de confidentialité et dans l'appli.
 import { expandSearch } from "../utils/frenchTitles";
-import { isForLittleKids, scheduleToWeek } from "../utils/releases";
+import { byRecentYears, isForLittleKids, scheduleToWeek } from "../utils/releases";
 
 const API = "https://graphql.anilist.co";
 const TTL = 10 * 60 * 1000;
@@ -46,7 +46,7 @@ export const matchesTaste = (item, key) => (key.startsWith(TAG_PREFIX)
   ? Boolean(item.tags?.some(tag => tag.name === key.slice(TAG_PREFIX.length)))
   : Boolean(item.genres?.includes(key)));
 
-const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
+const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration startDate{year} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
 const SCHEDULE_MEDIA = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration averageScore episodes description(asHtml:false) popularity isAdult countryOfOrigin";
 const MANGA_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} averageScore chapters volumes description(asHtml:false)";
 
@@ -91,7 +91,7 @@ const request = async (query, signal) => {
 // Une seule demande pour toute la page d'accueil : sorties de la semaine, animés du moment pour les
 // goûts choisis, classiques (terminés, les mieux notés) et mangas du moment. Gardée 10 minutes.
 export const fetchHome = async (genres = [], signal) => {
-  const key = `sio:anime:home5:${[...genres].sort().join(",")}`;
+  const key = `sio:anime:home6:${[...genres].sort().join(",")}`;
   const cached = readCache(key, TTL);
   if (cached) return cached;
   // Chez AniList, plusieurs genres dans une seule demande veulent dire « tous à la fois ». Pour « l'un ou l'autre »,
@@ -108,8 +108,8 @@ export const fetchHome = async (genres = [], signal) => {
     `week${page}:Page(page:${page},perPage:50){airingSchedules(airingAt_greater:${now},airingAt_lesser:${now + 7 * 86400},sort:TIME){airingAt episode media{${SCHEDULE_MEDIA}}}}`).join("\n");
   const data = await request(`{
     ${schedulePages}
-    ${section("pick", 24, "ANIME", "status:RELEASING,", "POPULARITY_DESC", ANIME_FIELDS)}
-    ${section("old", 20, "ANIME", "status:FINISHED,", "SCORE_DESC", ANIME_FIELDS)}
+    ${section("pick", 36, "ANIME", "startDate_greater:20231231,", "POPULARITY_DESC", ANIME_FIELDS)}
+    ${section("old", 20, "ANIME", "status:FINISHED,startDate_lesser:20240101,", "SCORE_DESC", ANIME_FIELDS)}
     ${section("manga", 24, "MANGA", "", "TRENDING_DESC", MANGA_FIELDS)}
   }`, signal);
   const merge = name => {
@@ -123,11 +123,17 @@ export const fetchHome = async (genres = [], signal) => {
   };
   // Pas de séries pour tout-petits : l'appli vise les 15-25 ans.
   const keepItem = item => !isForLittleKids(item);
+  const week = scheduleToWeek([1, 2, 3, 4, 5].flatMap(page => data[`week${page}`].airingSchedules));
   const tag = kind => item => ({ ...item, kind });
+  // Chaque section a ses propres séries : rien de déjà vu en haut de page ni dans une autre section.
+  const taken = new Set(week.map(item => item.id));
+  const fresh = list => list.filter(item => keepItem(item) && !taken.has(item.id) && taken.add(item.id));
+  const pick = byRecentYears(fresh(merge("pick")));
+  const classics = fresh(merge("old"));
   const result = {
-    week: scheduleToWeek([1, 2, 3, 4, 5].flatMap(page => data[`week${page}`].airingSchedules)).map(tag("anime")),
-    pick: merge("pick").filter(keepItem).map(tag("anime")),
-    classics: merge("old").filter(keepItem).map(tag("anime")),
+    week: week.map(tag("anime")),
+    pick: pick.map(tag("anime")),
+    classics: classics.map(tag("anime")),
     manga: merge("manga").filter(keepItem).map(tag("manga")),
   };
   writeCache(key, result);

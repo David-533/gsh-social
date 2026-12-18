@@ -75,6 +75,23 @@ export const featuredReleases = (week, count = 8) => [...(week || [])]
   .slice(0, count)
   .sort((a, b) => a.nextAiringEpisode.airingAt - b.nextAiringEpisode.airingAt);
 
+// Mélange les années (la plus récente d'abord, puis 2025, 2024…) en gardant l'ordre de popularité dans chaque année,
+// pour que la liste montre des séries récentes de plusieurs années et pas seulement les plus connues.
+export const byRecentYears = list => {
+  const groups = new Map();
+  for (const item of list || []) {
+    const year = item?.startDate?.year || 0;
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year).push(item);
+  }
+  const columns = [...groups.entries()].sort((a, b) => b[0] - a[0]).map(entry => entry[1]);
+  const out = [];
+  for (let row = 0; columns.some(column => row < column.length); row += 1) {
+    for (const column of columns) if (row < column.length) out.push(column[row]);
+  }
+  return out;
+};
+
 // Nombre de sorties par jour : { clé de jour: nombre }.
 export const countByDay = media => {
   const counts = {};
