@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { fetchHome, genreLabel, groupSeasons, matchesTaste } from "../services/animeService";
 import { circleIdFor, joinCircle, subscribeMyCircles } from "../services/circleService";
+import { isForLittleKids, isSeries } from "../utils/releases";
 import { loadPrefs, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
 
@@ -42,7 +43,9 @@ const loadSuggestions = async () => {
     const seen = new Set();
     const all = [...home.pick, ...home.manga, ...home.week].filter(item => !seen.has(item.kind + item.id) && seen.add(item.kind + item.id));
     // Un seul cercle par série : les saisons suivantes sont remplacées par la première saison.
-    suggestions.value = await groupSeasons(all, controller.signal);
+    const grouped = await groupSeasons(all, controller.signal);
+    // Ni séries pour tout-petits, ni films : seulement des séries (et des mangas).
+    suggestions.value = grouped.filter(item => item.kind === "manga" ? !isForLittleKids(item) : !isForLittleKids(item) && isSeries(item));
   } catch (error) {
     if (error?.name !== "AbortError") failure.value = error?.rateLimited ? "Trop de demandes pour le moment. Réessaie dans quelques secondes." : "Impossible de charger les séries (hors connexion ?).";
   } finally {

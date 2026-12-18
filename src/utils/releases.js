@@ -49,11 +49,17 @@ export const releasesThisWeek = (media, nowMs = Date.now(), days = 7) => {
 
 // Séries pour les tout-petits (étiquette « Kids » bien marquée) et mini-formats de 10 minutes ou moins :
 // on ne les met pas dans « Cette semaine ».
+const LITTLE_KIDS_TITLES = /keroro|sazae-?san|chibi maruko|doraemon|anpanman|crayon shin|nintama|hamtaro|oshiri tantei|tamagotchi|youkai watch|kirby/i;
 export const isForLittleKids = media => {
-  const kids = (media?.tags || []).find(tag => tag.name === "Kids");
-  if (kids && (kids.rank ?? 0) >= 40) return true;
+  const tags = media?.tags || [];
+  const rank = name => tags.find(tag => tag.name === name)?.rank ?? 0;
+  if (rank("Kids") >= 20 || rank("Educational") >= 70) return true;
+  if (LITTLE_KIDS_TITLES.test(media?.title?.romaji || "")) return true;
   return media?.format === "TV_SHORT" || (media?.duration != null && media.duration <= 10);
 };
+
+// Seules les séries (TV, ou ONA de plus de 10 minutes) ont un cercle : pas de films, d'OVA ni de spéciaux.
+export const isSeries = media => !media?.format || media.format === "TV" || media.format === "ONA";
 
 // Planning AniList (une ligne par épisode) -> une entrée par série, avec son prochain épisode.
 // Ignore le contenu adulte et les séries non japonaises, comme le reste de l'accueil.
@@ -62,7 +68,7 @@ export const scheduleToWeek = (schedules) => {
   const out = [];
   for (const row of [...(schedules || [])].sort((a, b) => a.airingAt - b.airingAt)) {
     const media = row?.media;
-    if (!media || media.isAdult || media.countryOfOrigin !== "JP" || isForLittleKids(media) || seen.has(media.id)) continue;
+    if (!media || media.isAdult || media.countryOfOrigin !== "JP" || isForLittleKids(media) || !isSeries(media) || seen.has(media.id)) continue;
     seen.add(media.id);
     out.push({ ...media, nextAiringEpisode: { airingAt: row.airingAt, episode: row.episode } });
   }

@@ -88,7 +88,7 @@ test("scheduleToWeek : retire les séries pour tout-petits et les mini-formats",
   const row = (id, extra) => ({ airingAt: id, episode: 1, media: { id, isAdult: false, countryOfOrigin: "JP", ...extra } });
   const week = scheduleToWeek([
     row(1, { tags: [{ name: "Kids", rank: 93 }], format: "TV", duration: 24 }),
-    row(2, { tags: [{ name: "Kids", rank: 20 }], format: "TV", duration: 24 }),
+    row(2, { tags: [{ name: "Kids", rank: 10 }], format: "TV", duration: 24 }),
     row(3, { tags: [], format: "TV_SHORT", duration: 2 }),
     row(4, { tags: [], format: "ONA", duration: 2 }),
     row(5, { tags: [], format: "TV", duration: 24 }),
@@ -102,4 +102,21 @@ test("byRecentYears : alterne les années, la plus récente d'abord", async () =
   const item = (id, year) => ({ id, startDate: { year } });
   const out = byRecentYears([item(1, 2024), item(2, 2024), item(3, 2026), item(4, 2025), item(5, 2026)]);
   assert.deepEqual(out.map(entry => entry.id), [3, 4, 1, 5, 2]);
+});
+
+test("isForLittleKids : Kids même faible, éducatif, et séries familiales connues", async () => {
+  const { isForLittleKids } = await import("../src/utils/releases.js");
+  const media = (romaji, tags = []) => ({ title: { romaji }, format: "TV", duration: 24, tags });
+  assert.equal(isForLittleKids(media("X", [{ name: "Kids", rank: 25 }])), true);
+  assert.equal(isForLittleKids(media("Sazae-san", [{ name: "Educational", rank: 90 }])), true);
+  assert.equal(isForLittleKids(media("Keroro Gunsou")), true);
+  assert.equal(isForLittleKids(media("Meitantei Conan", [{ name: "Detective", rank: 100 }])), false);
+  assert.equal(isForLittleKids(media("Spy x Family", [{ name: "Family Life", rank: 90 }])), false);
+});
+
+test("isSeries : refuse films, OVA et spéciaux", async () => {
+  const { isSeries } = await import("../src/utils/releases.js");
+  assert.equal(isSeries({ format: "TV" }), true);
+  assert.equal(isSeries({ format: "ONA" }), true);
+  for (const format of ["MOVIE", "OVA", "SPECIAL", "TV_SHORT", "MUSIC"]) assert.equal(isSeries({ format }), format === "TV_SHORT" ? false : false);
 });

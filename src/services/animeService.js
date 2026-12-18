@@ -2,7 +2,7 @@
 // Les images restent chez AniList (on les affiche, on ne les copie jamais). AniList est cité dans la
 // politique de confidentialité et dans l'appli.
 import { expandSearch } from "../utils/frenchTitles";
-import { previousSeasonId, byRecentYears, isForLittleKids, scheduleToWeek } from "../utils/releases";
+import { previousSeasonId, byRecentYears, isForLittleKids, isSeries, scheduleToWeek } from "../utils/releases";
 
 const API = "https://graphql.anilist.co";
 const TTL = 10 * 60 * 1000;
@@ -47,7 +47,7 @@ export const matchesTaste = (item, key) => (key.startsWith(TAG_PREFIX)
   : Boolean(item.genres?.includes(key)));
 
 const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration startDate{year} relations{edges{relationType node{id type format startDate{year}}}} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
-const SCHEDULE_MEDIA = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration averageScore episodes description(asHtml:false) popularity isAdult countryOfOrigin";
+const SCHEDULE_MEDIA = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration averageScore episodes description(asHtml:false) popularity isAdult countryOfOrigin relations{edges{relationType node{id type format startDate{year}}}}";
 const MANGA_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} averageScore chapters volumes description(asHtml:false)";
 
 const readCache = (key, ttl) => {
@@ -67,6 +67,16 @@ export class AnimeServiceError extends Error {
     this.rateLimited = rateLimited;
   }
 }
+
+const requestPatient = async (query, signal) => {
+  // Limite d'AniList atteinte : on attend quelques secondes et on réessaie (2 fois au plus).
+  for (let attempt = 0; ; attempt += 1) {
+    try { return await request(query, signal); } catch (error) {
+      if (!error?.rateLimited || attempt >= 2) throw error;
+      await new Promise(resolve => setTimeout(resolve, 5000));
+    }
+  }
+};
 
 const request = async (query, signal) => {
   let response;
@@ -122,9 +132,9 @@ export const fetchHome = async (genres = [], signal) => {
     return out;
   };
   // Pas de séries pour tout-petits : l'appli vise les 15-25 ans.
-  const keepItem = item => !isForLittleKids(item);
+  const keepItem = item => !isForLittleKids(item) && isSeries(item);
   const week = scheduleToWeek([1, 2, 3, 4, 5].flatMap(page => data[`week${page}`].airingSchedules));
-  const tag = kind => ({ relations, ...item }) => ({ ...item, kind });
+  const tag = kind => item => ({ ...item, kind });
   // Chaque section a ses propres séries : rien de déjà vu en haut de page ni dans une autre section.
   const taken = new Set(week.map(item => item.id));
   const fresh = list => list.filter(item => keepItem(item) && !taken.has(item.id) && taken.add(item.id));
@@ -181,7 +191,7 @@ export const searchMedia = async (text, signal) => {
   const collect = (prefix, kind) => {
     const seen = new Set();
     return terms.flatMap((_, index) => data[`${prefix}${index}`].media)
-      .filter(item => !isForLittleKids(item) && !seen.has(item.id) && seen.add(item.id))
+      .filter(item => !isForLittleKids(item) && (kind === "manga" || isSeries(item)) && !seen.has(item.id) && seen.add(item.id))
       .slice(0, 14)
       .map(item => ({ ...item, kind }));
   };
@@ -210,7 +220,8 @@ const writeRoots = roots => {
 };
 
 // Pour une liste d'identifiants d'animés : { id → identifiant de la première saison }.
-export const resolveRoots = async (ids, signal) => {
+// `seeds` : saisons précédentes déjà connues { id → id précédent (0 = première saison) }, pour éviter des demandes.
+export const resolveRoots = async (ids, signal, seeds = {}) => {
   const known = readRoots();
   const result = {};
   const pointer = {};
@@ -224,9 +235,11 @@ export const resolveRoots = async (ids, signal) => {
     const nodes = [...todo];
     todo.clear();
     const previous = {};
-    for (let start = 0; start < nodes.length; start += 20) {
-      const chunk = nodes.slice(start, start + 20);
-      const data = await request(`{${chunk.map((id, index) => `n${index}:Media(id:${id},type:ANIME){id format relations{edges{relationType node{id type format startDate{year}}}}}`).join(" ")}}`, signal);
+    for (const id of nodes) if (id in seeds) previous[id] = seeds[id];
+    const toAsk = nodes.filter(id => !(id in previous));
+    for (let start = 0; start < toAsk.length; start += 20) {
+      const chunk = toAsk.slice(start, start + 20);
+      const data = await requestPatient(`{${chunk.map((id, index) => `n${index}:Media(id:${id},type:ANIME){id format relations{edges{relationType node{id type format startDate{year}}}}}`).join(" ")}}`, signal);
       chunk.forEach((id, index) => { previous[id] = previousSeasonId(data[`n${index}`]); });
     }
     for (const id of Object.keys(pointer)) {
@@ -258,16 +271,18 @@ export const groupSeasons = async (items, signal) => {
   const anime = items.filter(item => item.kind === "anime");
   if (!anime.length) return items;
   let roots;
-  try { roots = await resolveRoots(anime.map(item => item.id), signal); } catch (error) {
+  const seeds = {};
+  for (const item of anime) if (item.relations) seeds[item.id] = previousSeasonId(item);
+  try { roots = await resolveRoots(anime.map(item => item.id), signal, seeds); } catch (error) {
     if (error?.name === "AbortError") throw error;
-    return items;
+    return items.filter(item => item.kind !== "anime" || !item.relations || !previousSeasonId(item)); // à défaut : sans les saisons suivantes
   }
   const missing = [...new Set(anime.map(item => roots[item.id]).filter(id => id && !anime.some(item => item.id === id)))];
   const rootMedia = {};
   try {
     for (let start = 0; start < missing.length; start += 20) {
       const chunk = missing.slice(start, start + 20);
-      const data = await request(`{${chunk.map((id, index) => `r${index}:Media(id:${id},type:ANIME){${ANIME_FIELDS}}`).join(" ")}}`, signal);
+      const data = await requestPatient(`{${chunk.map((id, index) => `r${index}:Media(id:${id},type:ANIME){${ANIME_FIELDS}}`).join(" ")}}`, signal);
       chunk.forEach((id, index) => { if (data[`r${index}`]) rootMedia[id] = { ...data[`r${index}`], kind: "anime" }; });
     }
   } catch (error) {
@@ -279,7 +294,8 @@ export const groupSeasons = async (items, signal) => {
     let next = item;
     if (item.kind === "anime") {
       const root = roots[item.id];
-      if (root && root !== item.id) next = rootMedia[root] || anime.find(other => other.id === root) || item;
+      if (root && root !== item.id) next = rootMedia[root] || anime.find(other => other.id === root) || null;
+      if (!next) continue; // fiche de la première saison introuvable pour l'instant : on ne montre pas la saison suivante
     }
     const key = next.kind + next.id;
     if (!seen.has(key)) { seen.add(key); out.push(next); }
