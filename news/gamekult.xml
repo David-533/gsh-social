@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 13:30:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 14:23:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/lords-of-the-fallen-2-beaucoup-d-agressivite-dans-ces-mecaniques-de-jeu-3050873586.html]]></guid>
+                                            <title><![CDATA[Communiqué de presse - Lords of the Fallen 2 : beaucoup d'Agressivité dans ces mécaniques de jeu]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/lords-of-the-fallen-2-beaucoup-d-agressivite-dans-ces-mecaniques-de-jeu-3050873586.html</link>
+                    <pubDate>Fri, 18 Dec 2026 14:23:00 +0100</pubDate>
+                    <description><![CDATA[S'étant tout juste daté au 29 avril 2027, Lords of the Fallen 2 repart directement à la charge pour présenter son système d'Agressivité. Autant dire que cette suite opère un virage serré vers le jeu d'action décomplexé. Des coups de pied sautés, des exécutions à la DOOM, des techniques spéciales à tire-larigot : bienvenue dans l'avenir du souls-like ?
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873586/9b369ac3__930_300__0-193-3840-1432.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873586/9b369ac3__800_800__238-166-2008-1935.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/outlast-au-cinema-le-studio-derriere-parasite-et-longlegs-recupere-le-film-d-horreur-avec-le-scenariste-des-jeux-3050873584.html]]></guid>
                                             <title><![CDATA[Game and watch - Outlast au cinéma : le studio derrière Parasite et Longlegs récupère le film d'horreur avec le scénariste des jeux]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -568,17 +579,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873535/surprise-tomb-raider-legacy-of-atlantis-proposera-deux-temporalites-et-se-deroulera-aussi-dans-le-present-0364585b__930_300__0-230-3840-1464.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873535/surprise-tomb-raider-legacy-of-atlantis-proposera-deux-temporalites-et-se-deroulera-aussi-dans-le-present-0364585b__800_800__700-122-2728-2150.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/nintendo-durcit-les-regles-de-l-eshop-contre-les-clones-et-les-jeux-bacles-3050873533.html]]></guid>
-                                            <title><![CDATA[Nintendo durcit les règles de l'eShop contre les clones et les jeux bâclés]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/nintendo-durcit-les-regles-de-l-eshop-contre-les-clones-et-les-jeux-bacles-3050873533.html</link>
-                    <pubDate>Tue, 15 Dec 2026 15:32:00 +0100</pubDate>
-                    <description><![CDATA[Hier, Nintendo a mis à jour les lignes de conduite de son eShop selon Simon Carless, de GameDiscoverCo, via une publication LinkedIn ensuite vérifiée et corroborée par GameDeveloper. Le texte vise notamment les jeux à bas coût qui recyclent des assets, imitent des franchises connues ou inondent la boutique de titres quasi identiques (allez-y, allez faire un tour sur l'eShop pour vérifier : c'est infernal). Il liste aussi les sanctions que le constructeur se réserve d'appliquer, jusqu'à la fermeture du compte d'un éditeur en cas de non-respect des nouvelles règles.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873533/nintendo-durcit-les-regles-de-l-eshop-contre-les-clones-et-les-jeux-bacles-74473f92__930_300__0-147-1920-766.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873533/nintendo-durcit-les-regles-de-l-eshop-contre-les-clones-et-les-jeux-bacles-74473f92__800_800__429-0-1511-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
