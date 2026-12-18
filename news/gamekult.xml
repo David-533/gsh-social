@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 12:12:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 13:30:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/outlast-au-cinema-le-studio-derriere-parasite-et-longlegs-recupere-le-film-d-horreur-avec-le-scenariste-des-jeux-3050873584.html]]></guid>
+                                            <title><![CDATA[Game and watch - Outlast au cinéma : le studio derrière Parasite et Longlegs récupère le film d'horreur avec le scénariste des jeux]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/outlast-au-cinema-le-studio-derriere-parasite-et-longlegs-recupere-le-film-d-horreur-avec-le-scenariste-des-jeux-3050873584.html</link>
+                    <pubDate>Fri, 18 Dec 2026 13:30:00 +0100</pubDate>
+                    <description><![CDATA[On vient d'apprendre que le studio indépendant NEON a acquis les droits pour produire un long-métrage en prises de vues réelles adapté d'Outlast, la saga de jeux horrifiques de Red Barrels. Bonne nouvelle, le scénariste des jeux reste à l'écriture.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873584/outlast-au-cinema-neon-reprend-le-flambeau-apres-lionsgate-et-c-est-plutot-rassurant-8a84f9b4__930_300__0-247-1600-765.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873584/outlast-au-cinema-neon-reprend-le-flambeau-apres-lionsgate-et-c-est-plutot-rassurant-8a84f9b4__800_800__304-0-1313-1000.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/geforce-now-accueille-la-demo-de-control-resonant-et-plusieurs-nouveautes-avant-les-fetes-3050873583.html]]></guid>
                                             <title><![CDATA[Agenda - GeForce Now accueille la démo de Control Resonant et plusieurs nouveautés avant les fêtes]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -568,18 +579,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873533/nintendo-durcit-les-regles-de-l-eshop-contre-les-clones-et-les-jeux-bacles-74473f92__930_300__0-147-1920-766.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873533/nintendo-durcit-les-regles-de-l-eshop-contre-les-clones-et-les-jeux-bacles-74473f92__800_800__429-0-1511-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/final-fantasy-vii-revelation-a-deja-presque-tout-devoile-et-voila-un-apercu-du-chapitre-advent-children-3050873534.html]]></guid>
-                                            <title><![CDATA[Game awards 2026 - Final Fantasy VII Revelation a déjà presque tout dévoilé, et voilà un aperçu du chapitre Advent Children]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/final-fantasy-vii-revelation-a-deja-presque-tout-devoile-et-voila-un-apercu-du-chapitre-advent-children-3050873534.html</link>
-                    <pubDate>Tue, 15 Dec 2026 14:53:00 +0100</pubDate>
-                    <description><![CDATA[Passé aux Game Awards 2026, Final Fantasy VII Revelation s'est payé une nouvelle bande-annonce ultra-dense pour rappeler que le grand climax de la saga arrive au printemps sur nos bécanes. Attention, spoilers pour Final Fantasy VII Rebirth !
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873534/542ce2a4__930_300__0-101-1920-721.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873534/542ce2a4__800_800__580-0-1660-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
