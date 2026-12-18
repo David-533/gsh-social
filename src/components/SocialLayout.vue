@@ -214,7 +214,7 @@ const readAllNotifications = () => {
   backdrop-filter: blur(18px) saturate(1.4);
 }
 /* Le contenu de la barre a la même largeur et les mêmes marges que la page : logo et photo tombent sur ses bords. */
-.bar-in { display: flex; width: min(100%, 1168px); height: 100%; align-items: center; gap: 12px; margin: 0 auto; padding: 0 34px; }
+.bar-in { display: flex; width: min(100%, 1400px); height: 100%; align-items: center; gap: 12px; margin: 0 auto; padding: 0 34px; }
 .bar-in .primary-nav { margin-left: 18px; }
 .bar-in .topbar-right { margin-left: 12px; }
 
