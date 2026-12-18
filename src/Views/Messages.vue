@@ -43,7 +43,7 @@
         <div v-else-if="!visibleConversations.length" class="mc-empty">
           <span class="mc-empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
           <strong>Aucune conversation ici</strong>
-          <RouterLink class="mc-pill" to="/recherche">Découvrir les membres</RouterLink>
+          <RouterLink class="mc-pill" to="/contacts">Découvrir les membres</RouterLink>
         </div>
         <template v-else>
           <button v-for="conversation in visibleConversations" :key="conversation.id" type="button" class="mc-row" :class="{ sel: selectedId === conversation.id, unread: conversationUnreadCount(conversation) }" @click="openConversation(conversation)">
@@ -63,7 +63,7 @@
         <span class="mc-empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
         <strong>{{ conversations.length || groups.length ? "Tes messages" : "Aucun message" }}</strong>
         <p v-if="conversations.length || groups.length">Choisis une conversation dans la liste.</p>
-        <RouterLink class="mc-pill" to="/recherche">Découvrir les membres</RouterLink>
+        <RouterLink class="mc-pill" to="/contacts">Découvrir les membres</RouterLink>
       </div>
     </div>
     <section v-else class="mc-chat" aria-label="Conversation">

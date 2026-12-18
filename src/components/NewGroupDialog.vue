@@ -58,7 +58,7 @@ const onKey = event => { if (event.key === "Escape" && !busy.value) emit("close"
 function findMembers() {
   draft = { uid: props.currentUid, name: name.value, photo: photoFile.value };
   emit("close");
-  router.push("/recherche");
+  router.push("/contacts");
 }
 
 onMounted(async () => {

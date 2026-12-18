@@ -2,8 +2,8 @@
   <main class="social-page search-page">
     <header class="page-heading">
       <div>
-        <p class="page-eyebrow">FAIS GRANDIR TON CERCLE</p>
-        <h1>Recherche</h1>
+        <p class="page-eyebrow">MON ESPACE</p>
+        <h1>Contacts</h1>
         <p class="page-description">Trouve les personnes que tu connais et découvre de nouveaux profils.</p>
       </div>
     </header>

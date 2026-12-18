@@ -12,6 +12,9 @@ import MaintenanceGate from "./MaintenanceGate.vue";
 import GuideTour from "./GuideTour.vue";
 import AccountSheet from "./AccountSheet.vue";
 import GuestWall from "./GuestWall.vue";
+import AccountMenu from "./AccountMenu.vue";
+import EspaceShell from "./EspaceShell.vue";
+import TopSearch from "./TopSearch.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
 import { subscribeUserProfile } from "../services/socialService";
 import { unwatchBlocked, watchBlocked } from "../services/blockedMembers";
@@ -32,8 +35,10 @@ const avatar = computed(() => profile.value.photo || DEFAULT_PROFILE_PHOTO);
 // Visiteur : pas de compte. Il voit l'accueil ; le reste ouvre le panneau « Crée ton compte ».
 const guest = computed(() => !(userStore.isLoggedIn && userStore.user?.uid));
 // Pages qui n'ont rien à montrer sans compte : on affiche à la place une page « Crée ton compte ».
-const WALLED = ["/profil", "/messages", "/recherche", "/parametres"];
-const walled = computed(() => guest.value && WALLED.includes(route.path));
+// « Mon espace » : Profil, Messages, Contacts, Paramètres (et leurs sous-pages).
+const ESPACE = ["/profil", "/modifier-profil", "/messages", "/contacts", "/parametres", "/mes-donnees", "/membres-bloques"];
+const inEspace = computed(() => ESPACE.includes(route.path));
+const walled = computed(() => guest.value && ["/profil", "/messages", "/contacts", "/parametres"].includes(route.path));
 const loginLink = computed(() => ({ name: "loginPage", query: { next: route.fullPath } }));
 const messageNotificationCount = ref(0);
 let stopMessageNotifications;
@@ -45,14 +50,12 @@ let stopAnnouncements;
 const links = [
   { to: "/home", label: "Accueil", icon: "home" },
   { to: "/communaute", label: "Communauté", icon: "community" },
-  { to: "/recherche", label: "Recherche", icon: "search" },
-  { to: "/profil", label: "Profil", icon: "profile" },
-  { to: "/messages", label: "Messages", icon: "messages" },
-  { to: "/parametres", label: "Paramètres", icon: "settings" },
 ];
+// Menu du bas (téléphone) : le troisième bouton ouvre « Mon espace ».
+const mobileLinks = [...links, { to: "/profil", label: "Mon espace", icon: "profile" }];
 
 // Les éléments pointés par le guide du premier lancement.
-const GUIDE_TARGETS = { "/communaute": "community", "/recherche": "search", "/messages": "messages", "/parametres": "settings" };
+const GUIDE_TARGETS = { "/communaute": "community", "/profil": "account" };
 const guideKey = () => `sio:${userStore.user?.uid}:guide-done`;
 const guideOpen = ref(false);
 let guideTimer;
@@ -62,7 +65,7 @@ const closeGuide = () => {
   try { localStorage.setItem(guideKey(), "1"); } catch { /* stockage indisponible */ }
 };
 
-const isActive = path => route.path === path || (path === "/profil" && route.path === "/modifier-profil");
+const isActive = path => (path === "/profil" ? inEspace.value : route.path === path);
 
 onMounted(() => {
   // Compte admin : pas de côté membre, donc ni cloche, ni messages, ni guide.
@@ -119,42 +122,29 @@ const readAllNotifications = () => {
 
     <template v-else>
     <aside class="desktop-sidebar">
-      <div class="sidebar-brand">
-        <span class="brand-symbol">a</span>
-        <span>Animecle<span class="brand-dot">.</span></span>
-      </div>
-
-      <nav class="primary-nav" aria-label="Navigation principale">
-        <RouterLink
-          v-for="link in links"
-          :key="link.to"
-          :to="link.to"
-          class="nav-link"
-          :data-guide="GUIDE_TARGETS[link.to]"
-          :class="{ 'nav-link--active': isActive(link.to) }"
-          :aria-current="isActive(link.to) ? 'page' : undefined"
-        >
-          <svg v-if="link.icon === 'home'" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
-          <svg v-else-if="link.icon === 'community'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5.3"/></svg>
-          <svg v-else-if="link.icon === 'profile'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0" /></svg>
-          <svg v-else-if="link.icon === 'messages'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" /></svg>
-          <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
-          <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
-          <span>{{ link.label }}</span>
-          <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
-          <span v-if="link.to === '/parametres' && updateAvailable" class="notification-badge notification-dot" aria-label="Mise à jour disponible"></span>
+      <div class="bar-in">
+        <RouterLink to="/home" class="sidebar-brand" aria-label="Animecle, accueil">
+          <span class="brand-symbol">a</span>
+          <span>Animecle<span class="brand-dot">.</span></span>
         </RouterLink>
-      </nav>
 
-      <div class="topbar-right">
-        <RouterLink v-if="guest" class="guest-pill" :to="loginLink">Se connecter</RouterLink>
-        <template v-else>
-          <NotificationBell data-guide="bell" variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
-          <RouterLink to="/profil" class="sidebar-account" :aria-label="`Mon profil, ${displayName}`">
-            <img :src="avatar" :alt="`Photo de ${displayName}`" />
-            <span class="account-copy"><strong>{{ displayName }}</strong></span>
+        <nav class="primary-nav" aria-label="Navigation principale">
+          <RouterLink v-for="link in links" :key="link.to" :to="link.to" class="nav-link" :data-guide="GUIDE_TARGETS[link.to]" :class="{ 'nav-link--active': isActive(link.to) }" :aria-current="isActive(link.to) ? 'page' : undefined">
+            <svg v-if="link.icon === 'home'" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+            <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5.3"/></svg>
+            <span>{{ link.label }}</span>
           </RouterLink>
-        </template>
+        </nav>
+
+        <TopSearch />
+
+        <div class="topbar-right">
+          <RouterLink v-if="guest" class="guest-pill" :to="loginLink">Se connecter</RouterLink>
+          <template v-else>
+            <NotificationBell data-guide="bell" variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
+            <AccountMenu :name="displayName" :photo="avatar" :badge="messageNotificationCount" />
+          </template>
+        </div>
       </div>
     </aside>
 
@@ -177,29 +167,19 @@ const readAllNotifications = () => {
         <EmailVerifyBanner v-if="!staff" />
         <SanctionBanner v-if="!staff" />
         <GuestWall v-if="walled" />
+        <EspaceShell v-else-if="inEspace" :messages-badge="messageNotificationCount" :update-dot="updateAvailable"><slot /></EspaceShell>
         <slot v-else />
       </div>
     </main>
 
     <nav v-if="!staff" class="mobile-nav" aria-label="Navigation principale">
-      <RouterLink
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        class="mobile-nav-link"
-        :data-guide="GUIDE_TARGETS[link.to]"
-        :class="{ 'mobile-nav-link--active': isActive(link.to) }"
-        :aria-current="isActive(link.to) ? 'page' : undefined"
-      >
+      <RouterLink v-for="link in mobileLinks" :key="link.to" :to="link.to" class="mobile-nav-link" :data-guide="GUIDE_TARGETS[link.to]" :class="{ 'mobile-nav-link--active': isActive(link.to) }" :aria-current="isActive(link.to) ? 'page' : undefined">
         <svg v-if="link.icon === 'home'" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
         <svg v-else-if="link.icon === 'community'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5.3"/></svg>
-        <svg v-else-if="link.icon === 'profile'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0" /></svg>
-        <svg v-else-if="link.icon === 'messages'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" /></svg>
-        <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
-        <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
+        <img v-else-if="!guest" class="mobile-nav-photo" :src="avatar" alt="" />
+        <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0" /></svg>
         <span>{{ link.label }}</span>
-        <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
-        <span v-if="link.to === '/parametres' && updateAvailable" class="notification-badge notification-dot" aria-label="Mise à jour disponible"></span>
+        <span v-if="link.icon === 'profile' && messageNotificationCount" class="notification-badge notification-dot" aria-label="Messages non lus"></span>
       </RouterLink>
     </nav>
 
@@ -227,15 +207,14 @@ const readAllNotifications = () => {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 20;
-  display: flex;
-  height: 64px;
-  align-items: center;
-  gap: 28px;
-  padding: 0 clamp(18px, 3vw, 40px);
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: blur(12px);
+  height: 66px;
+  border-bottom: 1px solid rgba(120, 100, 180, .14);
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
 }
+/* Le contenu de la barre a la même largeur et les mêmes marges que la page : logo et photo tombent sur ses bords. */
+.bar-in { display: flex; width: min(100%, 1168px); height: 100%; align-items: center; gap: 22px; margin: 0 auto; padding: 0 34px; }
 
 .sidebar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
 .brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
@@ -253,33 +232,24 @@ const readAllNotifications = () => {
 .nav-link--active { color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); }
 .nav-link--active:hover { color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); }
 .nav-link svg { width: 18px; height: 18px; }
-.topbar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.sidebar-account { display: flex; align-items: center; gap: 9px; padding: 4px 12px 4px 4px; border-radius: 99px; color: inherit; text-decoration: none; transition: background .16s ease; }
-.sidebar-account:hover { background: #f0ebfb; }
-.sidebar-account img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-.account-copy { display: grid; min-width: 0; }
-.account-copy strong { max-width: 130px; overflow: hidden; color: var(--ink); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .mobile-account .guest-pill { width: auto; margin: 0; }
 .guest-pill { padding: 8px 16px; border-radius: 99px; color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); font: 700 12.5px 'DM Sans', sans-serif; text-decoration: none; white-space: nowrap; }
 .notification-dot { min-width: 10px; height: 10px; padding: 0; margin-left: auto; }
 .notification-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; padding: 0 5px; border-radius: 9px; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 
-.social-workspace { min-height: 100svh; margin-left: 0; padding: 96px 34px 60px; }
+.social-workspace { min-height: 100svh; margin-left: 0; padding: 98px 34px 60px; }
 .workspace-inner { width: min(100%, 1120px); margin: 0 auto; }
 .mobile-header, .mobile-nav { display: none; }
 
 /* Ordinateur étroit : on garde le texte des liens et on retire icônes, nom et mot « Animecle » pour que tout tienne. */
-@media (min-width: 761px) and (max-width: 1100px) {
-  .desktop-sidebar { gap: 14px; }
+@media (min-width: 761px) and (max-width: 980px) {
+  .bar-in { gap: 12px; padding: 0 18px; }
   .nav-link svg { display: none; }
-  .nav-link { padding: 0 11px; font-size: 13px; }
-  .account-copy { display: none; }
-  .sidebar-account { padding-right: 4px; }
-}
-@media (min-width: 761px) and (max-width: 900px) {
+  .nav-link { padding: 0 12px; }
   .sidebar-brand > span:last-child { display: none; }
-  .nav-link { padding: 0 9px; }
 }
+@media (min-width: 761px) and (max-width: 860px) { .social-workspace { padding-inline: 18px; } }
 
 @media (max-width: 760px) {
   .desktop-sidebar { display: none; }
@@ -291,7 +261,9 @@ const readAllNotifications = () => {
   .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: flex; justify-content: space-between; gap: 6px; min-height: 66px; padding: 6px 10px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
   .mobile-nav-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: #738078; font-size: 8.5px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
   .mobile-nav-link--active { color: var(--ink); }
-  .mobile-nav-link--active svg { color: #5b7d44; }
+  .mobile-nav-link--active svg { color: #ff3d81; }
+  .mobile-nav-photo { width: 24px; height: 24px; border: 2px solid transparent; border-radius: 50%; object-fit: cover; }
+  .mobile-nav-link--active .mobile-nav-photo { border-color: #ff3d81; }
   .mobile-nav-link { position: relative; }
   .mobile-nav-link .notification-badge { position: absolute; top: 3px; right: calc(50% - 18px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
   .mobile-nav-link .notification-dot { top: 7px; right: calc(50% - 14px); min-width: 10px; height: 10px; padding: 0; margin: 0; }

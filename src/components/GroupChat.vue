@@ -370,7 +370,7 @@ async function leave() {
         <h4>Inviter</h4>
         <p v-if="!canInvite" class="mc-note">Le groupe est complet.</p>
         <p v-else-if="loadingCandidates" class="mc-note">Chargement…</p>
-        <FindMembersButton v-else-if="candidatesLoaded && !available.length" @click="router.push('/recherche')" />
+        <FindMembersButton v-else-if="candidatesLoaded && !available.length" @click="router.push('/contacts')" />
         <div v-else-if="available.length" class="mc-card">
           <div v-for="item in available" :key="item.id" class="mc-member">
             <img :src="item.photo || DEFAULT_PROFILE_PHOTO" alt="" />

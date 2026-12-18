@@ -2,7 +2,7 @@
 // Accueil : les sorties de la semaine, ce qui plaît selon tes goûts, tes cercles.
 // Données d'animés et de mangas : AniList (une seule demande, gardée 10 minutes).
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import CountdownText from "../components/CountdownText.vue";
 import OnboardingFlow from "../components/OnboardingFlow.vue";
 import { fetchHome, genreLabel, matchesTaste, searchMedia, SOURCE_NAME } from "../services/animeService";
@@ -13,6 +13,7 @@ import { useUserStore } from "../stores/userStore";
 import { airingHour, countByDay, dayKey, featuredReleases, nextDays, plainSummary } from "../utils/releases";
 
 const router = useRouter();
+const route = useRoute();
 const userStore = useUserStore();
 // Visiteur : il parcourt l'accueil ; rejoindre un cercle demande un compte.
 const guest = computed(() => !(userStore.isLoggedIn && userStore.user?.uid));
@@ -78,6 +79,12 @@ const onSearchInput = () => {
   searchTimer = setTimeout(runSearch, 400);
 };
 const clearSearch = () => { searchText.value = ""; clearTimeout(searchTimer); searchController?.abort(); results.value = null; searchLoading.value = false; searchFailure.value = ""; };
+// La recherche de la barre du haut arrive par l'adresse (?q=…).
+watch(() => route.query.q, q => {
+  const text = String(q || "");
+  if (text === searchText.value.trim()) return;
+  if (text) { searchText.value = text; onSearchInput(); } else clearSearch();
+}, { immediate: true });
 // Les préférences sont lues tout de suite : les questions s’affichent dès le premier rendu, sans que le menu apparaisse.
 loadPrefs(userStore.user?.uid); // sans compte : goûts gardés sur l'appareil
 const showQuestions = ref(!prefs.value.done);
@@ -196,7 +203,7 @@ watch(tab, () => { filter.value = "all"; });
       <button v-for="item in TABS" :key="item.id" type="button" :aria-pressed="tab === item.id" @click="tab = item.id">{{ item.label }}</button>
     </div>
 
-    <form class="cz-search" role="search" @submit.prevent="runSearch">
+    <form class="cz-search home-search" role="search" @submit.prevent="runSearch">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
       <input v-model="searchText" type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="Chercher un animé ou un manga, en français aussi…" aria-label="Chercher un animé ou un manga" @input="onSearchInput" @keydown.esc.stop="clearSearch" />
       <button v-if="searching" type="button" class="cz-search-x" aria-label="Effacer la recherche" @click="clearSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
@@ -370,6 +377,7 @@ watch(tab, () => { filter.value = "all"; });
 </template>
 
 <style scoped>
+@media (min-width: 761px) { .home-search { display: none; } }
 .cz-home { width: min(100%, 1100px); margin: 0 auto; padding-bottom: 40px; }
 .cz-credit { margin: 8px 2px 0; color: var(--cz-muted); font-size: 11.5px; }
 .cz-link { color: var(--cz-muted); font-size: 12px; font-weight: 700; text-decoration: underline; background: none; border: 0; cursor: pointer; }

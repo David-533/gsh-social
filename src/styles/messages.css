@@ -195,3 +195,15 @@ html[data-theme="dark"] .name-c3 { color: #ee8fa6; } html[data-theme="dark"] .na
   .mc-g { max-width: 92%; }
   .mc-bubble { max-width: 82%; }
 }
+
+/* Messages dans « Mon espace » : le menu reste à gauche (ordinateur) ou en onglets (téléphone), la messagerie remplit le reste. */
+html.chat-locked .espace { flex: 1; min-height: 0; height: 100%; grid-template-rows: minmax(0, 1fr); padding: 14px 34px 20px; align-items: stretch; }
+html.chat-locked .espace-nav { align-self: start; top: 0; }
+html.chat-locked .espace-body { display: flex; min-height: 0; flex-direction: column; }
+html.chat-locked .espace-body > .messages-page { flex: 1; min-height: 0; height: auto; }
+@media (min-width: 761px) { html.chat-locked .social-workspace { padding-top: 66px; } }
+@media (max-width: 760px) {
+  html.chat-locked .espace { display: flex; flex-direction: column; padding: 0; }
+  html.chat-locked .espace-nav { margin: 0; flex: none; }
+  html.chat-open .espace-nav { display: none; }
+}
