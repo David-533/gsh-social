@@ -46,7 +46,7 @@ export const matchesTaste = (item, key) => (key.startsWith(TAG_PREFIX)
   ? Boolean(item.tags?.some(tag => tag.name === key.slice(TAG_PREFIX.length)))
   : Boolean(item.genres?.includes(key)));
 
-const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration startDate{year} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
+const ANIME_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration startDate{year} relations{edges{relationType node{id type format startDate{year}}}} averageScore episodes description(asHtml:false) nextAiringEpisode{airingAt episode}";
 const SCHEDULE_MEDIA = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} format duration averageScore episodes description(asHtml:false) popularity isAdult countryOfOrigin";
 const MANGA_FIELDS = "id title{romaji} coverImage{large extraLarge color} bannerImage genres tags{name rank} averageScore chapters volumes description(asHtml:false)";
 
@@ -91,14 +91,14 @@ const request = async (query, signal) => {
 // Une seule demande pour toute la page d'accueil : sorties de la semaine, animés du moment pour les
 // goûts choisis, classiques (terminés, les mieux notés) et mangas du moment. Gardée 10 minutes.
 export const fetchHome = async (genres = [], signal) => {
-  const key = `sio:anime:home6:${[...genres].sort().join(",")}`;
+  const key = `sio:anime:home9:${[...genres].sort().join(",")}`;
   const cached = readCache(key, TTL);
   if (cached) return cached;
   // Chez AniList, plusieurs genres dans une seule demande veulent dire « tous à la fois ». Pour « l'un ou l'autre »,
   // on fait une demande par goût (6 au maximum) puis on mélange les résultats.
   const filters = genres.filter(key => key !== "tag:Kids").slice(0, 6).map(key => (key.startsWith(TAG_PREFIX) ? `tag:${JSON.stringify(key.slice(TAG_PREFIX.length))},` : `genre:${JSON.stringify(key)},`));
   if (!filters.length) filters.push("");
-  const share = count => (filters.length > 1 ? Math.max(8, Math.ceil(count / filters.length) + 3) : count);
+  const share = count => Math.min(50, filters.length > 1 ? Math.max(8, Math.ceil(count / filters.length) + 3) : count);
   const common = 'isAdult:false,countryOfOrigin:"JP"';
   const section = (name, count, type, status, sort, fields) => filters.map((filter, index) =>
     `${name}${index}:Page(perPage:${share(count)}){media(type:${type},${filter}${status}sort:${sort},${common}){${fields}}}`).join("\n");
@@ -108,8 +108,8 @@ export const fetchHome = async (genres = [], signal) => {
     `week${page}:Page(page:${page},perPage:50){airingSchedules(airingAt_greater:${now},airingAt_lesser:${now + 7 * 86400},sort:TIME){airingAt episode media{${SCHEDULE_MEDIA}}}}`).join("\n");
   const data = await request(`{
     ${schedulePages}
-    ${section("pick", 36, "ANIME", "startDate_greater:20231231,", "POPULARITY_DESC", ANIME_FIELDS)}
-    ${section("old", 20, "ANIME", "status:FINISHED,startDate_lesser:20240101,", "SCORE_DESC", ANIME_FIELDS)}
+    ${section("pick", 70, "ANIME", "startDate_greater:20231231,", "POPULARITY_DESC", ANIME_FIELDS)}
+    ${section("old", 60, "ANIME", "status:FINISHED,startDate_lesser:20240101,", "SCORE_DESC", ANIME_FIELDS)}
     ${section("manga", 24, "MANGA", "", "TRENDING_DESC", MANGA_FIELDS)}
   }`, signal);
   const merge = name => {
@@ -124,12 +124,17 @@ export const fetchHome = async (genres = [], signal) => {
   // Pas de séries pour tout-petits : l'appli vise les 15-25 ans.
   const keepItem = item => !isForLittleKids(item);
   const week = scheduleToWeek([1, 2, 3, 4, 5].flatMap(page => data[`week${page}`].airingSchedules));
-  const tag = kind => item => ({ ...item, kind });
+  const tag = kind => ({ relations, ...item }) => ({ ...item, kind });
   // Chaque section a ses propres séries : rien de déjà vu en haut de page ni dans une autre section.
   const taken = new Set(week.map(item => item.id));
   const fresh = list => list.filter(item => keepItem(item) && !taken.has(item.id) && taken.add(item.id));
-  const pick = byRecentYears(fresh(merge("pick")));
-  const classics = fresh(merge("old"));
+  // « Pour toi » et les classiques ne montrent que des premières saisons (pas de saison 2, 3…).
+  const pickAll = merge("pick");
+  const oldAll = merge("old");
+  // (les relations de chaque série viennent avec la demande : pas de requête en plus)
+  const firstSeason = item => !previousSeasonId(item);
+  const pick = byRecentYears(fresh(pickAll.filter(firstSeason)));
+  const classics = fresh(oldAll.filter(firstSeason));
   const result = {
     week: week.map(tag("anime")),
     pick: pick.map(tag("anime")),
@@ -219,8 +224,8 @@ export const resolveRoots = async (ids, signal) => {
     const nodes = [...todo];
     todo.clear();
     const previous = {};
-    for (let start = 0; start < nodes.length; start += 40) {
-      const chunk = nodes.slice(start, start + 40);
+    for (let start = 0; start < nodes.length; start += 20) {
+      const chunk = nodes.slice(start, start + 20);
       const data = await request(`{${chunk.map((id, index) => `n${index}:Media(id:${id},type:ANIME){id format relations{edges{relationType node{id type format startDate{year}}}}}`).join(" ")}}`, signal);
       chunk.forEach((id, index) => { previous[id] = previousSeasonId(data[`n${index}`]); });
     }
@@ -260,8 +265,8 @@ export const groupSeasons = async (items, signal) => {
   const missing = [...new Set(anime.map(item => roots[item.id]).filter(id => id && !anime.some(item => item.id === id)))];
   const rootMedia = {};
   try {
-    for (let start = 0; start < missing.length; start += 30) {
-      const chunk = missing.slice(start, start + 30);
+    for (let start = 0; start < missing.length; start += 20) {
+      const chunk = missing.slice(start, start + 20);
       const data = await request(`{${chunk.map((id, index) => `r${index}:Media(id:${id},type:ANIME){${ANIME_FIELDS}}`).join(" ")}}`, signal);
       chunk.forEach((id, index) => { if (data[`r${index}`]) rootMedia[id] = { ...data[`r${index}`], kind: "anime" }; });
     }
