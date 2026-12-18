@@ -30,7 +30,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 </template>
 
 <style scoped>
-.ts { position: relative; display: flex; align-items: center; flex: 1 1 260px; max-width: 320px; margin-left: auto; }
+.ts { position: relative; display: flex; align-items: center; flex: 1 1 300px; max-width: 400px; margin-left: auto; }
 .ts svg { position: absolute; left: 14px; width: 16px; height: 16px; fill: none; stroke: #8b86a8; stroke-linecap: round; stroke-width: 1.9; pointer-events: none; }
 .ts input { width: 100%; height: 40px; padding: 0 14px 0 38px; border: 1px solid rgba(120, 100, 180, .2); border-radius: 99px; outline: none; color: inherit; background: rgba(255, 255, 255, .8); font: 500 13px 'DM Sans', sans-serif; transition: border-color .16s ease, box-shadow .16s ease, background .16s ease; }
 .ts input::placeholder { color: #8b86a8; }

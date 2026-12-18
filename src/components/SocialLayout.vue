@@ -214,9 +214,11 @@ const readAllNotifications = () => {
   backdrop-filter: blur(18px) saturate(1.4);
 }
 /* Le contenu de la barre a la même largeur et les mêmes marges que la page : logo et photo tombent sur ses bords. */
-.bar-in { display: flex; width: min(100%, 1168px); height: 100%; align-items: center; gap: 22px; margin: 0 auto; padding: 0 34px; }
+.bar-in { display: flex; width: min(100%, 1168px); height: 100%; align-items: center; gap: 12px; margin: 0 auto; padding: 0 34px; }
+.bar-in .primary-nav { margin-left: 18px; }
+.bar-in .topbar-right { margin-left: 18px; }
 
-.sidebar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
+.sidebar-brand { text-decoration: none; display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
 .brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
 .brand-dot { color: #e77b5d; }
 .staff-back { position: fixed; inset: 0 0 auto; z-index: 30; padding: 15px 18px; color: #c9ef74; background: #19382f; font: 700 14px 'DM Sans', sans-serif; text-decoration: none; }
