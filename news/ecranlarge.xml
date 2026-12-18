@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Fri, 18 Dec 2026 10:38:27 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Dec 2026 11:24:51 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,26 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Greyhound 2 : premières images intenses pour la suite du film de guerre navale avec Tom Hanks</title>
+		<link>https://www.ecranlarge.com/films/news/greyhound-2-premieres-images-tom-hanks</link>
+					<comments>https://www.ecranlarge.com/films/news/greyhound-2-premieres-images-tom-hanks#respond</comments>
+		
+		<dc:creator><![CDATA[A Sebald]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 11:45:00 +0000</pubDate>
+				<category><![CDATA[Guerre]]></category>
+		<category><![CDATA[Historique]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/greyhound-2-premieres-images-tom-hanks</guid>
+
+					<description><![CDATA[Greyhound 2, la suite d&#8217;USS Greyhound : La Bataille de l&#8217;Atlantique d&#8217;Aaron Schneider avec Tom Hanks, se dévoile dans de premières images. En 2020 sortait USS Greyhound : La Bataille de l&#8217;Atlantique, un film impulsé, écrit et interprété par Tom Hanks. L&#8217;acteur avait en effet été touché et intrigué par le roman The Good Shepherd [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/greyhound-2-premieres-images-tom-hanks/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/greyhound-2-premieres-images-2.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/greyhound-2-premieres-images-2.jpg" length="1111565" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
 		<title>L&#8217;attaque des titans : un film en préparation avec un réalisateur spécialiste du grand spectacle</title>
 		<link>https://www.ecranlarge.com/films/news/lattaque-des-titans-film-realisateur-grand-spectacle-bayona</link>
 					<comments>https://www.ecranlarge.com/films/news/lattaque-des-titans-film-realisateur-grand-spectacle-bayona#respond</comments>
@@ -1263,26 +1283,6 @@
 		
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/le-saint-un-film-adapte-de-la-serie-culte-avec-un-super-real.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/le-saint-un-film-adapte-de-la-serie-culte-avec-un-super-real.jpg" length="278365" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Penélope Cruz vs Cate Blanchett : une histoire « vraie » sordide avec un super réalisateur</title>
-		<link>https://www.ecranlarge.com/films/news/penelope-cruz-todd-haynes-bonnes-cate-blanchett</link>
-					<comments>https://www.ecranlarge.com/films/news/penelope-cruz-todd-haynes-bonnes-cate-blanchett#comments</comments>
-		
-		<dc:creator><![CDATA[Geoffrey Crété]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 11:00:00 +0000</pubDate>
-				<category><![CDATA[Oscars du Cinéma]]></category>
-		<category><![CDATA[Hollywood]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/penelope-cruz-todd-haynes-bonnes-cate-blanchett</guid>
-
-					<description><![CDATA[Penélope Cruz va collaborer pour la première fois avec un excellent réalisateur pour son prochain film, face à Cate Blanchett. En l&#8217;espace d&#8217;une année, Penélope Cruz a parfaitement illustré les hauts, les bas et les excès de l&#8217;industrie hollywoodienne. Elle aura sa place parmi les plus gros désastres de l&#8217;année avec The Bride!, la version [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/films/news/penelope-cruz-todd-haynes-bonnes-cate-blanchett/feed</wfw:commentRss>
-			<slash:comments>1</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/penelope-cruz-et-cate-blanchett-vont-saffronter-pour-un-super-realisateur.png" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/penelope-cruz-et-cate-blanchett-vont-saffronter-pour-un-super-realisateur.png" length="2951854" type="image/png" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
 			</item>
 	</channel>

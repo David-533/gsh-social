@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Fri, 18 Dec 2026 11:00:47 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Dec 2026 11:12:27 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,73 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Jusqu&#8217;à 90&#160;000 euros de malus sur une voiture&#160;: la France pousse fort vers l&#8217;électrique</title>
+		<link>https://www.01net.com/actualites/la-france-durcit-encore-le-malus-ecologique-pour-pousser-les-automobilistes-vers-lelectrique.html</link>
+					<comments>https://www.01net.com/actualites/la-france-durcit-encore-le-malus-ecologique-pour-pousser-les-automobilistes-vers-lelectrique.html#respond</comments>
+		
+		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 12:19:07 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[voitures électriques]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389033</guid>
+
+					<description><![CDATA[Le malus écologique se durcit encore en 2027, avec un seuil de déclenchement abaissé à 103 g/km de CO2 et une pénalité maximale de 90 000 euros. Une fiscalité toujours plus sévère pour les voitures thermiques, qui rend les modèles électriques mécaniquement plus attractifs.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2024/02/mercedes-thermique-2030-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2024/02/mercedes-thermique-2030-1360x907.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2024/02/mercedes-thermique-2030-1360x907.jpg" type="image/jpeg" length="216675" />
+	</item>
+		<item>
+		<title>Claude se met à l&#8217;oral&#160;: dictée, traduction en 50 langues et tâches lancées à la voix</title>
+		<link>https://www.01net.com/actualites/claude-se-met-a-loral-dictee-traduction-en-50-langues-et-taches-lancees-a-la-voix.html</link>
+					<comments>https://www.01net.com/actualites/claude-se-met-a-loral-dictee-traduction-en-50-langues-et-taches-lancees-a-la-voix.html#respond</comments>
+		
+		<dc:creator><![CDATA[https://claude.com/fr/resources/articles/talk-instead-of-type]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 12:00:17 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<category><![CDATA[dictée vocale]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389153</guid>
+
+					<description><![CDATA[Anthropic a lancé ce 17 décembre « Quick write », une fonction en bêta de l'application Claude pour ordinateur. Elle permet de dicter du texte dans presque n'importe quelle application ou site web, sur Mac, Windows et Linux.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/claude-quick-write-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/claude-quick-write-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/claude-quick-write-1344x756.jpg" type="image/jpeg" length="62457" />
+	</item>
+		<item>
+		<title>C&#8217;est officiel, ces deux iPhone sont désormais obsolètes</title>
+		<link>https://www.01net.com/actualites/cest-officiel-ces-deux-iphone-sont-desormais-obsoletes.html</link>
+					<comments>https://www.01net.com/actualites/cest-officiel-ces-deux-iphone-sont-desormais-obsoletes.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 11:32:35 +0000</pubDate>
+				<category><![CDATA[Smartphones]]></category>
+		<category><![CDATA[iPhone]]></category>
+		<category><![CDATA[iPhone 6s plus]]></category>
+		<category><![CDATA[iPhone Xs Max]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389133</guid>
+
+					<description><![CDATA[Apple a classé l’iPhone XS Max et l’iPhone 6s Plus parmi ses appareils obsolètes, les privant ainsi de toute prise en charge par son service après-vente. Une décision qui rappelle que certains utilisateurs continuent de conserver leurs anciens smartphones, notamment pour le rendu des photos, malgré l’absence de mises à jour et les risques de sécurité.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/iPhone-XS-Max-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/iPhone-XS-Max-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/iPhone-XS-Max-1344x896.jpg" type="image/jpeg" length="223792" />
+	</item>
+		<item>
 		<title>eSIM Ubigi au Maroc&#160;: pourquoi votre opérateur ne vous parlera jamais de cette alternative au roaming&#160;?</title>
 		<link>https://www.01net.com/bons-plans/esim-ubigi-au-maroc-pourquoi-votre-operateur-ne-vous-parlera-jamais-de-cette-alternative-au-roaming.html</link>
 		
@@ -622,69 +689,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/05/reseaux-sociaux-smartphone-illustration-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/05/reseaux-sociaux-smartphone-illustration-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/05/reseaux-sociaux-smartphone-illustration-1344x896.jpg" type="image/jpeg" length="180121" />
-	</item>
-		<item>
-		<title>Erreur de prix&#160;? Non, cette Smart TV Xiaomi 2026 est bel et bien bradée à 139&#160;€ sur Amazon </title>
-		<link>https://www.01net.com/bons-plans/erreur-de-prix-non-cette-smart-tv-xiaomi-2026-est-bel-et-bien-bradee-a-139-e-sur-amazon.html</link>
-		
-		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 12:02:46 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388988</guid>
-
-					<description><![CDATA[Xiaomi TV F32 2026Jusqu'au 20 décembre, Amazon propose une offre dingue sur la Xiaomi TV F32. Si vous cherchez un petit modèle d'appoint pour la cuisine ou la chambre d'amis, c'est une belle opportunité à ne pas laisser passer. ]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Xiaomi-TV-F-32-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Xiaomi-TV-F-32-1344x896.jpeg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Xiaomi-TV-F-32-1344x896.jpeg" type="image/jpeg" length="335909" />
-	</item>
-		<item>
-		<title>Google corrige 236 failles de sécurité Chrome, dont 22 critiques&#160;: mettez vite à jour votre navigateur</title>
-		<link>https://www.01net.com/actualites/google-corrige-236-failles-de-securite-chrome-dont-22-critiques-mettez-vite-a-jour-votre-navigateur.html</link>
-					<comments>https://www.01net.com/actualites/google-corrige-236-failles-de-securite-chrome-dont-22-critiques-mettez-vite-a-jour-votre-navigateur.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 11:33:49 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[Chrome]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[faille de sécurité]]></category>
-		<category><![CDATA[Google Chrome]]></category>
-		<category><![CDATA[mise à jour]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388968</guid>
-
-					<description><![CDATA[Google déploie une nouvelle mise à jour de sécurité pour Chrome. Celle-ci corrige 236 failles, dont 22 jugées critiques. Plusieurs failles ont été débusquées à l'aide de l'IA.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/01/google-Chrome-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/01/google-Chrome-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/01/google-Chrome-1344x896.jpg" type="image/jpeg" length="625561" />
-	</item>
-		<item>
-		<title>01net Awards&#160;: le meilleur smartphone pliant de l&#8217;année est&#8230;</title>
-		<link>https://www.01net.com/actualites/01net-awards-le-meilleur-smartphone-pliant-de-lannee-est-2.html</link>
-					<comments>https://www.01net.com/actualites/01net-awards-le-meilleur-smartphone-pliant-de-lannee-est-2.html#respond</comments>
-		
-		<dc:creator><![CDATA[La Rédaction]]></dc:creator>
-		<pubDate>Thu, 17 Dec 2026 11:20:55 +0000</pubDate>
-				<category><![CDATA[Produits]]></category>
-		<category><![CDATA[smartphone pliant]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388886</guid>
-
-					<description><![CDATA[Après plus de 300 tests tout au long de l'année, il est temps de faire le bilan et de désigner les meilleurs produits de l'année. Voilà l'objectif des 01net Awards.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-1-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/01net-Awards-2026-1-1344x896.jpg" type="image/jpeg" length="259473" />
 	</item>
 	</channel>
 </rss>
