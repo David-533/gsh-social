@@ -52,7 +52,11 @@ const place = async () => {
   spot.value = { x: rect.left - pad, y: rect.top - pad, w: rect.width + pad * 2, h: rect.height + pad * 2 };
   cursor.value = { x: rect.left + rect.width / 2 + 4, y: rect.top + rect.height / 2 + 4 };
   const height = tipEl.value?.offsetHeight || 200;
-  if (window.innerWidth > 760) {
+  if (window.innerWidth > 760 && rect.top < 100) {
+    // Menu en haut de la page : la bulle s'ouvre juste dessous, centrée sur l'élément.
+    const left = Math.min(Math.max(12, rect.left + rect.width / 2 - 170), window.innerWidth - 352);
+    tipStyle.value = { left: `${left}px`, top: `${rect.bottom + 18}px`, width: "340px" };
+  } else if (window.innerWidth > 760) {
     const top = Math.min(Math.max(12, rect.top + rect.height / 2 - height / 2), window.innerHeight - height - 12);
     tipStyle.value = { left: `${rect.right + 20}px`, top: `${top}px`, width: "340px" };
   } else if (rect.top > window.innerHeight / 2) {

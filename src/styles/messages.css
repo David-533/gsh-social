@@ -13,6 +13,8 @@ html[data-theme="dark"] .messages-page {
 
 /* La page tient dans l'écran : seules la liste et la conversation défilent. */
 html.chat-locked .social-workspace { display: flex; height: 100vh; height: 100dvh; min-height: 0; flex-direction: column; padding: 0; overflow: hidden; }
+/* Ordinateur : le menu est une barre fixe en haut (64 px), la messagerie commence juste dessous. */
+@media (min-width: 761px) { html.chat-locked .social-workspace { padding-top: 64px; } }
 html.chat-locked .social-workspace > .announce { flex: 0 0 44px; margin: 0; }
 html.chat-locked .social-workspace > .workspace-inner { display: flex; width: 100%; min-height: 0; flex: 1; flex-direction: column; }
 html.chat-locked .workspace-inner > .verify-banner,

@@ -113,7 +113,7 @@ watch(() => route.fullPath, close);
 .notif-badge { position: absolute; top: 1px; right: -1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; color: #fff; background: #d65b54; font: 700 10px/17px 'DM Sans', sans-serif; text-align: center; }
 
 .notif-panel { position: fixed; z-index: 60; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dfe6dc; border-radius: 8px; color: #23332d; background: #fff; box-shadow: 0 14px 40px rgba(25,56,47,.18); }
-.notif--desktop .notif-panel { top: 20px; left: 262px; width: 380px; max-height: min(560px, calc(100svh - 40px)); }
+.notif--desktop .notif-panel { top: 70px; right: 24px; width: 380px; max-height: min(560px, calc(100svh - 90px)); }
 .notif-panel--mobile { inset: 0; z-index: 200; width: 100%; height: 100dvh; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
 .notif-panel--mobile .notif-head { padding: max(12px, env(safe-area-inset-top)) 12px 12px 8px; }
 .notif-panel--mobile .notif-head strong { flex: 1; font-size: 17px; }

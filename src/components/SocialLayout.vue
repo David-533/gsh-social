@@ -119,16 +119,11 @@ const readAllNotifications = () => {
 
     <template v-else>
     <aside class="desktop-sidebar">
-      <div class="sidebar-top">
-        <div class="sidebar-brand">
-          <span class="brand-symbol">a</span>
-          <span>Animecle<span class="brand-dot">.</span></span>
-        </div>
-        <RouterLink v-if="guest" class="guest-pill" :to="loginLink">Se connecter</RouterLink>
-        <NotificationBell v-else data-guide="bell" variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
+      <div class="sidebar-brand">
+        <span class="brand-symbol">a</span>
+        <span>Animecle<span class="brand-dot">.</span></span>
       </div>
 
-      <p class="sidebar-label">TON ESPACE</p>
       <nav class="primary-nav" aria-label="Navigation principale">
         <RouterLink
           v-for="link in links"
@@ -151,12 +146,15 @@ const readAllNotifications = () => {
         </RouterLink>
       </nav>
 
-      <div v-if="!guest" class="sidebar-account">
-        <img :src="avatar" :alt="`Photo de ${displayName}`" />
-        <div class="account-copy">
-          <strong>{{ displayName }}</strong>
-          <span>Mon compte</span>
-        </div>
+      <div class="topbar-right">
+        <RouterLink v-if="guest" class="guest-pill" :to="loginLink">Se connecter</RouterLink>
+        <template v-else>
+          <NotificationBell data-guide="bell" variant="desktop" :items="bellItems" :unread-count="bellUnread" @read="readNotification" @read-all="readAllNotifications" @open="router.push" />
+          <RouterLink to="/profil" class="sidebar-account" :aria-label="`Mon profil, ${displayName}`">
+            <img :src="avatar" :alt="`Photo de ${displayName}`" />
+            <span class="account-copy"><strong>{{ displayName }}</strong></span>
+          </RouterLink>
+        </template>
       </div>
     </aside>
 
@@ -227,17 +225,18 @@ const readAllNotifications = () => {
 
 .desktop-sidebar {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 0 0 auto 0;
   z-index: 20;
   display: flex;
-  width: 248px;
-  flex-direction: column;
-  padding: 27px 19px 18px;
-  border-right: 1px solid var(--line);
-  background: #fff;
+  height: 64px;
+  align-items: center;
+  gap: 28px;
+  padding: 0 clamp(18px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(12px);
 }
 
-.sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sidebar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
 .brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
 .brand-dot { color: #e77b5d; }
@@ -247,27 +246,40 @@ const readAllNotifications = () => {
 .social-shell--staff .social-workspace { margin-left: 0 !important; padding-top: 70px; padding-bottom: 30px; }
 /* Pour juger un signalement, l'admin regarde : il ne publie pas, ne suit pas, n'écrit pas. */
 .social-shell--staff :deep(.composer), .social-shell--staff :deep(.add-media-action), .social-shell--staff :deep(.edit-profile-action), .social-shell--staff :deep(.report-profile), .social-shell--staff :deep(.media-like), .social-shell--staff :deep(.media-comment-form), .social-shell--staff :deep(.viewer-form) { display: none !important; }
-.sidebar-label { margin: 45px 0 10px 12px; color: #9aa59f; font-size: 10px; font-weight: 700; }
-.primary-nav { display: grid; gap: 5px; }
-.nav-link { display: flex; min-height: 46px; align-items: center; gap: 13px; padding: 0 13px; border-radius: 6px; color: #53625b; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .16s ease, color .16s ease; }
+.primary-nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.nav-link { display: flex; min-height: 40px; align-items: center; gap: 8px; padding: 0 15px; border-radius: 99px; color: #55507a; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .16s ease, color .16s ease; }
 .nav-link svg, .mobile-nav-link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.nav-link:hover { background: #f2f5ef; color: var(--ink); }
-.nav-link--active { color: var(--ink); background: #edf4e5; }
-.sidebar-account { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 13px 3px 0; border-top: 1px solid var(--line); }
-.sidebar-account img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
-.account-copy { display: grid; min-width: 0; flex: 1; gap: 3px; }
-.account-copy strong { overflow: hidden; color: var(--ink); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.account-copy span { color: var(--muted); font-size: 10px; }
-.sidebar-top { flex-wrap: wrap; }
-.sidebar-top .guest-pill { order: 3; width: 100%; margin-top: 14px; text-align: center; }
+.nav-link:hover { background: #f0ebfb; color: var(--ink); }
+.nav-link--active { color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); }
+.nav-link--active:hover { color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); }
+.nav-link svg { width: 18px; height: 18px; }
+.topbar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.sidebar-account { display: flex; align-items: center; gap: 9px; padding: 4px 12px 4px 4px; border-radius: 99px; color: inherit; text-decoration: none; transition: background .16s ease; }
+.sidebar-account:hover { background: #f0ebfb; }
+.sidebar-account img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.account-copy { display: grid; min-width: 0; }
+.account-copy strong { max-width: 130px; overflow: hidden; color: var(--ink); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .mobile-account .guest-pill { width: auto; margin: 0; }
 .guest-pill { padding: 8px 16px; border-radius: 99px; color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); font: 700 12.5px 'DM Sans', sans-serif; text-decoration: none; white-space: nowrap; }
 .notification-dot { min-width: 10px; height: 10px; padding: 0; margin-left: auto; }
 .notification-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; padding: 0 5px; border-radius: 9px; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 
-.social-workspace { min-height: 100svh; margin-left: 248px; padding: 36px 34px 60px; }
+.social-workspace { min-height: 100svh; margin-left: 0; padding: 96px 34px 60px; }
 .workspace-inner { width: min(100%, 1120px); margin: 0 auto; }
 .mobile-header, .mobile-nav { display: none; }
+
+/* Ordinateur étroit : on garde le texte des liens et on retire icônes, nom et mot « Animecle » pour que tout tienne. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .desktop-sidebar { gap: 14px; }
+  .nav-link svg { display: none; }
+  .nav-link { padding: 0 11px; font-size: 13px; }
+  .account-copy { display: none; }
+  .sidebar-account { padding-right: 4px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .sidebar-brand > span:last-child { display: none; }
+  .nav-link { padding: 0 9px; }
+}
 
 @media (max-width: 760px) {
   .desktop-sidebar { display: none; }
@@ -286,14 +298,14 @@ const readAllNotifications = () => {
 }
 /* Mode sombre : reprise des couleurs vertes du thème clair en noir et bleu. */
 html[data-theme="dark"] .staff-back { color: #07080d; background: #8b9bff; }
-html[data-theme="dark"] .sidebar-label { color: #9097b5; }
 html[data-theme="dark"] .nav-link { color: #c9cee4; }
-html[data-theme="dark"] .nav-link--active { background: #1a1d29; }
 @media (max-width: 760px) { html[data-theme="dark"] .mobile-nav-link { color: #c9cee4; } }
 @media (max-width: 760px) { html[data-theme="dark"] .mobile-nav-link--active svg { color: #aab5ff; } }
 html[data-theme="dark"] .staff-back { color: #aab5ff; background: #11131c; }
 html[data-theme="dark"] .nav-link { color: #a9b0cc; }
 html[data-theme="dark"] .nav-link:hover { color: #fff; background: #ffffff14; }
-html[data-theme="dark"] .nav-link.nav-link--active { color: #0c0f1d; background: #fff; }
+html[data-theme="dark"] .nav-link.nav-link--active { color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); }
+html[data-theme="dark"] .sidebar-account:hover { background: #ffffff14; }
+html[data-theme="dark"] .desktop-sidebar { background: rgba(0, 0, 0, .88); }
 </style>
 
