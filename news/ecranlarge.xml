@@ -12,7 +12,7 @@
 	<atom:link href="https://www.ecranlarge.com/feed" rel="self" type="application/rss+xml" />
 	<link>https://www.ecranlarge.com</link>
 	<description></description>
-	<lastBuildDate>Fri, 18 Dec 2026 14:44:16 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Dec 2026 16:34:14 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,27 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Avengers Doomsday : plein de scènes de combats ont été coupées selon l&#8217;actrice de Black Panther</title>
+		<link>https://www.ecranlarge.com/films/news/letitia-wright-black-panther-doomsday-combats</link>
+					<comments>https://www.ecranlarge.com/films/news/letitia-wright-black-panther-doomsday-combats#respond</comments>
+		
+		<dc:creator><![CDATA[A Sebald]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 16:15:00 +0000</pubDate>
+				<category><![CDATA[Avengers]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<category><![CDATA[Super heros]]></category>
+		<guid isPermaLink="false">https://www.ecranlarge.com/films/news/letitia-wright-black-panther-doomsday-combats</guid>
+
+					<description><![CDATA[Letitia Wright, l&#8217;interprète de Black Panther dans le MCU, est revenue sur un des problèmes majeurs d&#8217;Avengers: Doomsday qui a fait réagir les fans. Sans doute est-ce la rançon du succès. À peine sorti, Avengers : Doomsday est déjà très commenté par les nombreux fans du MCU. Malheureusement, comme le film est loin de faire [&#8230;]]]></description>
+		
+					<wfw:commentRss>https://www.ecranlarge.com/films/news/letitia-wright-black-panther-doomsday-combats/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-plein-de-scenes-de-combats-ont-ete-coupees-selon-letitia-wright-3.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-doomsday-plein-de-scenes-de-combats-ont-ete-coupees-selon-letitia-wright-3.jpg" length="1563079" type="image/jpeg" /><category><![CDATA[News]]></category>
+		<category><![CDATA[Films]]></category>
+			</item>
+		<item>
 		<title>La barre de son « tout-en-un » Samsung HW-QS90H voit son prix chuter en ce moment</title>
 		<link>https://www.ecranlarge.com/high-tech/bons-plan/samsung-hw-qs90h-122026</link>
 					<comments>https://www.ecranlarge.com/high-tech/bons-plan/samsung-hw-qs90h-122026#respond</comments>
@@ -1267,25 +1288,6 @@
 		
 		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-5-vs-dune-3-les-preventes-explosent-et-promettent-un-box-office-record.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/avengers-5-vs-dune-3-les-preventes-explosent-et-promettent-un-box-office-record.jpg" length="1251637" type="image/jpeg" /><category><![CDATA[News]]></category>
 		<category><![CDATA[Films]]></category>
-			</item>
-		<item>
-		<title>Avec son caisson de basses intégré, le Hisense C2 Ultra voit son prix fondre avant Noël</title>
-		<link>https://www.ecranlarge.com/high-tech/bons-plan/hisense-c2-ultra-122026</link>
-					<comments>https://www.ecranlarge.com/high-tech/bons-plan/hisense-c2-ultra-122026#respond</comments>
-		
-		<dc:creator><![CDATA[Clément Goubil]]></dc:creator>
-		<pubDate>Tue, 15 Dec 2026 15:35:00 +0000</pubDate>
-				<category><![CDATA[Vidéoprojecteur]]></category>
-		<guid isPermaLink="false">https://www.ecranlarge.com/high-tech/bons-plan/hisense-c2-ultra-122026</guid>
-
-					<description><![CDATA[Parfait pour des soirées cinéma entre amis, le Hisense C2 Ultra tombe à 1 590 €, soit presque la moitié de son prix conseillé. Lancé à l&#8217;automne 2024, le C2 Ultra coiffait alors la gamme des vidéoprojecteurs compacts de Hisense. La série C3 a depuis pris le relais, ce qui permet à l&#8217;ancien modèle de s&#8217;éloigner nettement [&#8230;]]]></description>
-		
-					<wfw:commentRss>https://www.ecranlarge.com/high-tech/bons-plan/hisense-c2-ultra-122026/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		  <media:content url="https://www.ecranlarge.com/content/uploads/2026/12/hisense-c2-ultra-en-promo.jpg" medium="image" /><enclosure url="https://www.ecranlarge.com/content/uploads/2026/12/hisense-c2-ultra-en-promo.jpg" length="162341" type="image/jpeg" /><category><![CDATA[News]]></category>
-		<category><![CDATA[High-tech]]></category>
 			</item>
 	</channel>
 </rss>

@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 16:31:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 17:25:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/voici-des-cinematiques-de-bloodstained-the-scarlet-engagement-pour-mieux-comprendre-les-enjeux-narratifs-et-les-personnages-3050873589.html]]></guid>
+                                            <title><![CDATA[Voici des cinématiques de Bloodstained : The Scarlet Engagement pour mieux comprendre les enjeux narratifs et les personnages]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/voici-des-cinematiques-de-bloodstained-the-scarlet-engagement-pour-mieux-comprendre-les-enjeux-narratifs-et-les-personnages-3050873589.html</link>
+                    <pubDate>Fri, 18 Dec 2026 17:25:00 +0100</pubDate>
+                    <description><![CDATA[Forcément perturbé par le décès de son ancien réalisateur, Shutaro Ida, qui s'était retiré du projet en octobre 2024, Bloodstained : The Scarlet Engagement semble prêt à passer la vitesse supérieure en prévision de sa sortie en 2027. Ainsi, l'éditeur 505 Games et le développeur ArtPlay finissent l'année en diffusant le premier épisodes d'une série de vidéos de présentation. Sujet du jour : l'histoire et les personnages.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873589/voici-des-cinematiques-de-bloodstained-the-scarlet-engagement-pour-mieux-comprendre-les-enjeux-narratifs-et-les-personnages-1013531f__930_300__0-157-1920-779.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873589/voici-des-cinematiques-de-bloodstained-the-scarlet-engagement-pour-mieux-comprendre-les-enjeux-narratifs-et-les-personnages-1013531f__800_800__362-167-1276-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/thief-vr-c-est-un-bide-a-plusieurs-millions-de-dollars-de-pertes-qui-a-fait-couler-le-studio-3050873587.html]]></guid>
                                             <title><![CDATA[Thief VR : c'est un bide à plusieurs millions de dollars de pertes, qui a fait couler le studio ]]></title>
                                         <dc:creator><![CDATA[Kyujilo]]></dc:creator>
@@ -563,17 +574,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/review/30/3050873540/monomoon-3943e9bc__930_530__212-113-1804-1021.png" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/review/30/3050873540/monomoon-3943e9bc__800_800__380-0-1459-1080.png" type="image/png" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/guilty-gear-strive-accueille-ragna-protagoniste-de-blazblue-dans-son-casting-3050873538.html]]></guid>
-                                            <title><![CDATA[Game awards 2026 - Guilty Gear : Strive accueille Ragna, protagoniste de BlazBlue, dans son casting]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/guilty-gear-strive-accueille-ragna-protagoniste-de-blazblue-dans-son-casting-3050873538.html</link>
-                    <pubDate>Wed, 16 Dec 2026 07:32:00 +0100</pubDate>
-                    <description><![CDATA[C'est une véritable rencontre au sommet entre les deux piliers d'Arc System Works. Sol Badguy et Ragna the Bloodedge peuvent enfin croiser le fer dans Guilty Gear : Strive grâce à l'arrivée dudit protagoniste de BlazBlue dans l'arène. De quoi patienter en attendant une véritable suite à l'œuvre de Toshimichi Mori ?
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873538/451b6794__930_300__0-176-1920-796.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873538/451b6794__800_800__302-119-1138-954.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
