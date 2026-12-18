@@ -155,7 +155,7 @@ const defaultPhoto = DEFAULT_PROFILE_PHOTO;
 const profile = userStore.getProfile();
 const userPseudo = ref(profile.pseudo || "Utilisateur");
 const userPhoto = ref(profile.photo || defaultPhoto);
-const myUid = userStore.user.uid;
+const myUid = userStore.user?.uid || ""; // vide pour un visiteur sans compte
 
 const posts = ref([]);
 const isLoading = ref(true);
@@ -266,7 +266,7 @@ const startFeed = () => {
 const route = useRoute();
 const router = useRouter();
 // Sections : mes cercles, animés, mangas. Les publications n'ont plus d'onglet : on n'y arrive que par la cloche (?post=…).
-const tab = ref(route.query.post ? "posts" : route.query.tab === "manga" ? "manga" : ["anime", "discover"].includes(route.query.tab) ? "anime" : "mine");
+const tab = ref(route.query.post && myUid ? "posts" : route.query.tab === "manga" ? "manga" : ["anime", "discover"].includes(route.query.tab) || !myUid ? "anime" : "mine");
 watch(() => route.query.post, value => { if (value) tab.value = "posts"; });
 const focusedPostId = ref("");
 let focusTimer;
@@ -328,7 +328,8 @@ onMounted(() => {
       });
     }, { threshold: 0.15 });
   }
-  startFeed();
+  if (myUid) startFeed(); // le fil demande un compte
+  else isLoading.value = false;
 });
 
 onUnmounted(() => {

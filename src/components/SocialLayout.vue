@@ -11,7 +11,7 @@ import UpdatePill from "./UpdatePill.vue";
 import MaintenanceGate from "./MaintenanceGate.vue";
 import GuideTour from "./GuideTour.vue";
 import AccountSheet from "./AccountSheet.vue";
-import { askAccount } from "../services/guest";
+import GuestWall from "./GuestWall.vue";
 import { subscribeMessageNotifications } from "../services/messageService";
 import { subscribeUserProfile } from "../services/socialService";
 import { unwatchBlocked, watchBlocked } from "../services/blockedMembers";
@@ -31,18 +31,9 @@ const displayName = computed(() => profile.value.pseudo || "Utilisateur");
 const avatar = computed(() => profile.value.photo || DEFAULT_PROFILE_PHOTO);
 // Visiteur : pas de compte. Il voit l'accueil ; le reste ouvre le panneau « Crée ton compte ».
 const guest = computed(() => !(userStore.isLoggedIn && userStore.user?.uid));
-const LOCK_REASONS = {
-  "/communaute": "Crée ton compte pour rejoindre les cercles et discuter avec les fans.",
-  "/recherche": "Crée ton compte pour retrouver d'autres fans.",
-  "/profil": "Crée ton compte pour avoir ton profil.",
-  "/messages": "Crée ton compte pour envoyer des messages.",
-  "/parametres": "Crée ton compte pour régler ton espace.",
-};
-const gate = (event, link) => {
-  if (!guest.value || link.to === "/home") return;
-  event.preventDefault();
-  askAccount(LOCK_REASONS[link.to] || "Crée ton compte pour continuer.", link.to);
-};
+// Pages qui n'ont rien à montrer sans compte : on affiche à la place une page « Crée ton compte ».
+const WALLED = ["/profil", "/messages", "/recherche", "/parametres"];
+const walled = computed(() => guest.value && WALLED.includes(route.path));
 const loginLink = computed(() => ({ name: "loginPage", query: { next: route.fullPath } }));
 const messageNotificationCount = ref(0);
 let stopMessageNotifications;
@@ -147,7 +138,6 @@ const readAllNotifications = () => {
           :data-guide="GUIDE_TARGETS[link.to]"
           :class="{ 'nav-link--active': isActive(link.to) }"
           :aria-current="isActive(link.to) ? 'page' : undefined"
-          @click="gate($event, link)"
         >
           <svg v-if="link.icon === 'home'" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
           <svg v-else-if="link.icon === 'community'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5.3"/></svg>
@@ -156,17 +146,12 @@ const readAllNotifications = () => {
           <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
           <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
           <span>{{ link.label }}</span>
-          <svg v-if="guest && link.to !== '/home'" class="nav-lock" viewBox="0 0 24 24" aria-label="Compte requis"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
           <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
           <span v-if="link.to === '/parametres' && updateAvailable" class="notification-badge notification-dot" aria-label="Mise à jour disponible"></span>
         </RouterLink>
       </nav>
 
-      <div v-if="guest" class="sidebar-guest">
-        <p>Crée ton compte pour rejoindre les cercles.</p>
-        <RouterLink class="guest-cta" :to="{ name: 'Inscription', query: { next: route.fullPath } }">Créer mon compte</RouterLink>
-      </div>
-      <div v-else class="sidebar-account">
+      <div v-if="!guest" class="sidebar-account">
         <img :src="avatar" :alt="`Photo de ${displayName}`" />
         <div class="account-copy">
           <strong>{{ displayName }}</strong>
@@ -193,7 +178,8 @@ const readAllNotifications = () => {
       <div class="workspace-inner">
         <EmailVerifyBanner v-if="!staff" />
         <SanctionBanner v-if="!staff" />
-        <slot />
+        <GuestWall v-if="walled" />
+        <slot v-else />
       </div>
     </main>
 
@@ -206,7 +192,6 @@ const readAllNotifications = () => {
         :data-guide="GUIDE_TARGETS[link.to]"
         :class="{ 'mobile-nav-link--active': isActive(link.to) }"
         :aria-current="isActive(link.to) ? 'page' : undefined"
-        @click="gate($event, link)"
       >
         <svg v-if="link.icon === 'home'" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
         <svg v-else-if="link.icon === 'community'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5.3"/></svg>
@@ -215,7 +200,6 @@ const readAllNotifications = () => {
         <svg v-else-if="link.icon === 'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>
         <svg v-else viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
         <span>{{ link.label }}</span>
-        <svg v-if="guest && link.to !== '/home'" class="nav-lock" viewBox="0 0 24 24" aria-label="Compte requis"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         <span v-if="link.to === '/messages' && messageNotificationCount" class="notification-badge" aria-label="Messages non lus">{{ messageNotificationCount > 99 ? "99+" : messageNotificationCount }}</span>
         <span v-if="link.to === '/parametres' && updateAvailable" class="notification-badge notification-dot" aria-label="Mise à jour disponible"></span>
       </RouterLink>
@@ -278,11 +262,6 @@ const readAllNotifications = () => {
 .sidebar-top .guest-pill { order: 3; width: 100%; margin-top: 14px; text-align: center; }
 .mobile-account .guest-pill { width: auto; margin: 0; }
 .guest-pill { padding: 8px 16px; border-radius: 99px; color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); font: 700 12.5px 'DM Sans', sans-serif; text-decoration: none; white-space: nowrap; }
-.sidebar-guest { display: grid; gap: 10px; margin-top: auto; padding: 14px 3px 0; border-top: 1px solid var(--line); }
-.sidebar-guest p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-.guest-cta { padding: 11px 14px; border-radius: 99px; color: #fff; background: linear-gradient(90deg, #ff3d81, #ff9a3d); font: 700 13px 'DM Sans', sans-serif; text-align: center; text-decoration: none; }
-.nav-lock { width: 13px !important; height: 13px !important; margin-left: auto; opacity: .55; }
-.mobile-nav-link .nav-lock { position: absolute; top: 5px; right: calc(50% - 20px); margin: 0; }
 .notification-dot { min-width: 10px; height: 10px; padding: 0; margin-left: auto; }
 .notification-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; padding: 0 5px; border-radius: 9px; color: #fff; background: #d65b54; font-size: 9px; font-weight: 700; }
 

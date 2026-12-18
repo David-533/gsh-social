@@ -5,6 +5,7 @@ import { useRouter } from "vue-router";
 import { fetchHome, genreLabel, groupSeasons, matchesTaste } from "../services/animeService";
 import { circleIdFor, joinCircle, subscribeMyCircles } from "../services/circleService";
 import { isForLittleKids, isSeries } from "../utils/releases";
+import { askAccount } from "../services/guest";
 import { loadPrefs, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
 
@@ -31,7 +32,11 @@ const shown = computed(() => suggestions.value.filter(item => item.kind === prop
   && (genre.value === "all" || matchesTaste(item, genre.value))));
 const chips = computed(() => (prefs.value.genres.length ? prefs.value.genres : ["Action", "Fantasy", "Romance", "Comedy", "Sports", "Mystery"]));
 
-const open = (kind, id) => router.push({ name: "Cercle", params: { kind, mediaId: id } });
+const open = (kind, id, title = "ce cercle") => {
+  // Visiteur : le cercle demande un compte.
+  if (!uid.value) { askAccount(`Crée ton compte pour rejoindre le cercle « ${title} ».`, `/cercle/${kind}/${id}`); return; }
+  router.push({ name: "Cercle", params: { kind, mediaId: id } });
+};
 
 const loadSuggestions = async () => {
   if (suggestions.value.length || loading.value) return;
@@ -54,6 +59,7 @@ const loadSuggestions = async () => {
 };
 
 const join = async item => {
+  if (!uid.value) { askAccount(`Crée ton compte pour rejoindre le cercle « ${item.title.romaji} ».`, `/cercle/${item.kind}/${item.id}`); return; }
   const id = circleIdFor(item.kind, item.id);
   if (joining.value) return;
   joining.value = id;
@@ -71,6 +77,7 @@ const join = async item => {
 
 onMounted(() => {
   loadPrefs(uid.value);
+  if (!uid.value) mineReady.value = true;
   if (uid.value) stopMine = subscribeMyCircles(uid.value, list => { mine.value = list; mineReady.value = true; }, error => {
     console.error("My circles error", error);
     mineError.value = error?.code === "permission-denied" ? "Les cercles ne sont pas encore ouverts sur ce site." : "Impossible de lire tes cercles.";
@@ -111,7 +118,7 @@ onBeforeUnmount(() => { stopMine?.(); controller?.abort(); });
       <p v-else-if="failure" class="cz-msg" role="alert">{{ failure }}<br /><button type="button" class="cz-btn cz-btn--go cz-btn--sm" @click="loadSuggestions">Réessayer</button></p>
       <div v-else-if="shown.length" class="cz-grid">
         <div v-for="item in shown" :key="item.kind + item.id" class="cz-card" role="group" :aria-label="item.title.romaji">
-          <button type="button" class="cz-card-img" style="border: 0; padding: 0; cursor: pointer" :aria-label="`Voir le cercle ${item.title.romaji}`" @click="open(item.kind, item.id)">
+          <button type="button" class="cz-card-img" style="border: 0; padding: 0; cursor: pointer" :aria-label="`Voir le cercle ${item.title.romaji}`" @click="open(item.kind, item.id, item.title.romaji)">
             <img :src="item.bannerImage || item.coverImage.large" alt="" loading="lazy" decoding="async" /><span class="cz-kind">{{ item.kind === "manga" ? "Manga" : "Animé" }}</span>
           </button>
           <span class="cz-card-body">
