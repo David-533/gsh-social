@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 11:38:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 12:12:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/geforce-now-accueille-la-demo-de-control-resonant-et-plusieurs-nouveautes-avant-les-fetes-3050873583.html]]></guid>
+                                            <title><![CDATA[Agenda - GeForce Now accueille la démo de Control Resonant et plusieurs nouveautés avant les fêtes]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/geforce-now-accueille-la-demo-de-control-resonant-et-plusieurs-nouveautes-avant-les-fetes-3050873583.html</link>
+                    <pubDate>Fri, 18 Dec 2026 12:12:00 +0100</pubDate>
+                    <description><![CDATA[Comme chaque fin de semaine, NVIDIA fait le point sur les nouveautés de son service de cloud gaming par abonnement GeForce Now.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873583/geforce-now-cd4e7ea1__930_300__0-49-1920-671.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873583/geforce-now-cd4e7ea1__800_800__387-0-1467-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/charts-usa-en-novembre-gta-6-est-entre-dans-l-histoire-mais-les-consoles-n-en-profitent-pas-3050873575.html]]></guid>
                                             <title><![CDATA[Charts USA : en novembre, GTA 6 est entré dans l'histoire, mais les consoles n'en profitent pas]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -569,17 +580,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873534/542ce2a4__930_300__0-101-1920-721.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873534/542ce2a4__800_800__580-0-1660-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/chez-epic-games-on-considere-qu-un-jeu-comme-gta-6-peut-etre-fait-en-quelques-mois-grace-a-l-ia-3050873532.html]]></guid>
-                                            <title><![CDATA[Chez Epic Games, on considère qu'un jeu comme GTA 6 peut être fait en quelques mois grâce à l'IA]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/chez-epic-games-on-considere-qu-un-jeu-comme-gta-6-peut-etre-fait-en-quelques-mois-grace-a-l-ia-3050873532.html</link>
-                    <pubDate>Tue, 15 Dec 2026 14:18:00 +0100</pubDate>
-                    <description><![CDATA[Décidément, lorsqu'il s'agit de faire parler de soi, Epic Games et ses exécutifs semble avoir trouvé la recette : il suffit de parler d'IA, et surtout de multiplier les hyperboles élogieuses à son encontre. Le PDG Tim Sweeney est un adorateur notoire de la technologie, et le voilà rejoint par Daniel Vogel, directeur des opérations d'Epic Games, qui a indiqué sur X que selon lui, une IA pourrait produire un jeu comparable à GTA 6 en quelques mois, alors que Rockstar a mis près d'une décennie. On lui souhaite de nous prouver ses dires au plus vite.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873532/chez-epic-games-on-considere-qu-un-jeu-comme-gta-6-peut-etre-fait-en-quelques-mois-grace-a-l-ia-59ed8ae1__930_300__0-145-1920-764.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873532/chez-epic-games-on-considere-qu-un-jeu-comme-gta-6-peut-etre-fait-en-quelques-mois-grace-a-l-ia-59ed8ae1__800_800__598-0-1680-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
