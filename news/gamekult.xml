@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 18:03:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 19:19:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/xbox-de-nouveaux-patrons-a-la-tete-d-halo-3050873592.html]]></guid>
+                                            <title><![CDATA[Xbox : de nouveaux patrons à la tête d'Halo]]></title>
+                                        <dc:creator><![CDATA[Cael]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/xbox-de-nouveaux-patrons-a-la-tete-d-halo-3050873592.html</link>
+                    <pubDate>Fri, 18 Dec 2026 19:19:00 +0100</pubDate>
+                    <description><![CDATA[Alors que la franchise Halo est désormais dans l'escarcelle d'Activision, Xbox opère quelques changements parmi les responsables : Pierre Hintze quitte la direction d'Halo Studios tandis que le vétéran CJ Cowan va assister Activision à l'écriture du prochain épisode.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873592/xbox-de-nouveaux-patrons-a-la-tete-d-halo-034e3c8f__930_300__0-93-1920-713.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873592/xbox-de-nouveaux-patrons-a-la-tete-d-halo-034e3c8f__800_800__682-98-1345-760.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/refuser-aura-des-consequences-chez-paradox-l-ia-generative-est-desormais-obligatoire-3050873588.html]]></guid>
                                             <title><![CDATA[« Refuser aura des conséquences » : chez Paradox, l'IA générative est désormais obligatoire]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -563,17 +574,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873541/fbaf5e37__930_300__0-95-3840-1335.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873541/fbaf5e37__800_800__1473-0-3634-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/avec-parasite-eve-ii-square-delaissait-le-rpg-mais-pas-l-horreur-3050867523.html]]></guid>
-                                            <title><![CDATA[Mémoire cash - Avec Parasite Eve II, Square délaissait le RPG mais pas l'horreur]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/avec-parasite-eve-ii-square-delaissait-le-rpg-mais-pas-l-horreur-3050867523.html</link>
-                    <pubDate>Wed, 16 Dec 2026 09:00:00 +0100</pubDate>
-                    <description><![CDATA[Sorti à la charnière du millénaire, la suite des aventures d'Aya Brea délaisse le RPG de Parasite Eve, pour lorgner sur les terres gardées par Resident Evil. Une mutation génétique aussi risquée que fascinante, témoin d’une époque où Square osait tout.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867523/parasite-eve-2-a0de4410__930_300__0-189-2000-836.jpeg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867523/parasite-eve-2-a0de4410__800_800__371-0-1523-1152.jpeg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
