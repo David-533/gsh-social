@@ -217,7 +217,7 @@ const readAllNotifications = () => {
 .bar-in { display: flex; width: min(100%, 1168px); height: 100%; align-items: center; gap: 12px; margin: 0 auto; padding: 0 34px; }
 .bar-in .primary-nav { margin-left: 18px; }
 .bar-in .topbar-right { margin-left: auto; }
-.bar-in .guest-pill { margin-right: -150px; }
+.bar-in .guest-pill { margin-right: -185px; }
 
 .sidebar-brand { text-decoration: none; display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 22px/1 'Space Grotesk', sans-serif; }
 .brand-symbol { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: transparent; background: url("/icon-192.png") center / cover no-repeat; font-size: 0; }
