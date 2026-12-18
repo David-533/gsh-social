@@ -36,14 +36,14 @@ import { adminSession } from "../data/adminSession";
  * Chaque route relie un chemin URL à un composant Vue
  */
 const routes = [
-  { path: '/', name: 'login', component: Login },            // Route par défaut - page de connexion
+  { path: '/', redirect: '/home' },            // Route par défaut : l'accueil (visiteur ou connecté)
   { path: '/login', name: 'loginPage', component: Login },   // Route explicite pour la connexion
   { path: '/inscription', name: 'Inscription', component: Inscription }, // Page d'inscription
   { path: '/confidentialite', name: 'Privacy', component: Privacy },
   { path: '/choisir-pseudo', name: 'ChoosePseudo', component: ChoosePseudo, meta: { setup: true } },
   { path: '/mentions-legales', name: 'Legal', component: Legal },
   { path: '/conditions', name: 'Terms', component: Terms },
-  { path: '/home', name: 'Home', component: Home, meta: { social: true } },
+  { path: '/home', name: 'Home', component: Home, meta: { social: true, guest: true } }, // visible sans compte
   { path: '/communaute', name: 'Communaute', component: Communaute, meta: { social: true } },
   { path: '/cercle/:kind/:mediaId', name: 'Cercle', component: () => import('../Views/CircleRoom.vue'), meta: { social: true } },
   { path: '/profil', name: 'Profil', component: Profil, meta: { social: true } },
@@ -78,17 +78,19 @@ const router = createRouter({
 
 router.beforeEach(async to => {
   const userStore = useUserStore();
-  const isPublicRoute = ["login", "loginPage", "Inscription"].includes(to.name);
+  const isPublicRoute = ["loginPage", "Inscription"].includes(to.name);
   await auth.authStateReady();
   const hasSession = userStore.isLoggedIn && Boolean(userStore.user?.uid) && auth.currentUser?.uid === userStore.user.uid;
 
   if (!hasSession && userStore.isLoggedIn) userStore.logout();
-  if ((to.meta.social || to.meta.admin) && !hasSession) return { name: "login" };
+  // Un visiteur peut voir l'accueil ; le reste demande un compte (on le ramène ensuite où il allait).
+  if ((to.meta.social || to.meta.admin) && !to.meta.guest && !hasSession) return { name: "loginPage", query: { next: to.fullPath } };
   adminSession.value = hasSession && await checkIsAdmin(auth.currentUser.uid);
   // Choix du pseudo (première connexion Google) : il faut être connecté à Google, mais pas encore avoir de profil.
-  if (to.meta.setup) return auth.currentUser ? (hasSession ? { name: "Home" } : undefined) : { name: "login" };
+  if (to.meta.setup) return auth.currentUser ? (hasSession ? { name: "Home" } : undefined) : { name: "loginPage" };
   if (to.meta.admin && !(await checkIsAdmin(auth.currentUser.uid))) return { name: "Home" };
   if (isPublicRoute && hasSession) return { name: "Home" };
+  return undefined;
 });
 
 export default router;

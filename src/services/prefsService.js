@@ -18,17 +18,24 @@ const clean = value => ({
   done: value?.done === true,
 });
 
+// Un visiteur sans compte garde ses goûts sous « guest » ; à sa première connexion ils sont repris par son compte.
+export const GUEST = "guest";
+
 export const loadPrefs = uid => {
-  currentUid = uid || "";
-  if (!currentUid) { prefs.value = { ...EMPTY }; return prefs.value; }
-  try { prefs.value = clean(JSON.parse(localStorage.getItem(storageKey(currentUid)) || "null")); }
-  catch { prefs.value = { ...EMPTY }; }
+  currentUid = uid || GUEST;
+  try {
+    let stored = localStorage.getItem(storageKey(currentUid));
+    if (!stored && currentUid !== GUEST) {
+      const fromGuest = localStorage.getItem(storageKey(GUEST));
+      if (fromGuest) { stored = fromGuest; localStorage.setItem(storageKey(currentUid), fromGuest); }
+    }
+    prefs.value = clean(JSON.parse(stored || "null"));
+  } catch { prefs.value = { ...EMPTY }; }
   return prefs.value;
 };
 
 export const savePrefs = next => {
   prefs.value = clean({ ...prefs.value, ...next });
-  if (!currentUid) return;
   try { localStorage.setItem(storageKey(currentUid), JSON.stringify(prefs.value)); } catch { /* stockage plein ou bloqué */ }
 };
 

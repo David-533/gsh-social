@@ -157,7 +157,7 @@ export const fetchHome = async (genres = [], signal) => {
 
 // Une image par genre pour les questions de départ : on prend à chaque fois une série différente.
 export const fetchGenreCovers = async signal => {
-  const cached = readCache("sio:anime:covers3", COVER_TTL);
+  const cached = readCache("sio:anime:covers4", COVER_TTL);
   if (cached) return cached;
   const keys = [...Object.keys(GENRES), ...Object.keys(STYLES)];
   const filterFor = key => (key.startsWith(TAG_PREFIX) ? `tag:${JSON.stringify(key.slice(TAG_PREFIX.length))}` : `genre:${JSON.stringify(key)}`);
@@ -173,7 +173,7 @@ export const fetchGenreCovers = async signal => {
       covers[genre] = pick.coverImage.large;
     }
   });
-  writeCache("sio:anime:covers3", covers);
+  writeCache("sio:anime:covers4", covers);
   return covers;
 };
 

@@ -7,12 +7,15 @@ import CountdownText from "../components/CountdownText.vue";
 import OnboardingFlow from "../components/OnboardingFlow.vue";
 import { fetchHome, genreLabel, matchesTaste, searchMedia, SOURCE_NAME } from "../services/animeService";
 import { subscribeMyCircles } from "../services/circleService";
+import { askAccount } from "../services/guest";
 import { loadPrefs, onboardingOpen, prefs } from "../services/prefsService";
 import { useUserStore } from "../stores/userStore";
 import { airingHour, countByDay, dayKey, featuredReleases, nextDays, plainSummary } from "../utils/releases";
 
 const router = useRouter();
 const userStore = useUserStore();
+// Visiteur : il parcourt l'accueil ; rejoindre un cercle demande un compte.
+const guest = computed(() => !(userStore.isLoggedIn && userStore.user?.uid));
 
 const TABS = [
   { id: "all", label: "Tout" },
@@ -76,7 +79,7 @@ const onSearchInput = () => {
 };
 const clearSearch = () => { searchText.value = ""; clearTimeout(searchTimer); searchController?.abort(); results.value = null; searchLoading.value = false; searchFailure.value = ""; };
 // Les préférences sont lues tout de suite : les questions s’affichent dès le premier rendu, sans que le menu apparaisse.
-loadPrefs(userStore.user?.uid);
+loadPrefs(userStore.user?.uid); // sans compte : goûts gardés sur l'appareil
 const showQuestions = ref(!prefs.value.done);
 watch(showQuestions, open => { onboardingOpen.value = open; }, { immediate: true });
 const myCircles = ref([]);
@@ -139,9 +142,17 @@ const goSlide = index => { slide.value = index; startSlides(); };
 
 const openCircle = item => {
   selected.value = null;
+  if (guest.value) {
+    askAccount(`Crée ton compte pour rejoindre le cercle « ${item.title.romaji} ».`, `/cercle/${item.kind === "manga" ? "manga" : "anime"}/${item.id}`);
+    return;
+  }
   router.push({ name: "Cercle", params: { kind: item.kind, mediaId: item.id } });
 };
 const openMyCircle = circle => router.push({ name: "Cercle", params: { kind: circle.kind, mediaId: circle.mediaId } });
+const goCommunity = () => {
+  if (guest.value) askAccount("Crée ton compte pour trouver et rejoindre des cercles.", "/communaute");
+  else router.push("/communaute");
+};
 const onQuestionsDone = () => { showQuestions.value = false; filter.value = "all"; load(); };
 const onKey = event => { if (event.key === "Escape") selected.value = null; };
 const summary = item => plainSummary(item.description) || "Pas de résumé disponible.";
@@ -259,13 +270,13 @@ watch(tab, () => { filter.value = "all"; });
         </section>
 
         <section aria-labelledby="mes-cercles">
-          <div class="cz-sec"><h2 id="mes-cercles">Tes cercles</h2><RouterLink to="/communaute" class="cz-link">{{ myCircles.length ? "Tout voir" : "Trouver un cercle" }}</RouterLink></div>
+          <div class="cz-sec"><h2 id="mes-cercles">Tes cercles</h2><button type="button" class="cz-link" @click="goCommunity">{{ myCircles.length ? "Tout voir" : "Trouver un cercle" }}</button></div>
           <div class="cz-stories">
             <button v-for="circle in myCircles" :key="circle.id" type="button" class="cz-story" @click="openMyCircle(circle)">
               <span class="cz-ring"><i :style="{ backgroundImage: `url('${circle.cover}')` }"></i></span>
               <span>{{ circle.title }}</span>
             </button>
-            <button type="button" class="cz-story" @click="router.push('/communaute')">
+            <button type="button" class="cz-story" @click="goCommunity">
               <span class="cz-ring cz-ring--add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></span>
               <span>Rejoindre</span>
             </button>
@@ -349,7 +360,7 @@ watch(tab, () => { filter.value = "all"; });
             <span class="cz-tag">{{ selected.kind === "manga" ? "Manga" : "Animé" }}</span>
           </div>
           <p>{{ summary(selected) }}</p>
-          <button type="button" class="cz-btn cz-btn--go" @click="openCircle(selected)">Ouvrir le cercle</button>
+          <button type="button" class="cz-btn cz-btn--go" @click="openCircle(selected)">{{ guest ? "Rejoindre le cercle" : "Ouvrir le cercle" }}</button>
         </div>
       </div>
     </div>

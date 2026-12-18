@@ -3,11 +3,13 @@ import { onMounted, ref } from "vue";
 import { signOut } from "firebase/auth";
 import { useRoute, useRouter } from "vue-router";
 import { auth } from "../firebase";
+import { safeNext } from "../services/guest";
 import { DEFAULT_PROFILE_PHOTO, useUserStore } from "../stores/userStore";
 import { ensureUserProfile, updateUserProfile, uploadProfilePhoto } from "../services/socialService";
 
 // Première connexion avec Google : la personne choisit son pseudo (et peut changer sa photo) avant d'entrer dans l'appli.
 const router = useRouter();
+const nextAfter = safeNext(useRoute().query.next);
 // Âge minimum : déjà confirmé si la personne vient de la page d’inscription.
 const askAge = useRoute().query.age !== "ok";
 const ageAccepted = ref(!askAge);
@@ -54,7 +56,7 @@ const submit = async () => {
       profile = { ...profile, photo: compressed };
     }
     userStore.setSession({ ...profile, provider: "google" });
-    await router.push("/home");
+    await router.push(nextAfter);
   } catch (submitError) {
     error.value = submitError.message === "image-too-large"
       ? "Cette image est trop détaillée. Choisis une autre photo."
