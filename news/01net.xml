@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Fri, 18 Dec 2026 17:22:11 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 19 Dec 2026 10:19:14 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,50 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Voitures chinoises pas chères&#160;: ce piège financier qui menace les acheteurs à la revente</title>
+		<link>https://www.01net.com/actualites/voitures-chinoises-pas-cheres-piege-financier-menace-acheteurs-revente.html</link>
+					<comments>https://www.01net.com/actualites/voitures-chinoises-pas-cheres-piege-financier-menace-acheteurs-revente.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Sat, 19 Dec 2026 17:19:20 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Chine]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388568</guid>
+
+					<description><![CDATA[Herbert Diess, l’ancien PDG de Volkswagen, met en garde contre l’achat de voitures chinoises pas chères. Selon lui, ces autos bon marché pourraient ne plus rien valoir en seconde main à cause de la guerre des prix et du renouvellement forcé des gammes.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/dfsk-mnev-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/dfsk-mnev-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/dfsk-mnev-1344x896.jpg" type="image/jpeg" length="152434" />
+	</item>
+		<item>
+		<title>Laisseriez-vous Google gérer vos feux de signalisation&#160;? Cette ville l&#8217;a fait et publie les résultats</title>
+		<link>https://www.01net.com/actualites/laisseriez-vous-google-gerer-vos-feux-de-signalisation-cette-ville-la-fait-et-publie-les-resultats.html</link>
+					<comments>https://www.01net.com/actualites/laisseriez-vous-google-gerer-vos-feux-de-signalisation-cette-ville-la-fait-et-publie-les-resultats.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sat, 19 Dec 2026 14:13:34 +0000</pubDate>
+				<category><![CDATA[Société]]></category>
+		<category><![CDATA[Google]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389292</guid>
+
+					<description><![CDATA[Feux rouges écourtés, vagues vertes, des dizaines de milliers d'heures rendues aux automobilistes : Seattle chiffre ce que l'intelligence artificielle de Google change à ses carrefours. L'écart avec les promesses du programme, lui, saute aux yeux.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128026-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128026-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128026-1344x896.jpg" type="image/jpeg" length="89353" />
+	</item>
+		<item>
 		<title>Fausses primes de Noël&#160;: attention à la vague d’arnaques qui déferle en France</title>
 		<link>https://www.01net.com/actualites/fausses-primes-de-noel-attention-a-la-vague-darnaques-qui-deferle-en-france.html</link>
 					<comments>https://www.01net.com/actualites/fausses-primes-de-noel-attention-a-la-vague-darnaques-qui-deferle-en-france.html#respond</comments>
@@ -638,57 +682,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/10/Amflow-TL-Carbon-test-9-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/Amflow-TL-Carbon-test-9-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/10/Amflow-TL-Carbon-test-9-1344x896.jpg" type="image/jpeg" length="1634362" />
-	</item>
-		<item>
-		<title>Fuite de données chez Ledger&#160;: un prestataire piraté expose à nouveau les détenteurs de crypto</title>
-		<link>https://www.01net.com/actualites/fuite-donnees-chez-ledger-prestataire-pirate-expose-nouveau-detenteurs-crypto.html</link>
-					<comments>https://www.01net.com/actualites/fuite-donnees-chez-ledger-prestataire-pirate-expose-nouveau-detenteurs-crypto.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Fri, 18 Dec 2026 10:01:11 +0000</pubDate>
-				<category><![CDATA[Crypto-monnaies]]></category>
-		<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cryptomonnaies]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[Fuite de donnees personnelles]]></category>
-		<category><![CDATA[Ledger]]></category>
-		<category><![CDATA[piratage]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389149</guid>
-
-					<description><![CDATA[Ledger prévient certains de ses clients d'une fuite de données. Des informations liées à leurs commandes ont été dérobées chez Yotpo, le prestataire qui gère les avis sur les produits de Ledger. La licorne française assure que ses propres systèmes n'ont pas été compromis, mais que des escrocs pourraient se servir des données pour tenter de piéger les détenteurs de cryptomonnaies.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2023/06/ledger-nano-x-wallet-cold-1360x905.jpg" medium="image" type="image/jpeg" width="1344" height="894" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2023/06/ledger-nano-x-wallet-cold-1360x905.jpg" width="1344" height="894" />
-		<enclosure url="https://www.01net.com/app/uploads/2023/06/ledger-nano-x-wallet-cold-1360x905.jpg" type="image/jpeg" length="276020" />
-	</item>
-		<item>
-		<title>«&#160;Nous faisons bouillir la grenouille&#160;» : pourquoi le chef de l&#8217;IA de Microsoft craint un basculement en 2027</title>
-		<link>https://www.01net.com/actualites/nous-faisons-bouillir-grenouille-pourquoi-chef-ia-microsoft-craint-basculement-en-2027.html</link>
-					<comments>https://www.01net.com/actualites/nous-faisons-bouillir-grenouille-pourquoi-chef-ia-microsoft-craint-basculement-en-2027.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Fri, 18 Dec 2026 09:40:09 +0000</pubDate>
-				<category><![CDATA[Société]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[LLM]]></category>
-		<category><![CDATA[Microsoft]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389161</guid>
-
-					<description><![CDATA[Mustafa Suleyman, le patron de l'IA chez Microsoft, s’inquiète de la vitesse à laquelle progressent les modèles d’intelligence artificielle. Il compare les humains à des grenouilles dans de l’eau qui chauffe et qui ne se rendent pas compte qu’elle va bientôt bouillir. Il estime que les IA pourraient égaler les capacités humaines dans certains domaines dès la fin 2027.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Windows-11-1-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Windows-11-1-1344x756.jpg" width="1344" height="756" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Windows-11-1-1344x756.jpg" type="image/jpeg" length="766519" />
 	</item>
 	</channel>
 </rss>
