@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 19:19:00 +0100</lastBuildDate>
+        <lastBuildDate>Sat, 19 Dec 2026 06:00:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/kid-icarus-petit-ange-oublie-trop-tot-dans-l-ombre-de-metroid-3050873577.html]]></guid>
+                                            <title><![CDATA[Mémoire cash - Kid Icarus, petit ange oublié trop tôt dans l'ombre de Metroid]]></title>
+                                        <dc:creator><![CDATA[Kelma]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/kid-icarus-petit-ange-oublie-trop-tot-dans-l-ombre-de-metroid-3050873577.html</link>
+                    <pubDate>Sat, 19 Dec 2026 06:00:00 +0100</pubDate>
+                    <description><![CDATA[Aujourd’hui totalement oubliée, la licence Kid Icarus a toujours eu un rôle un peu bâtard d’expérimentation chez Nintendo, et ce dès son premier épisode sorti le 19 décembre 1986 au Japon. Souvent associé à Metroid par leur développement conjoint, il restera a jamais la proposition la plus faible des deux.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873577/kid-icarus-petit-ange-oublie-trop-tot-1095ab5b__930_300__0-340-1200-727.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873577/kid-icarus-petit-ange-oublie-trop-tot-1095ab5b__800_800__78-130-995-1047.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/xbox-de-nouveaux-patrons-a-la-tete-d-halo-3050873592.html]]></guid>
                                             <title><![CDATA[Xbox : de nouveaux patrons à la tête d'Halo]]></title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
@@ -562,18 +574,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873544/xbox-etoffe-un-peu-plus-son-catalogue-de-jeux-disc-to-digital-dont-certains-fromsoftware-elden-ring-dark-souls-iii-964a8a71__930_300__0-246-1438-709.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873544/xbox-etoffe-un-peu-plus-son-catalogue-de-jeux-disc-to-digital-dont-certains-fromsoftware-elden-ring-dark-souls-iii-964a8a71__800_800__289-0-1099-810.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/metro-2039-l-avenir-est-bien-gris-a-moscou-3050873541.html]]></guid>
-                                            <title><![CDATA[Communiqué de presse / game awards 2026 - Metro 2039 : l'avenir est bien gris à Moscou]]></title>
-                                        <dc:creator><![CDATA[Cael]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/metro-2039-l-avenir-est-bien-gris-a-moscou-3050873541.html</link>
-                    <pubDate>Wed, 16 Dec 2026 10:01:00 +0100</pubDate>
-                    <description><![CDATA[Après la virgule VR Metro Awakening, la franchise russo-ukrainienne revient aux affaires courantes avec Metro 2039, un FPS bien anxiogène dont voici la dernière bande-annonce narrative.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873541/fbaf5e37__930_300__0-95-3840-1335.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873541/fbaf5e37__800_800__1473-0-3634-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
