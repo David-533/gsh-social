@@ -27,6 +27,33 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>«&#160;Un ver capable de se propager de manière autonome&#160;» : la faille NemesIIS des serveurs Microsoft franchit un cap inquiétant</title>
+		<link>https://www.01net.com/actualites/un-ver-capable-de-se-propager-de-maniere-autonome-la-faille-nemesiis-des-serveurs-microsoft-franchit-un-cap-inquietant.html</link>
+					<comments>https://www.01net.com/actualites/un-ver-capable-de-se-propager-de-maniere-autonome-la-faille-nemesiis-des-serveurs-microsoft-franchit-un-cap-inquietant.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Sun, 20 Dec 2026 15:04:08 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[faille de sécurité]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Microsoft]]></category>
+		<category><![CDATA[piratage]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389266</guid>
+
+					<description><![CDATA[Bien que corrigée par Microsoft, la faille NemesIIS est actuellement exploitée par des pirates du monde entier. Des agents IA ont même été impliqués dans certaines attaques. Pire, la faille s'est muée en un ver informatique...]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/12/code-developpement-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/12/code-developpement-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/12/code-developpement-1344x896.jpg" type="image/jpeg" length="623563" />
+	</item>
+		<item>
 		<title>Impôts, hôpitaux, supermarchés&#160;: retour sur les 10 cyberattaques qui ont marqué la France en 2026</title>
 		<link>https://www.01net.com/actualites/impots-hopitaux-supermarches-retour-sur-les-10-cyberattaques-qui-ont-marque-la-france-en-2026.html</link>
 					<comments>https://www.01net.com/actualites/impots-hopitaux-supermarches-retour-sur-les-10-cyberattaques-qui-ont-marque-la-france-en-2026.html#respond</comments>
@@ -670,27 +697,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Casque-F1-Ferarri-Charles-Leclerc-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Casque-F1-Ferarri-Charles-Leclerc-1344x896.jpeg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Casque-F1-Ferarri-Charles-Leclerc-1344x896.jpeg" type="image/jpeg" length="291444" />
-	</item>
-		<item>
-		<title>Jusqu&#8217;à 90&#160;000 euros de malus sur une voiture&#160;: la France pousse fort vers l&#8217;électrique</title>
-		<link>https://www.01net.com/actualites/la-france-durcit-encore-le-malus-ecologique-pour-pousser-les-automobilistes-vers-lelectrique.html</link>
-					<comments>https://www.01net.com/actualites/la-france-durcit-encore-le-malus-ecologique-pour-pousser-les-automobilistes-vers-lelectrique.html#respond</comments>
-		
-		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
-		<pubDate>Fri, 18 Dec 2026 12:19:07 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[voitures électriques]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389033</guid>
-
-					<description><![CDATA[Le malus écologique se durcit encore en 2027, avec un seuil de déclenchement abaissé à 103 g/km de CO2 et une pénalité maximale de 90 000 euros. Une fiscalité toujours plus sévère pour les voitures thermiques, qui rend les modèles électriques mécaniquement plus attractifs.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2024/02/mercedes-thermique-2030-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2024/02/mercedes-thermique-2030-1360x907.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2024/02/mercedes-thermique-2030-1360x907.jpg" type="image/jpeg" length="216675" />
 	</item>
 	</channel>
 </rss>

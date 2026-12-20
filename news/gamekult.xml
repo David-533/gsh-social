@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Sun, 20 Dec 2026 15:12:00 +0100</lastBuildDate>
+        <lastBuildDate>Sun, 20 Dec 2026 17:25:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/tekken-3-le-seul-l-unique-s-associe-avec-nike-pour-une-collection-qui-coute-un-bras-3050873593.html]]></guid>
+                                            <title><![CDATA[Tekken 3, le seul, l'unique, s'associe avec Nike pour une collection qui coûte un bras]]></title>
+                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/tekken-3-le-seul-l-unique-s-associe-avec-nike-pour-une-collection-qui-coute-un-bras-3050873593.html</link>
+                    <pubDate>Sun, 20 Dec 2026 17:25:00 +0100</pubDate>
+                    <description><![CDATA[Vendredi dernier, 18 décembre 2026, Nike a sorti une collection de vêtements en association directe avec Bandai Namco autour du précieux Tekken 3. C'est notamment King qui en est l'inspiration principale.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873593/tekken-3-le-seul-l-unique-s-associe-avec-nike-pour-une-collection-qui-coute-un-bras-a0087f67__930_300__0-579-1080-927.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873593/tekken-3-le-seul-l-unique-s-associe-avec-nike-pour-une-collection-qui-coute-un-bras-a0087f67__800_800__0-0-524-524.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/notre-selection-des-meilleurs-jeux-a-offrir-pour-jouer-en-famille-le-jour-de-noel-3050873582.html]]></guid>
                                             <title><![CDATA[ Notre sélection des meilleurs jeux à offrir pour jouer en famille le jour de Noël]]></title>
                                         <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
@@ -534,18 +545,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873561/star-wars-kotor-remake-promet-plus-de-romances-et-un-cote-obscur-plus-nuance-63de9591__930_300__0-0-1920-621.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873561/star-wars-kotor-remake-promet-plus-de-romances-et-un-cote-obscur-plus-nuance-63de9591__800_800__222-0-1301-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/allumez-un-cierge-et-priez-tres-fort-squadron-42-c-est-pour-juin-2027-3050873562.html]]></guid>
-                                            <title><![CDATA[Allumez un cierge et priez très fort : Squadron 42, c'est pour juin 2027]]></title>
-                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/allumez-un-cierge-et-priez-tres-fort-squadron-42-c-est-pour-juin-2027-3050873562.html</link>
-                    <pubDate>Thu, 17 Dec 2026 07:31:00 +0100</pubDate>
-                    <description><![CDATA[L'information vient en exclusivité d'Entertainement Weekly : l'arlésienne de toutes les arlésiennes, Squadron 42, jeu solo de Star Citizen, fixe désormais sa date au 30 juin 2027. Avec bien sûr, la peur sous-jacente que l'on assiste une fois de plus à un énième report quelques semaines avant commercialisation. Vivons dangereusement, les amis.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873562/allumez-un-cierge-et-priez-tres-fort-squadron-42-c-est-pour-juin-2027-1e439b8a__930_300__0-183-3000-1154.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873562/allumez-un-cierge-et-priez-tres-fort-squadron-42-c-est-pour-juin-2027-1e439b8a__800_800__1258-0-2947-1688.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
