@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Mon, 21 Dec 2026 16:42:35 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 21 Dec 2026 22:05:09 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,12 +20,40 @@
 	1	</sy:updateFrequency>
 	
 	<item>
-		<title>SpaceX va tenter d&#8217;attraper les 2 étages de la fusée Starship ce soir : comment suivre ce 16e vol en direct</title>
-		<link>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-soir-comment-suivre-ce-16e-vol-en-direct.html</link>
-					<comments>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-soir-comment-suivre-ce-16e-vol-en-direct.html#respond</comments>
+		<title>16e vol du Starship : première grande étape réussie pour SpaceX, le rattrapage du Super Heavy par la tour Mechazilla</title>
+		<link>https://www.numerama.com/sciences/2405139-16e-vol-du-starship-premiere-grande-etape-reussie-pour-spacex-le-rattrapage-du-super-heavy-par-la-tour-mechazilla.html</link>
+					<comments>https://www.numerama.com/sciences/2405139-16e-vol-du-starship-premiere-grande-etape-reussie-pour-spacex-le-rattrapage-du-super-heavy-par-la-tour-mechazilla.html#respond</comments>
 		
 		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 16:40:26 +0000</pubDate>
+		<pubDate>Mon, 21 Dec 2026 21:30:27 +0000</pubDate>
+				<category><![CDATA[Aérospatiale]]></category>
+		<category><![CDATA[Conquête spatiale]]></category>
+		<category><![CDATA[breaking]]></category>
+		<category><![CDATA[Fusée]]></category>
+		<category><![CDATA[SpaceX]]></category>
+		<category><![CDATA[Starlink]]></category>
+		<category><![CDATA[Starship]]></category>
+		<guid>https://www.numerama.com/sciences/2405139-16e-vol-du-starship-premiere-grande-etape-reussie-pour-spacex-le-rattrapage-du-super-heavy-par-la-tour-mechazilla.html</guid>
+
+					<description><![CDATA[
+Le Starship a finalement décollé lundi 21 décembre 2026 après 22 heures (heure de Paris). Peu après ce décollage tonitruant, le propulseur Super Heavy a bien été attrapé par la tour Mechazilla. Prochaine étape importante pour faire un sans-faute, après le déploiement des satellites Starlink et le vol orbital : attraper également le vaisseau, à l'issue de la mission.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/decollage-starship-5.jpg?resize=1200,675&key=e5f21045" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+Le Starship a finalement décollé lundi 21 décembre 2026 après 22 heures (heure de Paris). Peu après ce décollage tonitruant, le propulseur Super Heavy a bien été attrapé par la tour Mechazilla. Prochaine étape importante pour faire un sans-faute, après le déploiement des satellites Starlink et le vol orbital : attraper également le vaisseau, à l'issue de la mission.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/sciences/2405139-16e-vol-du-starship-premiere-grande-etape-reussie-pour-spacex-le-rattrapage-du-super-heavy-par-la-tour-mechazilla.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>SpaceX va tenter d&#8217;attraper les 2 étages de la fusée Starship : suivez ce 16e vol en direct ce lundi soir</title>
+		<link>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-lundi-soir-suivez-ce-16e-vol-en-direct.html</link>
+					<comments>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-lundi-soir-suivez-ce-16e-vol-en-direct.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
+		<pubDate>Mon, 21 Dec 2026 20:40:40 +0000</pubDate>
 				<category><![CDATA[Aérospatiale]]></category>
 		<category><![CDATA[Conquête spatiale]]></category>
 		<category><![CDATA[Espace]]></category>
@@ -35,16 +63,103 @@
 		<category><![CDATA[Starlink]]></category>
 		<category><![CDATA[Starship]]></category>
 		<category><![CDATA[X (Twitter)]]></category>
-		<guid>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-soir-comment-suivre-ce-16e-vol-en-direct.html</guid>
+		<guid>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-lundi-soir-suivez-ce-16e-vol-en-direct.html</guid>
 
 					<description><![CDATA[
 SpaceX diffusera en direct le 16e vol de la fusée Starship, ce lundi 21 décembre 2026 dans la soirée, après un report du lancement la veille. Cette fois, l'entreprise va tenter de rattraper les 2 étages de sa fusée géante avec sa tour de lancement.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/starship-vol-15-1.jpg?resize=1200,675&key=9040d17e" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/starship-vol-15-1.jpg?resize=1200,675&key=9040d17e" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 SpaceX diffusera en direct le 16e vol de la fusée Starship, ce lundi 21 décembre 2026 dans la soirée, après un report du lancement la veille. Cette fois, l'entreprise va tenter de rattraper les 2 étages de sa fusée géante avec sa tour de lancement.
 </p>]]></content:encoded>
 					
-					<wfw:commentRss>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-soir-comment-suivre-ce-16e-vol-en-direct.html/feed</wfw:commentRss>
+					<wfw:commentRss>https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-lundi-soir-suivez-ce-16e-vol-en-direct.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>« Obtenir des résultats jusqu’ici impossibles » : OpenAI dévoile GPT-Ada et entrouvre les portes de ses laboratoires à une poignée de privilégiés</title>
+		<link>https://www.numerama.com/tech/2405537-obtenir-des-resultats-jusquici-impossibles-openai-devoile-gpt-ada-et-entrouvre-les-portes-de-ses-laboratoires-a-une-poignee-de-privilegies.html</link>
+					<comments>https://www.numerama.com/tech/2405537-obtenir-des-resultats-jusquici-impossibles-openai-devoile-gpt-ada-et-entrouvre-les-portes-de-ses-laboratoires-a-une-poignee-de-privilegies.html#respond</comments>
+		
+		<dc:creator><![CDATA[Lisa Imperatrice]]></dc:creator>
+		<pubDate>Mon, 21 Dec 2026 17:40:47 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Physique]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[Découverte]]></category>
+		<category><![CDATA[IA générative]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid>https://www.numerama.com/tech/2405537-obtenir-des-resultats-jusquici-impossibles-openai-devoile-gpt-ada-et-entrouvre-les-portes-de-ses-laboratoires-a-une-poignee-de-privilegies.html</guid>
+
+					<description><![CDATA[
+Avec son nouveau programme Voyager, OpenAI entend accélérer les découvertes scientifiques et technologiques, en donnant à une poignée de partenaires un accès anticipé à ses IA les plus avancées. La première d’entre elles, GPT-Ada, a déjà aidé des physiciens à progresser sur deux problèmes vieux de plusieurs décennies.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/openai-voyager-ada.png?resize=1200,675&key=37fd344e" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Avec son nouveau programme Voyager, OpenAI entend accélérer les découvertes scientifiques et technologiques, en donnant à une poignée de partenaires un accès anticipé à ses IA les plus avancées. La première d’entre elles, GPT-Ada, a déjà aidé des physiciens à progresser sur deux problèmes vieux de plusieurs décennies.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2405537-obtenir-des-resultats-jusquici-impossibles-openai-devoile-gpt-ada-et-entrouvre-les-portes-de-ses-laboratoires-a-une-poignee-de-privilegies.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Star Wars Ahsoka saison 2 : les fans d’Anakin Skywalker vont être ravis avec ce nouvel extrait</title>
+		<link>https://www.numerama.com/pop-culture/2405743-star-wars-ahsoka-saison-2-les-fans-danakin-skywalker-vont-etre-ravis-avec-ce-nouvel-extrait.html</link>
+					<comments>https://www.numerama.com/pop-culture/2405743-star-wars-ahsoka-saison-2-les-fans-danakin-skywalker-vont-etre-ravis-avec-ce-nouvel-extrait.html#respond</comments>
+		
+		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
+		<pubDate>Mon, 21 Dec 2026 17:16:22 +0000</pubDate>
+				<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Séries et cinéma]]></category>
+		<category><![CDATA[Streaming]]></category>
+		<category><![CDATA[SVOD]]></category>
+		<category><![CDATA[dark vador]]></category>
+		<category><![CDATA[Disney]]></category>
+		<category><![CDATA[Disney Plus]]></category>
+		<category><![CDATA[Science-fiction]]></category>
+		<category><![CDATA[Star Wars]]></category>
+		<category><![CDATA[Star Wars : Ahsoka]]></category>
+		<category><![CDATA[trailer]]></category>
+		<guid>https://www.numerama.com/pop-culture/2405743-star-wars-ahsoka-saison-2-les-fans-danakin-skywalker-vont-etre-ravis-avec-ce-nouvel-extrait.html</guid>
+
+					<description><![CDATA[
+À un mois du retour de la série sur Disney+, prévu le 20 janvier 2027, Lucasfilm a dévoilé ce lundi 21 décembre un premier extrait d’Ahsoka saison 2, glissé dans un aperçu spécial mis en ligne sur la plateforme. La séquence joue à fond la nostalgie : on y retrouve Anakin Skywalker et la jeune Ahsoka Tano en pleine Guerre des Clones.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/08/83115-anakin-skywalker-ahsoka-169-lg-1.jpg?resize=1200,675&key=26de366f" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+À un mois du retour de la série sur Disney+, prévu le 20 janvier 2027, Lucasfilm a dévoilé ce lundi 21 décembre un premier extrait d’Ahsoka saison 2, glissé dans un aperçu spécial mis en ligne sur la plateforme. La séquence joue à fond la nostalgie : on y retrouve Anakin Skywalker et la jeune Ahsoka Tano en pleine Guerre des Clones.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2405743-star-wars-ahsoka-saison-2-les-fans-danakin-skywalker-vont-etre-ravis-avec-ce-nouvel-extrait.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>« Pas terrible pour rendre la pareille » : le patron de Mistral AI enfonce Anthropic, déjà menacé d&#8217;une hémorragie d&#8217;abonnés à Claude</title>
+		<link>https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html</link>
+					<comments>https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Mon, 21 Dec 2026 17:03:15 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<category><![CDATA[La guerre de l’IA]]></category>
+		<category><![CDATA[Mistral AI]]></category>
+		<guid>https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html</guid>
+
+					<description><![CDATA[
+Arthur Mensch a rejoint ce lundi 21 décembre 2026 une fronde qui pousse déjà certains clients à se désabonner de Claude. Une révolte partie d'une décision annoncée le week-end précédent par Anthropic.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-70.png?resize=1200,675&key=41c8d8ba" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Arthur Mensch a rejoint ce lundi 21 décembre 2026 une fronde qui pousse déjà certains clients à se désabonner de Claude. Une révolte partie d'une décision annoncée le week-end précédent par Anthropic.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
@@ -345,119 +460,6 @@ Satya Nadella met en garde contre un déséquilibre croissant entre attaquants e
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/cyberguerre/2405301-le-feu-brule-deja-le-patron-de-microsoft-admet-que-lia-a-offert-un-boulevard-aux-hackers-et-reclame-une-cyberdefense-au-prix-coutant.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Ces 340 € d’aides disparaissent : pourquoi personne ne regrettera la prime pour les voitures électriques d’occasion</title>
-		<link>https://www.numerama.com/vroom/2405421-ces-340-e-daides-disparaissent-pourquoi-personne-ne-regrettera-la-prime-pour-les-voitures-electriques-doccasion.html</link>
-					<comments>https://www.numerama.com/vroom/2405421-ces-340-e-daides-disparaissent-pourquoi-personne-ne-regrettera-la-prime-pour-les-voitures-electriques-doccasion.html#respond</comments>
-		
-		<dc:creator><![CDATA[Raphaëlle Baut]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 11:31:00 +0000</pubDate>
-				<category><![CDATA[Voiture]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<category><![CDATA[Vroom]]></category>
-		<category><![CDATA[aides]]></category>
-		<category><![CDATA[bonus écologique]]></category>
-		<guid>https://www.numerama.com/vroom/2405421-ces-340-e-daides-disparaissent-pourquoi-personne-ne-regrettera-la-prime-pour-les-voitures-electriques-doccasion.html</guid>
-
-					<description><![CDATA[
-Lancée le 1er septembre 2026, la prime à l’achat d’une voiture électrique d’occasion s’apprête déjà à disparaître. Un fiasco annoncé qui montre surtout l’empilement absurde de dispositifs devenus incompréhensibles.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2020/01/kia-niro-de-ev-my19-design-w.jpg?resize=1200,675&key=6a943cad" class="attachment-full size-full" alt="Kia e-Niro" decoding="async" loading="lazy" /></p><p>
-Lancée le 1er septembre 2026, la prime à l’achat d’une voiture électrique d’occasion s’apprête déjà à disparaître. Un fiasco annoncé qui montre surtout l’empilement absurde de dispositifs devenus incompréhensibles.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/vroom/2405421-ces-340-e-daides-disparaissent-pourquoi-personne-ne-regrettera-la-prime-pour-les-voitures-electriques-doccasion.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« Nous développons la prochaine génération d’agents » : Apple a compris que Siri devait s&#8217;inspirer de Muse et Dots… mais est très en retard</title>
-		<link>https://www.numerama.com/tech/2405257-nous-developpons-la-prochaine-generation-dagents-apple-a-compris-que-siri-devait-sinspirer-de-muse-et-dots-mais-est-tres-en-retard.html</link>
-					<comments>https://www.numerama.com/tech/2405257-nous-developpons-la-prochaine-generation-dagents-apple-a-compris-que-siri-devait-sinspirer-de-muse-et-dots-mais-est-tres-en-retard.html#respond</comments>
-		
-		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 10:36:56 +0000</pubDate>
-				<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Agent IA]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[Gemini Intelligence]]></category>
-		<category><![CDATA[IA générative]]></category>
-		<category><![CDATA[iOS 28]]></category>
-		<category><![CDATA[La guerre de l’IA]]></category>
-		<category><![CDATA[Meta Muse]]></category>
-		<category><![CDATA[Numerama Plus]]></category>
-		<category><![CDATA[OpenAI dots]]></category>
-		<category><![CDATA[Siri]]></category>
-		<category><![CDATA[siri AI]]></category>
-		<category><![CDATA[WWDC 2027]]></category>
-		<guid>https://www.numerama.com/tech/2405257-nous-developpons-la-prochaine-generation-dagents-apple-a-compris-que-siri-devait-sinspirer-de-muse-et-dots-mais-est-tres-en-retard.html</guid>
-
-					<description><![CDATA[
-Dans une annonce d'emploi publiée sur son site, Apple indique être à la recherche d'un ingénieur pour la « modélisation des agents Siri ». Le descriptif du poste ne laisse aucun doute sur le futur de Siri AI, son chatbot lancé en septembre 2026 : « Nous développons la prochaine génération d'agents et les déployons à l'échelle la plus vaste au monde. » La future étape pour Siri s'appelle Siri Agent… mais Apple peut-il se permettre d'attendre encore un an ?
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/06/siri-ai-01.jpg?resize=1200,675&key=fa89dd58" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Dans une annonce d'emploi publiée sur son site, Apple indique être à la recherche d'un ingénieur pour la « modélisation des agents Siri ». Le descriptif du poste ne laisse aucun doute sur le futur de Siri AI, son chatbot lancé en septembre 2026 : « Nous développons la prochaine génération d'agents et les déployons à l'échelle la plus vaste au monde. » La future étape pour Siri s'appelle Siri Agent… mais Apple peut-il se permettre d'attendre encore un an ?
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2405257-nous-developpons-la-prochaine-generation-dagents-apple-a-compris-que-siri-devait-sinspirer-de-muse-et-dots-mais-est-tres-en-retard.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Si c&#8217;est vous qui gérez la musique le 31 décembre, ce bon plan est pour vous</title>
-		<link>https://www.numerama.com/tech/1892256-si-cest-vous-qui-gerez-la-musique-le-31-decembre-ce-bon-plan-est-pour-vous.html</link>
-					<comments>https://www.numerama.com/tech/1892256-si-cest-vous-qui-gerez-la-musique-le-31-decembre-ce-bon-plan-est-pour-vous.html#respond</comments>
-		
-		<dc:creator><![CDATA[Adam Langumier]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 10:19:24 +0000</pubDate>
-				<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Bons plans]]></category>
-		<category><![CDATA[enceinte connectée]]></category>
-		<category><![CDATA[JBL]]></category>
-		<category><![CDATA[Soldes d'été]]></category>
-		<guid>https://www.numerama.com/tech/1892256-si-cest-vous-qui-gerez-la-musique-le-31-decembre-ce-bon-plan-est-pour-vous.html</guid>
-
-					<description><![CDATA[
-[Deal du jour] La JBL Boombox 3 est une enceinte énorme, puissante et taillée pour les soirées dehors. Depuis l'arrivée de la Boombox 4, son prix a sérieusement fondu, et un code promo chez Boulanger le fait encore baisser à quelques jours de Noël.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/bon-plan-reveillon.jpg?resize=1200,675&key=4aa1f80e" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-[Deal du jour] La JBL Boombox 3 est une enceinte énorme, puissante et taillée pour les soirées dehors. Depuis l'arrivée de la Boombox 4, son prix a sérieusement fondu, et un code promo chez Boulanger le fait encore baisser à quelques jours de Noël.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/1892256-si-cest-vous-qui-gerez-la-musique-le-31-decembre-ce-bon-plan-est-pour-vous.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« Trois problèmes du millénaire en trois mois » : après l’hypothèse de Riemann, une autre énigme mathématique à un million de dollars vacille face à l’IA d’OpenAI</title>
-		<link>https://www.numerama.com/sciences/2405239-trois-problemes-du-millenaire-en-trois-mois-apres-lhypothese-de-riemann-une-autre-enigme-mathematique-a-un-million-de-dollars-vacille-face-a-lia-dopenai.html</link>
-					<comments>https://www.numerama.com/sciences/2405239-trois-problemes-du-millenaire-en-trois-mois-apres-lhypothese-de-riemann-une-autre-enigme-mathematique-a-un-million-de-dollars-vacille-face-a-lia-dopenai.html#respond</comments>
-		
-		<dc:creator><![CDATA[Lisa Imperatrice]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 10:14:49 +0000</pubDate>
-				<category><![CDATA[Découvertes]]></category>
-		<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[ChatGPT]]></category>
-		<category><![CDATA[Mathématiques]]></category>
-		<category><![CDATA[OpenAI]]></category>
-		<guid>https://www.numerama.com/sciences/2405239-trois-problemes-du-millenaire-en-trois-mois-apres-lhypothese-de-riemann-une-autre-enigme-mathematique-a-un-million-de-dollars-vacille-face-a-lia-dopenai.html</guid>
-
-					<description><![CDATA[
-Le 20 décembre 2026, OpenAI a annoncé avoir démontré grâce à l’IA la conjecture de Birch et Swinnerton-Dyer dans sa version dite « du rang », une énigme qui résistait aux mathématiciens depuis plus de 60 ans. La démonstration de 896 pages a déjà passé les premiers contrôles informatiques indépendants.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/1-30.png?resize=1200,675&key=e6923ad8" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Le 20 décembre 2026, OpenAI a annoncé avoir démontré grâce à l’IA la conjecture de Birch et Swinnerton-Dyer dans sa version dite « du rang », une énigme qui résistait aux mathématiciens depuis plus de 60 ans. La démonstration de 896 pages a déjà passé les premiers contrôles informatiques indépendants.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/sciences/2405239-trois-problemes-du-millenaire-en-trois-mois-apres-lhypothese-de-riemann-une-autre-enigme-mathematique-a-un-million-de-dollars-vacille-face-a-lia-dopenai.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
