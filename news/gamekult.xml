@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Sun, 20 Dec 2026 17:25:00 +0100</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 07:30:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,18 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-3050873590.html]]></guid>
+                                            <title><![CDATA[Toxic Crusaders : le beat'em up Troma sort enfin de son fût radioactif avec une démo PC et une date de sortie]]></title>
+                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-3050873590.html</link>
+                    <pubDate>Mon, 21 Dec 2026 07:30:00 +0100</pubDate>
+                    <description><![CDATA[Retroware a enfin confirmé l'arrivée de Toxic Crusaders, son beat'em up tiré du dessin animé culte de 1991. Attendu sur PC et sur toutes les consoles du marché, le jeu s'accompagne dès aujourd'hui d'une nouvelle bande-annonce, d'une démo inédite sur Steam et même de sa bande originale, déjà disponible.
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873590/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-79712ca2__930_300__0-357-1600-871.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873590/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-79712ca2__800_800__344-0-1252-901.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/tekken-3-le-seul-l-unique-s-associe-avec-nike-pour-une-collection-qui-coute-un-bras-3050873593.html]]></guid>
                                             <title><![CDATA[Tekken 3, le seul, l'unique, s'associe avec Nike pour une collection qui coûte un bras]]></title>
                                         <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
@@ -533,18 +545,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867533/peut-on-encore-dire-du-bien-de-phantasy-star-iv-ce-chant-du-cygne-conscient-de-soi-268b3e3f__930_300__0-44-1280-457.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867533/peut-on-encore-dire-du-bien-de-phantasy-star-iv-ce-chant-du-cygne-conscient-de-soi-268b3e3f__800_800__185-0-900-715.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/star-wars-kotor-remake-promet-plus-de-romances-et-un-cote-obscur-plus-nuance-3050873561.html]]></guid>
-                                            <title><![CDATA[Star Wars : KOTOR Remake promet plus de romances et un Côté Obscur plus nuancé]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/star-wars-kotor-remake-promet-plus-de-romances-et-un-cote-obscur-plus-nuance-3050873561.html</link>
-                    <pubDate>Thu, 17 Dec 2026 08:28:00 +0100</pubDate>
-                    <description><![CDATA[Saber Interactive commence à détailler ses intentions pour la refonte de Knights of the Old Republic. Au menu : des romances enrichies, un Côté Obscur moins caricatural et un protagoniste incarné par Ben Starr et Alix Wilton Regan.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873561/star-wars-kotor-remake-promet-plus-de-romances-et-un-cote-obscur-plus-nuance-63de9591__930_300__0-0-1920-621.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873561/star-wars-kotor-remake-promet-plus-de-romances-et-un-cote-obscur-plus-nuance-63de9591__800_800__222-0-1301-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
