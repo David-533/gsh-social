@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Tue, 22 Dec 2026 17:54:41 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 22 Dec 2026 20:24:34 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,35 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Starship vol 16 : SpaceX réussit la récupération du vaisseau au lendemain de celle du Super Heavy, le premier doublé orbital de l&#8217;histoire</title>
+		<link>https://www.numerama.com/sciences/2406797-starship-vol-16-spacex-reussit-la-recuperation-du-vaisseau-au-lendemain-de-celle-du-super-heavy-le-premier-double-orbital-de-lhistoire.html</link>
+					<comments>https://www.numerama.com/sciences/2406797-starship-vol-16-spacex-reussit-la-recuperation-du-vaisseau-au-lendemain-de-celle-du-super-heavy-le-premier-double-orbital-de-lhistoire.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 20:05:10 +0000</pubDate>
+				<category><![CDATA[Aérospatiale]]></category>
+		<category><![CDATA[Conquête spatiale]]></category>
+		<category><![CDATA[Espace]]></category>
+		<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[Fusée]]></category>
+		<category><![CDATA[SpaceX]]></category>
+		<category><![CDATA[Starlink]]></category>
+		<category><![CDATA[Starship]]></category>
+		<guid>https://www.numerama.com/sciences/2406797-starship-vol-16-spacex-reussit-la-recuperation-du-vaisseau-au-lendemain-de-celle-du-super-heavy-le-premier-double-orbital-de-lhistoire.html</guid>
+
+					<description><![CDATA[
+SpaceX a rattrapé le vaisseau Starship avec les bras de sa tour, ce mardi 22 décembre 2026, environ 22 heures et demie après son décollage. Le propulseur Super Heavy avait été capturé la veille. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés sur un même vol.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/starship-vaisseau.jpg?resize=1200,675&key=fc71f564" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+SpaceX a rattrapé le vaisseau Starship avec les bras de sa tour, ce mardi 22 décembre 2026, environ 22 heures et demie après son décollage. Le propulseur Super Heavy avait été capturé la veille. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés sur un même vol.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/sciences/2406797-starship-vol-16-spacex-reussit-la-recuperation-du-vaisseau-au-lendemain-de-celle-du-super-heavy-le-premier-double-orbital-de-lhistoire.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>« La science de demain ne peut pas se construire à huis clos » : alors qu’Anthropic bride Claude, le français Mistral veut mettre ses IA les plus avancées entre les mains de tous les chercheurs</title>
 		<link>https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html</link>
 					<comments>https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html#respond</comments>
@@ -36,7 +65,7 @@
 					<description><![CDATA[
 En pleine polémique autour des restrictions imposées par Anthropic à son intelligence artificielle, la start-up française Mistral a dévoilé, ce 22 décembre 2026, Mistral Discovery. Une équipe de recherche qui entend rendre accessibles au plus grand nombre les outils à l’origine des prochaines grandes découvertes scientifiques.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/1-34.png?resize=1200,675&key=6488bc36" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/1-34.png?resize=1200,675&key=6488bc36" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 En pleine polémique autour des restrictions imposées par Anthropic à son intelligence artificielle, la start-up française Mistral a dévoilé, ce 22 décembre 2026, Mistral Discovery. Une équipe de recherche qui entend rendre accessibles au plus grand nombre les outils à l’origine des prochaines grandes découvertes scientifiques.
 </p>]]></content:encoded>
 					
@@ -419,33 +448,6 @@ Moins d'une semaine après la sortie d'Avengers: Doomsday, Disney lance déjà l
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/pop-culture/2406095-qui-reviendra-dans-avengers-secret-wars-marvel-commence-son-teasing.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« N&#8217;appelez pas ça des garde-fous » : à peine sorti, Claude Opus 5.6 exaspère les utilisateurs qui testent ses limites</title>
-		<link>https://www.numerama.com/tech/2406155-nappelez-pas-ca-des-garde-fous-a-peine-sorti-claude-opus-5-6-exaspere-les-utilisateurs-qui-testent-ses-limites.html</link>
-					<comments>https://www.numerama.com/tech/2406155-nappelez-pas-ca-des-garde-fous-a-peine-sorti-claude-opus-5-6-exaspere-les-utilisateurs-qui-testent-ses-limites.html#respond</comments>
-		
-		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 10:42:31 +0000</pubDate>
-				<category><![CDATA[Cyberguerre]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Anthropic]]></category>
-		<category><![CDATA[Claude]]></category>
-		<category><![CDATA[Opus]]></category>
-		<guid>https://www.numerama.com/tech/2406155-nappelez-pas-ca-des-garde-fous-a-peine-sorti-claude-opus-5-6-exaspere-les-utilisateurs-qui-testent-ses-limites.html</guid>
-
-					<description><![CDATA[
-Annoncées avant la sortie du modèle, les restrictions d'Anthropic sont désormais à l'épreuve du réel. Du tokenizer à l'arbre généalogique, les témoignages de refus s'accumulent.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-73.png?resize=1200,675&key=4a6eb0ff" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Annoncées avant la sortie du modèle, les restrictions d'Anthropic sont désormais à l'épreuve du réel. Du tokenizer à l'arbre généalogique, les témoignages de refus s'accumulent.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2406155-nappelez-pas-ca-des-garde-fous-a-peine-sorti-claude-opus-5-6-exaspere-les-utilisateurs-qui-testent-ses-limites.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
