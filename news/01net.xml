@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Tue, 22 Dec 2026 11:47:16 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 22 Dec 2026 16:52:31 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,275 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Google Home&#160;: une mise à jour ajoute de nouvelles fonctions très pratiques grâce à Gemini</title>
+		<link>https://www.01net.com/actualites/google-home-une-mise-a-jour-ajoute-de-nouvelles-fonctions-tres-pratiques-grace-a-gemini.html</link>
+					<comments>https://www.01net.com/actualites/google-home-une-mise-a-jour-ajoute-de-nouvelles-fonctions-tres-pratiques-grace-a-gemini.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 17:44:57 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Gemini]]></category>
+		<category><![CDATA[Gemini for Home]]></category>
+		<category><![CDATA[Google Home]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389574</guid>
+
+					<description><![CDATA[Google déploie une importante mise à jour de Google Home. Intégration de Gemini à l’agenda et aux listes de l’utilisateur, gestion de plusieurs demandes simultanément, création et paramétrage des automatisations en langage naturel, amélioration de la lecture musicale... Voici tout ce qu’il faut savoir.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/10/google-home-logo-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/10/google-home-logo-01net-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/10/google-home-logo-01net-1344x896.jpg" type="image/jpeg" length="567693" />
+	</item>
+		<item>
+		<title>La nouvelle IA d&#8217;OpenAI vient de débusquer une montagne de failles critiques</title>
+		<link>https://www.01net.com/actualites/la-nouvelle-ia-dopenai-vient-de-debusquer-une-montagne-de-failles-critiques.html</link>
+					<comments>https://www.01net.com/actualites/la-nouvelle-ia-dopenai-vient-de-debusquer-une-montagne-de-failles-critiques.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 17:04:25 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[faille de sécurité]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389589</guid>
+
+					<description><![CDATA[OpenAI dévoile GPT-6.2 Cyber, une toute nouvelle IA spécialisée dans la cybersécurité. Selon la start-up de Sam Altman, le modèle a déjà repéré des failles critiques dans un routeur Wi-Fi, des pare-feu et des points d'accès d'entreprise. Ces vulnérabilités étaient susceptibles d'offrir à des pirates le contrôle total des appareils. Les fabricants concernés ont été prévenus.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/openai-gpt-6-cyber-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/openai-gpt-6-cyber-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/openai-gpt-6-cyber-1344x756.jpg" type="image/jpeg" length="157098" />
+	</item>
+		<item>
+		<title>Fnac, E.Leclerc, Cdiscount… vos données ont fuité&#160;? Ce que la Cnil vous conseille de vérifier</title>
+		<link>https://www.01net.com/actualites/fnac-e-leclerc-cdiscount-vos-donnees-ont-fuite-le-reglage-que-la-cnil-vous-conseille-de-verifier.html</link>
+					<comments>https://www.01net.com/actualites/fnac-e-leclerc-cdiscount-vos-donnees-ont-fuite-le-reglage-que-la-cnil-vous-conseille-de-verifier.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 16:46:15 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[CDiscount]]></category>
+		<category><![CDATA[cnil]]></category>
+		<category><![CDATA[fnac darty]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[Fuite de donnees personnelles]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389633</guid>
+
+					<description><![CDATA[Les fuites de données se multiplient à l'approche de Noël, au point que la Cnil a ressorti son mode d'emploi pour les victimes. L'occasion de rappeler que tout le monde n'a pas les mêmes précautions à prendre face à ces vols répétés de données.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/cadenas-mot-de-passe-clavier-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/cadenas-mot-de-passe-clavier-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/cadenas-mot-de-passe-clavier-1344x896.jpg" type="image/jpeg" length="87138" />
+	</item>
+		<item>
+		<title>Une fuite de données préoccupante&#160;: votre poids et votre taille ont pu être consultés par un inconnu</title>
+		<link>https://www.01net.com/actualites/une-fuite-de-donnees-preoccupante-votre-poids-et-votre-taille-ont-pu-etre-consultes-par-un-inconnu.html</link>
+					<comments>https://www.01net.com/actualites/une-fuite-de-donnees-preoccupante-votre-poids-et-votre-taille-ont-pu-etre-consultes-par-un-inconnu.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 16:33:33 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Fuite de donnees personnelles]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389547</guid>
+
+					<description><![CDATA[Un intrus s’est promené à la mi-novembre dans l’un des entrepôts de données de l’application de comptage de calories. Yazio a prévenu ses utilisateurs sans donner le moindre chiffre. Un document officiel américain l’a fait à sa place.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128029-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128029-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128029-1344x896.jpg" type="image/jpeg" length="324631" />
+	</item>
+		<item>
+		<title>Suite au scandale Nvidia, les États-Unis veulent pister leurs puces pour éviter qu’elles finissent en Chine</title>
+		<link>https://www.01net.com/actualites/suite-au-scandale-nvidia-les-etats-unis-veulent-pister-leurs-puces-pour-eviter-quelles-finissent-en-chine.html</link>
+					<comments>https://www.01net.com/actualites/suite-au-scandale-nvidia-les-etats-unis-veulent-pister-leurs-puces-pour-eviter-quelles-finissent-en-chine.html#respond</comments>
+		
+		<dc:creator><![CDATA[Mehdi Smaini]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 16:02:59 +0000</pubDate>
+				<category><![CDATA[Politique & Droits]]></category>
+		<category><![CDATA[Chine]]></category>
+		<category><![CDATA[États-Unis]]></category>
+		<category><![CDATA[guerre commerciale US Chine]]></category>
+		<category><![CDATA[puces]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389537</guid>
+
+					<description><![CDATA[Le Congrès américain veut renforcer les restrictions sur les exportations de puces vers la Chine. Une décision qui intervient dans un contexte de tensions autour de Nvidia et qui inquiète également les alliés de Washington.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2024/04/Design-sans-titre142-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2024/04/Design-sans-titre142-1360x907.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2024/04/Design-sans-titre142-1360x907.jpg" type="image/jpeg" length="252713" />
+	</item>
+		<item>
+		<title>9 usines Stellantis à l’arrêt&#160;: quel impact sur la production de voitures électriques&#160;?</title>
+		<link>https://www.01net.com/actualites/9-usines-stellantis-a-larret-quel-impact-sur-la-production-de-voitures-electriques.html</link>
+					<comments>https://www.01net.com/actualites/9-usines-stellantis-a-larret-quel-impact-sur-la-production-de-voitures-electriques.html#respond</comments>
+		
+		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 15:11:23 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[Stellantis]]></category>
+		<category><![CDATA[Voiture]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389454</guid>
+
+					<description><![CDATA[Stellantis va mettre temporairement à l'arrêt neuf usines en Amérique du Nord au début de l'année 2027. Une décision destinée à réduire les stocks et les coûts de production, alors que le constructeur semble avoir trouvé une autre stratégie pour éviter une situation similaire en Europe.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2024/08/dodge-charger-daytona-electrique-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2024/08/dodge-charger-daytona-electrique-1360x907.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2024/08/dodge-charger-daytona-electrique-1360x907.jpg" type="image/jpeg" length="196299" />
+	</item>
+		<item>
+		<title>-40% sur le Sony WH-1000XM6&#160;: le meilleur casque Bluetooth du marché vendu à prix cassé 🎧</title>
+		<link>https://www.01net.com/bons-plans/40-sur-le-sony-wh-1000xm6-le-meilleur-casque-bluetooth-du-marche-vendu-a-prix-casse.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 15:06:47 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389636</guid>
+
+					<description><![CDATA[Pour une durée limitée, le casque Sony WH-1000XM6 est proposé à un tarif défiant toute concurrence. C'est du côté d'Amazon qu'il faut se tourner pour profiter de ce bon plan inédit qui permet de l'acheter au prix le plus bas du moment.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2025/11/casque-Sony-WH-1000XM6-apparence-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/casque-Sony-WH-1000XM6-apparence-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2025/11/casque-Sony-WH-1000XM6-apparence-1344x896.jpg" type="image/jpeg" length="233717" />
+	</item>
+		<item>
+		<title>6 millions d’abonnés RED promis à Free&#160;: votre forfait à petit prix va-t-il survivre&#160;?</title>
+		<link>https://www.01net.com/actualites/6-millions-dabonnes-red-promis-a-free-votre-forfait-a-petit-prix-va-t-il-survivre.html</link>
+					<comments>https://www.01net.com/actualites/6-millions-dabonnes-red-promis-a-free-votre-forfait-a-petit-prix-va-t-il-survivre.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 14:46:03 +0000</pubDate>
+				<category><![CDATA[Télécoms]]></category>
+		<category><![CDATA[forfait mobile]]></category>
+		<category><![CDATA[Free]]></category>
+		<category><![CDATA[red by sfr]]></category>
+		<category><![CDATA[SFR]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389619</guid>
+
+					<description><![CDATA[Les clients de RED by SFR doivent passer chez Free si le rachat est validé. L'opérateur s'est voulu rassurant sur leurs tarifs, mais sa promesse ne couvre pas tout.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/red-by-sfr-free-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/red-by-sfr-free-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/red-by-sfr-free-1344x896.jpg" type="image/jpeg" length="107516" />
+	</item>
+		<item>
+		<title>Anthropic lance deux nouvelles IA, Claude Opus 5.6 et Sonnet 5.6&#160;: quelles sont les nouveautés&#160;?</title>
+		<link>https://www.01net.com/actualites/anthropic-lance-deux-nouvelles-ia-claude-opus-5-6-et-sonnet-5-6-quelles-sont-les-nouveautes.html</link>
+					<comments>https://www.01net.com/actualites/anthropic-lance-deux-nouvelles-ia-claude-opus-5-6-et-sonnet-5-6-quelles-sont-les-nouveautes.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 14:24:26 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389519</guid>
+
+					<description><![CDATA[Anthropic a dévoilé Claude Opus 5.6, destiné aux tâches complexes, et Sonnet 5.6, qui devient le modèle par défaut des comptes gratuits. L'entreprise a également détaillé les mesures strictes qui encadrent ces deux modèles.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/08/Anthropic-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/08/Anthropic-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/08/Anthropic-1344x896.jpg" type="image/jpeg" length="123802" />
+	</item>
+		<item>
+		<title>Mettez vite à jour votre iPhone&#160;: Apple corrige une faille exploitée dans une attaque «&#160;extrêmement sophistiquée&#160;»</title>
+		<link>https://www.01net.com/actualites/mettez-vite-jour-iphone-apple-corrige-faille-exploitee-attaque-extremement-sophistiquee.html</link>
+					<comments>https://www.01net.com/actualites/mettez-vite-jour-iphone-apple-corrige-faille-exploitee-attaque-extremement-sophistiquee.html#respond</comments>
+		
+		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 13:02:11 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[cybersécurité]]></category>
+		<category><![CDATA[faille de sécurité]]></category>
+		<category><![CDATA[ios]]></category>
+		<category><![CDATA[iOS 27]]></category>
+		<category><![CDATA[mise à jour]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389538</guid>
+
+					<description><![CDATA[Apple vient de déployer iOS 27.3.1 sur tous les iPhone compatibles. La mise à jour corrige trois failles de sécurité, dont une qui pourrait avoir été exploitée dans le cadre d'une cyberattaque « extrêmement sophistiquée ». Il est vivement conseillé de l'installer sans attendre pour se protéger des cyberattaques.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-21-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-21-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/09/test-iPhone-18-Pro-01net-21-1344x896.jpg" type="image/jpeg" length="1321427" />
+	</item>
+		<item>
+		<title>Google Pixel 10a&#160;: Amazon lâche une remise XL sur la version 256 Go… c’est le moment de craquer</title>
+		<link>https://www.01net.com/bons-plans/google-pixel-10a-amazon-lache-une-remise-xl-sur-la-version-256-go-cest-le-moment-de-craquer.html</link>
+		
+		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 12:04:48 +0000</pubDate>
+				<category><![CDATA[Bons Plans]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389609</guid>
+
+					<description><![CDATA[En version 256 Go, le Pixel 10a coûte habituellement 649 euros. Mais aujourd'hui, Amazon vous permet de vous en équiper pour un tarif bien plus abordable. Attention, stock limité. ]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/Google-Pixel-10a-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Google-Pixel-10a-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/Google-Pixel-10a-1344x896.jpg" type="image/jpeg" length="257588" />
+	</item>
+		<item>
+		<title>Muse franchit un cap&#160;: votre assistant IA va pouvoir travailler avec ceux de vos proches</title>
+		<link>https://www.01net.com/actualites/muse-franchit-un-cap-votre-assistant-ia-va-pouvoir-travailler-avec-ceux-de-vos-proches.html</link>
+					<comments>https://www.01net.com/actualites/muse-franchit-un-cap-votre-assistant-ia-va-pouvoir-travailler-avec-ceux-de-vos-proches.html#respond</comments>
+		
+		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
+		<pubDate>Tue, 22 Dec 2026 12:00:10 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[Meta]]></category>
+		<category><![CDATA[Muse]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389508</guid>
+
+					<description><![CDATA[Meta a présenté une nouvelle fonction pour ses agents IA, baptisée Muse Network. Elle permet à votre agent Muse de travailler avec ceux de vos proches. Cette fonction doit permettre de travailler et de s'organiser à plusieurs, sans devoir communiquer à plusieurs.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/muse-network-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/muse-network-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/muse-network-1344x756.jpg" type="image/jpeg" length="122133" />
+	</item>
+		<item>
 		<title>Stationnement&#160;: pourquoi des milliers de places vont disparaître avant le 31 décembre</title>
 		<link>https://www.01net.com/actualites/stationnement-pourquoi-des-milliers-places-vont-disparaitre-avant-31-decembre.html</link>
 					<comments>https://www.01net.com/actualites/stationnement-pourquoi-des-milliers-places-vont-disparaitre-avant-31-decembre.html#respond</comments>
@@ -419,276 +688,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/pere-noel-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/pere-noel-1344x756.jpg" width="1344" height="756" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/pere-noel-1344x756.jpg" type="image/jpeg" length="180652" />
-	</item>
-		<item>
-		<title>Meta veut utiliser les données de Muse, l&#8217;agent IA qui cartonne, pour faire de la pub</title>
-		<link>https://www.01net.com/actualites/meta-veut-utiliser-les-donnees-de-muse-lagent-ia-qui-cartonne-pour-faire-de-la-pub.html</link>
-					<comments>https://www.01net.com/actualites/meta-veut-utiliser-les-donnees-de-muse-lagent-ia-qui-cartonne-pour-faire-de-la-pub.html#respond</comments>
-		
-		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 15:59:43 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Meta]]></category>
-		<category><![CDATA[Muse]]></category>
-		<category><![CDATA[publicité ciblée]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389326</guid>
-
-					<description><![CDATA[Meta a annoncé le 18 décembre 2026 « Interests », un connecteur qui permet à son agent IA Muse de transmettre un résumé de vos centres d'intérêt à Facebook et à Instagram. Il servira à personnaliser encore plus les publicités affichées sur ces deux réseaux sociaux l'année prochaine.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/muse-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/muse-1344x756.jpg" width="1344" height="756" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/muse-1344x756.jpg" type="image/jpeg" length="125664" />
-	</item>
-		<item>
-		<title>Anthropic va brider Claude&#160;: la communauté open-source répond avec une licence «&#160;anti-Anthropic&#160;»</title>
-		<link>https://www.01net.com/actualites/anthropic-va-brider-claude-la-communaute-open-source-repond-avec-une-licence-anti-anthropic.html</link>
-					<comments>https://www.01net.com/actualites/anthropic-va-brider-claude-la-communaute-open-source-repond-avec-une-licence-anti-anthropic.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 15:01:19 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Anthropic]]></category>
-		<category><![CDATA[Claude]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389303</guid>
-
-					<description><![CDATA[Anthropic assume de freiner ceux qui utilisent Claude pour bâtir d'autres intelligences artificielles. Les développeurs répliquent avec leurs propres armes : une licence qui accorde tous les droits au monde entier, sauf à Anthropic.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128027-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128027-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128027-1344x896.jpg" type="image/jpeg" length="88344" />
-	</item>
-		<item>
-		<title>E.Leclerc a été piraté : les données de votre carte de fidélité ont été compromises</title>
-		<link>https://www.01net.com/actualites/e-leclerc-a-ete-pirate-les-donnees-de-votre-carte-de-fidelite-ont-ete-compromises.html</link>
-					<comments>https://www.01net.com/actualites/e-leclerc-a-ete-pirate-les-donnees-de-votre-carte-de-fidelite-ont-ete-compromises.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 14:01:24 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[Fuite de donnees personnelles]]></category>
-		<category><![CDATA[piratage]]></category>
-		<category><![CDATA[Supermarché]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389351</guid>
-
-					<description><![CDATA[E.Leclerc s'est à nouveau retrouvé dans le viseur des pirates. En cette fin décembre, l'enseigne française a enregistré un accès non autorisé à une base de données contenant l'identité, l'adresse, la date de naissance et le numéro de carte de fidélité de ses clients. Leclerc redoute évidemment que ces informations ne servent à alimenter des arnaques.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/01/eleclerc-cyberattaque-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/01/eleclerc-cyberattaque-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/01/eleclerc-cyberattaque-1344x896.jpg" type="image/jpeg" length="208794" />
-	</item>
-		<item>
-		<title>LEGO Ferrari SF-24&#160;: une sublime Formule 1 collector de 61 cm à prix cassé sur Amazon 🏎️</title>
-		<link>https://www.01net.com/bons-plans/lego-ferrari-sf-24-une-sublime-formule-1-collector-de-61-cm-a-prix-casse-sur-amazon.html</link>
-		
-		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 13:17:06 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389414</guid>
-
-					<description><![CDATA[Si vous êtes un passionné de Formule 1, notamment de la Scuderia, vous pourriez craquer sur ce bon plan que propose en ce moment Amazon sur le sublime set LEGO Technic Ferrari SF-24.]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Ferarri-SF-24-LEGO-Technics-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Ferarri-SF-24-LEGO-Technics-1344x896.jpeg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Ferarri-SF-24-LEGO-Technics-1344x896.jpeg" type="image/jpeg" length="520449" />
-	</item>
-		<item>
-		<title>Voitures chinoises interdites aux États-Unis jusqu’en 2042&#160;: Polestar banni, Mercedes serait le prochain sur la liste</title>
-		<link>https://www.01net.com/actualites/voitures-chinoises-interdites-etats-unis-jusque-2042-polestar-banni-mercedes-prochaine-sur-liste.html</link>
-					<comments>https://www.01net.com/actualites/voitures-chinoises-interdites-etats-unis-jusque-2042-polestar-banni-mercedes-prochaine-sur-liste.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 13:02:06 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[États-Unis]]></category>
-		<category><![CDATA[voiture chinoise]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389299</guid>
-
-					<description><![CDATA[Washington renforce ses mesures protectionnistes vis-à-vis des voitures chinoises. Après de copieux droits de douane vient ainsi l’interdiction pure et simple des autos de l’Empire du Milieu pour les seize prochaines années.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/10/byd-atto-8-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/byd-atto-8-2-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/10/byd-atto-8-2-1344x896.jpg" type="image/jpeg" length="198114" />
-	</item>
-		<item>
-		<title>Apple veut enfin des agents IA pour Siri, mais Meta et OpenAI ont déjà une longueur d’avance</title>
-		<link>https://www.01net.com/actualites/apple-veut-enfin-des-agents-ia-pour-siri-mais-meta-et-openai-ont-deja-une-longueur-davance.html</link>
-					<comments>https://www.01net.com/actualites/apple-veut-enfin-des-agents-ia-pour-siri-mais-meta-et-openai-ont-deja-une-longueur-davance.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Estimbre]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 12:31:55 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[Agent IA]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[iOS 28]]></category>
-		<category><![CDATA[iPhone]]></category>
-		<category><![CDATA[siri]]></category>
-		<category><![CDATA[Siri AI]]></category>
-		<category><![CDATA[WWDC 2027]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389379</guid>
-
-					<description><![CDATA[Dans une offre d’emploi publiée le 19 décembre, l’équipe Siri d’Apple affirme construire « la prochaine génération d’agents », des IA capables de mener une tâche de bout en bout. Des modèles qu’Apple veut faire tourner directement sur ses appareils, plutôt que dans le cloud.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Siri-AI-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Siri-AI-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Siri-AI-1344x896.jpg" type="image/jpeg" length="177487" />
-	</item>
-		<item>
-		<title>Redmi Note 17 Pro&#160;: ce milieu de gamme Xiaomi passe à -45% sans l&#8217;ombre d&#8217;une explication </title>
-		<link>https://www.01net.com/bons-plans/redmi-note-17-pro-ce-milieu-de-gamme-xiaomi-passe-a-45-sans-lombre-dune-explication.html</link>
-		
-		<dc:creator><![CDATA[Bons Plans 01net]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 12:02:54 +0000</pubDate>
-				<category><![CDATA[Bons Plans]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389402</guid>
-
-					<description><![CDATA[Votre budget pour l'achat d'un smartphone avoisine les 250 euros ? Bonne nouvelle, en ce moment, AliExpress propose justement le modèle Redmi Note 17 Pro dans cette fourchette de prix, grâce à une réduction XL de 45%. ]]></description>
-		
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Redmi-Note-17-Pro-1344x896.jpeg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Redmi-Note-17-Pro-1344x896.jpeg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Redmi-Note-17-Pro-1344x896.jpeg" type="image/jpeg" length="179286" />
-	</item>
-		<item>
-		<title>OpenAI affirme que son IA a résolu un problème mathématique qui remonte aux années 1960</title>
-		<link>https://www.01net.com/actualites/openai-affirme-que-son-ia-a-resolu-un-probleme-mathematique-qui-remonte-aux-annees-1960.html</link>
-					<comments>https://www.01net.com/actualites/openai-affirme-que-son-ia-a-resolu-un-probleme-mathematique-qui-remonte-aux-annees-1960.html#respond</comments>
-		
-		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-				<category><![CDATA[Intelligence Artificielle]]></category>
-		<category><![CDATA[OpenAI]]></category>
-		<category><![CDATA[sciences]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389307</guid>
-
-					<description><![CDATA[L'entreprise OpenAI dit avoir résolu la conjecture de Birch et Swinnerton-Dyer, qui n'a jamais vraiment été démontrée depuis son apparition dans les années 60. Si cette résolution est prouvée, OpenAI ferait partie des sociétés d'IA qui auront fait avancer les mathématiques.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2024/08/openai-levee-fonds-2024-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2024/08/openai-levee-fonds-2024-1360x907.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2024/08/openai-levee-fonds-2024-1360x907.jpg" type="image/jpeg" length="335404" />
-	</item>
-		<item>
-		<title>Fuite de données chez Eurostar&#160;: les pirates savent peut-être tout de votre prochain voyage</title>
-		<link>https://www.01net.com/actualites/fuite-de-donnees-chez-eurostar-pirates-savent-peut-etre-tout-prochain-voyage.html</link>
-					<comments>https://www.01net.com/actualites/fuite-de-donnees-chez-eurostar-pirates-savent-peut-etre-tout-prochain-voyage.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 11:00:47 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[Fuite de donnees personnelles]]></category>
-		<category><![CDATA[piratage]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389321</guid>
-
-					<description><![CDATA[Eurostar a averti des voyageurs d'un incident de sécurité. Une application utilisée par l'un de ses prestataires a en effet été piratée il y a quelques jours. Les hackers sont parvenus à mettre la main sur des données de voyage, dont des détails de trajets, à quelques jours des fêtes de fin d'année.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2024/12/fuite-donnees-eurostar-1360x907.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2024/12/fuite-donnees-eurostar-1360x907.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2024/12/fuite-donnees-eurostar-1360x907.jpg" type="image/jpeg" length="292786" />
-	</item>
-		<item>
-		<title>Starlink vise le 1 Gb/s dès 2027, mais votre antenne actuelle pourrait ne plus suffire</title>
-		<link>https://www.01net.com/actualites/starlink-vise-gigabit-des-2027-mais-votre-antenne-actuelle-pourrait-ne-plus-suffire.html</link>
-					<comments>https://www.01net.com/actualites/starlink-vise-gigabit-des-2027-mais-votre-antenne-actuelle-pourrait-ne-plus-suffire.html#respond</comments>
-		
-		<dc:creator><![CDATA[Gabriel Manceau]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 10:24:49 +0000</pubDate>
-				<category><![CDATA[Technos]]></category>
-		<category><![CDATA[Space X]]></category>
-		<category><![CDATA[Starlink]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389360</guid>
-
-					<description><![CDATA[Dès 2027, les abonnés Starlink pourraient atteindre des débits proches du gigabit par seconde grâce aux nouveaux satellites V3 lancés par Starship. Une promesse qui vaut pour l'ensemble du réseau, mais un document officiel envoyé au Sénat américain jette un doute sur le calendrier, en évoquant plutôt 2029.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/06/starlink-parabole-residentiel-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/06/starlink-parabole-residentiel-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/06/starlink-parabole-residentiel-1344x896.jpg" type="image/jpeg" length="986617" />
-	</item>
-		<item>
-		<title>Rachat de SFR&#160;: une étape importante vient d&#8217;être franchie, voici ce qui attend les clients</title>
-		<link>https://www.01net.com/actualites/rachat-de-sfr-une-etape-importante-vient-detre-franchie-voici-ce-qui-attend-les-clients.html</link>
-					<comments>https://www.01net.com/actualites/rachat-de-sfr-une-etape-importante-vient-detre-franchie-voici-ce-qui-attend-les-clients.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 10:02:57 +0000</pubDate>
-				<category><![CDATA[Télécoms]]></category>
-		<category><![CDATA[Bouygue Telecom]]></category>
-		<category><![CDATA[Free]]></category>
-		<category><![CDATA[Orange]]></category>
-		<category><![CDATA[rachat]]></category>
-		<category><![CDATA[SFR]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389325</guid>
-
-					<description><![CDATA[Le consortium composé d'Orange, Bouygues Telecom et Free vient d'annoncer le versement d'une avance de 750 millions d'euros sur le prix total du rachat de SFR. En parallèle, il est une nouvelle fois promis que la migration des clients de SFR vers l'un des trois acheteurs s'effectuera de manière fluide et transparente.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/09/sfr-logo-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/09/sfr-logo-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/09/sfr-logo-1344x896.jpg" type="image/jpeg" length="327423" />
-	</item>
-		<item>
-		<title>8 Go de RAM suffisent&#160;: Microsoft peine à convaincre et pourrait encore mettre Windows 11 au régime</title>
-		<link>https://www.01net.com/actualites/8-go-de-ram-suffisent-microsoft-peine-a-convaincre-et-pourrait-encore-mettre-windows-11-au-regime.html</link>
-					<comments>https://www.01net.com/actualites/8-go-de-ram-suffisent-microsoft-peine-a-convaincre-et-pourrait-encore-mettre-windows-11-au-regime.html#respond</comments>
-		
-		<dc:creator><![CDATA[Geoffroy Ondet]]></dc:creator>
-		<pubDate>Mon, 21 Dec 2026 09:15:39 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[windows 11]]></category>
-		<category><![CDATA[Windows 11 26H2]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389329</guid>
-
-					<description><![CDATA[Face à la pénurie de RAM et à l’obligation de promouvoir des PC dotés de seulement 8 Go de RAM, Microsoft va continuer son travail d'optimisation de Windows 11. La firme de Redmond prévoit visiblement de réduire encore un peu plus la consommation de mémoire de son système d'exploitation pour convaincre les utilisateurs.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Windows-11-27H2-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Windows-11-27H2-1344x756.jpg" width="1344" height="756" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Windows-11-27H2-1344x756.jpg" type="image/jpeg" length="1043975" />
 	</item>
 	</channel>
 </rss>
