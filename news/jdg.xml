@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Wed, 23 Dec 2026 16:31:09 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 23 Dec 2026 20:10:20 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,32 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Avengers Doomsday&#160;: qui est Nomad et quel est son futur rôle dans Secret Wars&#160;?</title>
+		<link>https://www.journaldugeek.com/2026/12/23/avengers-doomsday-qui-est-nomad-et-quel-est-son-futur-role-dans-secret-wars/</link>
+					<comments>https://www.journaldugeek.com/2026/12/23/avengers-doomsday-qui-est-nomad-et-quel-est-son-futur-role-dans-secret-wars/#respond</comments>
+		
+		<dc:creator><![CDATA[Alix Dulac]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 18:04:17 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Avengers]]></category>
+		<category><![CDATA[Avengers : Doomsday]]></category>
+		<category><![CDATA[Avengers: Secret Wars]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<category><![CDATA[Marvel Cinematic Universe]]></category>
+		<category><![CDATA[MCU]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664896</guid>
+
+					<description><![CDATA[Steve Rogers, qui fait son grand retour dans le MCU avec Avengers : Doomsday, sera présent dans un an, le 15 décembre 2027 dans Avengers : Secret Wars. Celui qui a abandonné le costume et le bouclier de Captain America va occuper un tout nouveau rôle, celui de Nomad. Un rôle qui a pas mal de similitudes, semble-t-il, avec celui qu'il tient dans les comics Marvel.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/07/steve-rogers-retour-dans-le-mcu-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/07/steve-rogers-retour-dans-le-mcu-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/07/steve-rogers-retour-dans-le-mcu-1280x853.jpg" type="image/jpeg" length="148283" />
+	</item>
+		<item>
 		<title>Virement Wero indisponible à Noël&#160;: votre banque est-elle concernée&#160;?</title>
 		<link>https://www.journaldugeek.com/2026/12/23/virement-wero-indisponible-a-noel-votre-banque-est-elle-concernee/</link>
 					<comments>https://www.journaldugeek.com/2026/12/23/virement-wero-indisponible-a-noel-votre-banque-est-elle-concernee/#respond</comments>
@@ -704,30 +730,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/10/xbox-cloud-gta-6-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/10/xbox-cloud-gta-6-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/10/xbox-cloud-gta-6-1280x853.jpg" type="image/jpeg" length="142226" />
-	</item>
-		<item>
-		<title>James Bond&#160;: les jeux et les films avec Robert Pattinson auront-ils un lien&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/22/james-bond-les-jeux-et-les-films-avec-robert-pattinson-auront-ils-un-lien/</link>
-					<comments>https://www.journaldugeek.com/2026/12/22/james-bond-les-jeux-et-les-films-avec-robert-pattinson-auront-ils-un-lien/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 16:00:18 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[007]]></category>
-		<category><![CDATA[Amazon]]></category>
-		<category><![CDATA[James Bond]]></category>
-		<category><![CDATA[Robert Pattinson]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664946</guid>
-
-					<description><![CDATA[Alors qu'une suite à 007 First Light est déjà en préparation, le patron d'IO Interactive a tenu à clarifier un point important sur la participation de Robert Pattinson.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/robert-pattinson-james-bond-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/robert-pattinson-james-bond-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/robert-pattinson-james-bond-1280x853.jpg" type="image/jpeg" length="91760" />
 	</item>
 	</channel>
 </rss>
