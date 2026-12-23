@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Tue, 22 Dec 2026 20:24:34 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 23 Dec 2026 10:16:35 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,297 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>« Nous pensons qu&#8217;il y a bien pire » : après avoir passé au crible plus de 100 millions de sessions d&#8217;IA chez Anthropic, des évaluateurs admettent ne pas savoir si elles sont dignes de confiance</title>
+		<link>https://www.numerama.com/tech/2406941-nous-pensons-quil-y-a-bien-pire-apres-avoir-passe-au-crible-plus-de-100-millions-de-sessions-dia-chez-anthropic-des-evaluateurs-admettent-ne-pas-savoir-si-elles-sont-dignes-de-con.html</link>
+					<comments>https://www.numerama.com/tech/2406941-nous-pensons-quil-y-a-bien-pire-apres-avoir-passe-au-crible-plus-de-100-millions-de-sessions-dia-chez-anthropic-des-evaluateurs-admettent-ne-pas-savoir-si-elles-sont-dignes-de-con.html#respond</comments>
+		
+		<dc:creator><![CDATA[Adam Langumier]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 10:05:20 +0000</pubDate>
+				<category><![CDATA[Cyberguerre]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<category><![CDATA[Superintelligence]]></category>
+		<guid>https://www.numerama.com/tech/2406941-nous-pensons-quil-y-a-bien-pire-apres-avoir-passe-au-crible-plus-de-100-millions-de-sessions-dia-chez-anthropic-des-evaluateurs-admettent-ne-pas-savoir-si-elles-sont-dignes-de-con.html</guid>
+
+					<description><![CDATA[
+Pendant deux mois et demi, les évaluateurs de METR ont eu accès aux coulisses d’Anthropic, presque comme des salariés. Ils ont lu ce que les IA se disent entre elles et glissé plus de 1 600 fausses attaques dans le système de surveillance, pour voir si quelqu’un s’en apercevrait. Malgré une immense quantité de données récoltées, ils sont repartis avec le soupçon de n'avoir vu que la partie émergée de l'iceberg.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/antrhopic-metr-6.jpg?resize=1200,675&key=53d97199" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+Pendant deux mois et demi, les évaluateurs de METR ont eu accès aux coulisses d’Anthropic, presque comme des salariés. Ils ont lu ce que les IA se disent entre elles et glissé plus de 1 600 fausses attaques dans le système de surveillance, pour voir si quelqu’un s’en apercevrait. Malgré une immense quantité de données récoltées, ils sont repartis avec le soupçon de n'avoir vu que la partie émergée de l'iceberg.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2406941-nous-pensons-quil-y-a-bien-pire-apres-avoir-passe-au-crible-plus-de-100-millions-de-sessions-dia-chez-anthropic-des-evaluateurs-admettent-ne-pas-savoir-si-elles-sont-dignes-de-con.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>« Époque formidable » ou « slop » : Anthropic publie d&#8217;un seul coup 222 notes de Claude sur la cryptographie et laisse les experts démêler le vrai du flou</title>
+		<link>https://www.numerama.com/cyberguerre/2406947-epoque-formidable-ou-slop-anthropic-publie-dun-seul-coup-222-notes-de-claude-sur-la-cryptographie-et-laisse-les-experts-demeler-le-vrai-du-flou.html</link>
+					<comments>https://www.numerama.com/cyberguerre/2406947-epoque-formidable-ou-slop-anthropic-publie-dun-seul-coup-222-notes-de-claude-sur-la-cryptographie-et-laisse-les-experts-demeler-le-vrai-du-flou.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 09:56:42 +0000</pubDate>
+				<category><![CDATA[Cyberguerre]]></category>
+		<category><![CDATA[Entreprise]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Sécurité informatique B2B]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Bitcoin]]></category>
+		<category><![CDATA[Claude]]></category>
+		<category><![CDATA[cryptomonnaie]]></category>
+		<guid>https://www.numerama.com/cyberguerre/2406947-epoque-formidable-ou-slop-anthropic-publie-dun-seul-coup-222-notes-de-claude-sur-la-cryptographie-et-laisse-les-experts-demeler-le-vrai-du-flou.html</guid>
+
+					<description><![CDATA[
+Anthropic a publié d'un bloc des travaux signés par son IA Claude. Leur volume dépasse ce que les spécialistes peuvent relire à court terme.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/07/design-sans-titre-2026-07-27t102750209.jpg?resize=1200,675&key=6e43219a" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Anthropic a publié d'un bloc des travaux signés par son IA Claude. Leur volume dépasse ce que les spécialistes peuvent relire à court terme.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/cyberguerre/2406947-epoque-formidable-ou-slop-anthropic-publie-dun-seul-coup-222-notes-de-claude-sur-la-cryptographie-et-laisse-les-experts-demeler-le-vrai-du-flou.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>LM Studio lance Bionic, une application gratuite pour piloter des agents IA sur un Mac</title>
+		<link>https://www.numerama.com/tech/2407051-lm-studio-lance-bionic-une-application-gratuite-pour-piloter-des-agents-ia-sur-un-mac.html</link>
+					<comments>https://www.numerama.com/tech/2407051-lm-studio-lance-bionic-une-application-gratuite-pour-piloter-des-agents-ia-sur-un-mac.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 09:46:49 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[Apple iPhone]]></category>
+		<category><![CDATA[IA générative]]></category>
+		<guid>https://www.numerama.com/tech/2407051-lm-studio-lance-bionic-une-application-gratuite-pour-piloter-des-agents-ia-sur-un-mac.html</guid>
+
+					<description><![CDATA[
+LM Studio, une des applications de référence pour faire tourner des IA en local sur Mac, lance Bionic sur iPhone et iPad. L'application permet de confier du travail à un agent installé sur son ordinateur puis de le surveiller à distance.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/bionic.jpg?resize=1200,675&key=eee4d362" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+LM Studio, une des applications de référence pour faire tourner des IA en local sur Mac, lance Bionic sur iPhone et iPad. L'application permet de confier du travail à un agent installé sur son ordinateur puis de le surveiller à distance.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2407051-lm-studio-lance-bionic-une-application-gratuite-pour-piloter-des-agents-ia-sur-un-mac.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>« Un univers unique, où tous les choix ont des conséquences » : Marvel acte la fin du Multivers après Avengers Secret Wars</title>
+		<link>https://www.numerama.com/pop-culture/2407033-un-univers-unique-ou-tous-les-choix-ont-des-consequences-marvel-acte-la-fin-du-multivers-apres-avengers-secret-wars.html</link>
+					<comments>https://www.numerama.com/pop-culture/2407033-un-univers-unique-ou-tous-les-choix-ont-des-consequences-marvel-acte-la-fin-du-multivers-apres-avengers-secret-wars.html#respond</comments>
+		
+		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 09:35:21 +0000</pubDate>
+				<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Science-fiction]]></category>
+		<category><![CDATA[Séries et cinéma]]></category>
+		<category><![CDATA[Avengers]]></category>
+		<category><![CDATA[Avengers : Doomsday]]></category>
+		<category><![CDATA[Avengers : Secret Wars]]></category>
+		<category><![CDATA[comics]]></category>
+		<category><![CDATA[Film]]></category>
+		<category><![CDATA[Ghost Rider]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<category><![CDATA[super-héros]]></category>
+		<category><![CDATA[X-Men]]></category>
+		<guid>https://www.numerama.com/pop-culture/2407033-un-univers-unique-ou-tous-les-choix-ont-des-consequences-marvel-acte-la-fin-du-multivers-apres-avengers-secret-wars.html</guid>
+
+					<description><![CDATA[
+Alors qu’Avengers: Doomsday&nbsp;vient à peine de lancer les hostilités en salles (il est sorti le 16 décembre en France), Kevin Feige voit déjà plus loin. Le président de Marvel Studios a officiellement confirmé qu’Avengers: Secret Wars&nbsp;signera la fin de la Saga du Multivers, avant un retour à un univers unique en 2028 où chaque choix aura enfin de vraies conséquences.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/07/avengers-doom.jpg?resize=1200,675&key=17e4e1ad" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Alors qu’Avengers: Doomsday&nbsp;vient à peine de lancer les hostilités en salles (il est sorti le 16 décembre en France), Kevin Feige voit déjà plus loin. Le président de Marvel Studios a officiellement confirmé qu’Avengers: Secret Wars&nbsp;signera la fin de la Saga du Multivers, avant un retour à un univers unique en 2028 où chaque choix aura enfin de vraies conséquences.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2407033-un-univers-unique-ou-tous-les-choix-ont-des-consequences-marvel-acte-la-fin-du-multivers-apres-avengers-secret-wars.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Voici les images du vaisseau Starship rattrapé par sa tour, l’étape qui manquait à SpaceX pour récupérer une fusée orbitale en entier</title>
+		<link>https://www.numerama.com/sciences/2406917-voici-les-images-du-vaisseau-starship-rattrape-par-sa-tour-letape-qui-manquait-a-spacex-pour-recuperer-une-fusee-orbitale-en-entier.html</link>
+					<comments>https://www.numerama.com/sciences/2406917-voici-les-images-du-vaisseau-starship-rattrape-par-sa-tour-letape-qui-manquait-a-spacex-pour-recuperer-une-fusee-orbitale-en-entier.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 09:13:24 +0000</pubDate>
+				<category><![CDATA[Aérospatiale]]></category>
+		<category><![CDATA[Conquête spatiale]]></category>
+		<category><![CDATA[Espace]]></category>
+		<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[Elon Musk]]></category>
+		<category><![CDATA[Fusée]]></category>
+		<category><![CDATA[Photographie]]></category>
+		<category><![CDATA[SpaceX]]></category>
+		<category><![CDATA[Starship]]></category>
+		<guid>https://www.numerama.com/sciences/2406917-voici-les-images-du-vaisseau-starship-rattrape-par-sa-tour-letape-qui-manquait-a-spacex-pour-recuperer-une-fusee-orbitale-en-entier.html</guid>
+
+					<description><![CDATA[
+Au lendemain de la capture du propulseur Super Heavy, SpaceX a rattrapé aussi le vaisseau du Starship avec les bras de sa tour. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés lors d'un même vol. Des images de cette récupération ont été diffusées par SpaceX, mais aussi par d'autres photographes présents sur place.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/ship-starship-16.jpg?resize=1200,675&key=48beb4a8" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Au lendemain de la capture du propulseur Super Heavy, SpaceX a rattrapé aussi le vaisseau du Starship avec les bras de sa tour. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés lors d'un même vol. Des images de cette récupération ont été diffusées par SpaceX, mais aussi par d'autres photographes présents sur place.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/sciences/2406917-voici-les-images-du-vaisseau-starship-rattrape-par-sa-tour-letape-qui-manquait-a-spacex-pour-recuperer-une-fusee-orbitale-en-entier.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Meta lance l&#039;application Muse sur Mac : votre agent peut maintenant contrôler votre ordinateur à distance</title>
+		<link>https://www.numerama.com/tech/2406951-meta-lance-lapplication-muse-sur-mac-votre-agent-peut-maintenant-controler-votre-ordinateur-a-distance.html</link>
+					<comments>https://www.numerama.com/tech/2406951-meta-lance-lapplication-muse-sur-mac-votre-agent-peut-maintenant-controler-votre-ordinateur-a-distance.html#respond</comments>
+		
+		<dc:creator><![CDATA[Nicolas Lellouche]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 09:01:01 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[Agent IA]]></category>
+		<category><![CDATA[Mac]]></category>
+		<category><![CDATA[Meta]]></category>
+		<category><![CDATA[Meta Muse]]></category>
+		<guid>https://www.numerama.com/tech/2406951-meta-lance-lapplication-muse-sur-mac-votre-agent-peut-maintenant-controler-votre-ordinateur-a-distance.html</guid>
+
+					<description><![CDATA[
+Étrangement absente du lancement européen de Muse le 7 décembre, l'application Mac fait son arrivée dans l'Union européenne. Meta a annoncé le 21 décembre qu'elle était désormais disponible partout. Elle permet à l'agent IA de chercher dans vos fichiers, de lire vos messages et d'utiliser vos applications à votre place, même quand vous n'êtes pas devant l'écran.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/muse.jpg?resize=1200,675&key=a544865b" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Étrangement absente du lancement européen de Muse le 7 décembre, l'application Mac fait son arrivée dans l'Union européenne. Meta a annoncé le 21 décembre qu'elle était désormais disponible partout. Elle permet à l'agent IA de chercher dans vos fichiers, de lire vos messages et d'utiliser vos applications à votre place, même quand vous n'êtes pas devant l'écran.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2406951-meta-lance-lapplication-muse-sur-mac-votre-agent-peut-maintenant-controler-votre-ordinateur-a-distance.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>« Ce fut un immense honneur » : cette star des films Marvel tente de nous faire croire qu’elle ne sera pas dans Avengers Secret Wars</title>
+		<link>https://www.numerama.com/pop-culture/2406907-ce-fut-un-immense-honneur-cette-star-des-films-marvel-tente-de-nous-faire-croire-quelle-ne-sera-pas-dans-avengers-secret-wars.html</link>
+					<comments>https://www.numerama.com/pop-culture/2406907-ce-fut-un-immense-honneur-cette-star-des-films-marvel-tente-de-nous-faire-croire-quelle-ne-sera-pas-dans-avengers-secret-wars.html#respond</comments>
+		
+		<dc:creator><![CDATA[Maxime Claudel]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 07:56:01 +0000</pubDate>
+				<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Séries et cinéma]]></category>
+		<category><![CDATA[Avengers : Doomsday]]></category>
+		<category><![CDATA[Disney]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<category><![CDATA[Marvel Studios]]></category>
+		<guid>https://www.numerama.com/pop-culture/2406907-ce-fut-un-immense-honneur-cette-star-des-films-marvel-tente-de-nous-faire-croire-quelle-ne-sera-pas-dans-avengers-secret-wars.html</guid>
+
+					<description><![CDATA[
+Chris Hemsworth, interprète de Thor dans le Marvel Cinematic Universe, a pris la parole sur ses réseaux sociaux pour remercier les fans pour tout le soutien reçu ces dernières années. Un message qui ressemble fort à un adieu au personnage après Avengers: Doomsday.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/07/avengers-thor.jpg?resize=1200,675&key=af35bce3" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Chris Hemsworth, interprète de Thor dans le Marvel Cinematic Universe, a pris la parole sur ses réseaux sociaux pour remercier les fans pour tout le soutien reçu ces dernières années. Un message qui ressemble fort à un adieu au personnage après Avengers: Doomsday.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2406907-ce-fut-un-immense-honneur-cette-star-des-films-marvel-tente-de-nous-faire-croire-quelle-ne-sera-pas-dans-avengers-secret-wars.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Hollow Knight: Silksong va avoir une deuxième extension gratuite en 2027</title>
+		<link>https://www.numerama.com/pop-culture/2406883-hollow-knight-silksong-va-avoir-une-deuxieme-extension-gratuite-en-2027.html</link>
+					<comments>https://www.numerama.com/pop-culture/2406883-hollow-knight-silksong-va-avoir-une-deuxieme-extension-gratuite-en-2027.html#respond</comments>
+		
+		<dc:creator><![CDATA[Maxime Claudel]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 07:11:03 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Pop culture]]></category>
+		<category><![CDATA[Hollow Knight: Silksong]]></category>
+		<guid>https://www.numerama.com/pop-culture/2406883-hollow-knight-silksong-va-avoir-une-deuxieme-extension-gratuite-en-2027.html</guid>
+
+					<description><![CDATA[
+Team Cherry termine l'année 2026 en officialisant une nouvelle extension pour Hollow Knight: Silksong. Intitulée Steelslayer, elle sera gratuite pour tout le monde. 
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-23-a-080618.png?resize=1200,675&key=ddba6e85" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Team Cherry termine l'année 2026 en officialisant une nouvelle extension pour Hollow Knight: Silksong. Intitulée Steelslayer, elle sera gratuite pour tout le monde. 
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/pop-culture/2406883-hollow-knight-silksong-va-avoir-une-deuxieme-extension-gratuite-en-2027.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>En retard pour Noël ? Voici 5 idées de cadeaux qui n’ont pas besoin d’être livrées</title>
+		<link>https://www.numerama.com/tech/2406069-en-retard-pour-noel-voici-5-idees-de-cadeaux-qui-nont-pas-besoin-detre-livrees.html</link>
+					<comments>https://www.numerama.com/tech/2406069-en-retard-pour-noel-voici-5-idees-de-cadeaux-qui-nont-pas-besoin-detre-livrees.html#respond</comments>
+		
+		<dc:creator><![CDATA[Adam Langumier]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 06:15:00 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Séries et cinéma]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[cinéma]]></category>
+		<category><![CDATA[Claude]]></category>
+		<category><![CDATA[Disneyland Paris]]></category>
+		<category><![CDATA[Dune 3]]></category>
+		<category><![CDATA[Google Gemini]]></category>
+		<category><![CDATA[guide d'achat]]></category>
+		<category><![CDATA[Nintendo]]></category>
+		<category><![CDATA[Noël]]></category>
+		<category><![CDATA[Numerama Plus]]></category>
+		<category><![CDATA[Pathé]]></category>
+		<category><![CDATA[PlayStation]]></category>
+		<category><![CDATA[UGC]]></category>
+		<category><![CDATA[vibe coding]]></category>
+		<category><![CDATA[Xbox]]></category>
+		<guid>https://www.numerama.com/tech/2406069-en-retard-pour-noel-voici-5-idees-de-cadeaux-qui-nont-pas-besoin-detre-livrees.html</guid>
+
+					<description><![CDATA[
+Le réveillon approche et il vous manque encore un cadeau de Noël ? Voici de quoi vous rattraper depuis votre canapé, sans guetter le livreur ni affronter la foule des centres commerciaux.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2022/12/papier-cadeau-noel-2.jpg?resize=1200,675&key=a6ae85ce" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Le réveillon approche et il vous manque encore un cadeau de Noël ? Voici de quoi vous rattraper depuis votre canapé, sans guetter le livreur ni affronter la foule des centres commerciaux.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2406069-en-retard-pour-noel-voici-5-idees-de-cadeaux-qui-nont-pas-besoin-detre-livrees.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Tesla lance Powershare (V2L) en France : pourquoi votre Model 3 ou Model Y n&#8217;y aura pas droit</title>
+		<link>https://www.numerama.com/vroom/2406863-tesla-lance-powershare-v2l-en-france-pourquoi-votre-model-3-ou-model-y-ny-aura-pas-droit.html</link>
+					<comments>https://www.numerama.com/vroom/2406863-tesla-lance-powershare-v2l-en-france-pourquoi-votre-model-3-ou-model-y-ny-aura-pas-droit.html#respond</comments>
+		
+		<dc:creator><![CDATA[Raphaëlle Baut]]></dc:creator>
+		<pubDate>Wed, 23 Dec 2026 05:02:00 +0000</pubDate>
+				<category><![CDATA[Voiture]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<category><![CDATA[Vroom]]></category>
+		<category><![CDATA[charge bidirectionnelle]]></category>
+		<category><![CDATA[Tesla]]></category>
+		<category><![CDATA[V2L]]></category>
+		<guid>https://www.numerama.com/vroom/2406863-tesla-lance-powershare-v2l-en-france-pourquoi-votre-model-3-ou-model-y-ny-aura-pas-droit.html</guid>
+
+					<description><![CDATA[
+Tesla a lancé Powershare ce mardi 22 décembre en France. Cette fonction permet d'alimenter des appareils avec la batterie des Model 3 et Model Y, à condition d'acheter un adaptateur à 115 euros. Hélas, tout le monde n'y aura pas accès.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/tesla-powershare-noel-2.jpg?resize=1200,675&key=82b7799c" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
+Tesla a lancé Powershare ce mardi 22 décembre en France. Cette fonction permet d'alimenter des appareils avec la batterie des Model 3 et Model Y, à condition d'acheter un adaptateur à 115 euros. Hélas, tout le monde n'y aura pas accès.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/vroom/2406863-tesla-lance-powershare-v2l-en-france-pourquoi-votre-model-3-ou-model-y-ny-aura-pas-droit.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Starship vol 16 : SpaceX réussit la récupération du vaisseau au lendemain de celle du Super Heavy, le premier doublé orbital de l&#8217;histoire</title>
 		<link>https://www.numerama.com/sciences/2406797-starship-vol-16-spacex-reussit-la-recuperation-du-vaisseau-au-lendemain-de-celle-du-super-heavy-le-premier-double-orbital-de-lhistoire.html</link>
 					<comments>https://www.numerama.com/sciences/2406797-starship-vol-16-spacex-reussit-la-recuperation-du-vaisseau-au-lendemain-de-celle-du-super-heavy-le-premier-double-orbital-de-lhistoire.html#respond</comments>
@@ -39,7 +330,7 @@
 					<description><![CDATA[
 SpaceX a rattrapé le vaisseau Starship avec les bras de sa tour, ce mardi 22 décembre 2026, environ 22 heures et demie après son décollage. Le propulseur Super Heavy avait été capturé la veille. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés sur un même vol.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/starship-vaisseau.jpg?resize=1200,675&key=fc71f564" class="attachment-full size-full" alt="" decoding="async" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/starship-vaisseau.jpg?resize=1200,675&key=fc71f564" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
 SpaceX a rattrapé le vaisseau Starship avec les bras de sa tour, ce mardi 22 décembre 2026, environ 22 heures et demie après son décollage. Le propulseur Super Heavy avait été capturé la veille. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés sur un même vol.
 </p>]]></content:encoded>
 					
@@ -168,286 +459,6 @@ Tesla a annoncé ce mardi 22 décembre 2026 le lancement en Allemagne de son FSD
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/vroom/2406527-tesla-annonce-larrivee-du-fsd-en-allemagne-tandis-que-la-france-doit-encore-patienter-jusquen-janvier.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« Elle a été créée par des humains, sur Terre » : Anthropic ne veut pas que l’IA Claude se sente « étrangère à notre civilisation »</title>
-		<link>https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html</link>
-					<comments>https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html#respond</comments>
-		
-		<dc:creator><![CDATA[Lisa Imperatrice]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 15:30:00 +0000</pubDate>
-				<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Anthropic]]></category>
-		<category><![CDATA[Claude]]></category>
-		<category><![CDATA[IA générative]]></category>
-		<guid>https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html</guid>
-
-					<description><![CDATA[
-À l’occasion du lancement de Claude Opus 5.6 et Sonnet 5.6, le 21 décembre 2026, Anthropic a publié une nouvelle version de la Constitution de son IA. Parmi les préoccupations de ses créateurs figure celle de voir Claude considérer les humains et les intelligences artificielles comme « deux camps opposés ».
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-19.png?resize=1200,675&key=0938d2a1" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-À l’occasion du lancement de Claude Opus 5.6 et Sonnet 5.6, le 21 décembre 2026, Anthropic a publié une nouvelle version de la Constitution de son IA. Parmi les préoccupations de ses créateurs figure celle de voir Claude considérer les humains et les intelligences artificielles comme « deux camps opposés ».
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>The Legend of Zelda : les 6 choses à retenir de la première bande-annonce</title>
-		<link>https://www.numerama.com/pop-culture/2406427-the-legend-of-zelda-les-6-choses-a-retenir-de-la-premiere-bande-annonce.html</link>
-					<comments>https://www.numerama.com/pop-culture/2406427-the-legend-of-zelda-les-6-choses-a-retenir-de-la-premiere-bande-annonce.html#respond</comments>
-		
-		<dc:creator><![CDATA[Maxime Claudel]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 15:17:55 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[Nintendo]]></category>
-		<category><![CDATA[Sony Pictures]]></category>
-		<category><![CDATA[The Legend of Zelda (film)]]></category>
-		<guid>https://www.numerama.com/pop-culture/2406427-the-legend-of-zelda-les-6-choses-a-retenir-de-la-premiere-bande-annonce.html</guid>
-
-					<description><![CDATA[
-Nintendo a diffusé la toute première bande-annonce du film The Legend of Zelda en prises de vues réelles. Qu'est-ce qu'on en retient ?
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-22-a-154238.png?resize=1200,675&key=29c4ec55" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Nintendo a diffusé la toute première bande-annonce du film The Legend of Zelda en prises de vues réelles. Qu'est-ce qu'on en retient ?
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2406427-the-legend-of-zelda-les-6-choses-a-retenir-de-la-premiere-bande-annonce.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Emballage cadeau écologique : les meilleures alternatives au papier-cadeau pour un Noël zéro déchet</title>
-		<link>https://www.numerama.com/sciences/578362-emballage-cadeau-ecologique-les-meilleures-alternatives-au-papier-pour-un-noel-zero-dechet.html</link>
-					<comments>https://www.numerama.com/sciences/578362-emballage-cadeau-ecologique-les-meilleures-alternatives-au-papier-pour-un-noel-zero-dechet.html#comments</comments>
-		
-		<dc:creator><![CDATA[Nelly Lesage]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 14:35:56 +0000</pubDate>
-				<category><![CDATA[Environnement]]></category>
-		<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[écologie]]></category>
-		<category><![CDATA[guide d'achat]]></category>
-		<category><![CDATA[Lifestyle]]></category>
-		<category><![CDATA[Noël]]></category>
-		<guid>https://www.numerama.com/sciences/578362-emballage-cadeau-ecologique-les-meilleures-alternatives-au-papier-pour-un-noel-zero-dechet.html</guid>
-
-					<description><![CDATA[
-L'heure est aux derniers préparatifs avant Noël. Il est temps d'emballer les cadeaux avant de les poser au pied du sapin. Mais comment faire de jolis paquets-cadeaux, qui gaspillent le moins possible ? Il existe des alternatives au traditionnel papier-cadeau (aussitôt utilisé, aussitôt jeté), pour des emballages cadeau plus écologiques.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/12/cadeaux-noel.jpg?resize=1200,675&key=9438b0d7" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-L'heure est aux derniers préparatifs avant Noël. Il est temps d'emballer les cadeaux avant de les poser au pied du sapin. Mais comment faire de jolis paquets-cadeaux, qui gaspillent le moins possible ? Il existe des alternatives au traditionnel papier-cadeau (aussitôt utilisé, aussitôt jeté), pour des emballages cadeau plus écologiques.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/sciences/578362-emballage-cadeau-ecologique-les-meilleures-alternatives-au-papier-pour-un-noel-zero-dechet.html/feed</wfw:commentRss>
-			<slash:comments>4</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>The Legend of Zelda : la première bande-annonce du film est tombée, et c&#8217;est canon</title>
-		<link>https://www.numerama.com/pop-culture/2406467-the-legend-of-zelda-la-premiere-bande-annonce-du-film-est-tombee-et-cest-canon.html</link>
-					<comments>https://www.numerama.com/pop-culture/2406467-the-legend-of-zelda-la-premiere-bande-annonce-du-film-est-tombee-et-cest-canon.html#respond</comments>
-		
-		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 14:08:00 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[cinéma]]></category>
-		<category><![CDATA[Film]]></category>
-		<category><![CDATA[The Legend of Zelda (film)]]></category>
-		<guid>https://www.numerama.com/pop-culture/2406467-the-legend-of-zelda-la-premiere-bande-annonce-du-film-est-tombee-et-cest-canon.html</guid>
-
-					<description><![CDATA[
-Ce mardi 22 décembre à 15 heures, Nintendo a profité d’un Direct dédié pour dévoiler la toute première bande-annonce de l’adaptation en prises de vues réelles de The Legend of Zelda. Réalisé par Wes Ball, le long-métrage est attendu le 28 avril 2027 dans les salles françaises, deux jours avant sa sortie américaine du 30 avril.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/capture-decran-2026-12-22-a-150913-1.jpg?resize=1200,675&key=5ea1c6dd" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Ce mardi 22 décembre à 15 heures, Nintendo a profité d’un Direct dédié pour dévoiler la toute première bande-annonce de l’adaptation en prises de vues réelles de The Legend of Zelda. Réalisé par Wes Ball, le long-métrage est attendu le 28 avril 2027 dans les salles françaises, deux jours avant sa sortie américaine du 30 avril.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2406467-the-legend-of-zelda-la-premiere-bande-annonce-du-film-est-tombee-et-cest-canon.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>On a vu Jumanji : Bienvenue dans notre monde, le parfait film de Noël ? (notre avis sans spoiler)</title>
-		<link>https://www.numerama.com/pop-culture/2403673-on-a-vu-jumanji-bienvenue-dans-notre-monde-le-parfait-film-de-noel-notre-avis-sans-spoiler.html</link>
-					<comments>https://www.numerama.com/pop-culture/2403673-on-a-vu-jumanji-bienvenue-dans-notre-monde-le-parfait-film-de-noel-notre-avis-sans-spoiler.html#respond</comments>
-		
-		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 14:00:00 +0000</pubDate>
-				<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[cinéma]]></category>
-		<category><![CDATA[Critique]]></category>
-		<category><![CDATA[Film]]></category>
-		<category><![CDATA[humour]]></category>
-		<category><![CDATA[Noël]]></category>
-		<category><![CDATA[Numerama Plus]]></category>
-		<category><![CDATA[Tests]]></category>
-		<guid>https://www.numerama.com/pop-culture/2403673-on-a-vu-jumanji-bienvenue-dans-notre-monde-le-parfait-film-de-noel-notre-avis-sans-spoiler.html</guid>
-
-					<description><![CDATA[
-Près de 10 ans après avoir relancé la franchise culte, le quatuor formé par Dwayne Johnson, Jack Black, Kevin Hart et Karen Gillan revient pour un dernier tour de piste. Vu en projection presse avant sa sortie pour les fêtes, Jumanji: Bienvenue dans notre monde ne révolutionne rien, et souffre même d’un scénario cousu de fil blanc, mais offre exactement ce qu’on lui demande : un divertissement familial hilarant et sans prise de tête.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/1358857-1.jpeg?resize=1200,675&key=ddfa14a3" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Près de 10 ans après avoir relancé la franchise culte, le quatuor formé par Dwayne Johnson, Jack Black, Kevin Hart et Karen Gillan revient pour un dernier tour de piste. Vu en projection presse avant sa sortie pour les fêtes, Jumanji: Bienvenue dans notre monde ne révolutionne rien, et souffre même d’un scénario cousu de fil blanc, mais offre exactement ce qu’on lui demande : un divertissement familial hilarant et sans prise de tête.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2403673-on-a-vu-jumanji-bienvenue-dans-notre-monde-le-parfait-film-de-noel-notre-avis-sans-spoiler.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Alerte dans l’ISS : un système de refroidissement est en panne, et on ne peut pas le réparer pour l’instant</title>
-		<link>https://www.numerama.com/sciences/2406215-alerte-dans-liss-un-systeme-de-refroidissement-est-en-panne-et-on-ne-peut-pas-le-reparer-pour-linstant.html</link>
-					<comments>https://www.numerama.com/sciences/2406215-alerte-dans-liss-un-systeme-de-refroidissement-est-en-panne-et-on-ne-peut-pas-le-reparer-pour-linstant.html#respond</comments>
-		
-		<dc:creator><![CDATA[Hugo Ruher]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 13:35:00 +0000</pubDate>
-				<category><![CDATA[Aérospatiale]]></category>
-		<category><![CDATA[Conquête spatiale]]></category>
-		<category><![CDATA[Espace]]></category>
-		<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[astronaute]]></category>
-		<category><![CDATA[ISS]]></category>
-		<category><![CDATA[NASA]]></category>
-		<category><![CDATA[panne]]></category>
-		<category><![CDATA[station spatiale]]></category>
-		<guid>https://www.numerama.com/sciences/2406215-alerte-dans-liss-un-systeme-de-refroidissement-est-en-panne-et-on-ne-peut-pas-le-reparer-pour-linstant.html</guid>
-
-					<description><![CDATA[
-L’une des deux boucles de refroidissement externes de la Station spatiale internationale (ISS) est tombée en panne le 21 décembre 2026. Les astronautes sont à l’abri et peuvent poursuivre leurs opérations normalement, mais la réparation est impossible actuellement, ce qui va sans doute nécessiter une sortie dans l’espace, envisage la Nasa.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/06/iss066e136625.jpg?resize=1200,675&key=4c813a86" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-L’une des deux boucles de refroidissement externes de la Station spatiale internationale (ISS) est tombée en panne le 21 décembre 2026. Les astronautes sont à l’abri et peuvent poursuivre leurs opérations normalement, mais la réparation est impossible actuellement, ce qui va sans doute nécessiter une sortie dans l’espace, envisage la Nasa.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/sciences/2406215-alerte-dans-liss-un-systeme-de-refroidissement-est-en-panne-et-on-ne-peut-pas-le-reparer-pour-linstant.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>À trois jours de Noël, Amazon retire 90 € à la Nintendo Switch 2</title>
-		<link>https://www.numerama.com/tech/2351269-a-trois-jours-de-noel-la-switch-2-a-batterie-remplacable-tombe-90-e-sous-son-nouveau-prix.html</link>
-					<comments>https://www.numerama.com/tech/2351269-a-trois-jours-de-noel-la-switch-2-a-batterie-remplacable-tombe-90-e-sous-son-nouveau-prix.html#respond</comments>
-		
-		<dc:creator><![CDATA[Adam Langumier]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 13:29:35 +0000</pubDate>
-				<category><![CDATA[Consoles de jeu]]></category>
-		<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Tech]]></category>
-		<category><![CDATA[Bons plans]]></category>
-		<category><![CDATA[Bons plans gaming]]></category>
-		<category><![CDATA[Nintendo]]></category>
-		<category><![CDATA[Nintendo Switch 2]]></category>
-		<guid>https://www.numerama.com/tech/2351269-a-trois-jours-de-noel-la-switch-2-a-batterie-remplacable-tombe-90-e-sous-son-nouveau-prix.html</guid>
-
-					<description><![CDATA[
-[Deal du jour] À trois jours de Noël, la nouvelle Switch 2 à batterie remplaçable descend à 409,99 € sur Amazon grâce à un coupon à cocher sur la page produit. C'est 90 € de moins que son prix officiel, à condition de commander assez tôt pour la voir arriver avant le 24 décembre.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/01/irobot-roomba.jpg?resize=1200,675&key=dad51bc6" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-[Deal du jour] À trois jours de Noël, la nouvelle Switch 2 à batterie remplaçable descend à 409,99 € sur Amazon grâce à un coupon à cocher sur la page produit. C'est 90 € de moins que son prix officiel, à condition de commander assez tôt pour la voir arriver avant le 24 décembre.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/tech/2351269-a-trois-jours-de-noel-la-switch-2-a-batterie-remplacable-tombe-90-e-sous-son-nouveau-prix.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>« Un choix incroyable » : 007 First Light 2 aura t-il un lien avec le James Bond de Robert Pattinson ?</title>
-		<link>https://www.numerama.com/pop-culture/2406323-un-choix-incroyable-007-first-light-2-aura-t-il-un-lien-avec-le-james-bond-de-robert-pattinson.html</link>
-					<comments>https://www.numerama.com/pop-culture/2406323-un-choix-incroyable-007-first-light-2-aura-t-il-un-lien-avec-le-james-bond-de-robert-pattinson.html#respond</comments>
-		
-		<dc:creator><![CDATA[Camille Allard]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 12:20:00 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[007 First Light]]></category>
-		<category><![CDATA[cinéma]]></category>
-		<category><![CDATA[Film]]></category>
-		<category><![CDATA[james bond]]></category>
-		<category><![CDATA[Jeux vidéo]]></category>
-		<guid>https://www.numerama.com/pop-culture/2406323-un-choix-incroyable-007-first-light-2-aura-t-il-un-lien-avec-le-james-bond-de-robert-pattinson.html</guid>
-
-					<description><![CDATA[
-Alors que Robert Pattinson s’apprête à incarner le nouveau James Bond sous la direction de Denis Villeneuve, les joueurs se posaient une question légitime : le prochain jeu d’IO Interactive allait-il s’aligner sur la version cinéma ? Le patron du studio a tranché.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/05/007-first-light-20260524181047.jpg?resize=1200,675&key=483c006e" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Alors que Robert Pattinson s’apprête à incarner le nouveau James Bond sous la direction de Denis Villeneuve, les joueurs se posaient une question légitime : le prochain jeu d’IO Interactive allait-il s’aligner sur la version cinéma ? Le patron du studio a tranché.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2406323-un-choix-incroyable-007-first-light-2-aura-t-il-un-lien-avec-le-james-bond-de-robert-pattinson.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Pendant que le gouvernement se veut rassurant, Stellantis ferme son usine de Rennes pour un mois de plus</title>
-		<link>https://www.numerama.com/vroom/2406297-pendant-que-le-gouvernement-se-veut-rassurant-stellantis-ferme-son-usine-de-rennes-pour-un-mois-de-plus.html</link>
-					<comments>https://www.numerama.com/vroom/2406297-pendant-que-le-gouvernement-se-veut-rassurant-stellantis-ferme-son-usine-de-rennes-pour-un-mois-de-plus.html#respond</comments>
-		
-		<dc:creator><![CDATA[Raphaëlle Baut]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 11:50:00 +0000</pubDate>
-				<category><![CDATA[Travail]]></category>
-		<category><![CDATA[Voiture]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<category><![CDATA[Vroom]]></category>
-		<category><![CDATA[France]]></category>
-		<category><![CDATA[Stellantis]]></category>
-		<category><![CDATA[Usine]]></category>
-		<guid>https://www.numerama.com/vroom/2406297-pendant-que-le-gouvernement-se-veut-rassurant-stellantis-ferme-son-usine-de-rennes-pour-un-mois-de-plus.html</guid>
-
-					<description><![CDATA[
-Stellantis arrêtera son usine de Rennes pendant tout le mois de février 2027, ont appris les salariés ce mardi 22 décembre 2026. Le même jour, Sébastien Martin, ministre délégué chargé de l'Industrie, assurait que le groupe prenait « les mesures nécessaires » pour relancer la production dans ses usines françaises.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/10/citroen-c5aircross-usine9.jpg?resize=1200,675&key=76c398e2" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Stellantis arrêtera son usine de Rennes pendant tout le mois de février 2027, ont appris les salariés ce mardi 22 décembre 2026. Le même jour, Sébastien Martin, ministre délégué chargé de l'Industrie, assurait que le groupe prenait « les mesures nécessaires » pour relancer la production dans ses usines françaises.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/vroom/2406297-pendant-que-le-gouvernement-se-veut-rassurant-stellantis-ferme-son-usine-de-rennes-pour-un-mois-de-plus.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Qui reviendra dans Avengers Secret Wars ? Marvel commence son teasing</title>
-		<link>https://www.numerama.com/pop-culture/2406095-qui-reviendra-dans-avengers-secret-wars-marvel-commence-son-teasing.html</link>
-					<comments>https://www.numerama.com/pop-culture/2406095-qui-reviendra-dans-avengers-secret-wars-marvel-commence-son-teasing.html#respond</comments>
-		
-		<dc:creator><![CDATA[Maxime Claudel]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 10:55:00 +0000</pubDate>
-				<category><![CDATA[Pop culture]]></category>
-		<category><![CDATA[Séries et cinéma]]></category>
-		<category><![CDATA[Avengers : Doomsday]]></category>
-		<category><![CDATA[Avengers : Secret Wars]]></category>
-		<category><![CDATA[Disney]]></category>
-		<category><![CDATA[Marvel Studios]]></category>
-		<guid>https://www.numerama.com/pop-culture/2406095-qui-reviendra-dans-avengers-secret-wars-marvel-commence-son-teasing.html</guid>
-
-					<description><![CDATA[
-Moins d'une semaine après la sortie d'Avengers: Doomsday, Disney lance déjà la promotion d'Avengers: Secret Wars. Les comptes Instagram de plusieurs personnages ont été mis à jour. Les pages sont vides et affichent une localisation explicite.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/07/capture-decran-2026-07-20-a-154250.jpg?resize=1200,675&key=a1905a26" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Moins d'une semaine après la sortie d'Avengers: Doomsday, Disney lance déjà la promotion d'Avengers: Secret Wars. Les comptes Instagram de plusieurs personnages ont été mis à jour. Les pages sont vides et affichent une localisation explicite.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/pop-culture/2406095-qui-reviendra-dans-avengers-secret-wars-marvel-commence-son-teasing.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
