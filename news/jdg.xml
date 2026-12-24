@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Thu, 24 Dec 2026 08:39:58 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 24 Dec 2026 11:03:41 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,12 +22,150 @@
 	1	</sy:updateFrequency>
 	
 	<item>
-		<title>Avengers Dommsday&#160;: pour les Russo vous êtes trop vieux pour ces conneries</title>
+		<title>Les propriétaires de casques Bluetooth vont adorer cette nouveauté Android&#160;: Google veut faciliter leur connexion avec les écrans d&#8217;avion</title>
+		<link>https://www.journaldugeek.com/2026/12/24/les-proprietaires-de-casques-bluetooth-vont-adorer-cette-nouveaute-android-google-veut-faciliter-leur-connexion-avec-les-ecrans-davion/</link>
+					<comments>https://www.journaldugeek.com/2026/12/24/les-proprietaires-de-casques-bluetooth-vont-adorer-cette-nouveaute-android-google-veut-faciliter-leur-connexion-avec-les-ecrans-davion/#respond</comments>
+		
+		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
+		<pubDate>Thu, 24 Dec 2026 16:00:58 +0000</pubDate>
+				<category><![CDATA[Android]]></category>
+		<category><![CDATA[avion]]></category>
+		<category><![CDATA[casque Bluetooth]]></category>
+		<category><![CDATA[Google]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665319</guid>
+
+					<description><![CDATA[Google a discrètement lancé Transitive Pairing via une mise à jour de Google Play Services sur Android. Cette fonctionnalité doit faciliter l'appairage des casques Bluetooth personnels des passagers avec les systèmes de divertissement des avions.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/09/google-pixel-11-bas-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/09/google-pixel-11-bas-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/09/google-pixel-11-bas-1280x853.jpg" type="image/jpeg" length="274599" />
+	</item>
+		<item>
+		<title>Zelda&#160;: le film Nintendo pulvérise déjà Sonic 4 et Mario avec un record historique</title>
+		<link>https://www.journaldugeek.com/2026/12/24/zelda-le-film-nintendo-pulverise-deja-sonic-4-et-mario-avec-un-record-historique/</link>
+					<comments>https://www.journaldugeek.com/2026/12/24/zelda-le-film-nintendo-pulverise-deja-sonic-4-et-mario-avec-un-record-historique/#respond</comments>
+		
+		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
+		<pubDate>Thu, 24 Dec 2026 15:01:50 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Nintendo]]></category>
+		<category><![CDATA[The Legend Of Zelda]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665286</guid>
+
+					<description><![CDATA[Il aura suffi d'une première bande-annonce pour faire trembler le hérisson bleu, avec 160 millions de vues en 24 heures pour le trailer de Zelda.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/01/zelda-film-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/01/zelda-film-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/01/zelda-film-1280x853.jpg" type="image/jpeg" length="304879" />
+	</item>
+		<item>
+		<title>WhatsApp a une excellente nouvelle pour ses 3 milliards d&#8217;utilisateurs&#160;: la messagerie de Meta déploie le chiffrement post-quantique pour protéger vos messages des attaques du futur</title>
+		<link>https://www.journaldugeek.com/2026/12/24/whatsapp-messagerie-meta-deploie-le-chiffrement-post-quantique/</link>
+					<comments>https://www.journaldugeek.com/2026/12/24/whatsapp-messagerie-meta-deploie-le-chiffrement-post-quantique/#respond</comments>
+		
+		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
+		<pubDate>Thu, 24 Dec 2026 14:00:30 +0000</pubDate>
+				<category><![CDATA[Apple]]></category>
+		<category><![CDATA[Meta]]></category>
+		<category><![CDATA[whatsapp]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665307</guid>
+
+					<description><![CDATA[Meta indique qu'il a déjà commencé à mettre à jour le chiffrement de bout en bout des messages WhatsApp vers le chiffrement post-quantique. Pour rappel, Anthropic et OpenAI ont récemment révélé la découverte de faiblesses sur certains chiffrements, ce qui pousse tout internet à accélérer sa migration vers le post-quantique.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2025/09/WhatsApp-Android-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/09/WhatsApp-Android-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/09/WhatsApp-Android-1280x853.jpg" type="image/jpeg" length="143201" />
+	</item>
+		<item>
+		<title>Marathon de séries à Noël&#160;: les meilleurs épisodes spéciaux à regarder pendant les fêtes</title>
+		<link>https://www.journaldugeek.com/dossier/marathon-de-series-a-noel-les-meilleurs-episodes-speciaux-a-regarder-pendant-les-fetes/</link>
+					<comments>https://www.journaldugeek.com/dossier/marathon-de-series-a-noel-les-meilleurs-episodes-speciaux-a-regarder-pendant-les-fetes/#respond</comments>
+		
+		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
+		<pubDate>Thu, 24 Dec 2026 13:02:27 +0000</pubDate>
+				<category><![CDATA[Série]]></category>
+		<category><![CDATA[Noël 2026]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=dossier&#038;p=50665202</guid>
+
+					<description><![CDATA[Voici les 14 meilleurs épisodes de séries, édition Noël, à regarder en famille le soir du réveillon ou le jour de Noël. Pour se mettre dans l'ambiance, sans en faire trop.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-tout-savoir-1-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-tout-savoir-1-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/harry-potter-tout-savoir-1-1280x853.jpg" type="image/jpeg" length="200757" />
+	</item>
+		<item>
+		<title>Marques Brownlee perd un pari face à Musk à propos du Cybercab, il va devoir se raser la tête</title>
+		<link>https://www.journaldugeek.com/2026/12/24/marques-brownlee-perd-un-pari-face-a-musk-a-propos-du-cybercab-il-va-devoir-se-raser-la-tete/</link>
+					<comments>https://www.journaldugeek.com/2026/12/24/marques-brownlee-perd-un-pari-face-a-musk-a-propos-du-cybercab-il-va-devoir-se-raser-la-tete/#respond</comments>
+		
+		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
+		<pubDate>Thu, 24 Dec 2026 12:06:27 +0000</pubDate>
+				<category><![CDATA[Automobile]]></category>
+		<category><![CDATA[Cybercab]]></category>
+		<category><![CDATA[Elon Musk]]></category>
+		<category><![CDATA[Marques Brownlee]]></category>
+		<category><![CDATA[robotaxi]]></category>
+		<category><![CDATA[tesla]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665274</guid>
+
+					<description><![CDATA[Il ne faut jamais promettre n’importe quoi en vidéo, surtout quand Elon Musk regarde. Le YouTubeur tech le plus connu du monde est en train de l’apprendre au grand dam de ses cheveux.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2025/08/Elon-Musk-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2025/08/Elon-Musk-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2025/08/Elon-Musk-1280x853.jpg" type="image/jpeg" length="1082346" />
+	</item>
+		<item>
+		<title>GTA 6&#160;: l’actrice jouant Lucia est dans le nouveau clip de Travis Scott dans ce qui ressemble à un film Grand Theft Auto</title>
+		<link>https://www.journaldugeek.com/2026/12/24/gta-6-lactrice-jouant-lucia-est-dans-le-nouveau-clip-de-travis-scott-dans-ce-qui-ressemble-a-un-film-grand-theft-auto/</link>
+					<comments>https://www.journaldugeek.com/2026/12/24/gta-6-lactrice-jouant-lucia-est-dans-le-nouveau-clip-de-travis-scott-dans-ce-qui-ressemble-a-un-film-grand-theft-auto/#respond</comments>
+		
+		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
+		<pubDate>Thu, 24 Dec 2026 10:57:59 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[Grand Theft Auto]]></category>
+		<category><![CDATA[Grand Theft Auto 6]]></category>
+		<category><![CDATA[GTA]]></category>
+		<category><![CDATA[GTA 6]]></category>
+		<category><![CDATA[GTA VI]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665268</guid>
+
+					<description><![CDATA[Ceux qui ont terminé le chapitre 1 de GTA 6 ont forcément ce morceau en tête. S’il y a un jour une adaptation de GTA en film, c’est à ça que ça ressemblerait.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/GTA-6-_-cest-quoi-le-probleme-avec-les-masculinistes-qui-continuent-de-pleurer-_-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/GTA-6-_-cest-quoi-le-probleme-avec-les-masculinistes-qui-continuent-de-pleurer-_-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/GTA-6-_-cest-quoi-le-probleme-avec-les-masculinistes-qui-continuent-de-pleurer-_-1280x853.jpg" type="image/jpeg" length="242868" />
+	</item>
+		<item>
+		<title>Avengers Doomsday&#160;: d&#8217;après les Russo, vous êtes juste trop vieux pour ces conneries</title>
 		<link>https://www.journaldugeek.com/2026/12/24/avengers-dommsday-pour-les-russo-vous-etes-trop-vieux-pour-ces-conneries/</link>
 					<comments>https://www.journaldugeek.com/2026/12/24/avengers-dommsday-pour-les-russo-vous-etes-trop-vieux-pour-ces-conneries/#respond</comments>
 		
 		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Thu, 24 Dec 2026 09:01:20 +0000</pubDate>
+		<pubDate>Thu, 24 Dec 2026 10:45:20 +0000</pubDate>
 				<category><![CDATA[Cinéma]]></category>
 		<category><![CDATA[Avengers : Doomsday]]></category>
 		<category><![CDATA[Marvel]]></category>
@@ -42,6 +180,29 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/doomsday-iron-man-1-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/doomsday-iron-man-1-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/doomsday-iron-man-1-1280x853.jpg" type="image/jpeg" length="1423559" />
+	</item>
+		<item>
+		<title>Canal+ augmente le prix de ses abonnements, comment résilier&#160;?</title>
+		<link>https://www.journaldugeek.com/2026/12/24/canal-augmente-le-prix-de-ses-abonnements-comment-resilier/</link>
+					<comments>https://www.journaldugeek.com/2026/12/24/canal-augmente-le-prix-de-ses-abonnements-comment-resilier/#respond</comments>
+		
+		<dc:creator><![CDATA[Allan Blanvillain]]></dc:creator>
+		<pubDate>Thu, 24 Dec 2026 10:00:18 +0000</pubDate>
+				<category><![CDATA[Conso]]></category>
+		<category><![CDATA[abonnement]]></category>
+		<category><![CDATA[Canal +]]></category>
+		<category><![CDATA[Canal Plus]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665265</guid>
+
+					<description><![CDATA[Avec la hausse de la TVA, Canal+ a pris la décision d'augmenter le prix de ses abonnements de 10 % dès février 2027. Mais le groupe facilite les moyens de résiliation.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/09/augmentation-canal-plus-prix-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/09/augmentation-canal-plus-prix-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/09/augmentation-canal-plus-prix-1280x853.jpg" type="image/jpeg" length="764530" />
 	</item>
 		<item>
 		<title>Epic Games Store vous offre ce jeu, mais que jusqu&#8217;au 24 décembre 17 h 00&#160;!</title>
@@ -568,161 +729,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/09/google-pixel-11-bas-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/09/google-pixel-11-bas-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/09/google-pixel-11-bas-1280x853.jpg" type="image/jpeg" length="274599" />
-	</item>
-		<item>
-		<title>Le processeur Exynos 2700 est officiel&#160;: Samsung présente le monstre qui pourrait équiper le Galaxy S27</title>
-		<link>https://www.journaldugeek.com/2026/12/23/le-processeur-exynos-2700-est-officiel-samsung-presente-le-monstre-qui-pourrait-equiper-le-galaxy-s27/</link>
-					<comments>https://www.journaldugeek.com/2026/12/23/le-processeur-exynos-2700-est-officiel-samsung-presente-le-monstre-qui-pourrait-equiper-le-galaxy-s27/#respond</comments>
-		
-		<dc:creator><![CDATA[Setra Rakt]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 08:00:24 +0000</pubDate>
-				<category><![CDATA[Android]]></category>
-		<category><![CDATA[Galaxy S27]]></category>
-		<category><![CDATA[processeur]]></category>
-		<category><![CDATA[Samsung]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665141</guid>
-
-					<description><![CDATA[Samsung vient de présenter le processeur Exynos 2700, qui devrait équiper une partie de ses smartphones haut de gamme de 2027. Profitant d'une gravure en 2 nm de nouvelle génération, ce composant promet une hausse de 19 % des performances du CPU, ainsi qu'une hausse de 33 % des performances du GPU.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/le-logo-de-samsung_1920x1280-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/le-logo-de-samsung_1920x1280-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/le-logo-de-samsung_1920x1280-1280x853.jpg" type="image/jpeg" length="250573" />
-	</item>
-		<item>
-		<title>Clavier, écran, prise jack&#160;: ce minuscule ordinateur sous Linux a tout d’un grand</title>
-		<link>https://www.journaldugeek.com/2026/12/23/clavier-ecran-prise-jack-ce-minuscule-ordinateur-sous-linux-a-tout-dun-grand/</link>
-					<comments>https://www.journaldugeek.com/2026/12/23/clavier-ecran-prise-jack-ce-minuscule-ordinateur-sous-linux-a-tout-dun-grand/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 07:33:26 +0000</pubDate>
-				<category><![CDATA[Hardware]]></category>
-		<category><![CDATA[Arduino]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665120</guid>
-
-					<description><![CDATA[Un écran, un clavier physique, un appareil photo et même une prise jack ! Le nouveau Cardputer de M5Stack a tout d'un ordinateur de poche sous Linux, avec une particularité qui devrait plaire aux amateurs de bidouille : on pourra y installer sa propre carte Arduino.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Cardputer-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Cardputer-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Cardputer-1280x853.jpg" type="image/jpeg" length="1926667" />
-	</item>
-		<item>
-		<title>Wi-Fi&#160;: cette astuce avec du papier aluminium améliore votre débit sans dépenser un centime</title>
-		<link>https://www.journaldugeek.com/2026/12/23/wi-fi-cette-astuce-avec-du-papier-aluminium-ameliore-votre-debit-sans-depenser-un-centime/</link>
-					<comments>https://www.journaldugeek.com/2026/12/23/wi-fi-cette-astuce-avec-du-papier-aluminium-ameliore-votre-debit-sans-depenser-un-centime/#respond</comments>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 07:01:52 +0000</pubDate>
-				<category><![CDATA[Général]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50664988</guid>
-
-					<description><![CDATA[Si votre connexion internet rame dans certaines pièces de la maison, il existe une astuce étonnante à essayer avec une feuille d'aluminium.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/wifi-aluminium-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/wifi-aluminium-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/wifi-aluminium-1280x853.jpg" type="image/jpeg" length="56887" />
-	</item>
-		<item>
-		<title>Clint Eastwood est mort, une légende nous quitte</title>
-		<link>https://www.journaldugeek.com/2026/12/23/clint-eastwood-est-mort-une-legende-nous-quitte/</link>
-					<comments>https://www.journaldugeek.com/2026/12/23/clint-eastwood-est-mort-une-legende-nous-quitte/#respond</comments>
-		
-		<dc:creator><![CDATA[Allan Blanvillain]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 06:24:29 +0000</pubDate>
-				<category><![CDATA[Cinéma]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665147</guid>
-
-					<description><![CDATA[Il y a des nouvelles que l'on redoute qu'elles ne tombent un jour et lorsqu'elles arrivent, on refuse quand même d'y croire. La mort de Clint Eastwood en est une.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Clint-Eastwood-est-mort-une-legende-nous-quitte-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Clint-Eastwood-est-mort-une-legende-nous-quitte-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Clint-Eastwood-est-mort-une-legende-nous-quitte-1280x853.jpg" type="image/jpeg" length="242435" />
-	</item>
-		<item>
-		<title>PlayStation demande aux joueurs leurs meilleurs souvenirs de Noël et le regrette aussitôt</title>
-		<link>https://www.journaldugeek.com/2026/12/23/playstation-demande-aux-joueurs-leurs-meilleurs-souvenirs-de-noel-et-le-regrette-aussitot/</link>
-					<comments>https://www.journaldugeek.com/2026/12/23/playstation-demande-aux-joueurs-leurs-meilleurs-souvenirs-de-noel-et-le-regrette-aussitot/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 06:02:19 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[PS5]]></category>
-		<category><![CDATA[Sony]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665099</guid>
-
-					<description><![CDATA[À quelques jours de Noël, Sony a voulu jouer sur la nostalgie des joueurs en leur demandant quels jeux PlayStation ils avaient découverts au pied du sapin. Une initiative qui aurait sans doute été mieux accueillie si le constructeur n'avait pas annoncé la fin des jeux sur disque en 2028…]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/PS5-Fat-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/PS5-Fat-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/PS5-Fat-1280x853.jpg" type="image/jpeg" length="246011" />
-	</item>
-		<item>
-		<title>Prise en main de la machine à café De’Longhi Rivelia Start&#160;: bacs interchangeables et boissons lactées démocratisés</title>
-		<link>https://www.journaldugeek.com/test/prise-en-main-de-la-machine-a-cafe-delonghi-rivelia-start-bacs-interchangeables-et-boissons-lactees-democratises/</link>
-					<comments>https://www.journaldugeek.com/test/prise-en-main-de-la-machine-a-cafe-delonghi-rivelia-start-bacs-interchangeables-et-boissons-lactees-democratises/#respond</comments>
-		
-		<dc:creator><![CDATA[Alexandra Bellamy]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 19:33:28 +0000</pubDate>
-				<category><![CDATA[Electroménager]]></category>
-		<category><![CDATA[Tests et critiques]]></category>
-		<category><![CDATA[De’Longhi]]></category>
-		<category><![CDATA[machaine à café]]></category>
-		<category><![CDATA[Test]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=test&#038;p=50665007</guid>
-
-					<description><![CDATA[La Rivelia est peut-être l’une des machines à café automatiques avec broyeur les plus emblématiques de De’Longhi. C’est en tous les cas l’une des plus connues grâce à la pub où on voit Brad Pitt changer de bac à grains en un geste. Cette fonction, nommée Bean Switch, en fait aussi un appareil original. La Rivelia Start vise à rendre ce système plus accessible, de même que les recettes lactées. Le cold brew fait aussi son apparition. En contrepartie, elle fait l’impasse sur l’écran numérique et les réglages automatisés Bean Adapt.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/delonghi-rivelia-start-05-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/delonghi-rivelia-start-05-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/delonghi-rivelia-start-05-1280x853.jpg" type="image/jpeg" length="432726" />
-	</item>
-		<item>
-		<title>Pourquoi le Ganondorf du film Zelda voyage-t-il avec Link et la princesse dans la bande-annonce&#160;?</title>
-		<link>https://www.journaldugeek.com/2026/12/22/pourquoi-le-ganondorf-du-film-zelda-voyage-t-il-avec-link-et-la-princesse-dans-la-bande-annonce/</link>
-					<comments>https://www.journaldugeek.com/2026/12/22/pourquoi-le-ganondorf-du-film-zelda-voyage-t-il-avec-link-et-la-princesse-dans-la-bande-annonce/#respond</comments>
-		
-		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
-		<pubDate>Tue, 22 Dec 2026 18:58:54 +0000</pubDate>
-				<category><![CDATA[Cinéma]]></category>
-		<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[Film The Legend of Zelda]]></category>
-		<category><![CDATA[Nintendo]]></category>
-		<category><![CDATA[The Legend Of Zelda]]></category>
-		<category><![CDATA[Zelda]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665075</guid>
-
-					<description><![CDATA[Un détail de la bande-annonce intrigue déjà les fans, et il est visible dans plusieurs plans. On a ressorti les captures pour en avoir le cœur net.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/zelda-film-guerrier-lave-1920x1280-1-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/zelda-film-guerrier-lave-1920x1280-1-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/zelda-film-guerrier-lave-1920x1280-1-1280x853.jpg" type="image/jpeg" length="332569" />
 	</item>
 	</channel>
 </rss>
