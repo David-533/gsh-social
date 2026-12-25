@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 25 Dec 2026 15:10:00 +0100</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 17:06:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/dans-fable-on-pourra-multiplier-les-conquetes-mais-a-ses-risques-et-perils-3050873653.html]]></guid>
+                                            <title><![CDATA[Dans Fable, on pourra multiplier les conquêtes, mais à ses risques et périls]]></title>
+                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/dans-fable-on-pourra-multiplier-les-conquetes-mais-a-ses-risques-et-perils-3050873653.html</link>
+                    <pubDate>Fri, 25 Dec 2026 17:06:00 +0100</pubDate>
+                    <description><![CDATA[Les Fable ont toujours été des aventures très permissives et le reboot de Playground Games ne dérogera pas à la règle : vous pourrez faire ce que bon vous semble, même si ce &quot;bon vous semble&quot; veut vous entamer de nombreuses relations amoureuses différentes… et en même temps.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873653/dans-fable-on-pourra-multiplier-les-conquetes-mais-a-ses-risques-et-perils-e95d53c6__930_300__0-185-1460-657.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873653/dans-fable-on-pourra-multiplier-les-conquetes-mais-a-ses-risques-et-perils-e95d53c6__800_800__242-0-1063-821.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/apres-son-studio-dedie-a-l-ia-cygames-granblue-fantasy-assure-qu-elle-ne-servira-pas-a-des-fins-creatives-3050873660.html]]></guid>
                                             <title><![CDATA[Après son studio dédié à l'IA, Cygames (Granblue Fantasy) assure qu'elle ne servira pas à des fins créatives]]></title>
                                         <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
@@ -534,18 +545,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867585/comment-baldur-s-gate-a-sauve-le-rpg-9c6e73bd__930_300__0-0-3200-1030.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867585/comment-baldur-s-gate-a-sauve-le-rpg-9c6e73bd__800_800__1669-0-2869-1200.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-3050873590.html]]></guid>
-                                            <title><![CDATA[Toxic Crusaders : le beat'em up Troma sort enfin de son fût radioactif avec une démo PC et une date de sortie]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-3050873590.html</link>
-                    <pubDate>Mon, 21 Dec 2026 07:30:00 +0100</pubDate>
-                    <description><![CDATA[Retroware a enfin confirmé l'arrivée de Toxic Crusaders, son beat'em up tiré du dessin animé culte de 1991. Attendu sur PC et sur toutes les consoles du marché, le jeu s'accompagne dès aujourd'hui d'une nouvelle bande-annonce, d'une démo inédite sur Steam et même de sa bande originale, déjà disponible.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873590/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-79712ca2__930_300__0-357-1600-871.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873590/toxic-crusaders-le-beat-em-up-troma-sort-enfin-de-son-fut-radioactif-avec-une-demo-pc-et-une-date-de-sortie-79712ca2__800_800__344-0-1252-901.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
