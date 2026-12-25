@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Thu, 24 Dec 2026 20:15:13 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 25 Dec 2026 08:07:04 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,33 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Codes de triche GTA 6&#160;: la liste complète des 61 combinaisons et comment les débloquer</title>
+		<link>https://www.journaldugeek.com/dossier/codes-de-triche-gta-6-la-liste-complete-et-comment-les-debloquer/</link>
+		
+		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
+		<pubDate>Fri, 25 Dec 2026 08:07:04 +0000</pubDate>
+				<category><![CDATA[Jeux Vidéo]]></category>
+		<category><![CDATA[astuce]]></category>
+		<category><![CDATA[cheat code]]></category>
+		<category><![CDATA[codes]]></category>
+		<category><![CDATA[Grand Theft Auto]]></category>
+		<category><![CDATA[Grand Theft Auto 6]]></category>
+		<category><![CDATA[GTA]]></category>
+		<category><![CDATA[GTA 6]]></category>
+		<category><![CDATA[GTA VI]]></category>
+		<category><![CDATA[triche]]></category>
+		<category><![CDATA[tuto]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=dossier&#038;p=50657058</guid>
+
+					<description><![CDATA[GTA 6 vous attendait au pied du sapin et vous rêvez déjà de semer le chaos ? On a la liste, mais aussi une petite déception.]]></description>
+		
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/11/Grand-Theft-Auto-VI_20261111170427_-1280x720.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/11/Grand-Theft-Auto-VI_20261111170427_-1280x720.jpg" width="1280" height="720" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/11/Grand-Theft-Auto-VI_20261111170427_-1280x720.jpg" type="image/jpeg" length="581281" />
+	</item>
+		<item>
 		<title>Harry Potter&#160;: où et quand sont diffusés les épisodes de la série évènement&#160;?</title>
 		<link>https://www.journaldugeek.com/2026/12/24/la-serie-harry-potter-fait-une-jolie-surprise-pour-noel/</link>
 					<comments>https://www.journaldugeek.com/2026/12/24/la-serie-harry-potter-fait-une-jolie-surprise-pour-noel/#respond</comments>
@@ -707,25 +734,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/jeu-video-critterz-openai-gpt-ada-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/jeu-video-critterz-openai-gpt-ada-1280x853.jpg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/jeu-video-critterz-openai-gpt-ada-1280x853.jpg" type="image/jpeg" length="389669" />
-	</item>
-		<item>
-		<title>Le remake de Star Wars KOTOR a une mauvaise nouvelle pour les joueurs Xbox</title>
-		<link>https://www.journaldugeek.com/2026/12/23/kotor-remake-le-leak-avait-tout-faux-sur-ce-point-mais-lespoir-est-encore-permis/</link>
-		
-		<dc:creator><![CDATA[Elisa Rahouadj]]></dc:creator>
-		<pubDate>Wed, 23 Dec 2026 10:01:03 +0000</pubDate>
-				<category><![CDATA[Jeux Vidéo]]></category>
-		<category><![CDATA[KOTOR]]></category>
-		<category><![CDATA[Star Wars]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50663566</guid>
-
-					<description><![CDATA[La bonne nouvelle pour les joueurs Xbox concernant Xbox KOTOR n'était finalement que du flan.]]></description>
-		
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/star-wars-kotor-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/star-wars-kotor-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/star-wars-kotor-1280x853.jpg" type="image/jpeg" length="143854" />
 	</item>
 	</channel>
 </rss>
