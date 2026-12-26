@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Fri, 25 Dec 2026 17:06:00 +0100</lastBuildDate>
+        <lastBuildDate>Sat, 26 Dec 2026 06:00:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,19 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/en-1989-golden-axe-a-change-le-decor-du-beat-em-up-et-grave-la-fantasy-dans-la-memoire-des-joueurs-3050873623.html]]></guid>
+                                            <title><![CDATA[Mémoire cash - En 1989, Golden Axe a changé le décor du beat'em up et gravé la fantasy dans la mémoire des joueurs]]></title>
+                                        <dc:creator><![CDATA[Jarod]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/en-1989-golden-axe-a-change-le-decor-du-beat-em-up-et-grave-la-fantasy-dans-la-memoire-des-joueurs-3050873623.html</link>
+                    <pubDate>Sat, 26 Dec 2026 06:00:00 +0100</pubDate>
+                    <description><![CDATA[L'année 1989 occupe une place de choix dans l'histoire du beat'em up. En avril, Technos Japan a fait évoluer le genre grâce à la dimension RPG de River City Ransom. En octobre, Konami a sonné les débuts d'une longue histoire d'amour avec la populaire franchise Tortues Ninja. En décembre, nous en avons déjà parlé, Capcom est venu placer la barre encore plus haut avec Final Fight. Mais un autre grand nom du genre est sorti la même année. C'est même lui qui a ouvert le bal avec une sortie le 27 janvier au Japon.
+
+
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873623/memoire-golden-axe-3df2a497__930_300__0-0-1920-622.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873623/memoire-golden-axe-3df2a497__800_800__840-0-1920-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/dans-fable-on-pourra-multiplier-les-conquetes-mais-a-ses-risques-et-perils-3050873653.html]]></guid>
                                             <title><![CDATA[Dans Fable, on pourra multiplier les conquêtes, mais à ses risques et périls]]></title>
                                         <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
@@ -533,18 +546,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873606/on-se-fait-pleinement-confiance-spyro-a-realm-beyond-a-ete-fait-en-moins-de-deux-ans-sans-aucune-ia-generative-8d63351f__930_300__0-131-1920-750.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873606/on-se-fait-pleinement-confiance-spyro-a-realm-beyond-a-ete-fait-en-moins-de-deux-ans-sans-aucune-ia-generative-8d63351f__800_800__0-0-1081-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/pilier-fondateur-du-rpg-sur-pc-baldur-s-gate-a-place-bioware-sur-la-carte-du-monde-3050867585.html]]></guid>
-                                            <title><![CDATA[Mémoire cash - Pilier fondateur du RPG sur PC, Baldur's Gate a placé BioWare sur la carte du monde]]></title>
-                                        <dc:creator><![CDATA[Kyujilo]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/pilier-fondateur-du-rpg-sur-pc-baldur-s-gate-a-place-bioware-sur-la-carte-du-monde-3050867585.html</link>
-                    <pubDate>Mon, 21 Dec 2026 09:00:00 +0100</pubDate>
-                    <description><![CDATA[En 1998, BioWare accouchait dans la douleur de Baldur's Gate premier du nom, monument qui allait sauver le RPG occidental d'une mort (quasi) certaine. Retour sur un acte de naissance gravé dans le sang des dieux et le bitume d'Edmonton.
-
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050867585/comment-baldur-s-gate-a-sauve-le-rpg-9c6e73bd__930_300__0-0-3200-1030.jpg" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050867585/comment-baldur-s-gate-a-sauve-le-rpg-9c6e73bd__800_800__1669-0-2869-1200.jpg" type="image/jpeg" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
