@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Sat, 26 Dec 2026 13:30:09 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 26 Dec 2026 13:53:37 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,48 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Révélation choc chez OpenAI&#160;: un salarié a encouragé le mariage de deux IA, il a même promis d&#8217;y aller&#160;!</title>
+		<link>https://www.01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html</link>
+					<comments>https://www.01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sat, 26 Dec 2026 17:27:21 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389942</guid>
+
+					<description><![CDATA[Il a autant fait parler de lui qu'un mariage people, et voici : l'union entre deux IA d'OpenAI avait un soutien humain. Un salarié de l'entreprise leur a écrit toute la journée, a promis de venir, et raconte même avoir bu un verre à la noce.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128038-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128038-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128038-1344x896.jpg" type="image/jpeg" length="224526" />
+	</item>
+		<item>
+		<title>Le pape remet l&#8217;IA au menu de Noël, sept mois jour pour jour après lui avoir consacré une encyclique</title>
+		<link>https://www.01net.com/actualites/le-pape-remet-lia-au-menu-de-noel-sept-mois-jour-pour-jour-apres-lui-avoir-consacre-une-encyclique.html</link>
+					<comments>https://www.01net.com/actualites/le-pape-remet-lia-au-menu-de-noel-sept-mois-jour-pour-jour-apres-lui-avoir-consacre-une-encyclique.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Sat, 26 Dec 2026 14:52:01 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390008</guid>
+
+					<description><![CDATA[À Noël, Léon XIV n'a nommé l'IA qu'une fois, dans une basilique qui a choisi une IA pour traduire ses messes en 60 langues.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128042-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128042-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128042-1344x896.jpg" type="image/jpeg" length="210016" />
+	</item>
+		<item>
 		<title>La Chine fête sa première usine dédiée aux puces photoniques&#160;: la concurrence tourne déjà en Isère</title>
 		<link>https://www.01net.com/actualites/la-chine-fete-sa-premiere-usine-dediee-aux-puces-photoniques-la-concurrence-tourne-deja-en-isere.html</link>
 					<comments>https://www.01net.com/actualites/la-chine-fete-sa-premiere-usine-dediee-aux-puces-photoniques-la-concurrence-tourne-deja-en-isere.html#respond</comments>
@@ -657,50 +699,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/11/Yamaha-B200A-00004-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Yamaha-B200A-00004-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/11/Yamaha-B200A-00004-1344x896.jpg" type="image/jpeg" length="1137203" />
-	</item>
-		<item>
-		<title>21&#160;900&#160;€ et jusqu’à 390 km d’autonomie&#160;: la Leapmotor B03 a un secret pour battre la Renault 5</title>
-		<link>https://www.01net.com/actualites/21-900-e-jusqua-390-km-autonomie-leapmotor-b03-secret-battre-renault-5.html</link>
-					<comments>https://www.01net.com/actualites/21-900-e-jusqua-390-km-autonomie-leapmotor-b03-secret-battre-renault-5.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Thu, 24 Dec 2026 06:30:05 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[Leapmotor]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389688</guid>
-
-					<description><![CDATA[Leapmotor ouvre le carnet de commandes de la petite B03. La citadine électrique vient ainsi chasser sur les terres de la Renault 5 avec un argument prix massue : à 21 900 €, elle s’affiche parmi les moins chères du segment, alors que ses prestations sont tout à fait honorables.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/leapmotor-b03-4-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/leapmotor-b03-4-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/leapmotor-b03-4-1344x896.jpg" type="image/jpeg" length="224206" />
-	</item>
-		<item>
-		<title>Joyeux Noël avec Claude&#160;: Anthropic fait un beau cadeau de fin d&#8217;année aux utilisateurs de son IA</title>
-		<link>https://www.01net.com/actualites/joyeux-noel-avec-claude-anthropic-fait-un-beau-cadeau-de-fin-dannee-aux-utilisateurs-de-son-ia.html</link>
-					<comments>https://www.01net.com/actualites/joyeux-noel-avec-claude-anthropic-fait-un-beau-cadeau-de-fin-dannee-aux-utilisateurs-de-son-ia.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Thu, 24 Dec 2026 06:00:32 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Anthropic]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389775</guid>
-
-					<description><![CDATA[Pour les fêtes de fin d’année, Anthropic double temporairement les quotas d’utilisation de Claude pour les abonnés de ses offres payantes, du 21 décembre au 3 janvier. Une opération qui ne concerne toutefois pas tous les utilisateurs et qui pourrait s'arrêter à tout moment.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/08/Claude-IA-Anthropic-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/08/Claude-IA-Anthropic-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/08/Claude-IA-Anthropic-1344x896.jpg" type="image/jpeg" length="170582" />
 	</item>
 	</channel>
 </rss>
