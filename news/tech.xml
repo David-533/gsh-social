@@ -12,7 +12,7 @@
 	<atom:link href="https://www.numerama.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.numerama.com/</link>
 	<description></description>
-	<lastBuildDate>Sun, 27 Dec 2026 14:16:00 +0000</lastBuildDate>
+	<lastBuildDate>Sun, 27 Dec 2026 16:35:00 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,34 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>Son coût est l&#8217;un des indicateurs les plus scrutés par les géants de l&#8217;IA : c&#8217;est quoi, l&#8217;inférence ?</title>
+		<link>https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html</link>
+					<comments>https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html#respond</comments>
+		
+		<dc:creator><![CDATA[Amine Baba Aissa]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 16:35:00 +0000</pubDate>
+				<category><![CDATA[Cyberguerre]]></category>
+		<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[définition]]></category>
+		<category><![CDATA[inférence]]></category>
+		<category><![CDATA[La guerre de l’IA]]></category>
+		<category><![CDATA[LLM (Large Language Model)]]></category>
+		<guid>https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html</guid>
+
+					<description><![CDATA[
+À chaque réponse de ChatGPT, de Claude ou du Chat de Mistral, des puces se mettent au travail dans un data center. Cette étape discrète, appelée inférence, est devenue l'un des grands enjeux économiques de l'IA.
+]]></description>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/09/design-sans-titre-2026-09-14t175102072.png?resize=1200,675&key=1e2eee83" class="attachment-full size-full" alt="" decoding="async" fetchpriority="high" /></p><p>
+À chaque réponse de ChatGPT, de Claude ou du Chat de Mistral, des puces se mettent au travail dans un data center. Cette étape discrète, appelée inférence, est devenue l'un des grands enjeux économiques de l'IA.
+</p>]]></content:encoded>
+					
+					<wfw:commentRss>https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>L&#8217;essai du Jaecoo 5 et du Tesla FSD sous le sapin pour plusieurs pays : le récap Vroom de la semaine</title>
 		<link>https://www.numerama.com/vroom/2407855-lessai-du-jaecoo-5-et-du-tesla-fsd-sous-le-sapin-pour-plusieurs-pays-le-recap-vroom-de-la-semaine.html</link>
 					<comments>https://www.numerama.com/vroom/2407855-lessai-du-jaecoo-5-et-du-tesla-fsd-sous-le-sapin-pour-plusieurs-pays-le-recap-vroom-de-la-semaine.html#respond</comments>
@@ -37,7 +65,7 @@
 					<description><![CDATA[
 À la une sur Vroom cette semaine : Robin partage son avis sur le Jaecoo 5 électrique, un étrange miracle de Noël de Tesla en Suisse et en Allemagne.
 ]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/essai-jaecoo-5-electrique-11.jpg?resize=1200,675&key=1471d5db" class="attachment-full size-full" alt="" decoding="async" fetchpriority="high" /></p><p>
+										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/essai-jaecoo-5-electrique-11.jpg?resize=1200,675&key=1471d5db" class="attachment-full size-full" alt="" decoding="async" /></p><p>
 À la une sur Vroom cette semaine : Robin partage son avis sur le Jaecoo 5 électrique, un étrange miracle de Noël de Tesla en Suisse et en Allemagne.
 </p>]]></content:encoded>
 					
@@ -391,35 +419,6 @@ Par précaution, Alpine a demandé aux propriétaires d'A390 d’arrêter de rou
 </p>]]></content:encoded>
 					
 					<wfw:commentRss>https://www.numerama.com/vroom/2408357-en-plein-noel-alpine-demande-larret-immediat-de-ses-a390-pour-un-risque-dincendie.html/feed</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>J’ai testé la conduite assistée de Volkswagen en Chine : loin d’être larguée, elle ose même forcer le passage comme un local</title>
-		<link>https://www.numerama.com/vroom/2406879-jai-teste-la-conduite-assistee-de-volkswagen-en-chine-loin-detre-larguee-elle-ose-meme-forcer-le-passage-comme-un-local.html</link>
-					<comments>https://www.numerama.com/vroom/2406879-jai-teste-la-conduite-assistee-de-volkswagen-en-chine-loin-detre-larguee-elle-ose-meme-forcer-le-passage-comme-un-local.html#respond</comments>
-		
-		<dc:creator><![CDATA[Raphaëlle Baut]]></dc:creator>
-		<pubDate>Fri, 25 Dec 2026 17:17:00 +0000</pubDate>
-				<category><![CDATA[Voiture]]></category>
-		<category><![CDATA[Voiture autonome]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<category><![CDATA[Vroom]]></category>
-		<category><![CDATA[Aides à la conduite]]></category>
-		<category><![CDATA[conduite autonome]]></category>
-		<category><![CDATA[Numerama Plus]]></category>
-		<category><![CDATA[Volkswagen]]></category>
-		<guid>https://www.numerama.com/vroom/2406879-jai-teste-la-conduite-assistee-de-volkswagen-en-chine-loin-detre-larguee-elle-ose-meme-forcer-le-passage-comme-un-local.html</guid>
-
-					<description><![CDATA[
-Lors d’un déplacement à Xiamen, j’ai pris la place du conducteur dans trois nouveaux modèles prévus pour la Chine : ID. AURA T6, ID. UNYX 08 et ID. ERA 5X, mais j’ai laissé les véhicules conduire pour moi. Un bilan à deux vitesses entre démarrage capricieux et vraie claque sur la suite du parcours.
-]]></description>
-										<content:encoded><![CDATA[<p><img width="1200" height="675" src="https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/vw-xiamen-conduite-assistee.jpg?resize=1200,675&key=9ee88701" class="attachment-full size-full" alt="" decoding="async" loading="lazy" /></p><p>
-Lors d’un déplacement à Xiamen, j’ai pris la place du conducteur dans trois nouveaux modèles prévus pour la Chine : ID. AURA T6, ID. UNYX 08 et ID. ERA 5X, mais j’ai laissé les véhicules conduire pour moi. Un bilan à deux vitesses entre démarrage capricieux et vraie claque sur la suite du parcours.
-</p>]]></content:encoded>
-					
-					<wfw:commentRss>https://www.numerama.com/vroom/2406879-jai-teste-la-conduite-assistee-de-volkswagen-en-chine-loin-detre-larguee-elle-ose-meme-forcer-le-passage-comme-un-local.html/feed</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
