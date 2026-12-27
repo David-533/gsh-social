@@ -27,6 +27,28 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Fiat Grande Panda électrique&#160;: une autonomie de 400 km grâce à une nouvelle batterie</title>
+		<link>https://www.01net.com/actualites/fiat-grande-panda-electrique-une-autonomie-de-400-km-grace-a-une-nouvelle-batterie.html</link>
+					<comments>https://www.01net.com/actualites/fiat-grande-panda-electrique-une-autonomie-de-400-km-grace-a-une-nouvelle-batterie.html#respond</comments>
+		
+		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 07:03:27 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[Fiat]]></category>
+		<category><![CDATA[Fiat Grande Panda]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388880</guid>
+
+					<description><![CDATA[Fiat fait évoluer sa Grande Panda électrique avec une nouvelle batterie de 54 kWh. Son autonomie grimpe à 397 km en cycle WLTP, tandis que son prix reste sous la barre des 25 000 euros.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/05/fiat-grande-panda-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/05/fiat-grande-panda-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/05/fiat-grande-panda-1344x896.jpg" type="image/jpeg" length="246825" />
+	</item>
+		<item>
 		<title>Révélation choc chez OpenAI&#160;: un salarié a encouragé le mariage de deux IA, il a même promis d&#8217;y aller&#160;!</title>
 		<link>https://www.01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html</link>
 					<comments>https://www.01net.com/actualites/revelation-choc-chez-openai-un-salarie-a-encourage-le-mariage-de-deux-ia-il-a-meme-promis-dy-aller.html#respond</comments>
@@ -676,29 +698,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Mistral-Discovery-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Mistral-Discovery-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Mistral-Discovery-1344x896.jpg" type="image/jpeg" length="133203" />
-	</item>
-		<item>
-		<title>Test Yamaha B200A&#160;: la meilleure barre de son Dolby Atmos compacte à moins de 300 euros&#160;?</title>
-		<link>https://www.01net.com/tests/test-yamaha-b200a-avis.html</link>
-					<comments>https://www.01net.com/tests/test-yamaha-b200a-avis.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jean-Sébastien Zanchi]]></dc:creator>
-		<pubDate>Thu, 24 Dec 2026 06:53:08 +0000</pubDate>
-				<category><![CDATA[Barres de son]]></category>
-		<category><![CDATA[Barre de son]]></category>
-		<category><![CDATA[dolby atmos]]></category>
-		<category><![CDATA[Yamaha]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1384548</guid>
-
-					<description><![CDATA[Proposée à 299 euros, la Yamaha B200A fait le pari de réunir un caisson de basses intégré et la compatibilité Dolby Atmos dans un châssis de seulement 60 centimètres de large. Pensée pour les petits salons, les chambres ou les bureaux, elle séduit par sa simplicité et l'ampleur de sa scène sonore, tout en imposant quelques compromis logiques à ce niveau de prix. Voici notre avis complet.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/11/Yamaha-B200A-00004-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Yamaha-B200A-00004-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/11/Yamaha-B200A-00004-1344x896.jpg" type="image/jpeg" length="1137203" />
 	</item>
 	</channel>
 </rss>
