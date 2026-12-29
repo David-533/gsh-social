@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Mon, 28 Dec 2026 18:12:52 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 29 Dec 2026 10:00:02 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,220 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>1&#160;600 km à 0 °C avec 1 h de charge&#160;: la BMW i3 bouscule le match face au thermique</title>
+		<link>https://www.01net.com/actualites/1-600-km-0-c-avec-1-h-charge-bmw-i3-bouscule-match-face-thermique.html</link>
+					<comments>https://www.01net.com/actualites/1-600-km-0-c-avec-1-h-charge-bmw-i3-bouscule-match-face-thermique.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 10:59:30 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[BMW]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390145</guid>
+
+					<description><![CDATA[On pense souvent qu’un long trajet en voiture électrique en hiver sera une pure galère. En choisissant le bon modèle, l’affirmation ne tient plus vraiment. C’est ce qu’a prouvé BMW avec la dernière i3 lancée dans un road-trip hivernal à travers la Roumanie.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/bmw-i3-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/bmw-i3-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/bmw-i3-2-1344x896.jpg" type="image/jpeg" length="330481" />
+	</item>
+		<item>
+		<title>Plus de 21&#160;000 failles corrigées en deux mois&#160;: le scanner cybersécurité d&#8217;Anthropic fait ses preuves</title>
+		<link>https://www.01net.com/actualites/plus-de-21-000-failles-corrigees-en-deux-mois-le-scanner-cybersecurite-danthropic-fait-ses-preuves.html</link>
+					<comments>https://www.01net.com/actualites/plus-de-21-000-failles-corrigees-en-deux-mois-le-scanner-cybersecurite-danthropic-fait-ses-preuves.html#respond</comments>
+		
+		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 10:10:50 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390155</guid>
+
+					<description><![CDATA[Il y a deux mois, Anthropic lançait son OSS Scanner, un outil gratuit pour repérer des vulnérabilités dans les projets open source. Un outil qui fait ses preuves : 21 000 failles de sécurité identifiées, et autant de failles déjà corrigées.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128020-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128020-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128020-1344x896.jpg" type="image/jpeg" length="97279" />
+	</item>
+		<item>
+		<title>Longs trajets en électrique&#160;: une loi va forcer les bornes rapides à accepter la carte bancaire</title>
+		<link>https://www.01net.com/actualites/longs-trajets-en-electrique-une-loi-va-forcer-les-bornes-rapides-a-accepter-la-carte-bancaire.html</link>
+					<comments>https://www.01net.com/actualites/longs-trajets-en-electrique-une-loi-va-forcer-les-bornes-rapides-a-accepter-la-carte-bancaire.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 09:06:00 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[borne de recharge]]></category>
+		<category><![CDATA[bornes de recharge]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390107</guid>
+
+					<description><![CDATA[Plus besoin de télécharger une application sur une aire d'autoroute : dès le 1er janvier, les bornes rapides des grands axes devront prendre votre carte bancaire. Ce confort se paie cher, et la règle épargne la plupart des bornes.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/04/Essai-longue-autonomie-Audi-A6-e-tron-Avant-borne-400-vue-arriere-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/04/Essai-longue-autonomie-Audi-A6-e-tron-Avant-borne-400-vue-arriere-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/04/Essai-longue-autonomie-Audi-A6-e-tron-Avant-borne-400-vue-arriere-1344x896.jpg" type="image/jpeg" length="994793" />
+	</item>
+		<item>
+		<title>Meilleur PC portable pour travailler en 2026&#160;: lequel choisir selon votre usage</title>
+		<link>https://www.01net.com/actualites/meilleur-pc-portable-pour-travailler-2026-lequel-choisir-selon-votre-usage.html</link>
+		
+		<dc:creator><![CDATA[En partenariat avec Samsung]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 08:31:52 +0000</pubDate>
+				<category><![CDATA[PC portables]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1389123</guid>
+
+					<description><![CDATA[Nomade, créatif ou bureautique : quel PC portable choisir pour travailler en 2026 ? Critères, specs et comparatif de la gamme Samsung Galaxy Book6.]]></description>
+		
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Samsung-Galaxy-Book6-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Samsung-Galaxy-Book6-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Samsung-Galaxy-Book6-1344x896.jpg" type="image/jpeg" length="843606" />
+	</item>
+		<item>
+		<title>810 km d&#8217;autonomie et recharge en 5min30&#160;: la Zeekr 001 s’offre une mise à jour choc et un clin d’œil Batman</title>
+		<link>https://www.01net.com/actualites/810-km-autonomie-recharge-5min30-zeekr-001-mise-a-jour-choc-clin-oeil-batman.html</link>
+					<comments>https://www.01net.com/actualites/810-km-autonomie-recharge-5min30-zeekr-001-mise-a-jour-choc-clin-oeil-batman.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 08:03:46 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<category><![CDATA[Zeekr]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390138</guid>
+
+					<description><![CDATA[Zeekr met à jour son break électrique 001 avec de multiples améliorations techniques. L’autonomie atteint les 810 km alors que la recharge descend sous les 6 minutes. Deux packs Batman arrivent aussi à la rescousse pour donner plus de caractère à l’auto.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/zeekr-001-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/zeekr-001-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/zeekr-001-1-1344x896.jpg" type="image/jpeg" length="187472" />
+	</item>
+		<item>
+		<title>Gmail ne relèvera plus vos mails Orange, Free et SFR</title>
+		<link>https://www.01net.com/actualites/gmail-ne-relevera-plus-vos-mails-orange-free-et-sfr.html</link>
+					<comments>https://www.01net.com/actualites/gmail-ne-relevera-plus-vos-mails-orange-free-et-sfr.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 07:03:08 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390092</guid>
+
+					<description><![CDATA[Vous consultez votre boîte Orange, Free ou SFR depuis Gmail, sur ordinateur ? Les nouveaux messages pourraient ne plus y arriver en janvier 2027. Un réglage permet de l'éviter, mais pas pour tout le monde.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/CleanShot-2026-12-28-at-12.34.34-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/CleanShot-2026-12-28-at-12.34.34-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/CleanShot-2026-12-28-at-12.34.34-1344x896.jpg" type="image/jpeg" length="190829" />
+	</item>
+		<item>
+		<title>Les tops de la tech en 2026</title>
+		<link>https://www.01net.com/actualites/les-tops-de-la-tech-en-2026.html</link>
+					<comments>https://www.01net.com/actualites/les-tops-de-la-tech-en-2026.html#respond</comments>
+		
+		<dc:creator><![CDATA[La Rédaction]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 06:50:05 +0000</pubDate>
+				<category><![CDATA[Actualités]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1388451</guid>
+
+					<description><![CDATA[Des vélos électriques enfin accessibles, un Mac moins cher qu'un iPhone, un retour vers la Lune et un GTA VI qui pulvérise tous les records : 2026 n'a pas apporté que des mauvaises nouvelles dans le petit monde de la technologie. Alors que l'année touche à sa fin, la rédaction de 01net revient sur les plus belles réussites de ces 12 derniers mois.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/tops-2026-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/tops-2026-01net-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/tops-2026-01net-1344x896.jpg" type="image/jpeg" length="579281" />
+	</item>
+		<item>
+		<title>Google lance Antigravity sur Android et iOS, mais l&#8217;application n&#8217;est pas disponible partout</title>
+		<link>https://www.01net.com/actualites/google-lance-antigravity-sur-android-et-ios-mais-lapplication-nest-pas-disponible-partout.html</link>
+					<comments>https://www.01net.com/actualites/google-lance-antigravity-sur-android-et-ios-mais-lapplication-nest-pas-disponible-partout.html#respond</comments>
+		
+		<dc:creator><![CDATA[Mehdi Smaini]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 06:10:04 +0000</pubDate>
+				<category><![CDATA[Applis & Logiciels]]></category>
+		<category><![CDATA[Applications]]></category>
+		<category><![CDATA[Google]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390079</guid>
+
+					<description><![CDATA[Google lance Antigravity sur Android et iOS, une application permettant de piloter ses agents d'intelligence artificielle depuis un smartphone. Si elle promet davantage de flexibilité aux développeurs, les utilisateurs français ne pourront toutefois pas en profiter pour le moment.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/antigravity_mobile_1920x1280-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/antigravity_mobile_1920x1280-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/antigravity_mobile_1920x1280-1344x896.jpg" type="image/jpeg" length="131821" />
+	</item>
+		<item>
+		<title>Batteries&#160;: Pékin coupe une aide fiscale le 1er janvier, les prix pourraient grimper en Europe</title>
+		<link>https://www.01net.com/actualites/batteries-pekin-coupe-une-aide-fiscale-le-1er-janvier-les-prix-pourraient-grimper-en-europe.html</link>
+					<comments>https://www.01net.com/actualites/batteries-pekin-coupe-une-aide-fiscale-le-1er-janvier-les-prix-pourraient-grimper-en-europe.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 05:32:06 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[batterie]]></category>
+		<category><![CDATA[batterie voiture]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390026</guid>
+
+					<description><![CDATA[En 2026, les batteries ont augmenté presque partout dans le monde, sauf en Europe. L'exception pourrait ne pas durer : à Pékin, un coup de pouce fiscal vit ses derniers jours.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" type="image/jpeg" length="307911" />
+	</item>
+		<item>
+		<title>Il économise 50&#160;000&#160;€ d’essence en roulant plus d’un million de kilomètres avec sa vieille Dacia</title>
+		<link>https://www.01net.com/actualites/economise-50-000-euros-essence-en-roulant-plus-un-million-kilometres-avec-vieille-dacia.html</link>
+					<comments>https://www.01net.com/actualites/economise-50-000-euros-essence-en-roulant-plus-un-million-kilometres-avec-vieille-dacia.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Tue, 29 Dec 2026 05:03:50 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Dacia]]></category>
+		<category><![CDATA[voiture GPL]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390115</guid>
+
+					<description><![CDATA[Un automobiliste bulgare estime avoir économisé près de 50 000 € d’essence avec sa voiture. Et il ne s’agit pas d’une électrique rutilante, mais d’une vénérable Dacia carburant au GPL. Ce cas montre que garder longuement son auto peut aussi avoir du bon.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/dacia-logan-mcv-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/dacia-logan-mcv-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/dacia-logan-mcv-1344x896.jpg" type="image/jpeg" length="242906" />
+	</item>
+		<item>
 		<title>La Poste Mobile&#160;: une cyberattaque expose les données de ses clients, une vague d’arnaques s’annonce</title>
 		<link>https://www.01net.com/actualites/la-poste-mobile-une-cyberattaque-expose-les-donnees-de-ses-clients-une-vague-darnaques-sannonce.html</link>
 					<comments>https://www.01net.com/actualites/la-poste-mobile-une-cyberattaque-expose-les-donnees-de-ses-clients-une-vague-darnaques-sannonce.html#respond</comments>
@@ -469,230 +683,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/bmw-ix3-production-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/bmw-ix3-production-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/bmw-ix3-production-1344x896.jpg" type="image/jpeg" length="228815" />
-	</item>
-		<item>
-		<title>Test Sennheiser Accentum Clip&#160;: enfin des écouteurs ouverts qui soignent vraiment la qualité audio&#160;?</title>
-		<link>https://www.01net.com/tests/test-sennheiser-accentum-clip-avis.html</link>
-					<comments>https://www.01net.com/tests/test-sennheiser-accentum-clip-avis.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jean-Sébastien Zanchi]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 06:22:47 +0000</pubDate>
-				<category><![CDATA[Écouteurs]]></category>
-		<category><![CDATA[sennheiser]]></category>
-		<category><![CDATA[true wireless]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1376462</guid>
-
-					<description><![CDATA[Adopter le format des écouteurs ouverts à clip sans sacrifier la musicalité ? C'est le pari tenté par Sennheiser avec ses Accentum Clip. Le constructeur allemand livre une copie audio séduisante et endurante, mais se heurte encore à quelques limites physiques et logicielles propres à cette architecture.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/10/Sennheiser-Accentum-Clip-00002-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/Sennheiser-Accentum-Clip-00002-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/10/Sennheiser-Accentum-Clip-00002-1344x896.jpg" type="image/jpeg" length="969003" />
-	</item>
-		<item>
-		<title>620 km d’autonomie et une recharge en 5 min&#160;: BYD pourrait vendre la Seal 06 GT en Europe pour contrer Volkswagen</title>
-		<link>https://www.01net.com/actualites/620-km-autonomie-recharge-5-min-byd-pourrait-vendre-seal-06-gt-europe-pour-contrer-volkswagen.html</link>
-					<comments>https://www.01net.com/actualites/620-km-autonomie-recharge-5-min-byd-pourrait-vendre-seal-06-gt-europe-pour-contrer-volkswagen.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 06:01:20 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[BYD]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389681</guid>
-
-					<description><![CDATA[BYD n’a pas encore confirmé la remplaçante de la vieillissante Dolphin. Plusieurs modèles sont cependant candidats. C’est le cas de la Seal 06 GT, une grande compacte électrique forte de 620 km d’autonomie et d’une recharge en 5 minutes.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/byd-seal-06-gt-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/byd-seal-06-gt-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/byd-seal-06-gt-1344x896.jpg" type="image/jpeg" length="284696" />
-	</item>
-		<item>
-		<title>Un pirate s’est infiltré dans les coulisses du Web&#160;: tous les mots de passe ont été réinitialisés</title>
-		<link>https://www.01net.com/actualites/un-pirate-sest-infiltre-dans-les-coulisses-du-web-tous-les-mots-de-passe-ont-ete-reinitialises.html</link>
-					<comments>https://www.01net.com/actualites/un-pirate-sest-infiltre-dans-les-coulisses-du-web-tous-les-mots-de-passe-ont-ete-reinitialises.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 17:27:27 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389939</guid>
-
-					<description><![CDATA[L'outil qui signale les erreurs des sites du monde entier en contenait une, autrement plus grave. Un pirate s'en est servi pour entrer chez l'organisme qui le propose, et copier l'annuaire de ses comptes.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128037-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128037-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128037-1344x896.jpg" type="image/jpeg" length="273966" />
-	</item>
-		<item>
-		<title>Et si nous avions six doigts&#160;? Ce pouce robot révèle l’incroyable capacité d’adaptation du cerveau humain</title>
-		<link>https://www.01net.com/actualites/et-si-nous-avions-six-doigts-ce-pouce-robot-revele-lincroyable-capacite-dadaptation-du-cerveau-humain.html</link>
-					<comments>https://www.01net.com/actualites/et-si-nous-avions-six-doigts-ce-pouce-robot-revele-lincroyable-capacite-dadaptation-du-cerveau-humain.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 15:03:52 +0000</pubDate>
-				<category><![CDATA[Sciences]]></category>
-		<category><![CDATA[cerveau]]></category>
-		<category><![CDATA[MIT]]></category>
-		<category><![CDATA[prothèse]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389815</guid>
-
-					<description><![CDATA[Plus de cent volontaires ont porté un pouce robotisé supplémentaire, piloté par leurs orteils. Au bout de sept jours, leur cerveau le traitait presque comme un doigt de chair. L'appareil n'embarque pourtant aucun capteur de toucher.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128035-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128035-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128035-1344x896.jpg" type="image/jpeg" length="122105" />
-	</item>
-		<item>
-		<title>Inachevée et vite à plat, cette Xbox portable faite maison lance déjà GTA 6</title>
-		<link>https://www.01net.com/actualites/inachevee-et-vite-a-plat-cette-xbox-portable-faite-maison-lance-deja-gta-6.html</link>
-					<comments>https://www.01net.com/actualites/inachevee-et-vite-a-plat-cette-xbox-portable-faite-maison-lance-deja-gta-6.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 13:00:29 +0000</pubDate>
-				<category><![CDATA[Gaming]]></category>
-		<category><![CDATA[GTA 6]]></category>
-		<category><![CDATA[Xbox Series S]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390021</guid>
-
-					<description><![CDATA[Il aura fallu sept mois de travail pour faire tenir une Xbox de salon dans une (grande) poche de manteau. Sa batterie ne tiendrait qu'une heure environ sur GTA 6 et ses boutons font encore de la figuration.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128043-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128043-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128043-1344x896.jpg" type="image/jpeg" length="271786" />
-	</item>
-		<item>
-		<title>Test du MSI EdgeMesa N AI+&#160;: fuyez Claude et ChatGPT, avoir son IA locale est la seule solution sûre</title>
-		<link>https://www.01net.com/tests/test-msi-edgemesa-n-ai-plus-avis-spark.html</link>
-					<comments>https://www.01net.com/tests/test-msi-edgemesa-n-ai-plus-avis-spark.html#respond</comments>
-		
-		<dc:creator><![CDATA[Maxime "OtaXou" Lancelin-Golbery]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 11:03:58 +0000</pubDate>
-				<category><![CDATA[Ordinateurs de bureau]]></category>
-		<category><![CDATA[msi]]></category>
-		<category><![CDATA[Nvidia RTX Spark]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388772</guid>
-
-					<description><![CDATA[Notre test du MSI EdgeMesa N AI+, propulsé par le RTX Spark et dédié à l'intelligence artificielle, nous a montré à quel point les services IA en ligne comme Claude, ChatGPT ou Gemini sont un aspirateur à données à fuir comme la peste.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/msi-edgemesa-n-ai-test-01.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/msi-edgemesa-n-ai-test-01.jpg" width="1280" height="720" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/msi-edgemesa-n-ai-test-01.jpg" type="image/jpeg" length="149375" />
-	</item>
-		<item>
-		<title>Cyberattaques&#160;: les 7 tendances qui risquent de faire de 2027 un cauchemar</title>
-		<link>https://www.01net.com/actualites/cyberattaques-les-7-tendances-qui-risquent-de-faire-de-2027-un-cauchemar.html</link>
-					<comments>https://www.01net.com/actualites/cyberattaques-les-7-tendances-qui-risquent-de-faire-de-2027-un-cauchemar.html#respond</comments>
-		
-		<dc:creator><![CDATA[Florian Bayard]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 11:01:57 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[cybersécurité]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[piratage]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389733</guid>
-
-					<description><![CDATA[L'année à venir s'annonce pleine de défis pour le monde de la cybersécurité. Les experts interrogés par 01net dessinent une année 2027 sous tension, qui sera marquée par l'IA, les arnaques personnalisées et des attaques à répétition sur nos smartphones.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/11/hacker-piratage-informatique-pc-1344x896.jpg" type="image/jpeg" length="286030" />
-	</item>
-		<item>
-		<title>Les voitures électriques ont la côte sur le marché de l&#8217;occasion&#160;: les prix de ce véhicule s&#8217;envolent</title>
-		<link>https://www.01net.com/actualites/les-voitures-electriques-ont-la-cote-sur-le-marche-de-loccasion-les-prix-de-ce-vehicule-senvolent.html</link>
-					<comments>https://www.01net.com/actualites/les-voitures-electriques-ont-la-cote-sur-le-marche-de-loccasion-les-prix-de-ce-vehicule-senvolent.html#respond</comments>
-		
-		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 10:01:30 +0000</pubDate>
-				<category><![CDATA[Actualités]]></category>
-		<category><![CDATA[Auto]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389486</guid>
-
-					<description><![CDATA[Alors que les voitures électriques gagnent du terrain sur le marché du neuf, elles connaissent aussi un regain d'intérêt sur le marché de l'occasion. Les ventes progressent fortement et certains modèles, comme la Renault Zoé, voient même leur prix repartir à la hausse.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-zoe-4-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-zoe-4-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-zoe-4-1344x896.jpg" type="image/jpeg" length="595251" />
-	</item>
-		<item>
-		<title>LG dévoile webOS Home, la toute nouvelle interface de ses télévisions</title>
-		<link>https://www.01net.com/actualites/lg-devoile-webos-home-la-toute-nouvelle-interface-de-ses-televisions.html</link>
-					<comments>https://www.01net.com/actualites/lg-devoile-webos-home-la-toute-nouvelle-interface-de-ses-televisions.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 08:07:22 +0000</pubDate>
-				<category><![CDATA[TV/Vidéo]]></category>
-		<category><![CDATA[interface]]></category>
-		<category><![CDATA[LG]]></category>
-		<category><![CDATA[Téléviseur]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389908</guid>
-
-					<description><![CDATA[LG dévoile webOS Home, une nouvelle interface qui équipera ses téléviseurs de 2027 et qui mise sur la centralisation des contenus, la personnalisation et la découverte. Autant de nouveautés qui devraient toutefois s'accompagner de davantage de publicités.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/LG-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/LG-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/LG-1344x896.jpg" type="image/jpeg" length="217146" />
-	</item>
-		<item>
-		<title>Fiat Grande Panda électrique&#160;: une autonomie de 400 km grâce à une nouvelle batterie</title>
-		<link>https://www.01net.com/actualites/fiat-grande-panda-electrique-une-autonomie-de-400-km-grace-a-une-nouvelle-batterie.html</link>
-					<comments>https://www.01net.com/actualites/fiat-grande-panda-electrique-une-autonomie-de-400-km-grace-a-une-nouvelle-batterie.html#respond</comments>
-		
-		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
-		<pubDate>Sun, 27 Dec 2026 07:03:27 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[Fiat]]></category>
-		<category><![CDATA[Fiat Grande Panda]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1388880</guid>
-
-					<description><![CDATA[Fiat fait évoluer sa Grande Panda électrique avec une nouvelle batterie de 54 kWh. Son autonomie grimpe à 397 km en cycle WLTP, tandis que son prix reste sous la barre des 25 000 euros.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/05/fiat-grande-panda-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/05/fiat-grande-panda-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/05/fiat-grande-panda-1344x896.jpg" type="image/jpeg" length="246825" />
 	</item>
 	</channel>
 </rss>
