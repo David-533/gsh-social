@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Tue, 29 Dec 2026 19:00:00 +0100</lastBuildDate>
+        <lastBuildDate>Wed, 30 Dec 2026 07:29:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/tri-ace-le-fondateur-yoshiharu-gotanda-laisse-sa-place-a-yoshiki-sugiyama-qui-prend-la-direction-du-studio-de-star-ocean-et-valkyrie-profile-3050873690.html]]></guid>
+                                            <title><![CDATA[tri-Ace : le fondateur Yoshiharu Gotanda laisse sa place à Yoshiki Sugiyama, qui prend la direction du studio de Star Ocean et Valkyrie Profile]]></title>
+                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/tri-ace-le-fondateur-yoshiharu-gotanda-laisse-sa-place-a-yoshiki-sugiyama-qui-prend-la-direction-du-studio-de-star-ocean-et-valkyrie-profile-3050873690.html</link>
+                    <pubDate>Wed, 30 Dec 2026 07:29:00 +0100</pubDate>
+                    <description><![CDATA[Ce mardi 29 décembre, tri-Ace a annoncé un changement de direction : Yoshiki Sugiyama devient représentant légal et PDG du studio, et ce depuis le 10 décembre dernier. Il succède donc à la figure majeure de la firme, Yoshiharu Gotanda, cofondateur de l'entreprise, qui demeure malgré tout au conseil d'administration.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873690/tri-ace-le-fondateur-yoshiharu-gotanda-laisse-sa-place-a-yoshiki-sugiyama-qui-prend-la-direction-du-studio-de-star-ocean-et-valkyrie-profile-67f1271b__930_300__0-99-1920-719.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873690/tri-ace-le-fondateur-yoshiharu-gotanda-laisse-sa-place-a-yoshiki-sugiyama-qui-prend-la-direction-du-studio-de-star-ocean-et-valkyrie-profile-67f1271b__800_800__449-0-1530-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/jeux/vholume-3050889883/test.html]]></guid>
                                             <title>Test : Vholume : face au vide, laisse toi béton</title>
                                         <dc:creator><![CDATA[Cael]]></dc:creator>
