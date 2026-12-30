@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Tue, 29 Dec 2026 16:43:47 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 30 Dec 2026 13:45:28 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,192 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Cyberattaque de l’Assemblée nationale&#160;: des données sensibles potentiellement volées, le gouvernement prend la parole </title>
+		<link>https://www.01net.com/actualites/cyberattaque-de-lassemblee-nationale-des-donnees-sensibles-potentiellement-volees-le-gouvernement-prend-la-parole.html</link>
+					<comments>https://www.01net.com/actualites/cyberattaque-de-lassemblee-nationale-des-donnees-sensibles-potentiellement-volees-le-gouvernement-prend-la-parole.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 14:52:15 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Assemblée nationale]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[fuite de données]]></category>
+		<category><![CDATA[hack]]></category>
+		<category><![CDATA[piratage]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390272</guid>
+
+					<description><![CDATA[Le site de l’Assemblée nationale a été piraté par un hacker surnommé 0xRuby. Selon les informations d’un hacker éthique, le pirate aurait mis en vente la base de données de l’Assemblée nationale. Un échantillon est même disponible en ligne, et autant dire que des informations confidentielles s’y trouvent. Face aux cyberattaques dont est victime la France, le Premier ministre Sébastien Lecornu a pris la parole et annoncé plusieurs mesures pour renforcer la cybersécurité de l’État.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/France-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/France-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/France-1344x896.jpg" type="image/jpeg" length="169259" />
+	</item>
+		<item>
+		<title>«&#160;Défiguré par 0xRuby&#160;» : les sites de l’Assemblée nationale et des élections législatives victimes d’un piratage</title>
+		<link>https://www.01net.com/actualites/defigure-par-0xruby-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-victimes-dun-piratage.html</link>
+					<comments>https://www.01net.com/actualites/defigure-par-0xruby-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-victimes-dun-piratage.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 13:48:12 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Assemblée nationale]]></category>
+		<category><![CDATA[cyberattaque]]></category>
+		<category><![CDATA[hack]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390259</guid>
+
+					<description><![CDATA[Les sites de l’Assemblée nationale et des élections législatives ont été piratés dans la nuit du 29 au 30 décembre par le pirate 0xRuby. Ce dernier serait également derrière le piratage du site du cadastre, qui a entraîné le vol revendiqué de 81 millions d’enregistrements.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Cyberattaque-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Cyberattaque-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Cyberattaque-1-1344x896.jpg" type="image/jpeg" length="301110" />
+	</item>
+		<item>
+		<title>Grand comme un grain de sable, cet hologramme cache un mot de passe contre les faux billets</title>
+		<link>https://www.01net.com/actualites/grand-comme-un-grain-de-sable-cet-hologramme-cache-un-mot-de-passe-contre-les-faux-billets.html</link>
+					<comments>https://www.01net.com/actualites/grand-comme-un-grain-de-sable-cet-hologramme-cache-un-mot-de-passe-contre-les-faux-billets.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 13:07:45 +0000</pubDate>
+				<category><![CDATA[Sciences]]></category>
+		<category><![CDATA[chiffrement]]></category>
+		<category><![CDATA[holographie]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390214</guid>
+
+					<description><![CDATA[Des chercheurs de l'université POSTECH ont mis au point un dispositif optique à double clé, lisible uniquement sous laser. Un saut de complexité qui reste, à ce stade, loin du portefeuille.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128046-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128046-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128046-1344x896.jpg" type="image/jpeg" length="489834" />
+	</item>
+		<item>
+		<title>Volkswagen ID. Up&#160;: première image de la mini électrique à 20&#160;000&#160;€ qui défie la Renault Twingo</title>
+		<link>https://www.01net.com/actualites/volkswagen-id-up-premiere-image-mini-electrique-20-000-e-defie-renault-twingo.html</link>
+					<comments>https://www.01net.com/actualites/volkswagen-id-up-premiere-image-mini-electrique-20-000-e-defie-renault-twingo.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 12:10:23 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<category><![CDATA[Volkswagen]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390243</guid>
+
+					<description><![CDATA[Volkswagen annonce l’arrivée de sa plus petite voiture électrique. L’ID. Up succèdera ainsi à la e-Up! avec un gabarit aussi réduit que son prix. La citadine, qui sera dévoilée l’année prochaine, concurrencera frontalement la Renault Twingo.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/volkswagen-id-up-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/volkswagen-id-up-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/volkswagen-id-up-2-1344x896.jpg" type="image/jpeg" length="163175" />
+	</item>
+		<item>
+		<title>Fichiers malveillants, communications espionnées&#160;: Apple déploie un correctif pour des millions d&#8217;appareils</title>
+		<link>https://www.01net.com/actualites/fichiers-malveillants-communications-espionnees-apple-deploie-un-correctif-pour-des-millions-dappareils.html</link>
+					<comments>https://www.01net.com/actualites/fichiers-malveillants-communications-espionnees-apple-deploie-un-correctif-pour-des-millions-dappareils.html#respond</comments>
+		
+		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 11:03:20 +0000</pubDate>
+				<category><![CDATA[Cybersécurité]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[faille]]></category>
+		<category><![CDATA[iPad]]></category>
+		<category><![CDATA[iPhone]]></category>
+		<category><![CDATA[vulnérabilité]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390209</guid>
+
+					<description><![CDATA[Apple a corrigé une faille de sécurité touchant plusieurs générations d’iPhone, d’iPad et de Mac. Celle-ci permettait notamment d’intercepter des communications chiffrées et d’envoyer des fichiers malveillants via AirDrop. L’entreprise invite ses utilisateurs à installer rapidement la dernière mise à jour de leur système d’exploitation pour protéger leurs appareils.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/iPhone-1-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/iPhone-1-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/iPhone-1-1344x896.jpg" type="image/jpeg" length="113192" />
+	</item>
+		<item>
+		<title>Galaxy S28 Ultra&#160;: Samsung préparerait enfin un téléobjectif de 200 mégapixels (et une batterie encore plus généreuse)</title>
+		<link>https://www.01net.com/actualites/galaxy-s28-ultra-samsung-preparerait-enfin-un-teleobjectif-de-200-megapixels-et-une-batterie-encore-plus-genereuse.html</link>
+					<comments>https://www.01net.com/actualites/galaxy-s28-ultra-samsung-preparerait-enfin-un-teleobjectif-de-200-megapixels-et-une-batterie-encore-plus-genereuse.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 10:05:06 +0000</pubDate>
+				<category><![CDATA[Smartphones]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390256</guid>
+
+					<description><![CDATA[Alors que le Galaxy S27 Ultra n’a pas encore dit son dernier mot, les regards se tournent déjà vers 2028. Selon le site néerlandais GalaxyClub, Samsung travaillerait sur un téléobjectif de 200 mégapixels pour son prochain porte-étendard.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-8-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-8-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/03/Test-Samsung-Galaxy-S26-Ultra-Avis-8-1344x896.jpg" type="image/jpeg" length="1254026" />
+	</item>
+		<item>
+		<title>1&#160;000 km d’autonomie&#160;: Renault mise sur un moteur essence caché pour ses futures électriques vendues en Europe</title>
+		<link>https://www.01net.com/actualites/1-000-km-autonomie-renault-mise-moteur-essence-cache-futures-electriques-vendues-europe.html</link>
+					<comments>https://www.01net.com/actualites/1-000-km-autonomie-renault-mise-moteur-essence-cache-futures-electriques-vendues-europe.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 09:04:53 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Renault]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390232</guid>
+
+					<description><![CDATA[Renault espère allonger le rayon d’action de ses modèles électriques sans avoir recours à de plus grosses batteries. La marque française préfère les prolongateurs d’autonomie pour atteindre les 1 000 km sur une charge.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-embleme-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-embleme-2-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-embleme-2-1344x896.jpg" type="image/jpeg" length="197364" />
+	</item>
+		<item>
+		<title>Ce géant chinois de la mémoire sort de la liste noire américaine&#160;: pour sauver l&#8217;iPhone, Apple pourrait acheter sa RAM</title>
+		<link>https://www.01net.com/actualites/ce-geant-chinois-de-la-memoire-sort-de-la-liste-noire-americaine-pour-sauver-liphone-apple-pourrait-acheter-sa-ram.html</link>
+					<comments>https://www.01net.com/actualites/ce-geant-chinois-de-la-memoire-sort-de-la-liste-noire-americaine-pour-sauver-liphone-apple-pourrait-acheter-sa-ram.html#respond</comments>
+		
+		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 08:02:03 +0000</pubDate>
+				<category><![CDATA[Smartphones]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[CXMT]]></category>
+		<category><![CDATA[Mémoire vive]]></category>
+		<category><![CDATA[pénurie]]></category>
+		<category><![CDATA[Ram]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390207</guid>
+
+					<description><![CDATA[CXMT, premier fabricant chinois de mémoire vive, quitte la liste noire du Pentagone, et Apple lorgnerait sur ses puces. Mais si votre prochaine barrette de RAM coûte moins cher, ce sera pour une tout autre raison.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128045-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128045-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128045-1344x896.jpg" type="image/jpeg" length="175399" />
+	</item>
+		<item>
 		<title>Votée sans une voix contre, la loi américaine sur les puces d&#8217;IA déplaît déjà à Pékin, à l&#8217;Europe et à Trump</title>
 		<link>https://www.01net.com/actualites/votee-sans-une-voix-contre-la-loi-americaine-sur-les-puces-dia-deplait-deja-a-pekin-a-leurope-et-a-trump.html</link>
 					<comments>https://www.01net.com/actualites/votee-sans-une-voix-contre-la-loi-americaine-sur-les-puces-dia-deplait-deja-a-pekin-a-leurope-et-a-trump.html#respond</comments>
@@ -512,188 +698,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" type="image/jpeg" length="307911" />
-	</item>
-		<item>
-		<title>Il économise 50&#160;000&#160;€ d’essence en roulant plus d’un million de kilomètres avec sa vieille Dacia</title>
-		<link>https://www.01net.com/actualites/economise-50-000-euros-essence-en-roulant-plus-un-million-kilometres-avec-vieille-dacia.html</link>
-					<comments>https://www.01net.com/actualites/economise-50-000-euros-essence-en-roulant-plus-un-million-kilometres-avec-vieille-dacia.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Tue, 29 Dec 2026 05:03:50 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[Dacia]]></category>
-		<category><![CDATA[voiture GPL]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390115</guid>
-
-					<description><![CDATA[Un automobiliste bulgare estime avoir économisé près de 50 000 € d’essence avec sa voiture. Et il ne s’agit pas d’une électrique rutilante, mais d’une vénérable Dacia carburant au GPL. Ce cas montre que garder longuement son auto peut aussi avoir du bon.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/dacia-logan-mcv-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/dacia-logan-mcv-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/dacia-logan-mcv-1344x896.jpg" type="image/jpeg" length="242906" />
-	</item>
-		<item>
-		<title>La Poste Mobile&#160;: une cyberattaque expose les données de ses clients, une vague d’arnaques s’annonce</title>
-		<link>https://www.01net.com/actualites/la-poste-mobile-une-cyberattaque-expose-les-donnees-de-ses-clients-une-vague-darnaques-sannonce.html</link>
-					<comments>https://www.01net.com/actualites/la-poste-mobile-une-cyberattaque-expose-les-donnees-de-ses-clients-une-vague-darnaques-sannonce.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 18:02:05 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[hack]]></category>
-		<category><![CDATA[La Poste Mobile]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390114</guid>
-
-					<description><![CDATA[Un prestataire de La Poste Mobile a été victime d’une cyberattaque ayant exposé les données personnelles de clients, notamment leurs coordonnées et des informations sur leurs commandes. Cette fuite de données risque d'aboutir à des campagnes de phishing particulièrement personnalisées.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/10/logo-la-poste-mobile-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/logo-la-poste-mobile-01net-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/10/logo-la-poste-mobile-01net-1344x896.jpg" type="image/jpeg" length="71051" />
-	</item>
-		<item>
-		<title>Qui a besoin d&#8217;un Steam Deck&#160;? Steam et vos jeux PC tournent sur une Switch 2 piratée</title>
-		<link>https://www.01net.com/actualites/qui-a-besoin-dun-steam-deck-steam-et-vos-jeux-pc-tournent-sur-une-switch-2-piratee.html</link>
-					<comments>https://www.01net.com/actualites/qui-a-besoin-dun-steam-deck-steam-et-vos-jeux-pc-tournent-sur-une-switch-2-piratee.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 17:28:19 +0000</pubDate>
-				<category><![CDATA[Gaming]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390095</guid>
-
-					<description><![CDATA[Un développeur a réussi à lancer Steam et des jeux Windows sur la console de Nintendo, vendue 280 euros de moins que celle de Valve. L'idée a de quoi séduire, mais presque personne ne pourra en profiter.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/06/Test-Nintendo-Switch-2-bouton-joy-con-droit-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/06/Test-Nintendo-Switch-2-bouton-joy-con-droit-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/06/Test-Nintendo-Switch-2-bouton-joy-con-droit-1344x896.jpg" type="image/jpeg" length="1075629" />
-	</item>
-		<item>
-		<title>Ces 400 robots sont enfermés dans un hangar et font la vaisselle 24 heures sur 24</title>
-		<link>https://www.01net.com/actualites/ces-400-robots-sont-enfermes-dans-un-hangar-et-font-la-vaisselle-24-heures-sur-24.html</link>
-					<comments>https://www.01net.com/actualites/ces-400-robots-sont-enfermes-dans-un-hangar-et-font-la-vaisselle-24-heures-sur-24.html#respond</comments>
-		
-		<dc:creator><![CDATA[Hugo Bernard]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 16:58:59 +0000</pubDate>
-				<category><![CDATA[Robots]]></category>
-		<category><![CDATA[Humanoïde]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390067</guid>
-
-					<description><![CDATA[La start-up de robotique Figure a lancé une nouvelle expérimentation. 400 de ses robots humanoïdes sont enfermés dans un hangar, pour apprendre à faire la vaisselle. Un jour, il débarqueront chez vous pour récurer vos assiettes.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Introducing-The-Loop_-Real-World-Reinforcement-Learning-at-Fleet-Scale-2-47-screenshot-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Introducing-The-Loop_-Real-World-Reinforcement-Learning-at-Fleet-Scale-2-47-screenshot-1344x756.jpg" width="1344" height="756" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Introducing-The-Loop_-Real-World-Reinforcement-Learning-at-Fleet-Scale-2-47-screenshot-1344x756.jpg" type="image/jpeg" length="374990" />
-	</item>
-		<item>
-		<title>Apple pourrait arrêter l&#8217;iPhone Air après le deuxième modèle, sauf à une condition</title>
-		<link>https://www.01net.com/actualites/apple-pourrait-arreter-liphone-air-apres-le-deuxieme-modele-sauf-a-une-condition.html</link>
-					<comments>https://www.01net.com/actualites/apple-pourrait-arreter-liphone-air-apres-le-deuxieme-modele-sauf-a-une-condition.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 16:42:07 +0000</pubDate>
-				<category><![CDATA[Smartphones]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[iPhone]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390029</guid>
-
-					<description><![CDATA[L'iPhone Air jouerait son avenir au printemps : si le deuxième modèle ne se vend pas, il n'y en aurait pas de troisième. Le premier, lui, se négociait en décembre 350 euros sous son prix officiel.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/09/DSC00297-07-Apple-iPhone-Air-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/09/DSC00297-07-Apple-iPhone-Air-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/09/DSC00297-07-Apple-iPhone-Air-1344x896.jpg" type="image/jpeg" length="803446" />
-	</item>
-		<item>
-		<title>Trop rapide pour se vendre&#160;? La Rimac Nevera de 2&#160;107 ch s&#8217;arrête à 71 exemplaires sans héritière</title>
-		<link>https://www.01net.com/actualites/trop-rapide-pour-se-vendre-rimac-nevera-2-107-ch-arrete-71-exemplaires-sans-heritiere.html</link>
-					<comments>https://www.01net.com/actualites/trop-rapide-pour-se-vendre-rimac-nevera-2-107-ch-arrete-71-exemplaires-sans-heritiere.html#respond</comments>
-		
-		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 16:12:23 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[automobile]]></category>
-		<category><![CDATA[Rimac]]></category>
-		<category><![CDATA[Voiture électrique]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389985</guid>
-
-					<description><![CDATA[Rimac met la Nevera à la retraite. Après seulement 71 exemplaires produits, l’hypercar électrique rend le tablier sans aucune descendante. Malgré des performances absolument stratosphériques, l'auto était condamnée à l’échec.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/rimac-nevera-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/rimac-nevera-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/rimac-nevera-1344x896.jpg" type="image/jpeg" length="260982" />
-	</item>
-		<item>
-		<title>Le ministère de l’Intérieur victime d’une cyberattaque&#160;: la DGSI enquête sur une possible ingérence étrangère</title>
-		<link>https://www.01net.com/actualites/le-ministere-de-linterieur-victime-dune-cyberattaque-la-dgsi-enquete-sur-une-possible-ingerence-etrangere.html</link>
-					<comments>https://www.01net.com/actualites/le-ministere-de-linterieur-victime-dune-cyberattaque-la-dgsi-enquete-sur-une-possible-ingerence-etrangere.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 15:18:16 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[cyberattaque]]></category>
-		<category><![CDATA[DGSI]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[hack]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390096</guid>
-
-					<description><![CDATA[Le 24 décembre dernier, le ministère de l’Intérieur a détecté une intrusion visant son système Hesperis. La DGSI a été saisie pour mener l’enquête, notamment sur une possible implication étrangère. Une autre cyberattaque, visant un prestataire de l’Antai, a également été révélée le même jour.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Cyberattaque-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Cyberattaque-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Cyberattaque-1344x896.jpg" type="image/jpeg" length="222483" />
-	</item>
-		<item>
-		<title>Des applications de rencontre victimes de fuites de données&#160;: plus de 2 millions de fichiers accessibles à tous</title>
-		<link>https://www.01net.com/actualites/des-applications-de-rencontre-victimes-de-fuites-de-donnees-plus-de-2-millions-de-fichiers-accessibles-a-tous.html</link>
-					<comments>https://www.01net.com/actualites/des-applications-de-rencontre-victimes-de-fuites-de-donnees-plus-de-2-millions-de-fichiers-accessibles-a-tous.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jérémy Olcina]]></dc:creator>
-		<pubDate>Mon, 28 Dec 2026 15:07:14 +0000</pubDate>
-				<category><![CDATA[Cybersécurité]]></category>
-		<category><![CDATA[applications de rencontre]]></category>
-		<category><![CDATA[arnaque]]></category>
-		<category><![CDATA[fuite de données]]></category>
-		<category><![CDATA[Phishing]]></category>
-		<category><![CDATA[sextorsion]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1389993</guid>
-
-					<description><![CDATA[Une base de données contenant plus de 2,2 millions de fichiers issus de plusieurs sites de rencontre a été découverte en libre accès sur Internet. Parmi ces données figuraient des photos de personnes avec leur document d’identité, exposant les utilisateurs à des risques de phishing, d’usurpation d’identité, de chantage et de deepfakes.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Application-de-rencontre-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Application-de-rencontre-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Application-de-rencontre-1344x896.jpg" type="image/jpeg" length="202266" />
 	</item>
 	</channel>
 </rss>
