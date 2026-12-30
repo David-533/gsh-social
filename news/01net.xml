@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Wed, 30 Dec 2026 13:45:28 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 30 Dec 2026 15:39:21 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,46 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Tesla rattrape son retard sur Renault et Volkswagen avec cette nouveauté, mais il y a un hic</title>
+		<link>https://www.01net.com/actualites/tesla-rattrape-son-retard-sur-renault-et-volkswagen-avec-cette-nouveaute-mais-il-y-a-un-hic.html</link>
+					<comments>https://www.01net.com/actualites/tesla-rattrape-son-retard-sur-renault-et-volkswagen-avec-cette-nouveaute-mais-il-y-a-un-hic.html#respond</comments>
+		
+		<dc:creator><![CDATA[Paul-Émile Cassoret]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 17:45:11 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390249</guid>
+
+					<description><![CDATA[Tesla déploie enfin sa fonction de recharge bidirectionnelle V2L en France. Baptisée Powershare, elle permettra aux propriétaires de certaines Model 3 et Model Y d'alimenter des appareils électriques. Mais attention, tous les véhicules ne seront pas compatibles.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/10/tesla-model-y-7-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/tesla-model-y-7-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/10/tesla-model-y-7-1344x896.jpg" type="image/jpeg" length="237287" />
+	</item>
+		<item>
+		<title>«&#160;Les humains sont si stupides&#160;» : les propos chocs du patron de l’IA de Meta sur un monde sans travailleurs</title>
+		<link>https://www.01net.com/actualites/les-humains-sont-si-stupides-les-propos-chocs-du-patron-de-lia-de-meta-sur-un-monde-sans-travailleurs.html</link>
+					<comments>https://www.01net.com/actualites/les-humains-sont-si-stupides-les-propos-chocs-du-patron-de-lia-de-meta-sur-un-monde-sans-travailleurs.html#respond</comments>
+		
+		<dc:creator><![CDATA[Titouan Gourlin]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 15:32:04 +0000</pubDate>
+				<category><![CDATA[Intelligence Artificielle]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390258</guid>
+
+					<description><![CDATA[En public, Mark Zuckerberg jure que l’intelligence artificielle doit « autonomiser » les humains plutôt que les remplacer. En privé, son bras droit sur l’IA tient un tout autre discours. D’après un enregistrement obtenu par le "New York Times", Alexandr Wang a prédit devant des entrepreneurs que les géants de la tech allaient vider l’économie de sa substance et rendre les humains obsolètes.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/muse-network-1344x756.jpg" medium="image" type="image/jpeg" width="1344" height="756" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/muse-network-1344x756.jpg" width="1344" height="756" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/muse-network-1344x756.jpg" type="image/jpeg" length="122133" />
+	</item>
+		<item>
 		<title>Cyberattaque de l’Assemblée nationale&#160;: des données sensibles potentiellement volées, le gouvernement prend la parole </title>
 		<link>https://www.01net.com/actualites/cyberattaque-de-lassemblee-nationale-des-donnees-sensibles-potentiellement-volees-le-gouvernement-prend-la-parole.html</link>
 					<comments>https://www.01net.com/actualites/cyberattaque-de-lassemblee-nationale-des-donnees-sensibles-potentiellement-volees-le-gouvernement-prend-la-parole.html#respond</comments>
@@ -654,50 +694,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/tops-2026-01net-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/tops-2026-01net-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/tops-2026-01net-1344x896.jpg" type="image/jpeg" length="579281" />
-	</item>
-		<item>
-		<title>Google lance Antigravity sur Android et iOS, mais l&#8217;application n&#8217;est pas disponible partout</title>
-		<link>https://www.01net.com/actualites/google-lance-antigravity-sur-android-et-ios-mais-lapplication-nest-pas-disponible-partout.html</link>
-					<comments>https://www.01net.com/actualites/google-lance-antigravity-sur-android-et-ios-mais-lapplication-nest-pas-disponible-partout.html#respond</comments>
-		
-		<dc:creator><![CDATA[Mehdi Smaini]]></dc:creator>
-		<pubDate>Tue, 29 Dec 2026 06:10:04 +0000</pubDate>
-				<category><![CDATA[Applis & Logiciels]]></category>
-		<category><![CDATA[Applications]]></category>
-		<category><![CDATA[Google]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390079</guid>
-
-					<description><![CDATA[Google lance Antigravity sur Android et iOS, une application permettant de piloter ses agents d'intelligence artificielle depuis un smartphone. Si elle promet davantage de flexibilité aux développeurs, les utilisateurs français ne pourront toutefois pas en profiter pour le moment.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/antigravity_mobile_1920x1280-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/antigravity_mobile_1920x1280-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/antigravity_mobile_1920x1280-1344x896.jpg" type="image/jpeg" length="131821" />
-	</item>
-		<item>
-		<title>Batteries&#160;: Pékin coupe une aide fiscale le 1er janvier, les prix pourraient grimper en Europe</title>
-		<link>https://www.01net.com/actualites/batteries-pekin-coupe-une-aide-fiscale-le-1er-janvier-les-prix-pourraient-grimper-en-europe.html</link>
-					<comments>https://www.01net.com/actualites/batteries-pekin-coupe-une-aide-fiscale-le-1er-janvier-les-prix-pourraient-grimper-en-europe.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Tue, 29 Dec 2026 05:32:06 +0000</pubDate>
-				<category><![CDATA[Auto]]></category>
-		<category><![CDATA[batterie]]></category>
-		<category><![CDATA[batterie voiture]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390026</guid>
-
-					<description><![CDATA[En 2026, les batteries ont augmenté presque partout dans le monde, sauf en Europe. L'exception pourrait ne pas durer : à Pékin, un coup de pouce fiscal vit ses derniers jours.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128044-1344x896.jpg" type="image/jpeg" length="307911" />
 	</item>
 	</channel>
 </rss>
