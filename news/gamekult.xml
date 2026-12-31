@@ -7,7 +7,7 @@
         <description><![CDATA[Dernieres actualites de jeux video par la rédaction de Gamekult.com]]></description>
         <language>fr-fr</language>
         <copyright>Copyright 2026 Gamekult.com. Tous droits réservés.</copyright>
-        <lastBuildDate>Thu, 31 Dec 2026 15:15:00 +0100</lastBuildDate>
+        <lastBuildDate>Thu, 31 Dec 2026 18:02:00 +0100</lastBuildDate>
         <category>Jeu video</category>
         <managingEditor>redac@gamekult.com (Alexandre Cortes)</managingEditor>
         <webMaster>webmaster@gamekult.com (Webmaster)</webMaster>
@@ -19,6 +19,17 @@
         </image>
 
                                                     <item>
+                    <guid><![CDATA[https://www.gamekult.com/actualite/avant-final-fantasy-vii-remake-tetsuya-nomura-avait-deja-essuye-un-premier-echec-de-remake-du-jeu-de-1997-3050873710.html]]></guid>
+                                            <title><![CDATA[Avant Final Fantasy VII Remake, Tetsuya Nomura avait déjà essuyé un premier échec de remake du jeu de 1997]]></title>
+                                        <dc:creator><![CDATA[Le Doc]]></dc:creator>
+                    <link>https://www.gamekult.com/actualite/avant-final-fantasy-vii-remake-tetsuya-nomura-avait-deja-essuye-un-premier-echec-de-remake-du-jeu-de-1997-3050873710.html</link>
+                    <pubDate>Thu, 31 Dec 2026 18:02:00 +0100</pubDate>
+                    <description><![CDATA[Première nouvelle : auprès de Game Informer, le directeur créatif de Square Enix raconte qu'une première tentative de remake de Final Fantasy VII a existé plusieurs années avant l'entrée en production de la trilogie telle qu'on la connaît aujourd'hui.
+]]></description>
+                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873710/avant-final-fantasy-vii-remake-tetsuya-nomura-avait-deja-essuye-un-premier-echec-de-remake-du-jeu-de-1997-e5e6419f__930_300__0-115-3840-1362.jpg" type="image/jpg" length="5000" />
+                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873710/avant-final-fantasy-vii-remake-tetsuya-nomura-avait-deja-essuye-un-premier-echec-de-remake-du-jeu-de-1997-e5e6419f__800_800__871-0-3033-2160.jpg" type="image/jpeg" expression="full" width="800" height="800" />
+                                    </item>
+                                                                <item>
                     <guid><![CDATA[https://www.gamekult.com/actualite/le-playstation-plus-passe-deja-a-l-heure-de-2027-ghost-of-yotei-legends-et-kena-bridge-of-spirits-pour-commencer-l-annee-3050873708.html]]></guid>
                                             <title><![CDATA[Le PlayStation Plus passe déjà à l'heure de 2027 : Ghost of Yōtei Legends et Kena : Bridge of Spirits pour commencer l'année]]></title>
                                         <dc:creator><![CDATA[Jarod]]></dc:creator>
@@ -577,17 +588,6 @@
 ]]></description>
                                                                                                                         <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873637/gang-of-dragon-a-l-est-plus-rien-de-nouveau-02ee7229__930_300__0-165-1920-785.jpg" type="image/jpg" length="5000" />
                         <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873637/gang-of-dragon-a-l-est-plus-rien-de-nouveau-02ee7229__800_800__415-0-1496-1080.jpg" type="image/jpeg" expression="full" width="800" height="800" />
-                                    </item>
-                                                                <item>
-                    <guid><![CDATA[https://www.gamekult.com/actualite/pres-de-100-compositeurs-de-jeux-video-ont-choisi-leurs-bo-preferees-de-2026-3050873616.html]]></guid>
-                                            <title><![CDATA[Près de 100 compositeurs de jeux vidéo ont choisi leurs BO préférées de 2026]]></title>
-                                        <dc:creator><![CDATA[Max Cagnard]]></dc:creator>
-                    <link>https://www.gamekult.com/actualite/pres-de-100-compositeurs-de-jeux-video-ont-choisi-leurs-bo-preferees-de-2026-3050873616.html</link>
-                    <pubDate>Sat, 26 Dec 2026 11:03:00 +0100</pubDate>
-                    <description><![CDATA[C'est la fin d'année et, avec elle, l'heure du bilan. Video Games Chronicle a demandé à près de cent compositeurs de musiques de jeux vidéo leur bande-son préférée de l'année : pour le coup, il n'y a pas de classement, ni de podium, mais juste des musiciens qui saluent le boulot de leurs confrères.
-]]></description>
-                                                                                                                        <enclosure url="https://cdn.gamekult.com/optim/images/news/30/3050873616/pres-de-100-compositeurs-de-jeux-video-ont-choisi-leurs-bo-preferees-de-2026-34ed1204__930_300__0-450-3840-1690.png" type="image/jpg" length="5000" />
-                        <media:content url="https://cdn.gamekult.com/optim/images/news/30/3050873616/pres-de-100-compositeurs-de-jeux-video-ont-choisi-leurs-bo-preferees-de-2026-34ed1204__800_800__140-0-2302-2160.png" type="image/png" expression="full" width="800" height="800" />
                                     </item>
                         </channel>
 </rss>
