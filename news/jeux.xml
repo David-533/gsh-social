@@ -5,7 +5,7 @@
         <link>https://www.jeuxvideo.com</link>
         <description><![CDATA[Le m&eacute;dia de r&eacute;f&eacute;rence des gamers - Jeux Vid&eacute;o PC et Consoles]]></description>
         <language>fr-fr</language>
-        <copyright>Copyright 1997-2026 Webedia jeuxvideo.com</copyright>
+        <copyright>Copyright 1997-2027 Webedia jeuxvideo.com</copyright>
         <category>Jeux Video</category>
         <image>
             <title>jeuxvideo.com</title>
@@ -14,6 +14,14 @@
         </image>
 
                                 <item>
+                <category>News jeu</category>
+                <title><![CDATA["J'avais peur" : les acteurs de GTA 6 ont un contrat de confidentialité ultra strict…]]></title>
+                <link>https://www.jeuxvideo.com/news/2122094/j-avais-peur-les-acteurs-de-gta-6-ont-un-contrat-de-confidentialite-ultra-strict.htm</link>
+                <description><![CDATA[Depuis la sortie du jeu le 19 novembre, les langues se sont déliées, les accords de confidentialité sont tombés, et les acteurs de GTA 6 peuvent enfin parler librement de leur travail sur le jeu, révélant au passage les règles ultra strictes imposées par Rockstar.]]></description>
+                <pubDate>Thu, 31 Dec 2026 22:20:09 +0100</pubDate>
+                <guid isPermaLink="true">https://www.jeuxvideo.com/news/2122094/j-avais-peur-les-acteurs-de-gta-6-ont-un-contrat-de-confidentialite-ultra-strict.htm</guid>
+                <dc:creator>Raph_ael</dc:creator>                <enclosure url="https://image.jeuxvideo.com/medias-lg/179863/1798628689-9789-card.jpg" type="image/jpeg" />                            </item>
+                    <item>
                 <category>News jeu</category>
                 <title><![CDATA[Une fonctionnalité géniale de GTA 6 online vient peut-être de se dévoiler suite à cette découverte de joueurs]]></title>
                 <link>https://www.jeuxvideo.com/news/2121935/une-fonctionnalite-geniale-de-gta-6-online-vient-peut-etre-de-se-devoiler-suite-a-cette-decouverte-de-joueurs.htm</link>
@@ -175,14 +183,6 @@
                 <pubDate>Thu, 16 Jul 2026 11:20:10 +0200</pubDate>
                 <guid isPermaLink="true">https://www.jeuxvideo.com/news/2093775/tableaux-assassin-s-creed-black-flag-resynced-ou-tous-les-trouver-pour-a-la-memoire-de-mes-ennemis.htm</guid>
                 <dc:creator>Raiden_Robin</dc:creator>                <enclosure url="https://image.jeuxvideo.com/medias-lg/178419/1784189903-9104-card.jpg" type="image/jpeg" />                            </item>
-                    <item>
-                <category>Chronique</category>
-                <title><![CDATA[Probablement le jeu le plus GORE de 2027]]></title>
-                <link>https://www.jeuxvideo.com/videos/chroniques/2122081/ill.htm</link>
-                <description><![CDATA[Avec ILL, les amateurs de survival horror vont pouvoir découvrir un univers particulièrement glauque, dans lequel les limites de l'horreur corporelle sont repoussées.]]></description>
-                <pubDate>Wed, 30 Dec 2026 17:43:42 +0100</pubDate>
-                <guid isPermaLink="true">https://www.jeuxvideo.com/videos/chroniques/2122081/ill.htm</guid>
-                <dc:creator>KoshkaYaga</dc:creator>                <enclosure url="https://image.jeuxvideo.com/medias-lg/179863/1798625160-1995-card.jpg" type="image/jpeg" />                            </item>
         
         </channel>
 </rss>
