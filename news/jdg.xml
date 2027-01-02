@@ -14,7 +14,7 @@
 	<atom:link href="https://www.journaldugeek.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.journaldugeek.com/</link>
 	<description>Journal du Geek - Source d&#039;actualité High-tech : téléphone mobile, tablette, gadgets... tout l&#039;univers Geek !</description>
-	<lastBuildDate>Thu, 31 Dec 2026 18:01:08 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 02 Jan 2027 07:35:04 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -22,6 +22,93 @@
 	1	</sy:updateFrequency>
 	
 	<item>
+		<title>L’Arctique devient si corrosif que les crabes ont du mal à fabriquer leur carapace</title>
+		<link>https://www.journaldugeek.com/2027/01/02/larctique-devient-si-corrosif-que-les-crabes-ont-du-mal-a-fabriquer-leur-carapace/</link>
+					<comments>https://www.journaldugeek.com/2027/01/02/larctique-devient-si-corrosif-que-les-crabes-ont-du-mal-a-fabriquer-leur-carapace/#respond</comments>
+		
+		<dc:creator><![CDATA[Olivier]]></dc:creator>
+		<pubDate>Sat, 02 Jan 2027 09:58:08 +0000</pubDate>
+				<category><![CDATA[Environnement]]></category>
+		<category><![CDATA[Arctique]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665616</guid>
+
+					<description><![CDATA[Sale temps pour les crabes royaux d’Alaska. Les eaux de l’Arctique sont de plus en plus acides, une des conséquences méconnues des émissions de CO₂ liées aux activités humaines. Et cela complique sérieusement la formation et l’entretien des carapaces des crustacés.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/crabe-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/crabe-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/crabe-1280x853.jpg" type="image/jpeg" length="2609096" />
+	</item>
+		<item>
+		<title>Tout ce que Google a tué en 2026</title>
+		<link>https://www.journaldugeek.com/2027/01/02/tout-ce-que-google-a-tue-en-2026/</link>
+					<comments>https://www.journaldugeek.com/2027/01/02/tout-ce-que-google-a-tue-en-2026/#respond</comments>
+		
+		<dc:creator><![CDATA[Olivier]]></dc:creator>
+		<pubDate>Sat, 02 Jan 2027 09:04:08 +0000</pubDate>
+				<category><![CDATA[Sur le web]]></category>
+		<category><![CDATA[Google]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665542</guid>
+
+					<description><![CDATA[Il n’y a pas que les lancements de produits qui occupent les ingénieurs de Google. Il faut aussi s’occuper de fermer les services et de supprimer les fonctions dont le groupe ne veut plus. Et cette année encore, il y a eu du boulot.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/gemini-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/gemini-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/gemini-1280x853.jpg" type="image/jpeg" length="345212" />
+	</item>
+		<item>
+		<title>Anthropic demande à Claude de dénoncer ses collègues IA en cas de dérapage</title>
+		<link>https://www.journaldugeek.com/2027/01/02/anthropic-demande-a-claude-de-denoncer-ses-collegues-ia-en-cas-de-derapage/</link>
+					<comments>https://www.journaldugeek.com/2027/01/02/anthropic-demande-a-claude-de-denoncer-ses-collegues-ia-en-cas-de-derapage/#respond</comments>
+		
+		<dc:creator><![CDATA[Olivier]]></dc:creator>
+		<pubDate>Sat, 02 Jan 2027 08:02:39 +0000</pubDate>
+				<category><![CDATA[Intelligence artificielle]]></category>
+		<category><![CDATA[anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665533</guid>
+
+					<description><![CDATA[Claude est prié de bien s'entendre avec ses collègues IA, mais pas au point de participer à leurs éventuelles malversations. Anthropic a revu la « constitution » de ses modèles pour tenir compte des risques liés au travail en équipe des agents IA.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/anthropic-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/anthropic-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/anthropic-1280x853.jpg" type="image/jpeg" length="2784573" />
+	</item>
+		<item>
+		<title>Marvel&#160;: voici le calendrier complet des films jusqu&#8217;en 2029</title>
+		<link>https://www.journaldugeek.com/dossier/marvel-voici-la-liste-des-films-annonces-jusquen-2028/</link>
+					<comments>https://www.journaldugeek.com/dossier/marvel-voici-la-liste-des-films-annonces-jusquen-2028/#respond</comments>
+		
+		<dc:creator><![CDATA[Julie Hay]]></dc:creator>
+		<pubDate>Sat, 02 Jan 2027 07:35:04 +0000</pubDate>
+				<category><![CDATA[Cinéma]]></category>
+		<category><![CDATA[Avengers]]></category>
+		<category><![CDATA[Marvel]]></category>
+		<category><![CDATA[MCU]]></category>
+		<guid isPermaLink="false">https://www.journaldugeek.com/?post_type=dossier&#038;p=50555004</guid>
+
+					<description><![CDATA[Avengers : Doomsday marque le début de la fin pour la saga du multivers. Alors que le programme des réjouissances chez Marvel se fait de moins en moins mystérieux, retour sur les films prévus pour 2027 et 2028.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.journaldugeek.com/app/uploads/2026/08/calendrier-mcu-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
+		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/08/calendrier-mcu-1280x853.jpg" width="1280" height="853" />
+		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/08/calendrier-mcu-1280x853.jpg" type="image/jpeg" length="1372768" />
+	</item>
+		<item>
 		<title>Plus de 2&#160;000 sites peuvent pirater votre iPhone s&#8217;il n&#8217;est pas à jour&#160;!</title>
 		<link>https://www.journaldugeek.com/2027/01/01/plus-de-2-000-sites-peuvent-pirater-votre-iphone-sil-nest-pas-a-jour/</link>
 					<comments>https://www.journaldugeek.com/2027/01/01/plus-de-2-000-sites-peuvent-pirater-votre-iphone-sil-nest-pas-a-jour/#respond</comments>
@@ -633,108 +720,6 @@
 		<media:content url="https://www.journaldugeek.com/app/uploads/2026/10/airbus-a330-vol-plane-sans-moteurs-ocean-acores-1280x853.jpeg" medium="image" type="image/jpeg" width="1280" height="853" />
 		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/10/airbus-a330-vol-plane-sans-moteurs-ocean-acores-1280x853.jpeg" width="1280" height="853" />
 		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/10/airbus-a330-vol-plane-sans-moteurs-ocean-acores-1280x853.jpeg" type="image/jpeg" length="517339" />
-	</item>
-		<item>
-		<title>Ce dentiste accepte les cartes Pokémon pour payer une partie des soins</title>
-		<link>https://www.journaldugeek.com/2026/12/31/ce-dentiste-accepte-les-cartes-pokemon-pour-payer-une-partie-des-soins/</link>
-					<comments>https://www.journaldugeek.com/2026/12/31/ce-dentiste-accepte-les-cartes-pokemon-pour-payer-une-partie-des-soins/#respond</comments>
-		
-		<dc:creator><![CDATA[Gregori Pujol]]></dc:creator>
-		<pubDate>Thu, 31 Dec 2026 09:33:31 +0000</pubDate>
-				<category><![CDATA[Conso]]></category>
-		<category><![CDATA[Cartes Pokémon]]></category>
-		<category><![CDATA[collection]]></category>
-		<category><![CDATA[dentiste]]></category>
-		<category><![CDATA[Insolite]]></category>
-		<category><![CDATA[Mexique]]></category>
-		<category><![CDATA[Pokémon]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665984</guid>
-
-					<description><![CDATA[Au Mexique, le dentiste David Ochoa accepte depuis le début du mois de décembre 2026 les cartes Pokémon pour régler une partie des soins, à hauteur de 80 % de leur valeur. Deux patients ont déjà payé de cette manière dans son cabinet de Puebla, dont un avec une carte Pikachu !]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Echange-de-cartes-Pokemon-chez-le-dentiste-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Echange-de-cartes-Pokemon-chez-le-dentiste-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Echange-de-cartes-Pokemon-chez-le-dentiste-1280x853.jpg" type="image/jpeg" length="445783" />
-	</item>
-		<item>
-		<title>Le futur casque de Samsung pourrait avoir ce qui manque cruellement aux AirPods Max</title>
-		<link>https://www.journaldugeek.com/2026/12/31/le-futur-casque-de-samsung-pourrait-avoir-ce-qui-manque-cruellement-aux-airpods-max/</link>
-					<comments>https://www.journaldugeek.com/2026/12/31/le-futur-casque-de-samsung-pourrait-avoir-ce-qui-manque-cruellement-aux-airpods-max/#respond</comments>
-		
-		<dc:creator><![CDATA[Olivier]]></dc:creator>
-		<pubDate>Thu, 31 Dec 2026 08:58:22 +0000</pubDate>
-				<category><![CDATA[Audio]]></category>
-		<category><![CDATA[Samsung]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50666015</guid>
-
-					<description><![CDATA[Samsung aurait dans ses cartons un concurrent des AirPods Max 2 et du WH-1000XM6 de Sony. Les premières images du Galaxy Studio laissent entrevoir une fonction dont Apple a toujours privé les utilisateurs de son casque audio, pour des raisons qui restent assez mystérieuses.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/samsung-casque-2-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/samsung-casque-2-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/samsung-casque-2-1280x853.jpg" type="image/jpeg" length="446003" />
-	</item>
-		<item>
-		<title>Alors qu&#8217;il alerte sur les dangers de l&#8217;IA, Sam Altman transforme sa propriété en forteresse survivaliste</title>
-		<link>https://www.journaldugeek.com/2026/12/31/alors-quil-alerte-sur-les-dangers-de-lia-sam-altman-transforme-sa-propriete-en-forteresse-survivaliste/</link>
-					<comments>https://www.journaldugeek.com/2026/12/31/alors-quil-alerte-sur-les-dangers-de-lia-sam-altman-transforme-sa-propriete-en-forteresse-survivaliste/#respond</comments>
-		
-		<dc:creator><![CDATA[Florent Erculisse]]></dc:creator>
-		<pubDate>Thu, 31 Dec 2026 08:30:23 +0000</pubDate>
-				<category><![CDATA[Intelligence artificielle]]></category>
-		<category><![CDATA[Californie]]></category>
-		<category><![CDATA[openai]]></category>
-		<category><![CDATA[Sam Altman]]></category>
-		<category><![CDATA[sécurité]]></category>
-		<category><![CDATA[Silicon Valley]]></category>
-		<category><![CDATA[Survivalisme]]></category>
-		<category><![CDATA[technologie]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665915</guid>
-
-					<description><![CDATA[Alors qu’il participe activement à l’avènement de l’intelligence artificielle, Sam Altman se prépare à d’éventuels scénarios catastrophiques. Le père de ChatGPT dispose désormais d’une propriété aménagée pour près de 40 millions de dollars.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/12/Portrait-de-Sam-Altman-devant-un-bunker-moderne-1280x720.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/12/Portrait-de-Sam-Altman-devant-un-bunker-moderne-1280x720.jpg" width="1280" height="720" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/12/Portrait-de-Sam-Altman-devant-un-bunker-moderne-1280x720.jpg" type="image/jpeg" length="599300" />
-	</item>
-		<item>
-		<title>Gaz, timbres, tabac, mutuelle… Tout ce qui va augmenter en 2027</title>
-		<link>https://www.journaldugeek.com/2026/12/31/gaz-timbres-tabac-mutuelle-tout-ce-qui-va-augmenter-en-2027/</link>
-					<comments>https://www.journaldugeek.com/2026/12/31/gaz-timbres-tabac-mutuelle-tout-ce-qui-va-augmenter-en-2027/#respond</comments>
-		
-		<dc:creator><![CDATA[Robin Sabbadini]]></dc:creator>
-		<pubDate>Thu, 31 Dec 2026 08:02:50 +0000</pubDate>
-				<category><![CDATA[Général]]></category>
-		<category><![CDATA[augmentation]]></category>
-		<category><![CDATA[gaz]]></category>
-		<category><![CDATA[La Poste]]></category>
-		<category><![CDATA[Mutuelle]]></category>
-		<category><![CDATA[navigo]]></category>
-		<category><![CDATA[prix]]></category>
-		<category><![CDATA[SMIC]]></category>
-		<category><![CDATA[Tabac]]></category>
-		<guid isPermaLink="false">https://www.journaldugeek.com/?p=50665339</guid>
-
-					<description><![CDATA[La nouvelle année arrive avec ses nouveaux tarifs et on va encore prendre cher]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.journaldugeek.com/app/uploads/2026/03/argent-travail-1280x853.jpg" medium="image" type="image/jpeg" width="1280" height="853" />
-		<media:thumbnail url="https://www.journaldugeek.com/app/uploads/2026/03/argent-travail-1280x853.jpg" width="1280" height="853" />
-		<enclosure url="https://www.journaldugeek.com/app/uploads/2026/03/argent-travail-1280x853.jpg" type="image/jpeg" length="250913" />
 	</item>
 	</channel>
 </rss>

@@ -14,7 +14,7 @@
 	<atom:link href="https://www.01net.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.01net.com/</link>
 	<description>Actualité tech, tests produits, astuces &#38; téléchargements</description>
-	<lastBuildDate>Thu, 31 Dec 2026 15:48:50 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 31 Dec 2026 15:53:36 +0000</lastBuildDate>
 	<language>fr-FR</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -27,6 +27,74 @@
 		<link>https://www.01net.com</link>
 	</image>
 	<item>
+		<title>Une nouvelle fuite révèle un possible changement sur le bouton photo des futurs iPhone d&#8217;Apple</title>
+		<link>https://www.01net.com/actualites/une-nouvelle-fuite-revele-un-possible-changement-sur-le-bouton-photo-des-futurs-iphone-dapple.html</link>
+					<comments>https://www.01net.com/actualites/une-nouvelle-fuite-revele-un-possible-changement-sur-le-bouton-photo-des-futurs-iphone-dapple.html#respond</comments>
+		
+		<dc:creator><![CDATA[Mehdi Smaini]]></dc:creator>
+		<pubDate>Sat, 02 Jan 2027 09:10:38 +0000</pubDate>
+				<category><![CDATA[Smartphones]]></category>
+		<category><![CDATA[appareil photo]]></category>
+		<category><![CDATA[Apple]]></category>
+		<category><![CDATA[fuite d'informations]]></category>
+		<category><![CDATA[iPhone]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390374</guid>
+
+					<description><![CDATA[Une nouvelle fuite concernant iOS 27.4 laisse entrevoir un changement sur les futurs iPhone d'Apple. La marque pourrait simplifier son bouton Camera Control en supprimant certaines commandes tactiles.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/11/Test-iPhone-Duo-avis-01net-3-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/11/Test-iPhone-Duo-avis-01net-3-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/11/Test-iPhone-Duo-avis-01net-3-1344x896.jpg" type="image/jpeg" length="1230051" />
+	</item>
+		<item>
+		<title>Fiat dévoilera une surprise électrique à 15&#160;000&#160;€ au Salon de Bruxelles, la revanche rétro de la 126 face à la 2CV&#160;?</title>
+		<link>https://www.01net.com/actualites/fiat-devoilera-surprise-electrique-15-000-e-salon-bruxelles-revanche-retro-126-face-2cv.html</link>
+					<comments>https://www.01net.com/actualites/fiat-devoilera-surprise-electrique-15-000-e-salon-bruxelles-revanche-retro-126-face-2cv.html#respond</comments>
+		
+		<dc:creator><![CDATA[Thomas Kim]]></dc:creator>
+		<pubDate>Sat, 02 Jan 2027 08:10:16 +0000</pubDate>
+				<category><![CDATA[Auto]]></category>
+		<category><![CDATA[automobile]]></category>
+		<category><![CDATA[Fiat]]></category>
+		<category><![CDATA[Voiture électrique]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1390376</guid>
+
+					<description><![CDATA[Fiat s’apprête à dévoiler la cousine de la future Citroën 2CV électrique au Salon de Bruxelles. La citadine, qui pourrait s’appeler Koala ou 126, adoptera un style rétro tout en allant à l’essentiel pour entrer dans la nouvelle catégorie E-Car créée par l’Europe.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/fiat-126-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/fiat-126-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/fiat-126-1344x896.jpg" type="image/jpeg" length="113620" />
+	</item>
+		<item>
+		<title>Jouer à ses jeux Steam sur smartphone&#160;: applications, méthodes et vraies limites</title>
+		<link>https://www.01net.com/dossiers/jouer-a-ses-jeux-steam-sur-smartphone-applications-methodes-et-vraies-limites.html</link>
+					<comments>https://www.01net.com/dossiers/jouer-a-ses-jeux-steam-sur-smartphone-applications-methodes-et-vraies-limites.html#respond</comments>
+		
+		<dc:creator><![CDATA[William Zimmer]]></dc:creator>
+		<pubDate>Sat, 02 Jan 2027 07:06:05 +0000</pubDate>
+				<category><![CDATA[Dossiers]]></category>
+		<category><![CDATA[steam]]></category>
+		<guid isPermaLink="false">https://www.01net.com/?p=1386245</guid>
+
+					<description><![CDATA[Plus besoin de laisser un PC allumé dans le salon pour lancer sa bibliothèque Steam sur un téléphone. Grâce aux puces mobiles actuelles et aux couches de traduction héritées de Linux, un smartphone Android récent sait télécharger des jeux Windows et les exécuter depuis son stockage interne. Exécution locale avec GameNative, DroidDeck, GameHub ou Winlator, streaming domestique avec Apollo et Artemis, cloud gaming : voici les principales solutions, leur fonctionnement et leurs limites matérielles.]]></description>
+		
+					<wfw:commentRss></wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://www.01net.com/app/uploads/2026/12/Steam-smartphone-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
+		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Steam-smartphone-1344x896.jpg" width="1344" height="896" />
+		<enclosure url="https://www.01net.com/app/uploads/2026/12/Steam-smartphone-1344x896.jpg" type="image/jpeg" length="1342201" />
+	</item>
+		<item>
 		<title>Des chercheurs développent une IA capable d&#8217;anticiper les risques cardiovasculaires</title>
 		<link>https://www.01net.com/actualites/des-chercheurs-developpent-une-ia-capable-danticiper-les-risques-cardiovasculaires.html</link>
 					<comments>https://www.01net.com/actualites/des-chercheurs-developpent-une-ia-capable-danticiper-les-risques-cardiovasculaires.html#respond</comments>
@@ -629,79 +697,6 @@
 		<media:content url="https://www.01net.com/app/uploads/2026/12/renault-embleme-2-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
 		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/renault-embleme-2-1344x896.jpg" width="1344" height="896" />
 		<enclosure url="https://www.01net.com/app/uploads/2026/12/renault-embleme-2-1344x896.jpg" type="image/jpeg" length="197364" />
-	</item>
-		<item>
-		<title>Ce géant chinois de la mémoire sort de la liste noire américaine&#160;: pour sauver l&#8217;iPhone, Apple pourrait acheter sa RAM</title>
-		<link>https://www.01net.com/actualites/ce-geant-chinois-de-la-memoire-sort-de-la-liste-noire-americaine-pour-sauver-liphone-apple-pourrait-acheter-sa-ram.html</link>
-					<comments>https://www.01net.com/actualites/ce-geant-chinois-de-la-memoire-sort-de-la-liste-noire-americaine-pour-sauver-liphone-apple-pourrait-acheter-sa-ram.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Wed, 30 Dec 2026 08:02:03 +0000</pubDate>
-				<category><![CDATA[Smartphones]]></category>
-		<category><![CDATA[Apple]]></category>
-		<category><![CDATA[CXMT]]></category>
-		<category><![CDATA[Mémoire vive]]></category>
-		<category><![CDATA[pénurie]]></category>
-		<category><![CDATA[Ram]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390207</guid>
-
-					<description><![CDATA[CXMT, premier fabricant chinois de mémoire vive, quitte la liste noire du Pentagone, et Apple lorgnerait sur ses puces. Mais si votre prochaine barrette de RAM coûte moins cher, ce sera pour une tout autre raison.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/12/Canva1920_128045-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/12/Canva1920_128045-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/12/Canva1920_128045-1344x896.jpg" type="image/jpeg" length="175399" />
-	</item>
-		<item>
-		<title>Votée sans une voix contre, la loi américaine sur les puces d&#8217;IA déplaît déjà à Pékin, à l&#8217;Europe et à Trump</title>
-		<link>https://www.01net.com/actualites/votee-sans-une-voix-contre-la-loi-americaine-sur-les-puces-dia-deplait-deja-a-pekin-a-leurope-et-a-trump.html</link>
-					<comments>https://www.01net.com/actualites/votee-sans-une-voix-contre-la-loi-americaine-sur-les-puces-dia-deplait-deja-a-pekin-a-leurope-et-a-trump.html#respond</comments>
-		
-		<dc:creator><![CDATA[Naïm Bada]]></dc:creator>
-		<pubDate>Wed, 30 Dec 2026 07:03:25 +0000</pubDate>
-				<category><![CDATA[Politique & Droits]]></category>
-		<category><![CDATA[Donald Trump]]></category>
-		<category><![CDATA[puces]]></category>
-		<category><![CDATA[Trump]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1390203</guid>
-
-					<description><![CDATA[Les États-Unis s'apprêtent à inscrire dans la loi l'interdiction de vendre leurs meilleures puces d'IA à la Chine. Pékin proteste, sans surprise, mais l'Europe et Donald Trump aussi, chacun pour une raison différente.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2025/07/donald-trump-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2025/07/donald-trump-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2025/07/donald-trump-1344x896.jpg" type="image/jpeg" length="611444" />
-	</item>
-		<item>
-		<title>Test JBL Cove X1&#160;: l&#8217;enceinte connectée Dolby Atmos qui veut bousculer le royaume de Sonos</title>
-		<link>https://www.01net.com/tests/test-jbl-cove-x1-avis.html</link>
-					<comments>https://www.01net.com/tests/test-jbl-cove-x1-avis.html#respond</comments>
-		
-		<dc:creator><![CDATA[Jean-Sébastien Zanchi]]></dc:creator>
-		<pubDate>Wed, 30 Dec 2026 06:33:46 +0000</pubDate>
-				<category><![CDATA[Audio]]></category>
-		<category><![CDATA[Enceintes]]></category>
-		<category><![CDATA[Tests]]></category>
-		<category><![CDATA[enceinte connectée]]></category>
-		<category><![CDATA[jbl]]></category>
-		<category><![CDATA[multiroom]]></category>
-		<guid isPermaLink="false">https://www.01net.com/?p=1374670</guid>
-
-					<description><![CDATA[Plus connu du grand public pour ses produits nomades et festifs, JBL s'attaque frontalement au marché des enceintes sédentaires avec sa nouvelle gamme Cove. Vendue à 499 euros, la Cove X1 s'impose comme le navire amiral de cette offensive multiroom. Promesse d'une immersion acoustique totale ou simple feu de paille ? Réponse dans notre test complet.]]></description>
-		
-					<wfw:commentRss></wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://www.01net.com/app/uploads/2026/10/JBL-Cove-X1-00014-1344x896.jpg" medium="image" type="image/jpeg" width="1344" height="896" />
-		<media:thumbnail url="https://www.01net.com/app/uploads/2026/10/JBL-Cove-X1-00014-1344x896.jpg" width="1344" height="896" />
-		<enclosure url="https://www.01net.com/app/uploads/2026/10/JBL-Cove-X1-00014-1344x896.jpg" type="image/jpeg" length="383018" />
 	</item>
 	</channel>
 </rss>
